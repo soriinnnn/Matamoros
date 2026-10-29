@@ -6,7 +6,6 @@ import com.moros.core.entity.fear.FearAccess;
 import com.moros.core.entity.fear.behaviour.AnimalAttackPlayerGoal;
 import com.moros.core.entity.fear.behaviour.AnimalLeapAtTargetGoal;
 import com.moros.core.entity.fear.sensor.WolfThreatSensorGoal;
-import com.moros.core.entity.tame.TameAccess;
 import com.moros.core.entity.tame.TameHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -15,7 +14,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.LeapAtTargetGoal;
 import net.minecraft.world.entity.ai.goal.SitWhenOrderedToGoal;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.player.Player;
@@ -52,7 +50,7 @@ public abstract class WolfMixin extends TamableAnimal implements FearAccess {
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
     private void matamoros$mobInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         Wolf mob = (Wolf) (Object) this;
-        if (mob.isAngry() || mob.isTame()) {
+        if (mob.isTame()) {
             return;
         }
         
@@ -70,7 +68,7 @@ public abstract class WolfMixin extends TamableAnimal implements FearAccess {
         }
         
         ItemStack stack = player.getItemInHand(hand);
-        if (!mob.isFood(stack)) {
+        if (!mob.isFood(stack) || mob.isAngry()) {
             return;
         }
         if (!player.level().isClientSide()) {
@@ -100,7 +98,6 @@ public abstract class WolfMixin extends TamableAnimal implements FearAccess {
         GoalHelper.changeGoalPriority(mob, FloatGoal.class, 0);
         GoalHelper.addGoal(mob, sensor, 0);
         GoalHelper.addGoal(mob, new AnimalLeapAtTargetGoal(mob, sensor, 0.4F), 1);
-        GoalHelper.changeGoalPriority(mob, LeapAtTargetGoal.class, 1);
         GoalHelper.addGoal(mob, new AnimalAttackPlayerGoal(mob, sensor), 2);
         GoalHelper.changeGoalPriority(mob, TamableAnimal.TamableAnimalPanicGoal.class, 2);
         GoalHelper.changeGoalPriority(mob, SitWhenOrderedToGoal.class, 3);

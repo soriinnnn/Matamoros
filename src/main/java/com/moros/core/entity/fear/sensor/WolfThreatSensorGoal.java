@@ -12,7 +12,7 @@ public class WolfThreatSensorGoal extends AnimalThreatSensorGoal {
 
     @Override
     public void doTick() {
-        if (this.wolf.isTame()) {
+        if (this.wolf.isTame() && this.threat == null) {
             return;
         }
         super.doTick();

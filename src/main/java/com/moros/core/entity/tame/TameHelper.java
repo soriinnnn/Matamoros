@@ -6,12 +6,16 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 public final class TameHelper {
     public static boolean isTamed(Mob mob) {
+        if (mob instanceof TamableAnimal tamable && tamable.isTame()) {
+            return true;
+        }
         return mob instanceof TameAccess access && access.matamoros$isTamed();
     }
 

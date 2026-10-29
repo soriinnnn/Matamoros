@@ -29,7 +29,7 @@ public class AnimalLeapAtTargetGoal extends Goal {
         this.leapHeight = leapHeight;
         this.minDistanceSqr = minDistance * minDistance;
         this.maxDistanceSqr = maxDistance * maxDistance;
-        this.setFlags(EnumSet.of(Goal.Flag.JUMP, Goal.Flag.MOVE));
+        this.setFlags(EnumSet.of(Goal.Flag.JUMP));
     }
 
     @Override
