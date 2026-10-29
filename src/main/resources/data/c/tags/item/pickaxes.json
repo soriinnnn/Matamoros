@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:copper_pickaxe",
+    "matamoros:silver_pickaxe",
+    "matamoros:mithril_pickaxe",
+    "matamoros:adamantium_pickaxe"
+  ]
+}

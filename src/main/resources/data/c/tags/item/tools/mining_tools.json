@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:pickaxes",
+    "#minecraft:shovels",
+    "#minecraft:hoes",
+    "matamoros:copper_pickaxe",
+    "matamoros:silver_pickaxe",
+    "matamoros:mithril_pickaxe",
+    "matamoros:adamantium_pickaxe",
+    "matamoros:flint_hatchet",
+    "matamoros:flint_axe",
+    "matamoros:copper_axe",
+    "matamoros:silver_axe",
+    "matamoros:mithril_axe",
+    "matamoros:adamantium_axe",
+    "matamoros:flint_shovel",
+    "matamoros:copper_shovel",
+    "matamoros:silver_shovel",
+    "matamoros:mithril_shovel",
+    "matamoros:adamantium_shovel",
+    "matamoros:copper_hoe",
+    "matamoros:silver_hoe",
+    "matamoros:mithril_hoe",
+    "matamoros:adamantium_hoe",
+    "matamoros:copper_hammer",
+    "matamoros:silver_hammer",
+    "matamoros:iron_hammer",
+    "matamoros:gold_hammer",
+    "matamoros:mithril_hammer",
+    "matamoros:adamantium_hammer"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:adamantium_ore",
+    "matamoros:deepslate_adamantium_ore",
+    "matamoros:raw_adamantium_block",
+    "matamoros:raw_adamantium",
+    "matamoros:adamantium_block",
+    "matamoros:adamantium_ingot",
+    "matamoros:adamantium_nugget",
+    "matamoros:adamantium_sword",
+    "matamoros:adamantium_shovel",
+    "matamoros:adamantium_pickaxe",
+    "matamoros:adamantium_axe",
+    "matamoros:adamantium_hoe",
+    "matamoros:adamantium_hammer",
+    "matamoros:adamantium_dagger"
+  ]
+}

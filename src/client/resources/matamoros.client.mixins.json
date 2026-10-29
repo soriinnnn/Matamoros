@@ -1,0 +1,22 @@
+{
+	"required": true,
+	"package": "com.moros.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"gui.GuiMixin",
+		"interaction.MultiPlayerGameModeMixin",
+		"recipebook.RecipeBookComponentMixin",
+		"recipebook.RecipeToastMixin",
+		"screen.AbstractContainerScreenMixin",
+		"screen.AbstractFurnaceScreenMixin",
+		"screen.BeaconScreenMixin",
+		"screen.CraftingScreenMixin",
+		"screen.InventoryScreenMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

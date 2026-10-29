@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "matamoros:copper_hammer"
+  },
+  "result": {
+    "id": "matamoros:copper_nugget"
+  }
+}

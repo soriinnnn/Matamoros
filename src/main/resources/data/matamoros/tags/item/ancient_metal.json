@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:ancient_metal_block",
+    "matamoros:ancient_metal_ingot",
+    "matamoros:ancient_metal_nugget",
+    "matamoros:ancient_metal_chainmail_helmet",
+    "matamoros:ancient_metal_chainmail_chestplate",
+    "matamoros:ancient_metal_chainmail_leggings",
+    "matamoros:ancient_metal_chainmail_boots"
+  ]
+}

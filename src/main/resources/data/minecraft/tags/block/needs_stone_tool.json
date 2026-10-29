@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:silver_ore",
+    "matamoros:deepslate_silver_ore",
+    "matamoros:raw_silver_block",
+    "matamoros:silver_block"
+  ]
+}

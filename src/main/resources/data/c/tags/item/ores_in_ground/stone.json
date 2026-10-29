@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:silver_ore",
+    "matamoros:mithril_ore",
+    "matamoros:adamantium_ore"
+  ]
+}

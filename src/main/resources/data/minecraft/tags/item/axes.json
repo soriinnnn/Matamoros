@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:flint_hatchet",
+    "matamoros:flint_axe",
+    "matamoros:copper_axe",
+    "matamoros:silver_axe",
+    "matamoros:mithril_axe",
+    "matamoros:adamantium_axe"
+  ]
+}

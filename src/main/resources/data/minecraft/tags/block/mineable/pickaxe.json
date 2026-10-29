@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:silver_ore",
+    "matamoros:deepslate_silver_ore",
+    "matamoros:raw_silver_block",
+    "matamoros:silver_block",
+    "matamoros:mithril_ore",
+    "matamoros:deepslate_mithril_ore",
+    "matamoros:raw_mithril_block",
+    "matamoros:mithril_block",
+    "matamoros:adamantium_ore",
+    "matamoros:deepslate_adamantium_ore",
+    "matamoros:raw_adamantium_block",
+    "matamoros:adamantium_block",
+    "matamoros:ancient_metal_block"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:copper_sword",
+    "matamoros:silver_sword",
+    "matamoros:mithril_sword",
+    "matamoros:adamantium_sword",
+    "matamoros:flint_knife",
+    "matamoros:copper_dagger",
+    "matamoros:silver_dagger",
+    "matamoros:iron_dagger",
+    "matamoros:gold_dagger",
+    "matamoros:mithril_dagger",
+    "matamoros:adamantium_dagger"
+  ]
+}

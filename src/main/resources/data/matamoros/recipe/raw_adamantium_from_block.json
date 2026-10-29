@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "matamoros:raw_adamantium_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "matamoros:raw_adamantium"
+  }
+}

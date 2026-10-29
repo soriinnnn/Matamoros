@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:flint",
+    "minecraft:flint_and_steel",
+    "matamoros:flint_shard",
+    "matamoros:flint_shovel",
+    "matamoros:flint_hatchet",
+    "matamoros:flint_axe",
+    "matamoros:flint_knife"
+  ]
+}

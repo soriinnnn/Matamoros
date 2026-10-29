@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:copper_hammer",
+    "matamoros:silver_hammer",
+    "matamoros:iron_hammer",
+    "matamoros:gold_hammer",
+    "matamoros:mithril_hammer",
+    "matamoros:adamantium_hammer"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "asset_name": "adamantium",
+  "description": {
+    "color": "#681018",
+    "translate": "trim_material.matamoros.adamantium"
+  },
+  "ingredient": "matamoros:adamantium_ingot",
+  "item_model_index": 0.93
+}

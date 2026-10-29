@@ -1,0 +1,9 @@
+{
+  "asset_name": "ancient_metal",
+  "description": {
+    "color": "#788074",
+    "translate": "trim_material.matamoros.ancient_metal"
+  },
+  "ingredient": "matamoros:ancient_metal_ingot",
+  "item_model_index": 0.94
+}

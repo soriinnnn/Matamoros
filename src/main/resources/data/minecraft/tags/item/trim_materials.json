@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:silver_ingot",
+    "matamoros:mithril_ingot",
+    "matamoros:adamantium_ingot",
+    "matamoros:ancient_metal_ingot"
+  ]
+}

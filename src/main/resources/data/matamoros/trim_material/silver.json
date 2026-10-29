@@ -1,0 +1,9 @@
+{
+  "asset_name": "silver",
+  "description": {
+    "color": "#E0E6EC",
+    "translate": "trim_material.matamoros.silver"
+  },
+  "ingredient": "matamoros:silver_ingot",
+  "item_model_index": 0.91
+}

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:copper_helmet",
+    "matamoros:mithril_helmet",
+    "matamoros:ancient_metal_chainmail_helmet",
+    "matamoros:copper_chestplate",
+    "matamoros:mithril_chestplate",
+    "matamoros:ancient_metal_chainmail_chestplate",
+    "matamoros:copper_leggings",
+    "matamoros:mithril_leggings",
+    "matamoros:ancient_metal_chainmail_leggings",
+    "matamoros:copper_boots",
+    "matamoros:mithril_boots",
+    "matamoros:ancient_metal_chainmail_boots"
+  ]
+}

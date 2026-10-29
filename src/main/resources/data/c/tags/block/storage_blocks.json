@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:silver_block",
+    "matamoros:mithril_block",
+    "matamoros:adamantium_block",
+    "matamoros:ancient_metal_block",
+    "matamoros:raw_silver_block",
+    "matamoros:raw_mithril_block",
+    "matamoros:raw_adamantium_block"
+  ]
+}

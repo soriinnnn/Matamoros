@@ -1,0 +1,9 @@
+{
+  "asset_name": "mithril",
+  "description": {
+    "color": "#7480A2",
+    "translate": "trim_material.matamoros.mithril"
+  },
+  "ingredient": "matamoros:mithril_ingot",
+  "item_model_index": 0.92
+}

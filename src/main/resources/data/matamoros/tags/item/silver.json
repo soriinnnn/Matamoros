@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:silver_ore",
+    "matamoros:deepslate_silver_ore",
+    "matamoros:raw_silver_block",
+    "matamoros:raw_silver",
+    "matamoros:silver_block",
+    "matamoros:silver_ingot",
+    "matamoros:silver_nugget",
+    "matamoros:silver_sword",
+    "matamoros:silver_shovel",
+    "matamoros:silver_pickaxe",
+    "matamoros:silver_axe",
+    "matamoros:silver_hoe",
+    "matamoros:silver_hammer",
+    "matamoros:silver_dagger"
+  ]
+}

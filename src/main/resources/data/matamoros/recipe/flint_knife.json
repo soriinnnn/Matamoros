@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "X": {
+      "item": "minecraft:flint"
+    },
+    "Y": {
+      "item": "minecraft:stick"
+    },
+    "Z": [
+      {
+        "item": "minecraft:string"
+      },
+      {
+        "item": "matamoros:sinew"
+      }
+    ]
+  },
+  "pattern": [
+    " X",
+    "ZY"
+  ],
+  "result": {
+    "count": 1,
+    "id": "matamoros:flint_knife"
+  }
+}

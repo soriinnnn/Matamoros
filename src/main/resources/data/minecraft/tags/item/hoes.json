@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:copper_hoe",
+    "matamoros:silver_hoe",
+    "matamoros:mithril_hoe",
+    "matamoros:adamantium_hoe"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "item": "matamoros:mithril_ingot"
+    }
+  },
+  "result": {
+    "id": "matamoros:mithril_boots",
+    "count": 1
+  }
+}

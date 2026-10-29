@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:copper_nugget",
+    "matamoros:silver_nugget",
+    "matamoros:mithril_nugget",
+    "matamoros:adamantium_nugget",
+    "matamoros:ancient_metal_nugget"
+  ]
+}

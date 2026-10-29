@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:copper_sword",
+    "matamoros:silver_sword",
+    "matamoros:mithril_sword",
+    "matamoros:adamantium_sword"
+  ]
+}

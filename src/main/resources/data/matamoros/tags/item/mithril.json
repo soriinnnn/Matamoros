@@ -1,0 +1,24 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:mithril_ore",
+    "matamoros:deepslate_mithril_ore",
+    "matamoros:raw_mithril_block",
+    "matamoros:raw_mithril",
+    "matamoros:mithril_block",
+    "matamoros:mithril_ingot",
+    "matamoros:mithril_nugget",
+    "matamoros:mithril_sword",
+    "matamoros:mithril_shovel",
+    "matamoros:mithril_pickaxe",
+    "matamoros:mithril_axe",
+    "matamoros:mithril_hoe",
+    "matamoros:mithril_hammer",
+    "matamoros:mithril_dagger",
+    "matamoros:mithril_helmet",
+    "matamoros:mithril_chestplate",
+    "matamoros:mithril_leggings",
+    "matamoros:mithril_boots",
+    "matamoros:mithril_horse_armor"
+  ]
+}

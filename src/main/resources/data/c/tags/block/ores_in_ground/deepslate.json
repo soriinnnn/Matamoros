@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:deepslate_silver_ore",
+    "matamoros:deepslate_mithril_ore",
+    "matamoros:deepslate_adamantium_ore"
+  ]
+}

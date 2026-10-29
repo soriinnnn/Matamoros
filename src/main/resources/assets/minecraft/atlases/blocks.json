@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "type": "paletted_permutations",
+      "textures": [
+        "trims/items/leggings_trim",
+        "trims/items/chestplate_trim",
+        "trims/items/helmet_trim",
+        "trims/items/boots_trim"
+      ],
+      "palette_key": "trims/color_palettes/trim_palette",
+      "permutations": {
+        "silver": "matamoros:trims/color_palettes/silver",
+        "mithril": "matamoros:trims/color_palettes/mithril",
+        "adamantium": "matamoros:trims/color_palettes/adamantium",
+        "ancient_metal": "matamoros:trims/color_palettes/ancient_metal"
+      }
+    }
+  ]
+}

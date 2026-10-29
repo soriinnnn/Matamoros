@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:flint_shovel",
+    "matamoros:copper_shovel",
+    "matamoros:silver_shovel",
+    "matamoros:mithril_shovel",
+    "matamoros:adamantium_shovel"
+  ]
+}

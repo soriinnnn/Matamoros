@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "minecraft:honeycomb"
+    },
+    "S": [
+      {
+        "item": "minecraft:string"
+      },
+      {
+        "item": "matamoros:sinew"
+      }
+    ]
+  },
+  "pattern": [
+    "S",
+    "H"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:candle"
+  }
+}

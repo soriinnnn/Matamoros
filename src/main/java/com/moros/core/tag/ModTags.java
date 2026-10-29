@@ -1,0 +1,40 @@
+package com.moros.core.tag;
+
+import com.moros.Matamoros;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+
+public final class ModTags {
+    private ModTags() {}
+
+    public static final class Blocks {
+        private Blocks() {}
+
+        private static TagKey<Block> tag(String path) {
+            return TagKey.create(Registries.BLOCK, Matamoros.id(path));
+        }
+    }
+
+    public static final class Items {
+        private Items() {}
+
+        public static final TagKey<Item> COPPER = tag("copper");
+        public static final TagKey<Item> SILVER = tag("silver");
+        public static final TagKey<Item> IRON = tag("iron");
+        public static final TagKey<Item> GOLD = tag("gold");
+        public static final TagKey<Item> DIAMOND = tag("diamond");
+        public static final TagKey<Item> EMERALD = tag("emerald");
+        public static final TagKey<Item> FLINT = tag("flint");
+        public static final TagKey<Item> MITHRIL = tag("mithril");
+        public static final TagKey<Item> ADAMANTIUM = tag("adamantium");
+        public static final TagKey<Item> ANCIENT_METAL = tag("ancient_metal");
+        public static final TagKey<Item> NETHERITE = tag("netherite");
+        public static final TagKey<Item> QUALIFIABLE = tag("qualifiable");
+
+        private static TagKey<Item> tag(String path) {
+            return TagKey.create(Registries.ITEM, Matamoros.id(path));
+        }
+    }
+}

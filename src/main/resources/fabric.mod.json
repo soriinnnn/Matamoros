@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "matamoros",
+	"version": "${version}",
+	"name": "Matamoros",
+	"description": "A gameplay overhaul that introduces enhanced difficulty and depth across core aspects of Minecraft.",
+	"authors": [
+		"Sorin"
+	],
+	"contact": {},
+	"license": "MIT",
+	"icon": "assets/matamoros/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.moros.Matamoros"
+		],
+		"client": [
+			"com.moros.client.Matamoros"
+		],
+		"emi": [
+			"com.moros.compat.emi.Plugin"
+		]
+	},
+	"mixins": [
+		"matamoros.mixins.json",
+		{
+			"config": "matamoros.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

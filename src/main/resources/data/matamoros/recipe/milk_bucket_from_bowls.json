@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bucket"
+    },
+    {
+      "item": "matamoros:milk_bowl"
+    },
+    {
+      "item": "matamoros:milk_bowl"
+    },
+    {
+      "item": "matamoros:milk_bowl"
+    },
+    {
+      "item": "matamoros:milk_bowl"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:milk_bucket"
+  }
+}

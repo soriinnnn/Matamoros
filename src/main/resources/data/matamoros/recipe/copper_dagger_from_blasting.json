@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "matamoros:copper_dagger"
+  },
+  "result": {
+    "id": "matamoros:copper_nugget"
+  }
+}
