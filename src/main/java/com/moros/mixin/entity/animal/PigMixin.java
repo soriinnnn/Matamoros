@@ -10,6 +10,8 @@ import com.moros.core.entity.tame.TameHelper;
 import java.util.Set;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.player.Player;
@@ -21,6 +23,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Pig.class)
 public abstract class PigMixin implements FearAccess {
+    @Inject(method = "createAttributes", at = @At("RETURN"), cancellable = true)
+    private static void matamoros$createAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
+        cir.setReturnValue(cir.getReturnValue().add(Attributes.MAX_HEALTH, ModConfig.get().animals.stats.pigHealth));
+    }
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
     private void matamoros$mobInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         InteractionResult result = TameHelper.tryTame((Pig) (Object) this, player, hand);

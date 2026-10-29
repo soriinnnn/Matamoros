@@ -21,7 +21,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.pathfinder.Path;
 
 public class GoatFearPlayerBehaviour extends Behavior<Goat> {
-    private static final float ATTACK_DAMAGE = 2.0F;
+    private static final float ATTACK_DAMAGE = 4.0F;
     private static final double ATTACK_RANGE = 4.0D;
     private static final double ATTACK_KNOCKBACK = 4.0D;
     private static final float ATTACK_CHARGE_SPEED = 3.0F;

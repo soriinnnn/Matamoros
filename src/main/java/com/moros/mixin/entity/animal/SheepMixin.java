@@ -1,5 +1,6 @@
 package com.moros.mixin.entity.animal;
 
+import com.moros.Matamoros;
 import com.moros.core.config.ModConfig;
 import com.moros.core.entity.GoalHelper;
 import com.moros.core.entity.fear.FearAccess;
@@ -11,11 +12,20 @@ import com.moros.core.entity.milk.MilkTimerAccess;
 import com.moros.core.entity.tame.TameHelper;
 import java.util.Set;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ServerLevelAccessor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -26,7 +36,36 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Sheep.class)
 public abstract class SheepMixin implements MilkTimerAccess, FearAccess {
     @Unique
+    private static final ResourceLocation MATAMOROS$WOOL_ARMOR_ID = Matamoros.id("sheep_wool_armor");
+
+    @Unique
     private long matamoros$milkTimer = 0L;
+
+    @Inject(method = "createAttributes", at = @At("RETURN"), cancellable = true)
+    private static void matamoros$createAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
+        cir.setReturnValue(cir.getReturnValue().add(Attributes.MAX_HEALTH, ModConfig.get().animals.stats.sheepHealth));
+    }
+
+    @Unique
+    private void matamoros$updateWoolArmor() {
+        Sheep sheep = (Sheep) (Object) this;
+        if (sheep.level().isClientSide()) {
+            return;
+        }
+        AttributeInstance armor = sheep.getAttribute(Attributes.ARMOR);
+        if (armor == null) {
+            return;
+        }
+        armor.removeModifier(MATAMOROS$WOOL_ARMOR_ID);
+        if (!sheep.isSheared() && ModConfig.get().animals.stats.sheepWoolArmor > 0.0D) {
+            armor.addTransientModifier(new AttributeModifier(MATAMOROS$WOOL_ARMOR_ID, ModConfig.get().animals.stats.sheepWoolArmor, AttributeModifier.Operation.ADD_VALUE));
+        }
+    }
+
+    @Inject(method = "finalizeSpawn", at = @At("TAIL"))
+    private void matamoros$finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, SpawnGroupData spawnGroupData, CallbackInfoReturnable<SpawnGroupData> cir) {
+        this.matamoros$updateWoolArmor();
+    }
 
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
     private void matamoros$mobInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
@@ -42,6 +81,19 @@ public abstract class SheepMixin implements MilkTimerAccess, FearAccess {
         }
     }
 
+    @Inject(method = "setSheared", at = @At("TAIL"))
+    private void matamoros$setSheared(boolean sheared, CallbackInfo ci) {
+        this.matamoros$updateWoolArmor();
+    }
+
+    @Inject(method = "aiStep", at = @At("HEAD"))
+    private void matamoros$aiStep(CallbackInfo ci) {
+        Sheep sheep = (Sheep) (Object) this;
+        if (!sheep.level().isClientSide() && sheep.tickCount == 1) {
+            this.matamoros$updateWoolArmor();
+        }
+    }
+
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void matamoros$addAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
         tag.putLong("MatamorosMilkReadyTime", this.matamoros$milkTimer);
@@ -50,6 +102,7 @@ public abstract class SheepMixin implements MilkTimerAccess, FearAccess {
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void matamoros$readAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
         this.matamoros$milkTimer = tag.getLong("MatamorosMilkReadyTime");
+        this.matamoros$updateWoolArmor();
     }
 
     @Override

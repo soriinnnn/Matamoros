@@ -7,13 +7,17 @@ import com.moros.core.entity.fear.behaviour.AnimalAttackPlayerGoal;
 import com.moros.core.entity.fear.behaviour.AnimalLeapAtTargetGoal;
 import com.moros.core.entity.fear.sensor.WolfThreatSensorGoal;
 import com.moros.core.entity.tame.TameHelper;
+import java.util.Objects;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.SitWhenOrderedToGoal;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.player.Player;
@@ -30,6 +34,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class WolfMixin extends TamableAnimal implements FearAccess {
     protected WolfMixin(EntityType<? extends TamableAnimal> entityType, Level level) {
         super(entityType, level);
+    }
+
+    @Inject(method = "createAttributes", at = @At("RETURN"), cancellable = true)
+    private static void matamoros$createAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
+        cir.setReturnValue(cir.getReturnValue()
+            .add(Attributes.MAX_HEALTH, ModConfig.get().animals.stats.wolfHealth)
+            .add(Attributes.ATTACK_DAMAGE, ModConfig.get().animals.stats.wolfAttackDamage)
+            .add(Attributes.KNOCKBACK_RESISTANCE, ModConfig.get().animals.stats.wolfKnockbackResistance));
+    }
+
+    @Inject(method = "applyTamingSideEffects", at = @At("TAIL"))
+    private void matamoros$applyTamingSideEffects(CallbackInfo ci) {
+        if (!this.isTame()) {
+            Objects.requireNonNull(this.getAttribute(Attributes.MAX_HEALTH)).setBaseValue(ModConfig.get().animals.stats.wolfHealth);
+        }
     }
 
     @Override
@@ -102,5 +121,7 @@ public abstract class WolfMixin extends TamableAnimal implements FearAccess {
         GoalHelper.changeGoalPriority(mob, TamableAnimal.TamableAnimalPanicGoal.class, 2);
         GoalHelper.changeGoalPriority(mob, SitWhenOrderedToGoal.class, 3);
         GoalHelper.changeGoalPriority(mob, AvoidEntityGoal.class, 4);
+        GoalHelper.removeGoal(mob, goal -> goal.getClass() == MeleeAttackGoal.class);
+        GoalHelper.addGoal(mob, new MeleeAttackGoal(mob, ModConfig.get().fear.wolf.speedModifier, true), 5);
     }
 }
