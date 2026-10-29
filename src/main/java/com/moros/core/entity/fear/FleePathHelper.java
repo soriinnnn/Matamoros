@@ -11,7 +11,8 @@ import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 
 public final class FleePathHelper {
-    private static final double BASE_FLEE_DISTANCE = 8.0D;
+    private static final double SIMPLE_FLEE_DISTANCE = 4.0D;
+    private static final double SMART_FLEE_DISTANCE = 12.0D;
     private static final double[] FLEE_DISTANCE_MULTIPLIERS = {0.8D, 1.0D, 1.2D};
     private static final double[] FLEE_ANGLE_OFFSETS_DEGREES = {0.0D, 30.0D, -30.0D, 60.0D, -60.0D, 90.0D, -90.0D};
     private static final int MAX_PATHFINDING_ATTEMPTS = 8;
@@ -43,7 +44,7 @@ public final class FleePathHelper {
         }
         awayDir = awayDir.normalize();
         
-        return BlockPos.containing(mobPos.x + awayDir.x * BASE_FLEE_DISTANCE, mobPos.y, mobPos.z + awayDir.z * BASE_FLEE_DISTANCE);
+        return BlockPos.containing(mobPos.x + awayDir.x * SIMPLE_FLEE_DISTANCE, mobPos.y, mobPos.z + awayDir.z * SIMPLE_FLEE_DISTANCE);
     }
 
     public static Path findSmartFleePath(PathfinderMob mob, Vec3 threatPos) {
@@ -67,7 +68,7 @@ public final class FleePathHelper {
 
             Vec3 dir = new Vec3(awayDir.x * cos - awayDir.z * sin, 0.0D, awayDir.x * sin + awayDir.z * cos);
             for (double multiplier : FLEE_DISTANCE_MULTIPLIERS) {
-                double fleeDistance = BASE_FLEE_DISTANCE * multiplier;
+                double fleeDistance = SMART_FLEE_DISTANCE * multiplier;
                 Vec3 groundPos = findWalkableGround(mob, mobPos.add(dir.x * fleeDistance, 0.0D, dir.z * fleeDistance));
                 if (groundPos == null || !isAwayFrom(groundPos, threatPos, mobPos)) {
                     continue;
