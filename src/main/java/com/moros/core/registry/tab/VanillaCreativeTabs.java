@@ -12,6 +12,7 @@ public final class VanillaCreativeTabs {
     public static void initialize() {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
             entries.addAfter(Items.IRON_NUGGET, ModItems.COPPER_NUGGET);
+            entries.addAfter(Items.BONE_MEAL, ModItems.MANURE);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
             entries.addAfter(Items.DIAMOND_HORSE_ARMOR, ModItems.WOLF_ARMOR);

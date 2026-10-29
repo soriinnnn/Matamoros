@@ -4,6 +4,7 @@ import com.moros.Matamoros;
 import com.moros.core.item.DaggerItem;
 import com.moros.core.item.HammerItem;
 import com.moros.core.item.LingeringMilkBottleItem;
+import com.moros.core.item.ManureItem;
 import com.moros.core.item.MilkArrowItem;
 import com.moros.core.item.MilkBottleItem;
 import com.moros.core.item.MilkBowlItem;
@@ -56,6 +57,7 @@ public final class ModItems {
     public static final Item EMERALD_SHARD = registerItem("emerald_shard", new Item(new Item.Properties()));
     public static final Item GLASS_FRAGMENT = registerItem("glass_fragment", new Item(new Item.Properties()));
     public static final Item SINEW = registerItem("sinew", new Item(new Item.Properties()));
+    public static final Item MANURE = registerItem("manure", new ManureItem(new Item.Properties()));
     public static final Item MILK_BOWL = registerItem("milk_bowl", new MilkBowlItem(new Item.Properties()));
     public static final Item MILK_BOTTLE = registerItem("milk_bottle", new MilkBottleItem(new Item.Properties()));
     public static final Item SPLASH_MILK_BOTTLE = registerItem("splash_milk_bottle", new SplashMilkBottleItem(new Item.Properties()));

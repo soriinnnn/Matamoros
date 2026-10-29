@@ -55,6 +55,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.EMERALD_SHARD);
                 output.accept(ModItems.GLASS_FRAGMENT);
                 output.accept(ModItems.SINEW);
+                output.accept(ModItems.MANURE);
                 output.accept(ModItems.MILK_BOWL);
                 output.accept(ModItems.MILK_BOTTLE);
                 output.accept(ModItems.SPLASH_MILK_BOTTLE);
