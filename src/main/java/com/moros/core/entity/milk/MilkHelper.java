@@ -1,6 +1,5 @@
 package com.moros.core.entity.milk;
 
-import com.moros.core.config.ModConfig;
 import com.moros.core.registry.item.ModItems;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -25,13 +24,15 @@ public final class MilkHelper {
     private static final Map<EntityType<?>, SoundEvent> REFUSAL_SOUNDS = Map.of(
             EntityType.COW, SoundEvents.COW_AMBIENT,
             EntityType.GOAT, SoundEvents.GOAT_AMBIENT,
-            EntityType.MOOSHROOM, SoundEvents.COW_AMBIENT
+            EntityType.MOOSHROOM, SoundEvents.COW_AMBIENT,
+            EntityType.SHEEP, SoundEvents.SHEEP_AMBIENT
     );
 
     private static final Map<EntityType<?>, SoundEvent> MILK_SOUNDS = Map.of(
             EntityType.COW, SoundEvents.COW_MILK,
             EntityType.GOAT, SoundEvents.GOAT_MILK,
-            EntityType.MOOSHROOM, SoundEvents.COW_MILK
+            EntityType.MOOSHROOM, SoundEvents.COW_MILK,
+            EntityType.SHEEP, SoundEvents.COW_MILK
     );
 
     private MilkHelper() {}
@@ -44,36 +45,25 @@ public final class MilkHelper {
         if (mob.isBaby() || (!stack.is(Items.BUCKET) && !stack.is(Items.BOWL))) {
             return InteractionResult.PASS;
         }
-        if (stack.is(Items.BUCKET) && player.isCreative()) {
-            return InteractionResult.PASS;
-        }
         if (mob.level().isClientSide()) {
             return InteractionResult.SUCCESS;
         }
 
         long gameTime = mob.level().getGameTime();
         long milkTimer = timerAccess.matamoros$getMilkTimer();
-
-        if (stack.is(Items.BUCKET)) {
-            if (hasMilk(milkTimer, gameTime, maxCooldown, maxCooldown)) {
-                timerAccess.matamoros$setMilkTimer(calculateNextTimer(milkTimer, gameTime, maxCooldown));
-                return InteractionResult.PASS;
-            }
+        int cooldownCost = stack.is(Items.BUCKET) ? maxCooldown : maxCooldown / 4;
+        Item filledItem = stack.is(Items.BUCKET) ? Items.MILK_BUCKET : ModItems.MILK_BOWL;
+        
+        if (!hasMilk(milkTimer, gameTime, cooldownCost, maxCooldown) && !player.isCreative()) {
             playRefusalSound(mob);
-            return InteractionResult.sidedSuccess(false);
+            return InteractionResult.CONSUME;
         }
-
-        int bowlCooldown = ModConfig.get().animals.milk.bowlCooldownTicks;
-        if (!hasMilk(milkTimer, gameTime, bowlCooldown, maxCooldown) && !player.isCreative()) {
-            playRefusalSound(mob);
-            return InteractionResult.sidedSuccess(false);
+        if (!player.isCreative()) {
+            timerAccess.matamoros$setMilkTimer(calculateNextTimer(milkTimer, gameTime, cooldownCost));
         }
         playMilkingSound(mob);
-        fillContainer(player, hand, stack, ModItems.MILK_BOWL);
-        if (!player.isCreative()) {
-            timerAccess.matamoros$setMilkTimer(calculateNextTimer(milkTimer, gameTime, bowlCooldown));
-        }
-        return InteractionResult.sidedSuccess(false);
+        fillContainer(player, hand, stack, filledItem);
+        return InteractionResult.CONSUME;
     }
 
     public static boolean hasMilk(long milkTimer, long gameTime, int cost, int maxCapacity) {

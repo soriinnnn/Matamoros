@@ -32,14 +32,14 @@ public final class TameHelper {
             return InteractionResult.PASS;
         }
         if (!(mob.level() instanceof ServerLevel serverLevel)) {
-            return InteractionResult.sidedSuccess(true);
+            return InteractionResult.SUCCESS;
         }
         if (FearHelper.isAfraid(mob)) {
-            return InteractionResult.sidedSuccess(false);
+            return InteractionResult.CONSUME;
         }
         access.matamoros$setTamed(true);
         stack.consume(1, player);
         serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, mob.getX(), mob.getY() + 0.5D, mob.getZ(), 7, 0.3D, 0.3D, 0.3D, 0.0D);
-        return InteractionResult.sidedSuccess(false);
+        return InteractionResult.CONSUME;
     }
 }

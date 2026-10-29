@@ -33,10 +33,11 @@ public abstract class MushroomCowMixin {
         
         long gameTime = mob.level().getGameTime();
         int maxCooldown = ModConfig.get().animals.milk.cowCooldownTicks;
-        int bowlCooldown = ModConfig.get().animals.milk.bowlCooldownTicks;
+        int bowlCooldown = maxCooldown / 4;
+        
         if (!MilkHelper.hasMilk(currentTimer, gameTime, bowlCooldown, maxCooldown)) {
             MilkHelper.playRefusalSound(mob);
-            cir.setReturnValue(InteractionResult.sidedSuccess(false));
+            cir.setReturnValue(InteractionResult.CONSUME);
             return;
         }
         access.matamoros$setMilkTimer(MilkHelper.calculateNextTimer(currentTimer, gameTime, bowlCooldown));

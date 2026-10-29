@@ -6,7 +6,7 @@ public class AnimalsConfig {
     public static class MilkConfig {
         public int cowCooldownTicks = 24000;
         public int goatCooldownTicks = 24000;
-        public int bowlCooldownTicks = 6000;
+        public int sheepCooldownTicks = 48000;
     }
 
     public boolean validate() {
