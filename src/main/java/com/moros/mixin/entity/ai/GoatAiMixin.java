@@ -3,6 +3,7 @@ package com.moros.mixin.entity.ai;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.datafixers.util.Pair;
+import com.moros.core.entity.eat.EatBlockBehaviour;
 import com.moros.core.entity.fear.FearHelper;
 import com.moros.core.entity.fear.behaviour.GoatFearPlayerBehaviour;
 import net.minecraft.server.level.ServerLevel;
@@ -33,13 +34,17 @@ public abstract class GoatAiMixin {
         brain.addActivityWithConditions(Activity.AVOID, ImmutableList.of(Pair.of(0, new GoatFearPlayerBehaviour())), ImmutableSet.of(Pair.of(MemoryModuleType.AVOID_TARGET, MemoryStatus.VALUE_PRESENT)));
     }
 
+    @Inject(method = "initIdleActivity", at = @At("TAIL"))
+    private static void matamoros$addEatBlockToIdleActivity(Brain<Goat> brain, CallbackInfo ci) {
+        brain.addActivity(Activity.IDLE, ImmutableList.of(Pair.of(3, new EatBlockBehaviour())));
+    }
+
     @Inject(method = "updateActivity", at = @At("HEAD"), cancellable = true)
     private static void matamoros$updateActivity(Goat goat, CallbackInfo ci) {
         goat.getBrain().setActiveActivityToFirstValid(ImmutableList.of(Activity.AVOID, Activity.RAM, Activity.LONG_JUMP, Activity.IDLE));
         ci.cancel();
     }
-    
-    
+
     @Redirect(method = "initCoreActivity", at = @At(value = "NEW", target = "net/minecraft/world/entity/ai/behavior/AnimalPanic"))
     private static AnimalPanic<PathfinderMob> matamoros$initCoreActivity$AnimalPanic(float speedMultiplier) {
         return new AnimalPanic<>(speedMultiplier) {
@@ -54,7 +59,7 @@ public abstract class GoatAiMixin {
             }
         };
     }
-    
+
     @Redirect(method = "initIdleActivity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/ai/behavior/BabyFollowAdult;create(Lnet/minecraft/util/valueproviders/UniformInt;F)Lnet/minecraft/world/entity/ai/behavior/OneShot;"))
     private static OneShot<AgeableMob> matamoros$initIdleActivity(UniformInt followRange, float defaultSpeed) {
         OneShot<AgeableMob> followBehavior = BabyFollowAdult.create(followRange, mob -> {

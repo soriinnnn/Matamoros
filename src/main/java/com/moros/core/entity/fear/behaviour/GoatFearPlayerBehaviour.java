@@ -61,10 +61,10 @@ public class GoatFearPlayerBehaviour extends Behavior<Goat> {
         mob.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
         mob.getBrain().eraseMemory(MemoryModuleType.LOOK_TARGET);
         mob.getBrain().eraseMemory(MemoryModuleType.RAM_TARGET);
+        mob.getNavigation().stop();
         if (mob.level() instanceof ServerLevel serverLevel) {
             serverLevel.broadcastEntityEvent(mob, EntityEvent.END_RAM);
         }
-        mob.getNavigation().stop();
     }
 
     @Override

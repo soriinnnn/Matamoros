@@ -48,6 +48,7 @@ public class CamelFearPlayerBehaviour extends Behavior<Camel> {
         FearHelper.playFearSound(mob);
         mob.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
         mob.getBrain().eraseMemory(MemoryModuleType.LOOK_TARGET);
+        mob.getNavigation().stop();
         if (mob.isCamelSitting()) {
             mob.standUp();
         }

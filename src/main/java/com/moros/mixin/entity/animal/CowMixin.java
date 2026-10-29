@@ -2,6 +2,7 @@ package com.moros.mixin.entity.animal;
 
 import com.moros.core.config.ModConfig;
 import com.moros.core.entity.GoalHelper;
+import com.moros.core.entity.eat.EatBlockGoal;
 import com.moros.core.entity.fear.FearAccess;
 import com.moros.core.entity.fear.FearType;
 import com.moros.core.entity.fear.behaviour.AnimalFearPlayerGoal;
@@ -105,5 +106,6 @@ public abstract class CowMixin extends Animal implements MilkTimerAccess, FearAc
         GoalHelper.addGoal(mob, sensor, 0);
         GoalHelper.addGoal(mob, new AnimalFearPlayerGoal(mob, sensor), 1);
         GoalHelper.changeGoalPriority(mob, PanicGoal.class, 1);
+        GoalHelper.addGoal(mob, new EatBlockGoal(mob), 4);
     }
 }

@@ -4,7 +4,7 @@ import com.google.common.collect.ImmutableList;
 import com.moros.core.config.ModConfig;
 import com.moros.core.entity.fear.FearAccess;
 import com.moros.core.entity.fear.FearType;
-import com.moros.core.entity.fear.sensor.GoatThreatSensor;
+import com.moros.core.entity.fear.sensor.AnimalThreatSensor;
 import com.moros.core.entity.milk.MilkHelper;
 import com.moros.core.entity.milk.MilkTimerAccess;
 import com.moros.core.entity.tame.TameHelper;
@@ -55,7 +55,7 @@ public abstract class GoatMixin extends Animal implements MilkTimerAccess, FearA
     @Inject(method = "<clinit>", at = @At("TAIL"))
     private static void matamoros$clinit(CallbackInfo ci) {
         MEMORY_TYPES = ImmutableList.<MemoryModuleType<?>>builder().addAll(MEMORY_TYPES).add(MemoryModuleType.AVOID_TARGET).build();
-        SENSOR_TYPES = ImmutableList.<SensorType<? extends Sensor<? super Goat>>>builder().addAll(SENSOR_TYPES).add(new SensorType<>(GoatThreatSensor::new)).build();
+        SENSOR_TYPES = ImmutableList.<SensorType<? extends Sensor<? super Goat>>>builder().addAll(SENSOR_TYPES).add(new SensorType<>(AnimalThreatSensor::new)).build();
     }
 
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)

@@ -3,22 +3,20 @@ package com.moros.core.entity.fear.sensor;
 import com.google.common.collect.ImmutableSet;
 import com.moros.core.config.ModConfig;
 import com.moros.core.entity.fear.FearHelper;
-import com.moros.core.entity.tame.TameHelper;
-
 import java.util.Set;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.sensing.Sensor;
-import net.minecraft.world.entity.animal.camel.Camel;
 import org.jetbrains.annotations.NotNull;
 
-public class CamelThreatSensor extends Sensor<Camel> {
+public class AnimalThreatSensor<T extends PathfinderMob> extends Sensor<T> {
     private static final int SCAN_INTERVAL_TICKS = 10;
     private int lastHandledHurtTime = 0;
     private int lostSightTicks = 0;
 
-    public CamelThreatSensor() {
+    public AnimalThreatSensor() {
         super(SCAN_INTERVAL_TICKS);
     }
 
@@ -28,13 +26,7 @@ public class CamelThreatSensor extends Sensor<Camel> {
     }
 
     @Override
-    protected void doTick(ServerLevel level, Camel mob) {
-        if (TameHelper.isTamed(mob)) {
-            if (FearHelper.isAfraid(mob)) {
-                clearFearTarget(mob);
-            }
-            return;
-        }
+    protected void doTick(ServerLevel level, T mob) {
         if (FearHelper.wasAttackedSince(mob, this.lastHandledHurtTime)) {
             this.lastHandledHurtTime = mob.getLastHurtByMobTimestamp();
             LivingEntity attacker = mob.getLastHurtByMob();
@@ -56,18 +48,18 @@ public class CamelThreatSensor extends Sensor<Camel> {
         }
     }
 
-    private void updateFearTarget(Camel mob, LivingEntity target) {
+    private void updateFearTarget(T mob, LivingEntity target) {
         this.lostSightTicks = 0;
         FearHelper.setCurrentFear(mob, FearHelper.getFearTypeOf(target));
         mob.getBrain().setMemory(MemoryModuleType.AVOID_TARGET, target);
     }
 
-    private void clearFearTarget(Camel mob) {
+    private void clearFearTarget(T mob) {
         FearHelper.clearCurrentFear(mob);
         mob.getBrain().eraseMemory(MemoryModuleType.AVOID_TARGET);
     }
 
-    private boolean hasLostSight(Camel mob, LivingEntity threat) {
+    private boolean hasLostSight(T mob, LivingEntity threat) {
         boolean hasLineOfSight = mob.getSensing().hasLineOfSight(threat);
         this.lostSightTicks = hasLineOfSight ? 0 : this.lostSightTicks + SCAN_INTERVAL_TICKS;
         return this.lostSightTicks >= ModConfig.get().fear.general.lostSightTicks;

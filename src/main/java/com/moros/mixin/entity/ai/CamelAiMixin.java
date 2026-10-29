@@ -4,7 +4,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.datafixers.util.Pair;
 import com.moros.core.entity.fear.behaviour.CamelFearPlayerBehaviour;
-import com.moros.core.entity.fear.sensor.CamelThreatSensor;
+import com.moros.core.entity.fear.sensor.AnimalThreatSensor;
 import com.moros.core.entity.fear.FearHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -40,7 +40,7 @@ public abstract class CamelAiMixin {
     @Inject(method = "<clinit>", at = @At("TAIL"))
     private static void matamoros$clinit(CallbackInfo ci) {
         MEMORY_TYPES = ImmutableList.<MemoryModuleType<?>>builder().addAll(MEMORY_TYPES).add(MemoryModuleType.AVOID_TARGET).build();
-        SENSOR_TYPES = ImmutableList.<SensorType<? extends Sensor<? super Camel>>>builder().addAll(SENSOR_TYPES).add(new SensorType<>(CamelThreatSensor::new)).build();
+        SENSOR_TYPES = ImmutableList.<SensorType<? extends Sensor<? super Camel>>>builder().addAll(SENSOR_TYPES).add(new SensorType<>(AnimalThreatSensor::new)).build();
     }
 
     @Inject(method = "makeBrain", at = @At("RETURN"))

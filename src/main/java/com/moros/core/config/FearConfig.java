@@ -25,7 +25,7 @@ public class FearConfig {
     public static class CamelConfig {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 6.0F;
-        public float fleeSpeedModifier = 1.8F;
+        public float fleeSpeedModifier = 3.0F;
     }
 
     public static class CatConfig {
