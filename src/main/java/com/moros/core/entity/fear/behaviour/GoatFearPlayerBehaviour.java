@@ -80,8 +80,10 @@ public class GoatFearPlayerBehaviour extends Behavior<Goat> {
     @Override
     protected void tick(ServerLevel level, Goat mob, long gameTime) {
         if (FearHelper.wasAttackedSince(mob, this.lastHandledHurtTime)) {
-            updateTarget(mob);
             this.lastHandledHurtTime = mob.getLastHurtByMobTimestamp();
+            updateTarget(mob);
+            this.pathCooldown = 0;
+            mob.getNavigation().stop();
             if (shouldCounterAttack(mob)) {
                 startCounterAttack(mob);
             }
@@ -96,7 +98,7 @@ public class GoatFearPlayerBehaviour extends Behavior<Goat> {
         if (this.pathCooldown > 0) {
             this.pathCooldown--;
         }
-        if (mob.getBrain().hasMemoryValue(MemoryModuleType.WALK_TARGET) || (!mob.onGround() && !mob.isInWater())) {
+        if (!mob.getNavigation().isDone() || (!mob.onGround() && !mob.isInWater())) {
             return;
         }
         BlockPos targetPos = null;

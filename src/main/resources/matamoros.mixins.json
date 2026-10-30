@@ -32,6 +32,7 @@
 		"entity.animal.RabbitMixin",
 		"entity.animal.SheepMixin",
 		"entity.animal.SnifferMixin",
+		"entity.animal.StriderMixin",
 		"entity.animal.TurtleMixin",
 		"entity.animal.WaterAnimalMixin",
 		"entity.animal.WolfMixin",

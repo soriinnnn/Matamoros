@@ -54,8 +54,10 @@ public class AnimalFearPlayerGoal extends Goal {
     @Override
     public void tick() {
         if (FearHelper.wasAttackedSince(mob, this.lastHandledHurtTime)) {
-            updateTarget();
             this.lastHandledHurtTime = mob.getLastHurtByMobTimestamp();
+            updateTarget();
+            this.pathCooldown = 0;
+            this.mob.getNavigation().stop();
         }
         if (this.pathCooldown > 0) {
             this.pathCooldown--;

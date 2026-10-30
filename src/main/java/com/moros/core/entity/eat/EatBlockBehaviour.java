@@ -12,7 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class EatBlockBehaviour extends Behavior<PathfinderMob> {
-    private static final int EAT_CHANCE = 256;
+    private static final int EAT_CHANCE = 512;
     private static final int EAT_DURATION_TICKS = 40;
     private static final int CONSUME_TICK = 4;
     private static final int MIN_COOLDOWN = 200;

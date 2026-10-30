@@ -12,7 +12,7 @@ import net.minecraft.world.phys.Vec3;
 
 public final class FleePathHelper {
     private static final double SIMPLE_FLEE_DISTANCE = 4.0D;
-    private static final double SMART_FLEE_DISTANCE = 12.0D;
+    private static final double SMART_FLEE_DISTANCE = 10.0D;
     private static final double[] FLEE_DISTANCE_MULTIPLIERS = {0.8D, 1.0D, 1.2D};
     private static final double[] FLEE_ANGLE_OFFSETS_DEGREES = {0.0D, 30.0D, -30.0D, 60.0D, -60.0D, 90.0D, -90.0D};
     private static final int MAX_PATHFINDING_ATTEMPTS = 8;

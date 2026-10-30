@@ -67,13 +67,15 @@ public class CamelFearPlayerBehaviour extends Behavior<Camel> {
             return;
         }
         if (FearHelper.wasAttackedSince(mob, this.lastHandledHurtTime)) {
-            updateTarget(mob);
             this.lastHandledHurtTime = mob.getLastHurtByMobTimestamp();
+            updateTarget(mob);
+            this.pathCooldown = 0;
+            mob.getNavigation().stop();
         }
         if (this.pathCooldown > 0) {
             this.pathCooldown--;
         }
-        if (mob.getBrain().hasMemoryValue(MemoryModuleType.WALK_TARGET) || (!mob.onGround() && !mob.isInWater())) {
+        if (!mob.getNavigation().isDone() || (!mob.onGround() && !mob.isInWater())) {
             return;
         }
         BlockPos targetPos = null;
