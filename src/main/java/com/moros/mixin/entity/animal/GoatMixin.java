@@ -2,11 +2,8 @@ package com.moros.mixin.entity.animal;
 
 import com.google.common.collect.ImmutableList;
 import com.moros.core.config.ModConfig;
-import com.moros.core.entity.fear.FearAccess;
-import com.moros.core.entity.fear.FearType;
-import com.moros.core.entity.fear.sensor.AnimalThreatSensor;
+import com.moros.feature.animal.fear.sensor.AnimalThreatSensor;
 import com.moros.feature.milk.milking.MilkingHandler;
-import java.util.Set;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -29,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Goat.class)
-public abstract class GoatMixin extends Animal implements FearAccess {
+public abstract class GoatMixin extends Animal {
     @Final @Mutable @Shadow
     protected static ImmutableList<MemoryModuleType<?>> MEMORY_TYPES;
     @Final @Mutable @Shadow
@@ -59,25 +56,5 @@ public abstract class GoatMixin extends Animal implements FearAccess {
         if (milkResult.consumesAction()) {
             cir.setReturnValue(milkResult);
         }
-    }
-
-    @Override
-    public Set<FearType> matamoros$getFears() {
-        return PREY_FEARS;
-    }
-
-    @Override
-    public float matamoros$getDetectionDistance() {
-        return ModConfig.get().fear.goat.detectionDistance;
-    }
-
-    @Override
-    public float matamoros$getSneakDetectionDistance() {
-        return ModConfig.get().fear.goat.sneakDetectionDistance;
-    }
-
-    @Override
-    public float matamoros$getFleeSpeedModifier() {
-        return ModConfig.get().fear.goat.fleeSpeedModifier;
     }
 }

@@ -1,4 +1,4 @@
-package com.moros.core.entity.fear.sensor;
+package com.moros.feature.animal.fear.sensor;
 
 import net.minecraft.world.entity.LivingEntity;
 

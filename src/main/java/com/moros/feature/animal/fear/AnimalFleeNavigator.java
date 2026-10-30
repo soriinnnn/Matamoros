@@ -1,4 +1,4 @@
-package com.moros.core.entity.fear;
+package com.moros.feature.animal.fear;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 
-public final class FleePathHelper {
+public final class AnimalFleeNavigator {
     private static final double SIMPLE_FLEE_DISTANCE = 4.0D;
     private static final double SMART_FLEE_DISTANCE = 10.0D;
     private static final double[] FLEE_DISTANCE_MULTIPLIERS = {0.8D, 1.0D, 1.2D};
@@ -20,13 +20,15 @@ public final class FleePathHelper {
 
     private record Candidate(Vec3 pos, double multiplier, double degrees) {}
 
+    private AnimalFleeNavigator() {}
+
     public static boolean moveToPath(PathfinderMob mob, Path path, double speedModifier) {
         if (path == null) {
             return false;
         }
         return mob.getNavigation().moveTo(path, speedModifier);
     }
-    
+
     public static Path findSimpleFleePath(PathfinderMob mob, Vec3 threatPos) {
         return mob.getNavigation().createPath(findSimpleFleeBlockPos(mob, threatPos), 0);
     }
@@ -43,7 +45,7 @@ public final class FleePathHelper {
             awayDir = new Vec3(Math.cos(rad), 0.0D, Math.sin(rad));
         }
         awayDir = awayDir.normalize();
-        
+
         return BlockPos.containing(mobPos.x + awayDir.x * SIMPLE_FLEE_DISTANCE, mobPos.y, mobPos.z + awayDir.z * SIMPLE_FLEE_DISTANCE);
     }
 
@@ -107,8 +109,7 @@ public final class FleePathHelper {
             if (hasCollision(level, cursor)) {
                 return null;
             }
-        }
-        else {
+        } else {
             while (cursor.getY() > minWorldHeight && count < MAX_VERTICAL_SEARCH_RANGE && !hasCollision(level, cursor)) {
                 cursor.move(Direction.DOWN);
                 count++;

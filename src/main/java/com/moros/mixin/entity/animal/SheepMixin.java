@@ -2,11 +2,9 @@ package com.moros.mixin.entity.animal;
 
 import com.moros.Matamoros;
 import com.moros.core.config.ModConfig;
-import com.moros.core.entity.GoalHelper;
-import com.moros.core.entity.fear.FearAccess;
-import com.moros.core.entity.fear.FearType;
-import com.moros.core.entity.fear.behaviour.AnimalFearPlayerGoal;
-import com.moros.core.entity.fear.sensor.AnimalThreatSensorGoal;
+import com.moros.core.entity.ai.GoalHelper;
+import com.moros.feature.animal.fear.behaviour.AnimalFearPlayerGoal;
+import com.moros.feature.animal.fear.sensor.AnimalThreatSensorGoal;
 import com.moros.feature.milk.milking.MilkingHandler;
 import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
@@ -31,7 +29,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Sheep.class)
-public abstract class SheepMixin implements FearAccess {
+public abstract class SheepMixin {
     @Unique
     private static final ResourceLocation MATAMOROS$WOOL_ARMOR_ID = Matamoros.id("sheep_wool_armor");
 
@@ -86,26 +84,6 @@ public abstract class SheepMixin implements FearAccess {
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void matamoros$readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag, CallbackInfo ci) {
         this.matamoros$updateWoolArmor();
-    }
-
-    @Override
-    public Set<FearType> matamoros$getFears() {
-        return PREY_FEARS;
-    }
-
-    @Override
-    public float matamoros$getDetectionDistance() {
-        return ModConfig.get().fear.sheep.detectionDistance;
-    }
-
-    @Override
-    public float matamoros$getSneakDetectionDistance() {
-        return ModConfig.get().fear.sheep.sneakDetectionDistance;
-    }
-
-    @Override
-    public float matamoros$getFleeSpeedModifier() {
-        return ModConfig.get().fear.sheep.fleeSpeedModifier;
     }
 
     @Inject(method = "registerGoals", at = @At("TAIL"))

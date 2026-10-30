@@ -1,8 +1,8 @@
-package com.moros.core.entity.fear.sensor;
+package com.moros.feature.animal.fear.sensor;
 
 import com.google.common.collect.ImmutableSet;
 import com.moros.core.config.ModConfig;
-import com.moros.core.entity.fear.FearHelper;
+import com.moros.feature.animal.fear.FearHandler;
 import java.util.Set;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -27,35 +27,35 @@ public class AnimalThreatSensor<T extends PathfinderMob> extends Sensor<T> {
 
     @Override
     protected void doTick(ServerLevel level, T mob) {
-        if (FearHelper.wasAttackedSince(mob, this.lastHandledHurtTime)) {
+        if (FearHandler.wasAttackedSince(mob, this.lastHandledHurtTime)) {
             this.lastHandledHurtTime = mob.getLastHurtByMobTimestamp();
             LivingEntity attacker = mob.getLastHurtByMob();
-            if (FearHelper.shouldFearAttacker(mob, attacker)) {
+            if (FearHandler.shouldFearAttacker(mob, attacker)) {
                 updateFearTarget(mob, attacker);
                 return;
             }
         }
-        if (!FearHelper.isAfraid(mob)) {
-            LivingEntity threat = ThreatHelper.findNearbyThreat(mob);
+        if (!FearHandler.isAfraid(mob)) {
+            LivingEntity threat = ThreatDetector.findNearbyThreat(mob);
             if (threat != null) {
                 updateFearTarget(mob, threat);
             }
             return;
         }
         LivingEntity threat = mob.getBrain().getMemory(MemoryModuleType.AVOID_TARGET).orElse(null);
-        if (!ThreatHelper.validateThreat(mob, threat) || hasLostSight(mob, threat)) {
+        if (!ThreatDetector.validateThreat(mob, threat) || hasLostSight(mob, threat)) {
             clearFearTarget(mob);
         }
     }
 
     private void updateFearTarget(T mob, LivingEntity target) {
         this.lostSightTicks = 0;
-        FearHelper.setCurrentFear(mob, FearHelper.getFearTypeOf(target));
+        FearHandler.setCurrentFear(mob, FearHandler.getFearTypeOf(target));
         mob.getBrain().setMemory(MemoryModuleType.AVOID_TARGET, target);
     }
 
     private void clearFearTarget(T mob) {
-        FearHelper.clearCurrentFear(mob);
+        FearHandler.clearCurrentFear(mob);
         mob.getBrain().eraseMemory(MemoryModuleType.AVOID_TARGET);
     }
 

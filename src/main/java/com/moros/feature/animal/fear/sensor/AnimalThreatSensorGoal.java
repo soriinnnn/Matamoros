@@ -1,7 +1,7 @@
-package com.moros.core.entity.fear.sensor;
+package com.moros.feature.animal.fear.sensor;
 
 import com.moros.core.config.ModConfig;
-import com.moros.core.entity.fear.FearHelper;
+import com.moros.feature.animal.fear.FearHandler;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 
@@ -18,22 +18,22 @@ public class AnimalThreatSensorGoal extends SensorGoal<PathfinderMob> implements
 
     @Override
     protected void doTick() {
-        if (FearHelper.wasAttackedSince(this.mob, this.lastHandledHurtTime)) {
+        if (FearHandler.wasAttackedSince(this.mob, this.lastHandledHurtTime)) {
             this.lastHandledHurtTime = this.mob.getLastHurtByMobTimestamp();
             LivingEntity attacker = this.mob.getLastHurtByMob();
-            if (FearHelper.shouldFearAttacker(this.mob, attacker)) {
+            if (FearHandler.shouldFearAttacker(this.mob, attacker)) {
                 updateFearTarget(attacker);
                 return;
             }
         }
-        if (!FearHelper.isAfraid(this.mob)) {
-            LivingEntity threat = ThreatHelper.findNearbyThreat(this.mob);
+        if (!FearHandler.isAfraid(this.mob)) {
+            LivingEntity threat = ThreatDetector.findNearbyThreat(this.mob);
             if (threat != null) {
                 updateFearTarget(threat);
             }
             return;
         }
-        if (!ThreatHelper.validateThreat(this.mob, this.threat) || hasLostSight()) {
+        if (!ThreatDetector.validateThreat(this.mob, this.threat) || hasLostSight()) {
             clearFearTarget();
         }
     }
@@ -51,12 +51,12 @@ public class AnimalThreatSensorGoal extends SensorGoal<PathfinderMob> implements
     private void updateFearTarget(LivingEntity target) {
         this.lostSightTicks = 0;
         this.threat = target;
-        FearHelper.setCurrentFear(this.mob, FearHelper.getFearTypeOf(target));
+        FearHandler.setCurrentFear(this.mob, FearHandler.getFearTypeOf(target));
     }
 
     private void clearFearTarget() {
         this.threat = null;
-        FearHelper.clearCurrentFear(this.mob);
+        FearHandler.clearCurrentFear(this.mob);
     }
 
     private boolean hasLostSight() {

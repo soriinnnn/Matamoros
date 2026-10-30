@@ -1,4 +1,4 @@
-package com.moros.core.entity.fear.sensor;
+package com.moros.feature.animal.fear.sensor;
 
 import java.util.EnumSet;
 import net.minecraft.world.entity.PathfinderMob;

@@ -3,9 +3,9 @@ package com.moros.mixin.entity.ai;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.mojang.datafixers.util.Pair;
-import com.moros.core.entity.fear.behaviour.CamelFearPlayerBehaviour;
-import com.moros.core.entity.fear.sensor.AnimalThreatSensor;
-import com.moros.core.entity.fear.FearHelper;
+import com.moros.feature.animal.fear.FearHandler;
+import com.moros.feature.animal.fear.behaviour.CamelFearPlayerBehaviour;
+import com.moros.feature.animal.fear.sensor.AnimalThreatSensor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.entity.AgeableMob;
@@ -59,12 +59,12 @@ public abstract class CamelAiMixin {
         return new CamelAi.CamelPanic(speedMultiplier) {
             @Override
             protected boolean checkExtraStartConditions(ServerLevel serverLevel, Camel mob) {
-                return !FearHelper.isAfraid(mob) && super.checkExtraStartConditions(serverLevel, mob);
+                return !FearHandler.isAfraid(mob) && super.checkExtraStartConditions(serverLevel, mob);
             }
 
             @Override
             protected boolean canStillUse(ServerLevel serverLevel, Camel mob, long gameTime) {
-                return !FearHelper.isAfraid(mob) && super.canStillUse(serverLevel, mob, gameTime);
+                return !FearHandler.isAfraid(mob) && super.canStillUse(serverLevel, mob, gameTime);
             }
         };
     }
@@ -76,11 +76,11 @@ public abstract class CamelAiMixin {
                 return defaultSpeed;
             }
             AgeableMob adult = camel.getBrain().getMemory(MemoryModuleType.NEAREST_VISIBLE_ADULT).orElse(null);
-            if (FearHelper.isAfraid(adult)) {
-                return FearHelper.getFleeSpeed(adult);
+            if (FearHandler.isAfraid(adult)) {
+                return FearHandler.getFleeSpeed(adult);
             }
             return defaultSpeed;
         });
-        return BehaviorBuilder.triggerIf(mob -> !FearHelper.isAfraid(mob), followBehavior);
+        return BehaviorBuilder.triggerIf(mob -> !FearHandler.isAfraid(mob), followBehavior);
     }
 }

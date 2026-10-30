@@ -1,10 +1,10 @@
-package com.moros.core.entity.fear.sensor;
+package com.moros.feature.animal.fear.sensor;
 
 import com.moros.core.config.FearConfig;
 import com.moros.core.config.ModConfig;
-import com.moros.core.entity.fear.FearHelper;
-import com.moros.core.entity.fear.FearType;
 import com.moros.core.item.trait.LeatherTraits;
+import com.moros.feature.animal.fear.FearHandler;
+import com.moros.feature.animal.fear.FearType;
 import com.moros.feature.animal.tame.TamingHandler;
 import java.util.Comparator;
 import java.util.List;
@@ -13,8 +13,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 
-public final class ThreatHelper {
-    private ThreatHelper() {}
+public final class ThreatDetector
+{
+    private ThreatDetector() {}
 
     public static boolean validateThreat(Mob mob, LivingEntity threat) {
         if (threat == null || !threat.isAlive() || threat.isRemoved() || TamingHandler.isTamed(mob)) {
@@ -24,20 +25,22 @@ public final class ThreatHelper {
             return false;
         }
         FearConfig.GeneralConfig config = ModConfig.get().fear.general;
-        float detectionDistance = FearHelper.getDetectionDistance(mob);
-        return FearHelper.isNearby(mob, threat, detectionDistance * config.herdPanicMultiplier);
+        float detectionDistance = FearHandler.getDetectionDistance(mob);
+        return FearHandler.isNearby(mob, threat, detectionDistance * config.herdPanicMultiplier);
     }
 
     public static LivingEntity findNearbyThreat(Mob mob) {
         FearConfig.GeneralConfig config = ModConfig.get().fear.general;
-        float detectionDistance = FearHelper.getDetectionDistance(mob);
-        boolean herdAfraid = config.herdPanic && FearHelper.isHerdAfraid(mob, config.herdPanicRange);
+        float detectionDistance = FearHandler.getDetectionDistance(mob);
+        boolean herdAfraid = config.herdPanic && FearHandler.isHerdAfraid(mob, config.herdPanicRange);
         float panicDistance = herdAfraid ? detectionDistance * config.herdPanicMultiplier : detectionDistance;
+        
         List<LivingEntity> nearbyThreats = mob.level().getEntitiesOfClass(
                 LivingEntity.class,
                 mob.getBoundingBox().inflate(panicDistance),
-                entity -> ThreatHelper.isValidThreat(mob, entity, herdAfraid)
+                entity -> ThreatDetector.isValidThreat(mob, entity, herdAfraid)
         );
+        
         if (nearbyThreats.isEmpty()) {
             return null;
         }
@@ -48,8 +51,8 @@ public final class ThreatHelper {
         if (entity == mob || entity == null || !entity.isAlive() || entity.isRemoved()) {
             return false;
         }
-        Set<FearType> fears = FearHelper.getFearsOf(mob);
-        if (!fears.contains(FearHelper.getFearTypeOf(entity))) {
+        Set<FearType> fears = FearHandler.getFearsOf(mob);
+        if (!fears.contains(FearHandler.getFearTypeOf(entity))) {
             return false;
         }
         if (entity instanceof Player player) {
@@ -68,8 +71,8 @@ public final class ThreatHelper {
         if (player.isCreative() || LeatherTraits.hasAnimalStealth(player)) {
             return false;
         }
-        float detectionDistance = FearHelper.getDetectionDistance(mob);
-        float sneakDistance = FearHelper.getSneakDetectionDistance(mob);
-        return !(player.isCrouching() && FearHelper.isHoldingFood(mob, player)) && FearHelper.isDetected(mob, player, detectionDistance, sneakDistance);
+        float detectionDistance = FearHandler.getDetectionDistance(mob);
+        float sneakDistance = FearHandler.getSneakDetectionDistance(mob);
+        return !(player.isCrouching() && FearHandler.isHoldingFood(mob, player)) && FearHandler.isDetected(mob, player, detectionDistance, sneakDistance);
     }
 }

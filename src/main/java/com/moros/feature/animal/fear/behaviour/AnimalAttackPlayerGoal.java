@@ -1,8 +1,8 @@
-package com.moros.core.entity.fear.behaviour;
+package com.moros.feature.animal.fear.behaviour;
 
-import com.moros.core.entity.fear.FearHelper;
-import com.moros.core.entity.fear.FearType;
-import com.moros.core.entity.fear.sensor.ThreatSensor;
+import com.moros.feature.animal.fear.FearHandler;
+import com.moros.feature.animal.fear.FearType;
+import com.moros.feature.animal.fear.sensor.ThreatSensor;
 import java.util.EnumSet;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
@@ -29,12 +29,12 @@ public class AnimalAttackPlayerGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        return this.sensor.hasThreat() && FearHelper.isAfraidOf(mob, FearType.PLAYER);
+        return this.sensor.hasThreat() && FearHandler.isAfraidOf(this.mob, FearType.PLAYER);
     }
 
     @Override
     public boolean canContinueToUse() {
-        return this.sensor.hasThreat() && FearHelper.isAfraidOf(mob, FearType.PLAYER);
+        return this.sensor.hasThreat() && FearHandler.isAfraidOf(this.mob, FearType.PLAYER);
     }
 
     @Override
@@ -52,13 +52,13 @@ public class AnimalAttackPlayerGoal extends Goal {
 
     @Override
     public void tick() {
-        if (FearHelper.wasAttackedSince(mob, this.lastHandledHurtTime)) {
+        if (FearHandler.wasAttackedSince(this.mob, this.lastHandledHurtTime)) {
             updateTarget();
-            this.lastHandledHurtTime = mob.getLastHurtByMobTimestamp();
+            this.lastHandledHurtTime = this.mob.getLastHurtByMobTimestamp();
         }
         this.mob.getLookControl().setLookAt(this.target, 30.0F, 30.0F);
         if (this.mob.getNavigation().isDone() || this.mob.tickCount % PATH_INTERVAL_TICKS == 0) {
-            this.mob.getNavigation().moveTo(this.target, FearHelper.getFleeSpeed(this.mob));
+            this.mob.getNavigation().moveTo(this.target, FearHandler.getFleeSpeed(this.mob));
         }
         if (this.attackCooldown > 0) {
             this.attackCooldown--;

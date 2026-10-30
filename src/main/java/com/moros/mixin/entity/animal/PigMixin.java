@@ -1,12 +1,9 @@
 package com.moros.mixin.entity.animal;
 
 import com.moros.core.config.ModConfig;
-import com.moros.core.entity.GoalHelper;
-import com.moros.core.entity.fear.FearAccess;
-import com.moros.core.entity.fear.FearType;
-import com.moros.core.entity.fear.behaviour.AnimalFearPlayerGoal;
-import com.moros.core.entity.fear.sensor.AnimalThreatSensorGoal;
-import java.util.Set;
+import com.moros.core.entity.ai.GoalHelper;
+import com.moros.feature.animal.fear.behaviour.AnimalFearPlayerGoal;
+import com.moros.feature.animal.fear.sensor.AnimalThreatSensorGoal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
@@ -18,30 +15,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Pig.class)
-public abstract class PigMixin implements FearAccess {
+public abstract class PigMixin {
     @Inject(method = "createAttributes", at = @At("RETURN"), cancellable = true)
     private static void matamoros$createAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
         cir.setReturnValue(cir.getReturnValue().add(Attributes.MAX_HEALTH, ModConfig.get().animals.stats.pigHealth));
-    }
-
-    @Override
-    public Set<FearType> matamoros$getFears() {
-        return PREY_FEARS;
-    }
-
-    @Override
-    public float matamoros$getDetectionDistance() {
-        return ModConfig.get().fear.pig.detectionDistance;
-    }
-
-    @Override
-    public float matamoros$getSneakDetectionDistance() {
-        return ModConfig.get().fear.pig.sneakDetectionDistance;
-    }
-
-    @Override
-    public float matamoros$getFleeSpeedModifier() {
-        return ModConfig.get().fear.pig.fleeSpeedModifier;
     }
 
     @Inject(method = "registerGoals", at = @At("TAIL"))

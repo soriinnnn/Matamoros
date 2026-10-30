@@ -1,8 +1,8 @@
 package com.moros.mixin.entity.animal;
 
-import com.moros.core.entity.GoalHelper;
-import com.moros.core.entity.fear.behaviour.HorseFearPlayerGoal;
-import com.moros.core.entity.fear.sensor.AnimalThreatSensorGoal;
+import com.moros.core.entity.ai.GoalHelper;
+import com.moros.feature.animal.fear.behaviour.HorseFearPlayerGoal;
+import com.moros.feature.animal.fear.sensor.AnimalThreatSensorGoal;
 import net.minecraft.world.entity.ai.goal.RunAroundLikeCrazyGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.animal.horse.Llama;

@@ -1,11 +1,11 @@
 package com.moros.mixin.entity;
 
-import com.moros.core.entity.fear.FearAccess;
-import com.moros.core.entity.fear.FearType;
 import com.moros.core.item.durability.ArmorDecayHandler;
 import com.moros.core.item.durability.DurabilityGenerator;
 import com.moros.core.item.filter.ModItemFilter;
 import com.moros.core.item.quality.QualityGenerator;
+import com.moros.feature.animal.fear.FearType;
+import com.moros.feature.animal.fear.Fearful;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Mob.class)
-public abstract class MobMixin implements FearAccess {
+public abstract class MobMixin implements Fearful {
     @Unique
     private FearType matamoros$currentFear = FearType.NONE;
 

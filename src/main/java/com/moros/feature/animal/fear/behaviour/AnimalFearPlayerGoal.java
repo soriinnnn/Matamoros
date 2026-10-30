@@ -1,9 +1,9 @@
-package com.moros.core.entity.fear.behaviour;
+package com.moros.feature.animal.fear.behaviour;
 
-import com.moros.core.entity.fear.FearHelper;
-import com.moros.core.entity.fear.FearType;
-import com.moros.core.entity.fear.FleePathHelper;
-import com.moros.core.entity.fear.sensor.ThreatSensor;
+import com.moros.feature.animal.fear.FearHandler;
+import com.moros.feature.animal.fear.AnimalFleeNavigator;
+import com.moros.feature.animal.fear.FearType;
+import com.moros.feature.animal.fear.sensor.ThreatSensor;
 import java.util.EnumSet;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
@@ -16,7 +16,7 @@ public class AnimalFearPlayerGoal extends Goal {
 
     protected final PathfinderMob mob;
     private final ThreatSensor sensor;
-    
+
     private Player target;
     private int pathCooldown = 0;
     private int lastHandledHurtTime = 0;
@@ -29,18 +29,18 @@ public class AnimalFearPlayerGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        return this.sensor.hasThreat() && FearHelper.isAfraidOf(mob, FearType.PLAYER);
+        return this.sensor.hasThreat() && FearHandler.isAfraidOf(this.mob, FearType.PLAYER);
     }
 
     @Override
     public boolean canContinueToUse() {
-        return this.sensor.hasThreat() && FearHelper.isAfraidOf(mob, FearType.PLAYER);
+        return this.sensor.hasThreat() && FearHandler.isAfraidOf(this.mob, FearType.PLAYER);
     }
 
     @Override
     public void start() {
         updateTarget();
-        FearHelper.playFearSound(this.mob);
+        FearHandler.playFearSound(this.mob);
         this.mob.getNavigation().stop();
     }
 
@@ -53,8 +53,8 @@ public class AnimalFearPlayerGoal extends Goal {
 
     @Override
     public void tick() {
-        if (FearHelper.wasAttackedSince(mob, this.lastHandledHurtTime)) {
-            this.lastHandledHurtTime = mob.getLastHurtByMobTimestamp();
+        if (FearHandler.wasAttackedSince(this.mob, this.lastHandledHurtTime)) {
+            this.lastHandledHurtTime = this.mob.getLastHurtByMobTimestamp();
             updateTarget();
             this.pathCooldown = 0;
             this.mob.getNavigation().stop();
@@ -67,13 +67,13 @@ public class AnimalFearPlayerGoal extends Goal {
         }
         Path path = null;
         if (this.pathCooldown <= 0) {
-            this.pathCooldown = mob.getRandom().nextInt(PATH_INTERVAL_TICKS) + PATH_INTERVAL_TICKS;
-            path = FleePathHelper.findSmartFleePath(this.mob, this.target.position());
+            this.pathCooldown = this.mob.getRandom().nextInt(PATH_INTERVAL_TICKS) + PATH_INTERVAL_TICKS;
+            path = AnimalFleeNavigator.findSmartFleePath(this.mob, this.target.position());
         }
         if (path == null) {
-            path = FleePathHelper.findSimpleFleePath(this.mob, this.target.position());
+            path = AnimalFleeNavigator.findSimpleFleePath(this.mob, this.target.position());
         }
-        FleePathHelper.moveToPath(this.mob, path, FearHelper.getFleeSpeed(this.mob));
+        AnimalFleeNavigator.moveToPath(this.mob, path, FearHandler.getFleeSpeed(this.mob));
     }
 
     private void updateTarget() {

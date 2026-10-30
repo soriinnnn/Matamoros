@@ -1,4 +1,4 @@
-package com.moros.core.entity;
+package com.moros.core.entity.ai;
 
 import com.moros.mixin.entity.MobAccessor;
 import java.util.function.Predicate;

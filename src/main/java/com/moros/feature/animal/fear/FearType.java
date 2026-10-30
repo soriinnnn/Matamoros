@@ -1,4 +1,4 @@
-package com.moros.core.entity.fear;
+package com.moros.feature.animal.fear;
 
 public enum FearType {
     NONE,

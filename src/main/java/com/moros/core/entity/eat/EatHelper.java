@@ -1,6 +1,6 @@
 package com.moros.core.entity.eat;
 
-import com.moros.core.entity.fear.FearHelper;
+import com.moros.feature.animal.fear.FearHandler;
 import java.util.EnumSet;
 import java.util.Map;
 import java.util.Set;
@@ -29,7 +29,7 @@ public final class EatHelper {
         if (mob == null || !mob.isAlive() || mob.isRemoved()) {
             return false;
         }
-        return !FearHelper.isAfraid(mob);
+        return !FearHandler.isAfraid(mob);
     }
 
     public static SoundEvent getEatSound(LivingEntity mob) {

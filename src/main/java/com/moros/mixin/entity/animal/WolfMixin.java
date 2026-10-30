@@ -1,11 +1,10 @@
 package com.moros.mixin.entity.animal;
 
 import com.moros.core.config.ModConfig;
-import com.moros.core.entity.GoalHelper;
-import com.moros.core.entity.fear.FearAccess;
-import com.moros.core.entity.fear.behaviour.AnimalAttackPlayerGoal;
-import com.moros.core.entity.fear.behaviour.AnimalLeapAtTargetGoal;
-import com.moros.core.entity.fear.sensor.WolfThreatSensorGoal;
+import com.moros.core.entity.ai.GoalHelper;
+import com.moros.feature.animal.fear.behaviour.AnimalAttackPlayerGoal;
+import com.moros.feature.animal.fear.behaviour.AnimalLeapAtTargetGoal;
+import com.moros.feature.animal.fear.sensor.WolfThreatSensorGoal;
 import com.moros.feature.animal.tame.TamingHandler;
 import java.util.Objects;
 import net.minecraft.world.InteractionHand;
@@ -31,7 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Wolf.class)
-public abstract class WolfMixin extends TamableAnimal implements FearAccess {
+public abstract class WolfMixin extends TamableAnimal {
     protected WolfMixin(EntityType<? extends TamableAnimal> entityType, Level level) {
         super(entityType, level);
     }
@@ -51,21 +50,6 @@ public abstract class WolfMixin extends TamableAnimal implements FearAccess {
         }
     }
 
-    @Override
-    public float matamoros$getDetectionDistance() {
-        return ModConfig.get().fear.wolf.detectionDistance;
-    }
-
-    @Override
-    public float matamoros$getSneakDetectionDistance() {
-        return ModConfig.get().fear.wolf.sneakDetectionDistance;
-    }
-
-    @Override
-    public float matamoros$getFleeSpeedModifier() {
-        return ModConfig.get().fear.wolf.speedModifier;
-    }
-
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
     private void matamoros$mobInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         Wolf mob = (Wolf) (Object) this;
@@ -74,7 +58,7 @@ public abstract class WolfMixin extends TamableAnimal implements FearAccess {
             cir.setReturnValue(result);
             return;
         }
-        if (!TamingHandler.isTamed(mob) || mob.isTame()) {
+        if (mob.isTame() || !TamingHandler.isTamed(mob)) {
             return;
         }
         

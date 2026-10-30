@@ -1,9 +1,8 @@
-package com.moros.core.entity.fear.sensor;
+package com.moros.feature.animal.fear.sensor;
 
 import net.minecraft.world.entity.animal.Rabbit;
 
-public class RabbitThreatSensorGoal extends AnimalThreatSensorGoal
-{
+public class RabbitThreatSensorGoal extends AnimalThreatSensorGoal {
     private final Rabbit rabbit;
 
     public RabbitThreatSensorGoal(Rabbit rabbit) {

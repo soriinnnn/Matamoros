@@ -1,9 +1,9 @@
-package com.moros.core.entity.fear.behaviour;
+package com.moros.feature.animal.fear.behaviour;
 
 import com.google.common.collect.ImmutableMap;
-import com.moros.core.entity.fear.FearHelper;
-import com.moros.core.entity.fear.FearType;
-import com.moros.core.entity.fear.FleePathHelper;
+import com.moros.feature.animal.fear.FearHandler;
+import com.moros.feature.animal.fear.AnimalFleeNavigator;
+import com.moros.feature.animal.fear.FearType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
@@ -34,18 +34,18 @@ public class CamelFearPlayerBehaviour extends Behavior<Camel> {
 
     @Override
     protected boolean checkExtraStartConditions(ServerLevel level, Camel mob) {
-        return FearHelper.isAfraidOf(mob, FearType.PLAYER);
+        return FearHandler.isAfraidOf(mob, FearType.PLAYER);
     }
 
     @Override
     protected boolean canStillUse(ServerLevel level, Camel mob, long gameTime) {
-        return FearHelper.isAfraidOf(mob, FearType.PLAYER);
+        return FearHandler.isAfraidOf(mob, FearType.PLAYER);
     }
 
     @Override
     protected void start(ServerLevel level, Camel mob, long gameTime) {
         updateTarget(mob);
-        FearHelper.playFearSound(mob);
+        FearHandler.playFearSound(mob);
         mob.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
         mob.getBrain().eraseMemory(MemoryModuleType.LOOK_TARGET);
         mob.getNavigation().stop();
@@ -66,7 +66,7 @@ public class CamelFearPlayerBehaviour extends Behavior<Camel> {
         if (mob.refuseToMove()) {
             return;
         }
-        if (FearHelper.wasAttackedSince(mob, this.lastHandledHurtTime)) {
+        if (FearHandler.wasAttackedSince(mob, this.lastHandledHurtTime)) {
             this.lastHandledHurtTime = mob.getLastHurtByMobTimestamp();
             updateTarget(mob);
             this.pathCooldown = 0;
@@ -81,14 +81,14 @@ public class CamelFearPlayerBehaviour extends Behavior<Camel> {
         BlockPos targetPos = null;
         if (this.pathCooldown <= 0) {
             this.pathCooldown = mob.getRandom().nextInt(PATH_INTERVAL_TICKS) + PATH_INTERVAL_TICKS;
-            Path path = FleePathHelper.findSmartFleePath(mob, this.target.position());
+            Path path = AnimalFleeNavigator.findSmartFleePath(mob, this.target.position());
             targetPos = path != null ? path.getTarget() : null;
         }
         if (targetPos == null) {
-            targetPos = FleePathHelper.findSimpleFleeBlockPos(mob, this.target.position());
+            targetPos = AnimalFleeNavigator.findSimpleFleeBlockPos(mob, this.target.position());
         }
         if (targetPos != null) {
-            mob.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(targetPos, FearHelper.getFleeSpeed(mob), FLEE_CLOSE_ENOUGH_DISTANCE));
+            mob.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(targetPos, FearHandler.getFleeSpeed(mob), FLEE_CLOSE_ENOUGH_DISTANCE));
         }
     }
 

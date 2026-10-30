@@ -1,6 +1,6 @@
 package com.moros.mixin.entity.ai;
 
-import com.moros.core.entity.fear.FearHelper;
+import com.moros.feature.animal.fear.FearHandler;
 import net.minecraft.world.entity.ai.goal.BegGoal;
 import net.minecraft.world.entity.animal.Wolf;
 import org.spongepowered.asm.mixin.Final;
@@ -17,14 +17,14 @@ public abstract class BegGoalMixin {
 
     @Inject(method = "canUse", at = @At("HEAD"), cancellable = true)
     private void matamoros$canUse(CallbackInfoReturnable<Boolean> cir) {
-        if (FearHelper.isAfraid(this.wolf)) {
+        if (FearHandler.isAfraid(this.wolf)) {
             cir.setReturnValue(false);
         }
     }
 
     @Inject(method = "canContinueToUse", at = @At("HEAD"), cancellable = true)
     private void matamoros$canContinueToUse(CallbackInfoReturnable<Boolean> cir) {
-        if (FearHelper.isAfraid(this.wolf)) {
+        if (FearHandler.isAfraid(this.wolf)) {
             cir.setReturnValue(false);
         }
     }

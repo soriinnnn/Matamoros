@@ -1,6 +1,6 @@
 package com.moros.feature.animal.tame;
 
-import com.moros.core.entity.fear.FearHelper;
+import com.moros.feature.animal.fear.FearHandler;
 import com.moros.feature.animal.tame.filter.TamingFilter;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -63,7 +63,7 @@ public final class TamingHandler {
         if (mob.level().isClientSide()) {
             return InteractionResult.SUCCESS;
         }
-        if (FearHelper.isAfraid(mob)) {
+        if (FearHandler.isAfraid(mob)) {
             return InteractionResult.CONSUME;
         }
 

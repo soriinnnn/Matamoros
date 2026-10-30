@@ -1,11 +1,11 @@
-package com.moros.core.entity.fear.behaviour;
+package com.moros.feature.animal.fear.behaviour;
 
 import com.google.common.collect.ImmutableMap;
 import com.moros.core.config.FearConfig;
 import com.moros.core.config.ModConfig;
-import com.moros.core.entity.fear.FearHelper;
-import com.moros.core.entity.fear.FearType;
-import com.moros.core.entity.fear.FleePathHelper;
+import com.moros.feature.animal.fear.FearHandler;
+import com.moros.feature.animal.fear.AnimalFleeNavigator;
+import com.moros.feature.animal.fear.FearType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -28,7 +28,7 @@ public class GoatFearPlayerBehaviour extends Behavior<Goat> {
     private static final int PATH_INTERVAL_TICKS = 10;
     private static final int FLEE_CLOSE_ENOUGH_DISTANCE = 3;
     private static final int COUNTER_CLOSE_ENOUGH_DISTANCE = 1;
-    
+
     private Player target;
     private int pathCooldown = 0;
     private int counterAttackTimer = 0;
@@ -46,18 +46,18 @@ public class GoatFearPlayerBehaviour extends Behavior<Goat> {
 
     @Override
     protected boolean checkExtraStartConditions(ServerLevel level, Goat mob) {
-        return FearHelper.isAfraidOf(mob, FearType.PLAYER);
+        return FearHandler.isAfraidOf(mob, FearType.PLAYER);
     }
 
     @Override
     protected boolean canStillUse(ServerLevel level, Goat mob, long gameTime) {
-        return FearHelper.isAfraidOf(mob, FearType.PLAYER);
+        return FearHandler.isAfraidOf(mob, FearType.PLAYER);
     }
 
     @Override
     protected void start(ServerLevel level, Goat mob, long gameTime) {
         updateTarget(mob);
-        FearHelper.playFearSound(mob);
+        FearHandler.playFearSound(mob);
         mob.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
         mob.getBrain().eraseMemory(MemoryModuleType.LOOK_TARGET);
         mob.getBrain().eraseMemory(MemoryModuleType.RAM_TARGET);
@@ -79,7 +79,7 @@ public class GoatFearPlayerBehaviour extends Behavior<Goat> {
 
     @Override
     protected void tick(ServerLevel level, Goat mob, long gameTime) {
-        if (FearHelper.wasAttackedSince(mob, this.lastHandledHurtTime)) {
+        if (FearHandler.wasAttackedSince(mob, this.lastHandledHurtTime)) {
             this.lastHandledHurtTime = mob.getLastHurtByMobTimestamp();
             updateTarget(mob);
             this.pathCooldown = 0;
@@ -104,17 +104,17 @@ public class GoatFearPlayerBehaviour extends Behavior<Goat> {
         BlockPos targetPos = null;
         if (this.pathCooldown <= 0) {
             this.pathCooldown = mob.getRandom().nextInt(PATH_INTERVAL_TICKS) + PATH_INTERVAL_TICKS;
-            Path path = FleePathHelper.findSmartFleePath(mob, this.target.position());
+            Path path = AnimalFleeNavigator.findSmartFleePath(mob, this.target.position());
             targetPos = path != null ? path.getTarget() : null;
         }
         if (targetPos == null) {
-            targetPos = FleePathHelper.findSimpleFleeBlockPos(mob, this.target.position());
+            targetPos = AnimalFleeNavigator.findSimpleFleeBlockPos(mob, this.target.position());
         }
         if (targetPos != null) {
-            mob.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(targetPos, FearHelper.getFleeSpeed(mob), FLEE_CLOSE_ENOUGH_DISTANCE));
+            mob.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(targetPos, FearHandler.getFleeSpeed(mob), FLEE_CLOSE_ENOUGH_DISTANCE));
         }
     }
-    
+
     private void updateTarget(Goat mob) {
         LivingEntity threat = mob.getBrain().getMemory(MemoryModuleType.AVOID_TARGET).orElse(null);
         if (!(threat instanceof Player player)) {
@@ -151,7 +151,7 @@ public class GoatFearPlayerBehaviour extends Behavior<Goat> {
         }
         this.counterAttackTimer++;
     }
-    
+
     private void stopCounterAttack(Goat mob) {
         this.isCounterAttacking = false;
         mob.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);

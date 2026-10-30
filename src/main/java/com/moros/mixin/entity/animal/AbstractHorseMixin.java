@@ -1,11 +1,9 @@
 package com.moros.mixin.entity.animal;
 
-import com.moros.core.config.ModConfig;
-import com.moros.core.entity.GoalHelper;
-import com.moros.core.entity.fear.FearAccess;
-import com.moros.core.entity.fear.FearHelper;
-import com.moros.core.entity.fear.behaviour.HorseFearPlayerGoal;
-import com.moros.core.entity.fear.sensor.AnimalThreatSensorGoal;
+import com.moros.core.entity.ai.GoalHelper;
+import com.moros.feature.animal.fear.FearHandler;
+import com.moros.feature.animal.fear.behaviour.HorseFearPlayerGoal;
+import com.moros.feature.animal.fear.sensor.AnimalThreatSensorGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
@@ -19,26 +17,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(AbstractHorse.class)
-public abstract class AbstractHorseMixin implements FearAccess {
-    @Override
-    public float matamoros$getFleeSpeedModifier() {
-        return ModConfig.get().fear.horse.fleeSpeedModifier;
-    }
-
-    @Override
-    public float matamoros$getDetectionDistance() {
-        return ModConfig.get().fear.horse.detectionDistance;
-    }
-
-    @Override
-    public float matamoros$getSneakDetectionDistance() {
-        return ModConfig.get().fear.horse.sneakDetectionDistance;
-    }
-
+public abstract class AbstractHorseMixin {
     @Inject(method = "canEatGrass", at = @At("HEAD"), cancellable = true)
     private void matamoros$canEatGrass(CallbackInfoReturnable<Boolean> cir) {
         AbstractHorse mob = (AbstractHorse) (Object) this;
-        if (FearHelper.isAfraid(mob)) {
+        if (FearHandler.isAfraid(mob)) {
             cir.setReturnValue(false);
         }
     }

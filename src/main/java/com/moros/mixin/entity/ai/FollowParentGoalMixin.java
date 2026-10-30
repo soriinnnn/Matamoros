@@ -1,6 +1,6 @@
 package com.moros.mixin.entity.ai;
 
-import com.moros.core.entity.fear.FearHelper;
+import com.moros.feature.animal.fear.FearHandler;
 import java.util.EnumSet;
 import net.minecraft.world.entity.ai.goal.FollowParentGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -24,8 +24,8 @@ public abstract class FollowParentGoalMixin {
 
     @ModifyArg(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/ai/navigation/PathNavigation;moveTo(Lnet/minecraft/world/entity/Entity;D)Z"), index = 1)
     private double matamoros$tick(double speed) {
-        if (FearHelper.isAfraid(this.parent)) {
-            return FearHelper.getFleeSpeed(this.parent);
+        if (FearHandler.isAfraid(this.parent)) {
+            return FearHandler.getFleeSpeed(this.parent);
         }
         return speed;
     }

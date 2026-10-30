@@ -1,6 +1,6 @@
-package com.moros.core.entity.fear.behaviour;
+package com.moros.feature.animal.fear.behaviour;
 
-import com.moros.core.entity.fear.sensor.ThreatSensor;
+import com.moros.feature.animal.fear.sensor.ThreatSensor;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 
 public class HorseFearPlayerGoal extends AnimalFearPlayerGoal {
