@@ -7,11 +7,9 @@ import com.moros.core.entity.fear.FearAccess;
 import com.moros.core.entity.fear.FearType;
 import com.moros.core.entity.fear.behaviour.AnimalFearPlayerGoal;
 import com.moros.core.entity.fear.sensor.AnimalThreatSensorGoal;
-import com.moros.core.entity.milk.MilkHelper;
-import com.moros.core.entity.milk.MilkTimerAccess;
 import com.moros.core.entity.tame.TameHelper;
+import com.moros.feature.milk.milking.MilkingHandler;
 import java.util.Set;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -23,17 +21,13 @@ import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Cow.class)
-public abstract class CowMixin extends Animal implements MilkTimerAccess, FearAccess {
-    @Unique
-    private long matamoros$milkTimer = 0L;
-
+public abstract class CowMixin extends Animal implements FearAccess {
     protected CowMixin(EntityType<? extends Animal> entityType, Level level) {
         super(entityType, level);
     }
@@ -41,28 +35,6 @@ public abstract class CowMixin extends Animal implements MilkTimerAccess, FearAc
     @Inject(method = "createAttributes", at = @At("RETURN"), cancellable = true)
     private static void matamoros$createAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
         cir.setReturnValue(cir.getReturnValue().add(Attributes.MAX_HEALTH, ModConfig.get().animals.stats.cowHealth));
-    }
-
-    @Override
-    public long matamoros$getMilkTimer() {
-        return this.matamoros$milkTimer;
-    }
-
-    @Override
-    public void matamoros$setMilkTimer(long timer) {
-        this.matamoros$milkTimer = timer;
-    }
-
-    @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putLong("MatamorosMilkReadyTime", this.matamoros$milkTimer);
-    }
-
-    @Override
-    public void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        this.matamoros$milkTimer = tag.getLong("MatamorosMilkReadyTime");
     }
 
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
@@ -73,7 +45,7 @@ public abstract class CowMixin extends Animal implements MilkTimerAccess, FearAc
             cir.setReturnValue(tameResult);
             return;
         }
-        InteractionResult milkResult = MilkHelper.tryMilk(mob, player, hand, ModConfig.get().animals.milk.cowCooldownTicks);
+        InteractionResult milkResult = MilkingHandler.tryMilk(mob, player, hand, ModConfig.get().animals.milk.cowCooldownTicks);
         if (milkResult.consumesAction()) {
             cir.setReturnValue(milkResult);
         }

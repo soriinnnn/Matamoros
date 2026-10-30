@@ -2,6 +2,7 @@ package com.moros.core.entity.milk;
 
 import com.moros.core.registry.entity.ModEntities;
 import com.moros.core.registry.item.ModItems;
+import com.moros.feature.milk.effect.MilkEffectHandler;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Arrow;
@@ -36,7 +37,7 @@ public class MilkArrow extends Arrow {
     @Override
     protected void doPostHurtEffects(LivingEntity livingEntity) {
         super.doPostHurtEffects(livingEntity);
-        MilkHelper.removeLastEffect(livingEntity);
+        MilkEffectHandler.removeLastEffect(livingEntity);
     }
 
     @Override @NotNull

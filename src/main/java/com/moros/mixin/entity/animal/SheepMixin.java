@@ -7,11 +7,9 @@ import com.moros.core.entity.fear.FearAccess;
 import com.moros.core.entity.fear.FearType;
 import com.moros.core.entity.fear.behaviour.AnimalFearPlayerGoal;
 import com.moros.core.entity.fear.sensor.AnimalThreatSensorGoal;
-import com.moros.core.entity.milk.MilkHelper;
-import com.moros.core.entity.milk.MilkTimerAccess;
 import com.moros.core.entity.tame.TameHelper;
+import com.moros.feature.milk.milking.MilkingHandler;
 import java.util.Set;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
@@ -34,12 +32,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Sheep.class)
-public abstract class SheepMixin implements MilkTimerAccess, FearAccess {
+public abstract class SheepMixin implements FearAccess {
     @Unique
     private static final ResourceLocation MATAMOROS$WOOL_ARMOR_ID = Matamoros.id("sheep_wool_armor");
-
-    @Unique
-    private long matamoros$milkTimer = 0L;
 
     @Inject(method = "createAttributes", at = @At("RETURN"), cancellable = true)
     private static void matamoros$createAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
@@ -75,7 +70,7 @@ public abstract class SheepMixin implements MilkTimerAccess, FearAccess {
             cir.setReturnValue(tameResult);
             return;
         }
-        InteractionResult milkResult = MilkHelper.tryMilk(mob, player, hand, ModConfig.get().animals.milk.sheepCooldownTicks);
+        InteractionResult milkResult = MilkingHandler.tryMilk(mob, player, hand, ModConfig.get().animals.milk.sheepCooldownTicks);
         if (milkResult.consumesAction()) {
             cir.setReturnValue(milkResult);
         }
@@ -94,25 +89,9 @@ public abstract class SheepMixin implements MilkTimerAccess, FearAccess {
         }
     }
 
-    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
-    private void matamoros$addAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
-        tag.putLong("MatamorosMilkReadyTime", this.matamoros$milkTimer);
-    }
-
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
-    private void matamoros$readAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
-        this.matamoros$milkTimer = tag.getLong("MatamorosMilkReadyTime");
+    private void matamoros$readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag, CallbackInfo ci) {
         this.matamoros$updateWoolArmor();
-    }
-
-    @Override
-    public long matamoros$getMilkTimer() {
-        return this.matamoros$milkTimer;
-    }
-
-    @Override
-    public void matamoros$setMilkTimer(long timer) {
-        this.matamoros$milkTimer = timer;
     }
 
     @Override

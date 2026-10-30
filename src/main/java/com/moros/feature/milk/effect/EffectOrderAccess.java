@@ -1,10 +1,8 @@
-package com.moros.core.entity.milk;
+package com.moros.feature.milk.effect;
 
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
-import org.jetbrains.annotations.Nullable;
 
 public interface EffectOrderAccess {
-    @Nullable
     Holder<MobEffect> matamoros$getLastEffect();
 }

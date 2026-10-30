@@ -1,8 +1,7 @@
 package com.moros.mixin.entity.animal;
 
 import com.moros.core.config.ModConfig;
-import com.moros.core.entity.milk.MilkHelper;
-import com.moros.core.entity.milk.MilkTimerAccess;
+import com.moros.feature.milk.milking.MilkingHandler;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.animal.MushroomCow;
@@ -20,7 +19,7 @@ public abstract class MushroomCowMixin {
     private void matamoros$mobInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         MushroomCow mob = (MushroomCow) (Object) this;
         ItemStack stack = player.getItemInHand(hand);
-        if (!stack.is(Items.BOWL) || mob.isBaby() || player.isCreative()) {
+        if (mob.isBaby() ||!stack.is(Items.BOWL)) {
             return;
         }
         if (mob.level().isClientSide()) {
@@ -28,18 +27,10 @@ public abstract class MushroomCowMixin {
             return;
         }
 
-        MilkTimerAccess access = (MilkTimerAccess) mob;
-        long currentTimer = access.matamoros$getMilkTimer();
-        
-        long gameTime = mob.level().getGameTime();
         int maxCooldown = ModConfig.get().animals.milk.cowCooldownTicks;
-        int bowlCooldown = maxCooldown / 4;
-        
-        if (!MilkHelper.hasMilk(currentTimer, gameTime, bowlCooldown, maxCooldown)) {
-            MilkHelper.playRefusalSound(mob);
+        int bowlCooldown = Math.round(maxCooldown * 0.25F);
+        if (!MilkingHandler.tryConsumeCooldown(mob, player, bowlCooldown, maxCooldown)) {
             cir.setReturnValue(InteractionResult.CONSUME);
-            return;
         }
-        access.matamoros$setMilkTimer(MilkHelper.calculateNextTimer(currentTimer, gameTime, bowlCooldown));
     }
 }

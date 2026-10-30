@@ -4,6 +4,7 @@ import com.moros.core.config.ModConfig;
 import com.moros.core.entity.tame.TameAccess;
 import com.moros.core.entity.tame.TameHelper;
 import com.moros.core.registry.item.ModItems;
+import com.moros.feature.milk.milking.Milkable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -18,11 +19,35 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Animal.class)
-public abstract class AnimalMixin implements TameAccess {
+public abstract class AnimalMixin implements Milkable, TameAccess {
+    @Unique
+    private long matamoros$milkTimer = 0L;
+    @Unique
+    private long matamoros$lastRefusalSoundTime = 0L;
     @Unique
     private boolean matamoros$tamed = false;
     @Unique
     private int matamoros$manureTimer = 0;
+
+    @Override
+    public long matamoros$getMilkTimer() {
+        return this.matamoros$milkTimer;
+    }
+
+    @Override
+    public void matamoros$setMilkTimer(long timer) {
+        this.matamoros$milkTimer = timer;
+    }
+
+    @Override
+    public long matamoros$getLastRefusalSoundTime() {
+        return this.matamoros$lastRefusalSoundTime;
+    }
+
+    @Override
+    public void matamoros$setLastRefusalSoundTime(long time) {
+        this.matamoros$lastRefusalSoundTime = time;
+    }
 
     @Override
     public boolean matamoros$isTamed() {
@@ -34,24 +59,32 @@ public abstract class AnimalMixin implements TameAccess {
         this.matamoros$tamed = tamed;
     }
 
+    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
+    private void matamoros$addAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
+        tag.putLong("matamoros:milk_timer", this.matamoros$milkTimer);
+        tag.putInt("matamoros:manure_time", this.matamoros$manureTimer);
+        tag.putBoolean("matamoros:tamed", this.matamoros$tamed);
+    }
+
+    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+    private void matamoros$readAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
+        if (tag.contains("matamoros:tamed")) {
+            this.matamoros$tamed = tag.getBoolean("matamoros:tamed");
+        }
+        if (tag.contains("matamoros:manure_time")) {
+            this.matamoros$manureTimer = tag.getInt("matamoros:manure_time");
+        }
+        if (tag.contains("matamoros:milk_timer")) {
+            this.matamoros$milkTimer = tag.getLong("matamoros:milk_timer");
+        }
+    }
+
     @Unique
     private void matamoros$resetManureTimer(Animal animal) {
         int min = ModConfig.get().animals.manure.minIntervalTicks;
         int max = ModConfig.get().animals.manure.maxIntervalTicks;
         int diff = Math.max(1, max - min + 1);
         this.matamoros$manureTimer = min + animal.getRandom().nextInt(diff);
-    }
-
-    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
-    private void matamoros$addAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
-        tag.putBoolean("MatamorosTamed", this.matamoros$tamed);
-        tag.putInt("MatamorosManureTime", this.matamoros$manureTimer);
-    }
-
-    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
-    private void matamoros$readAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
-        this.matamoros$tamed = tag.getBoolean("MatamorosTamed");
-        this.matamoros$manureTimer = tag.getInt("MatamorosManureTime");
     }
 
     @Inject(method = "canFallInLove", at = @At("HEAD"), cancellable = true)

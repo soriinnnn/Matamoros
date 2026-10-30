@@ -3,6 +3,7 @@ package com.moros.core.entity.milk;
 import com.moros.core.registry.entity.ModEntities;
 import com.moros.core.registry.item.ModItems;
 import com.moros.core.registry.particle.ModParticles;
+import com.moros.feature.milk.effect.MilkEffectHandler;
 import java.util.List;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -86,7 +87,7 @@ public class ThrownMilkBottle extends ThrowableItemProjectile implements ItemSup
                 }
                 double distSq = this.distanceToSqr(living);
                 if (distSq < 16.0D) {
-                    MilkHelper.removeLastEffect(living);
+                    MilkEffectHandler.removeLastEffect(living);
                 }
             }
         }

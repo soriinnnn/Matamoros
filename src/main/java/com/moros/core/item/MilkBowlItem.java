@@ -1,6 +1,6 @@
 package com.moros.core.item;
 
-import com.moros.core.entity.milk.MilkHelper;
+import com.moros.feature.milk.effect.MilkEffectHandler;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
@@ -27,7 +27,7 @@ public class MilkBowlItem extends Item {
     @Override @NotNull
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity) {
         if (!level.isClientSide()) {
-            MilkHelper.removeLastEffect(livingEntity);
+            MilkEffectHandler.removeLastEffect(livingEntity);
         }
         return super.finishUsingItem(stack, level, livingEntity);
     }

@@ -1,7 +1,7 @@
 package com.moros.core.block;
 
 import com.mojang.serialization.MapCodec;
-import com.moros.core.entity.milk.MilkHelper;
+import com.moros.feature.milk.effect.MilkEffectHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -35,7 +35,7 @@ public class MilkCauldronBlock extends LayeredCauldronBlock {
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (!level.isClientSide() && entity instanceof LivingEntity living && this.isEntityInsideContent(state, pos, entity)) {
-            MilkHelper.cleanseEffects(living);
+            MilkEffectHandler.cleanseEffects(living);
         }
     }
 }

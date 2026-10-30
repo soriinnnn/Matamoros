@@ -2,6 +2,7 @@ package com.moros.core.entity.milk;
 
 import com.moros.core.registry.entity.ModEntities;
 import com.moros.core.registry.particle.ModParticles;
+import com.moros.feature.milk.effect.MilkEffectHandler;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -50,7 +51,7 @@ public class MilkAreaEffectCloud extends AreaEffectCloud {
             if (this.victims.containsKey(living)) {
                 continue;
             }
-            if (MilkHelper.removeLastEffect(living)) {
+            if (MilkEffectHandler.removeLastEffect(living)) {
                 this.victims.put(living, this.tickCount + 20);
                 if (this.getRadiusOnUse() != 0.0F) {
                     this.setRadius(this.getRadius() + this.getRadiusOnUse());
