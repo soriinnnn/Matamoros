@@ -6,7 +6,7 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
 
-import com.moros.core.entity.tame.TameHelper;
+import com.moros.feature.animal.tame.TamingHandler;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
@@ -125,7 +125,7 @@ public final class FearHelper {
         if (attacker == null || !attacker.isAlive() || attacker.isRemoved()) {
             return false;
         }
-        return attacker instanceof Player && !TameHelper.isTamed(mob);
+        return attacker instanceof Player && !TamingHandler.isTamed(mob);
     }
 
     public static float getFleeSpeed(Mob mob) {

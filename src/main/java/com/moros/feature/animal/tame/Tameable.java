@@ -1,6 +1,7 @@
-package com.moros.core.entity.tame;
+package com.moros.feature.animal.tame;
 
-public interface TameAccess {
+public interface Tameable {
     boolean matamoros$isTamed();
+
     void matamoros$setTamed(boolean tamed);
 }

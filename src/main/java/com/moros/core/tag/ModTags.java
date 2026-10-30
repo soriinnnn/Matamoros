@@ -3,6 +3,7 @@ package com.moros.core.tag;
 import com.moros.Matamoros;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
@@ -35,6 +36,16 @@ public final class ModTags {
 
         private static TagKey<Item> tag(String path) {
             return TagKey.create(Registries.ITEM, Matamoros.id(path));
+        }
+    }
+
+    public static final class EntityTypes {
+        private EntityTypes() {}
+
+        public static final TagKey<EntityType<?>> TAMABLE = tag("tamable");
+
+        private static TagKey<EntityType<?>> tag(String path) {
+            return TagKey.create(Registries.ENTITY_TYPE, Matamoros.id(path));
         }
     }
 }

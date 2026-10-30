@@ -2,7 +2,7 @@ package com.moros.mixin.entity.animal;
 
 import com.moros.core.config.ModConfig;
 import com.moros.core.entity.fear.FearAccess;
-import com.moros.core.entity.tame.TameHelper;
+import com.moros.feature.animal.tame.TamingHandler;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -45,18 +45,9 @@ public abstract class CamelMixin extends AbstractHorse implements FearAccess {
 
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
     private void matamoros$mobInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
-        Camel mob = (Camel) (Object) this;
-        if (TameHelper.shouldPassToOffhand(mob, player, hand)) {
-            cir.setReturnValue(InteractionResult.PASS);
-            return;
-        }
-        InteractionResult tameResult = TameHelper.tryTame(mob, player, hand);
-        if (tameResult.consumesAction()) {
-            cir.setReturnValue(tameResult);
-            return;
-        }
-        if (!TameHelper.isTamed(mob)) {
-            cir.setReturnValue(InteractionResult.sidedSuccess(mob.level().isClientSide()));
+        InteractionResult result = TamingHandler.handleMountableInteract((Camel) (Object) this, player, hand);
+        if (result != null) {
+            cir.setReturnValue(result);
         }
     }
 }

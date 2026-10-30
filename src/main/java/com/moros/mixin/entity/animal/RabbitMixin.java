@@ -6,7 +6,6 @@ import com.moros.core.entity.fear.FearAccess;
 import com.moros.core.entity.fear.FearType;
 import com.moros.core.entity.fear.behaviour.RabbitFearPlayerGoal;
 import com.moros.core.entity.fear.sensor.RabbitThreatSensorGoal;
-import com.moros.core.entity.tame.TameHelper;
 import com.moros.mixin.entity.ai.AvoidEntityGoalAccessor;
 import java.util.Set;
 import net.minecraft.world.InteractionHand;
@@ -42,18 +41,6 @@ public abstract class RabbitMixin extends Animal implements FearAccess {
     @Inject(method = "createAttributes", at = @At("RETURN"), cancellable = true)
     private static void matamoros$createAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
         cir.setReturnValue(cir.getReturnValue().add(Attributes.MAX_HEALTH, ModConfig.get().animals.stats.rabbitHealth));
-    }
-
-    @Override @NotNull
-    public InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (this.getVariant() == Rabbit.Variant.EVIL) {
-            return super.mobInteract(player, hand);
-        }
-        InteractionResult result = TameHelper.tryTame(this, player, hand);
-        if (result.consumesAction()) {
-            return result;
-        }
-        return super.mobInteract(player, hand);
     }
 
     @Override

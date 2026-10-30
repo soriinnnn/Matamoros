@@ -1,7 +1,7 @@
 package com.moros.mixin.entity.animal;
 
 import com.moros.core.config.ModConfig;
-import com.moros.core.entity.tame.TameHelper;
+import com.moros.feature.animal.tame.TamingHandler;
 import java.util.Objects;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -30,18 +30,9 @@ public abstract class HorseMixin {
 
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
     private void matamoros$mobInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
-        Horse mob = (Horse) (Object) this;
-        if (TameHelper.shouldPassToOffhand(mob, player, hand)) {
-            cir.setReturnValue(InteractionResult.PASS);
-            return;
-        }
-        InteractionResult tameResult = TameHelper.tryTame(mob, player, hand);
-        if (tameResult.consumesAction()) {
-            cir.setReturnValue(tameResult);
-            return;
-        }
-        if (!TameHelper.isTamed(mob)) {
-            cir.setReturnValue(InteractionResult.sidedSuccess(mob.level().isClientSide()));
+        InteractionResult result = TamingHandler.handleMountableInteract((Horse) (Object) this, player, hand);
+        if (result != null) {
+            cir.setReturnValue(result);
         }
     }
 }

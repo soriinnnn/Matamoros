@@ -6,7 +6,6 @@ import com.moros.core.entity.fear.FearAccess;
 import com.moros.core.entity.fear.FearType;
 import com.moros.core.entity.fear.behaviour.AnimalFearPlayerGoal;
 import com.moros.core.entity.fear.sensor.AnimalThreatSensorGoal;
-import com.moros.core.entity.tame.TameHelper;
 import java.util.Set;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.sounds.SoundEvents;
@@ -64,15 +63,6 @@ public abstract class ChickenMixin extends Animal implements FearAccess {
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void matamoros$readAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
         this.matamoros$featherTimer = tag.getInt("MatamorosFeatherTime");
-    }
-
-    @Override @NotNull
-    public InteractionResult mobInteract(Player player, InteractionHand hand) {
-        InteractionResult result = TameHelper.tryTame(this, player, hand);
-        if (result.consumesAction()) {
-            return result;
-        }
-        return super.mobInteract(player, hand);
     }
 
     @Inject(method = "registerGoals", at = @At("TAIL"))

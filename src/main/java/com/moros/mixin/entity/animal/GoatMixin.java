@@ -5,7 +5,6 @@ import com.moros.core.config.ModConfig;
 import com.moros.core.entity.fear.FearAccess;
 import com.moros.core.entity.fear.FearType;
 import com.moros.core.entity.fear.sensor.AnimalThreatSensor;
-import com.moros.core.entity.tame.TameHelper;
 import com.moros.feature.milk.milking.MilkingHandler;
 import java.util.Set;
 import net.minecraft.world.InteractionHand;
@@ -56,11 +55,6 @@ public abstract class GoatMixin extends Animal implements FearAccess {
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
     private void matamoros$mobInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         Goat mob = (Goat) (Object) this;
-        InteractionResult tameResult = TameHelper.tryTame(mob, player, hand);
-        if (tameResult.consumesAction()) {
-            cir.setReturnValue(tameResult);
-            return;
-        }
         InteractionResult milkResult = MilkingHandler.tryMilk(mob, player, hand, ModConfig.get().animals.milk.goatCooldownTicks);
         if (milkResult.consumesAction()) {
             cir.setReturnValue(milkResult);

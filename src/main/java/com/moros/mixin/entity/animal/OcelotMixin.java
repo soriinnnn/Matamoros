@@ -5,7 +5,6 @@ import com.moros.core.entity.GoalHelper;
 import com.moros.core.entity.fear.FearAccess;
 import com.moros.core.entity.fear.behaviour.AnimalFearPlayerGoal;
 import com.moros.core.entity.fear.sensor.AnimalThreatSensorGoal;
-import com.moros.core.entity.tame.TameHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -50,19 +49,6 @@ public abstract class OcelotMixin extends Animal implements FearAccess {
     @Override
     public float matamoros$getFleeSpeedModifier() {
         return ModConfig.get().fear.ocelot.fleeSpeedModifier;
-    }
-
-    @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
-    private void matamoros$mobInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
-        Ocelot mob = (Ocelot) (Object) this;
-        if (TameHelper.shouldPassToOffhand(mob, player, hand)) {
-            cir.setReturnValue(InteractionResult.PASS);
-            return;
-        }
-        InteractionResult tameResult = TameHelper.tryTame(mob, player, hand);
-        if (tameResult.consumesAction()) {
-            cir.setReturnValue(tameResult);
-        }
     }
 
     @Inject(method = "registerGoals", at = @At("TAIL"))

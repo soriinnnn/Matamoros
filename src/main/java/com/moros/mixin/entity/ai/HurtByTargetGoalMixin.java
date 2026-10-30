@@ -1,6 +1,6 @@
 package com.moros.mixin.entity.ai;
 
-import com.moros.core.entity.tame.TameHelper;
+import com.moros.feature.animal.tame.TamingHandler;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
@@ -21,14 +21,14 @@ public abstract class HurtByTargetGoalMixin extends TargetGoal {
 
     @Inject(method = "canUse", at = @At("HEAD"), cancellable = true)
     private void matamoros$canUse(CallbackInfoReturnable<Boolean> cir) {
-        if (this.mob instanceof Wolf && TameHelper.isTamed(this.mob) && this.mob.getLastHurtByMob() instanceof Player) {
+        if (this.mob instanceof Wolf && TamingHandler.isTamed(this.mob) && this.mob.getLastHurtByMob() instanceof Player) {
             cir.setReturnValue(false);
         }
     }
 
     @Inject(method = "alertOther", at = @At("HEAD"), cancellable = true)
     private void matamoros$alertOther(Mob other, LivingEntity target, CallbackInfo ci) {
-        if (other instanceof Wolf && TameHelper.isTamed(other)) {
+        if (other instanceof Wolf && TamingHandler.isTamed(other)) {
             ci.cancel();
         }
     }

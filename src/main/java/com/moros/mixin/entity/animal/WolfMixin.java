@@ -6,7 +6,7 @@ import com.moros.core.entity.fear.FearAccess;
 import com.moros.core.entity.fear.behaviour.AnimalAttackPlayerGoal;
 import com.moros.core.entity.fear.behaviour.AnimalLeapAtTargetGoal;
 import com.moros.core.entity.fear.sensor.WolfThreatSensorGoal;
-import com.moros.core.entity.tame.TameHelper;
+import com.moros.feature.animal.tame.TamingHandler;
 import java.util.Objects;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -69,20 +69,12 @@ public abstract class WolfMixin extends TamableAnimal implements FearAccess {
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
     private void matamoros$mobInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         Wolf mob = (Wolf) (Object) this;
-        if (mob.isTame()) {
+        InteractionResult result = TamingHandler.handleAnimalInteract(mob, player, hand);
+        if (result != null) {
+            cir.setReturnValue(result);
             return;
         }
-        
-        if (TameHelper.shouldPassToOffhand(mob, player, hand)) {
-            cir.setReturnValue(InteractionResult.PASS);
-            return;
-        }
-        InteractionResult tameResult = TameHelper.tryTame(mob, player, hand);
-        if (tameResult.consumesAction()) {
-            cir.setReturnValue(tameResult);
-            return;
-        }
-        if (!TameHelper.isTamed(mob)) {
+        if (!TamingHandler.isTamed(mob) || mob.isTame()) {
             return;
         }
         

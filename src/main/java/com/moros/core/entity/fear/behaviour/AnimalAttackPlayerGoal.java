@@ -3,7 +3,6 @@ package com.moros.core.entity.fear.behaviour;
 import com.moros.core.entity.fear.FearHelper;
 import com.moros.core.entity.fear.FearType;
 import com.moros.core.entity.fear.sensor.ThreatSensor;
-import com.moros.core.entity.tame.TameHelper;
 import java.util.EnumSet;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;

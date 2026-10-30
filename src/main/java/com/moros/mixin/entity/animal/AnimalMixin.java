@@ -1,15 +1,18 @@
 package com.moros.mixin.entity.animal;
 
 import com.moros.core.config.ModConfig;
-import com.moros.core.entity.tame.TameAccess;
-import com.moros.core.entity.tame.TameHelper;
 import com.moros.core.registry.item.ModItems;
+import com.moros.feature.animal.tame.Tameable;
+import com.moros.feature.animal.tame.TamingHandler;
 import com.moros.feature.milk.milking.Milkable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.gameevent.GameEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -19,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Animal.class)
-public abstract class AnimalMixin implements Milkable, TameAccess {
+public abstract class AnimalMixin implements Milkable, Tameable {
     @Unique
     private long matamoros$milkTimer = 0L;
     @Unique
@@ -68,14 +71,22 @@ public abstract class AnimalMixin implements Milkable, TameAccess {
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void matamoros$readAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
+        if (tag.contains("matamoros:milk_timer")) {
+            this.matamoros$milkTimer = tag.getLong("matamoros:milk_timer");
+        }
         if (tag.contains("matamoros:tamed")) {
             this.matamoros$tamed = tag.getBoolean("matamoros:tamed");
-        }
+        } 
         if (tag.contains("matamoros:manure_time")) {
             this.matamoros$manureTimer = tag.getInt("matamoros:manure_time");
         }
-        if (tag.contains("matamoros:milk_timer")) {
-            this.matamoros$milkTimer = tag.getLong("matamoros:milk_timer");
+    }
+
+    @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
+    private void matamoros$mobInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
+        InteractionResult result = TamingHandler.handleAnimalInteract((Animal) (Object) this, player, hand);
+        if (result != null) {
+            cir.setReturnValue(result);
         }
     }
 
@@ -89,17 +100,17 @@ public abstract class AnimalMixin implements Milkable, TameAccess {
 
     @Inject(method = "canFallInLove", at = @At("HEAD"), cancellable = true)
     private void matamoros$canFallInLove(CallbackInfoReturnable<Boolean> cir) {
-        if (!TameHelper.isTamed((Animal) (Object) this)) {
+        if (!TamingHandler.isTamed((Animal) (Object) this)) {
             cir.setReturnValue(false);
         }
     }
 
     @Inject(method = "finalizeSpawnChildFromBreeding", at = @At("TAIL"))
     private void matamoros$finalizeSpawnChildFromBreeding(ServerLevel level, Animal mate, AgeableMob child, CallbackInfo ci) {
-        if (!(child instanceof TameAccess childAccess)) {
+        if (!(child instanceof Tameable childAccess)) {
             return;
         }
-        if (TameHelper.isTamed((Animal) (Object) this)) {
+        if (TamingHandler.isTamed((Animal) (Object) this)) {
             childAccess.matamoros$setTamed(true);
         }
     }

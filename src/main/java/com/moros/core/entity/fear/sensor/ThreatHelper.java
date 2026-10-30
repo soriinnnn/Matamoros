@@ -4,8 +4,8 @@ import com.moros.core.config.FearConfig;
 import com.moros.core.config.ModConfig;
 import com.moros.core.entity.fear.FearHelper;
 import com.moros.core.entity.fear.FearType;
-import com.moros.core.entity.tame.TameHelper;
 import com.moros.core.item.trait.LeatherTraits;
+import com.moros.feature.animal.tame.TamingHandler;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
@@ -17,7 +17,7 @@ public final class ThreatHelper {
     private ThreatHelper() {}
 
     public static boolean validateThreat(Mob mob, LivingEntity threat) {
-        if (threat == null || !threat.isAlive() || threat.isRemoved() || TameHelper.isTamed(mob)) {
+        if (threat == null || !threat.isAlive() || threat.isRemoved() || TamingHandler.isTamed(mob)) {
             return false;
         }
         if (threat instanceof Player player && player.isSpectator()) {
@@ -59,7 +59,7 @@ public final class ThreatHelper {
     }
 
     public static boolean isValidThreat(Mob mob, Player player, boolean herdAfraid) {
-        if (player == null || !player.isAlive() || player.isRemoved() || player.isSpectator() || TameHelper.isTamed(mob)) {
+        if (player == null || !player.isAlive() || player.isRemoved() || player.isSpectator() || TamingHandler.isTamed(mob)) {
             return false;
         }
         if (herdAfraid) {
