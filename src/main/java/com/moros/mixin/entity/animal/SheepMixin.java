@@ -6,7 +6,6 @@ import com.moros.core.entity.ai.GoalHelper;
 import com.moros.feature.animal.fear.behaviour.AnimalFearPlayerGoal;
 import com.moros.feature.animal.fear.sensor.AnimalThreatSensorGoal;
 import com.moros.feature.milk.milking.MilkingHandler;
-import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;
@@ -15,7 +14,6 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.animal.Sheep;
@@ -32,11 +30,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class SheepMixin {
     @Unique
     private static final ResourceLocation MATAMOROS$WOOL_ARMOR_ID = Matamoros.id("sheep_wool_armor");
-
-    @Inject(method = "createAttributes", at = @At("RETURN"), cancellable = true)
-    private static void matamoros$createAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
-        cir.setReturnValue(cir.getReturnValue().add(Attributes.MAX_HEALTH, ModConfig.get().animals.stats.sheepHealth));
-    }
 
     @Unique
     private void matamoros$updateWoolArmor() {

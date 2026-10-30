@@ -25,10 +25,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class AnimalMixin implements Milkable, Tameable {
     @Unique
     private long matamoros$milkTimer = 0L;
+    
     @Unique
     private long matamoros$lastRefusalSoundTime = 0L;
+    
     @Unique
     private boolean matamoros$tamed = false;
+    
     @Unique
     private int matamoros$manureTimer = 0;
 
@@ -90,14 +93,6 @@ public abstract class AnimalMixin implements Milkable, Tameable {
         }
     }
 
-    @Unique
-    private void matamoros$resetManureTimer(Animal animal) {
-        int min = ModConfig.get().animals.manure.minIntervalTicks;
-        int max = ModConfig.get().animals.manure.maxIntervalTicks;
-        int diff = Math.max(1, max - min + 1);
-        this.matamoros$manureTimer = min + animal.getRandom().nextInt(diff);
-    }
-
     @Inject(method = "canFallInLove", at = @At("HEAD"), cancellable = true)
     private void matamoros$canFallInLove(CallbackInfoReturnable<Boolean> cir) {
         if (!TamingHandler.isTamed((Animal) (Object) this)) {
@@ -137,5 +132,13 @@ public abstract class AnimalMixin implements Milkable, Tameable {
     @Inject(method = "getBaseExperienceReward", at = @At("HEAD"), cancellable = true)
     private void matamoros$getBaseExperienceReward(CallbackInfoReturnable<Integer> cir) {
         cir.setReturnValue(0);
+    }
+
+    @Unique
+    private void matamoros$resetManureTimer(Animal animal) {
+        int min = ModConfig.get().animals.manure.minIntervalTicks;
+        int max = ModConfig.get().animals.manure.maxIntervalTicks;
+        int diff = Math.max(1, max - min + 1);
+        this.matamoros$manureTimer = min + animal.getRandom().nextInt(diff);
     }
 }

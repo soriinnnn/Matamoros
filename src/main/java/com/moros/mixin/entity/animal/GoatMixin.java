@@ -7,8 +7,6 @@ import com.moros.feature.milk.milking.MilkingHandler;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.sensing.Sensor;
 import net.minecraft.world.entity.ai.sensing.SensorType;
@@ -29,18 +27,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class GoatMixin extends Animal {
     @Final @Mutable @Shadow
     protected static ImmutableList<MemoryModuleType<?>> MEMORY_TYPES;
+    
     @Final @Mutable @Shadow
     protected static ImmutableList<SensorType<? extends Sensor<? super Goat>>> SENSOR_TYPES;
 
     protected GoatMixin(EntityType<? extends Animal> entityType, Level level) {
         super(entityType, level);
-    }
-
-    @Inject(method = "createAttributes", at = @At("RETURN"), cancellable = true)
-    private static void matamoros$createAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
-        cir.setReturnValue(cir.getReturnValue()
-            .add(Attributes.MAX_HEALTH, ModConfig.get().animals.stats.goatHealth)
-            .add(Attributes.ATTACK_DAMAGE, ModConfig.get().animals.stats.goatAttackDamage));
     }
 
     @Inject(method = "<clinit>", at = @At("TAIL"))

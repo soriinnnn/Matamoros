@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class FoodDataMixin {
     @Shadow
     private int tickTimer;
-
+    
     @Shadow
     private int foodLevel;
 
