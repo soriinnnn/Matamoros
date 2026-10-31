@@ -1,7 +1,7 @@
 package com.moros.feature.animal.attribute;
 
-import com.moros.core.config.AnimalsConfig.AnimalStatsConfig;
-import com.moros.core.config.ModConfig;
+import com.moros.config.AnimalsConfig.AnimalStatsConfig;
+import com.moros.config.ModConfig;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attributes;

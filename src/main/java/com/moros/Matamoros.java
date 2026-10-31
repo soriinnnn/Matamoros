@@ -1,7 +1,7 @@
 package com.moros;
 
 import com.moros.core.block.ModDispenserBehaviors;
-import com.moros.core.config.ModConfig;
+import com.moros.config.ModConfig;
 import com.moros.core.network.ModPackets;
 import com.moros.core.recipe.ModBrewingRecipes;
 import com.moros.core.registry.ModDataComponents;

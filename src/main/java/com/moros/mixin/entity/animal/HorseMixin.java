@@ -1,6 +1,6 @@
 package com.moros.mixin.entity.animal;
 
-import com.moros.core.config.ModConfig;
+import com.moros.config.ModConfig;
 import com.moros.feature.animal.tame.TamingHandler;
 import java.util.Objects;
 import net.minecraft.util.RandomSource;

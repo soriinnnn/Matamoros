@@ -1,7 +1,7 @@
 package com.moros.feature.animal.fear.sensor;
 
 import com.google.common.collect.ImmutableSet;
-import com.moros.core.config.ModConfig;
+import com.moros.config.ModConfig;
 import com.moros.feature.animal.fear.FearHandler;
 import java.util.Set;
 import net.minecraft.server.level.ServerLevel;

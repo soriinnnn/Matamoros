@@ -1,6 +1,6 @@
 package com.moros.feature.animal.fear;
 
-import com.moros.core.config.ModConfig;
+import com.moros.config.ModConfig;
 import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.Set;

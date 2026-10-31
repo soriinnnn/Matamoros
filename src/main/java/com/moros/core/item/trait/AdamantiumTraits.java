@@ -1,6 +1,6 @@
 package com.moros.core.item.trait;
 
-import com.moros.core.config.ModConfig;
+import com.moros.config.ModConfig;
 import com.moros.core.registry.material.ModMaterialTiers;
 import com.moros.core.util.ModColors;
 import java.util.List;

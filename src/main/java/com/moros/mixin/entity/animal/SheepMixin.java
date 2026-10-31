@@ -1,7 +1,7 @@
 package com.moros.mixin.entity.animal;
 
 import com.moros.Matamoros;
-import com.moros.core.config.ModConfig;
+import com.moros.config.ModConfig;
 import com.moros.core.entity.ai.GoalHelper;
 import com.moros.feature.animal.fear.behaviour.AnimalFearPlayerGoal;
 import com.moros.feature.animal.fear.sensor.AnimalThreatSensorGoal;
@@ -64,14 +64,6 @@ public abstract class SheepMixin {
     @Inject(method = "setSheared", at = @At("TAIL"))
     private void matamoros$setSheared(boolean sheared, CallbackInfo ci) {
         this.matamoros$updateWoolArmor();
-    }
-
-    @Inject(method = "aiStep", at = @At("HEAD"))
-    private void matamoros$aiStep(CallbackInfo ci) {
-        Sheep sheep = (Sheep) (Object) this;
-        if (!sheep.level().isClientSide() && sheep.tickCount == 1) {
-            this.matamoros$updateWoolArmor();
-        }
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))

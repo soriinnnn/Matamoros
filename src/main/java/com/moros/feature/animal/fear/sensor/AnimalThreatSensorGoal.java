@@ -1,6 +1,6 @@
 package com.moros.feature.animal.fear.sensor;
 
-import com.moros.core.config.ModConfig;
+import com.moros.config.ModConfig;
 import com.moros.feature.animal.fear.FearHandler;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;

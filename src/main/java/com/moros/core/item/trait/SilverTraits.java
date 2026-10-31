@@ -1,7 +1,7 @@
 package com.moros.core.item.trait;
 
-import com.moros.core.config.ModConfig;
-import com.moros.core.config.TraitsConfig;
+import com.moros.config.ModConfig;
+import com.moros.config.TraitsConfig;
 import com.moros.core.registry.material.ModMaterialTiers;
 import com.moros.core.util.ModColors;
 import com.moros.core.util.ModFormatting;

@@ -1,7 +1,8 @@
 package com.moros.mixin.entity.animal;
 
-import com.moros.core.config.ModConfig;
+import com.moros.config.ModConfig;
 import com.moros.core.registry.item.ModItems;
+import com.moros.core.tag.ModTags;
 import com.moros.feature.animal.tame.Tameable;
 import com.moros.feature.animal.tame.TamingHandler;
 import com.moros.feature.milk.milking.Milkable;
@@ -33,7 +34,7 @@ public abstract class AnimalMixin implements Milkable, Tameable {
     private boolean matamoros$tamed = false;
     
     @Unique
-    private int matamoros$manureTimer = 0;
+    private long matamoros$manureTimer = ModConfig.get().animals.manure.minIntervalTicks;
 
     @Override
     public long matamoros$getMilkTimer() {
@@ -67,21 +68,23 @@ public abstract class AnimalMixin implements Milkable, Tameable {
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void matamoros$addAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
-        tag.putLong("matamoros:milk_timer", this.matamoros$milkTimer);
-        tag.putInt("matamoros:manure_time", this.matamoros$manureTimer);
         tag.putBoolean("matamoros:tamed", this.matamoros$tamed);
+        tag.putLong("matamoros:milk_timer", this.matamoros$milkTimer);
+        if (((Animal) (Object) this).getType().is(ModTags.EntityTypes.PRODUCES_MANURE)) {
+            tag.putLong("matamoros:manure_timer", this.matamoros$manureTimer);
+        }
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void matamoros$readAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
+        if (tag.contains("matamoros:tamed")) {
+            this.matamoros$tamed = tag.getBoolean("matamoros:tamed");
+        }
         if (tag.contains("matamoros:milk_timer")) {
             this.matamoros$milkTimer = tag.getLong("matamoros:milk_timer");
         }
-        if (tag.contains("matamoros:tamed")) {
-            this.matamoros$tamed = tag.getBoolean("matamoros:tamed");
-        } 
-        if (tag.contains("matamoros:manure_time")) {
-            this.matamoros$manureTimer = tag.getInt("matamoros:manure_time");
+        if (tag.contains("matamoros:manure_timer")) {   
+            this.matamoros$manureTimer = tag.getLong("matamoros:manure_timer");
         }
     }
 
@@ -116,17 +119,17 @@ public abstract class AnimalMixin implements Milkable, Tameable {
         if (animal.level().isClientSide() || !animal.isAlive() || animal.isBaby()) {
             return;
         }
-        if (this.matamoros$manureTimer <= 0) {
-            this.matamoros$resetManureTimer(animal);
+        if (!animal.getType().is(ModTags.EntityTypes.PRODUCES_MANURE)) {
             return;
         }
-        this.matamoros$manureTimer--;
-        if (this.matamoros$manureTimer <= 0) {
-            animal.playSound(SoundEvents.CHICKEN_EGG, 1.0F, (animal.getRandom().nextFloat() - animal.getRandom().nextFloat()) * 0.2F + 1.0F);
-            animal.spawnAtLocation(ModItems.MANURE);
-            animal.gameEvent(GameEvent.ENTITY_PLACE);
-            this.matamoros$resetManureTimer(animal);
+        if (this.matamoros$manureTimer > 0) {
+            this.matamoros$manureTimer--;
+            return;
         }
+        animal.playSound(SoundEvents.CHICKEN_EGG, 1.0F, (animal.getRandom().nextFloat() - animal.getRandom().nextFloat()) * 0.2F + 1.0F);
+        animal.spawnAtLocation(ModItems.MANURE);
+        animal.gameEvent(GameEvent.ENTITY_PLACE);
+        this.matamoros$resetManureTimer(animal);
     }
 
     @Inject(method = "getBaseExperienceReward", at = @At("HEAD"), cancellable = true)

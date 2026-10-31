@@ -1,4 +1,4 @@
-package com.moros.core.config;
+package com.moros.config;
 
 public class TraitsConfig {
     public LeatherConfig leather = new LeatherConfig();

@@ -1,6 +1,6 @@
 package com.moros.core.item;
 
-import com.moros.core.config.ModConfig;
+import com.moros.config.ModConfig;
 import com.moros.core.item.trait.SilverTraits;
 import com.moros.core.util.ModColors;
 import com.moros.core.util.ModFormatting;

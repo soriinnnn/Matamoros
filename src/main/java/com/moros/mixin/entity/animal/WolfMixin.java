@@ -1,6 +1,6 @@
 package com.moros.mixin.entity.animal;
 
-import com.moros.core.config.ModConfig;
+import com.moros.config.ModConfig;
 import com.moros.core.entity.ai.GoalHelper;
 import com.moros.feature.animal.fear.behaviour.AnimalAttackPlayerGoal;
 import com.moros.feature.animal.fear.behaviour.AnimalLeapAtTargetGoal;

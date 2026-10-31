@@ -1,4 +1,4 @@
-package com.moros.core.config;
+package com.moros.config;
 
 public class AnimalsConfig {
     public MilkConfig milk = new MilkConfig();
@@ -13,8 +13,8 @@ public class AnimalsConfig {
     }
 
     public static class ManureConfig {
-        public int minIntervalTicks = 24000;
-        public int maxIntervalTicks = 48000;
+        public int minIntervalTicks = 12000;
+        public int maxIntervalTicks = 24000;
     }
 
     public static class ChickenConfig {

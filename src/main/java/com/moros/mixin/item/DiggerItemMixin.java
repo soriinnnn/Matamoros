@@ -1,6 +1,6 @@
 package com.moros.mixin.item;
 
-import com.moros.core.config.ModConfig;
+import com.moros.config.ModConfig;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;

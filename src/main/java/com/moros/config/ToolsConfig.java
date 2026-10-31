@@ -1,4 +1,4 @@
-package com.moros.core.config;
+package com.moros.config;
 
 public class ToolsConfig {
     public int toolCombatPenalty = 6;

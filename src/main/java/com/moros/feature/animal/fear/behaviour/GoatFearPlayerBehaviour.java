@@ -1,8 +1,8 @@
 package com.moros.feature.animal.fear.behaviour;
 
 import com.google.common.collect.ImmutableMap;
-import com.moros.core.config.FearConfig;
-import com.moros.core.config.ModConfig;
+import com.moros.config.FearConfig;
+import com.moros.config.ModConfig;
 import com.moros.feature.animal.fear.FearHandler;
 import com.moros.feature.animal.fear.AnimalFleeNavigator;
 import com.moros.feature.animal.fear.FearType;

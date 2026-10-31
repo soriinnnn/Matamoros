@@ -1,4 +1,4 @@
-package com.moros.core.config;
+package com.moros.config;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;

@@ -1,4 +1,4 @@
-package com.moros.core.config;
+package com.moros.config;
 
 public class DurabilityConfig {
     public ArmorConfig armor = new ArmorConfig();

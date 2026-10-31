@@ -1,8 +1,8 @@
 package com.moros.core.registry.item;
 
 import com.moros.Matamoros;
-import com.moros.core.config.DurabilityConfig;
-import com.moros.core.config.ModConfig;
+import com.moros.config.DurabilityConfig;
+import com.moros.config.ModConfig;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;

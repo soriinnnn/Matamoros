@@ -1,6 +1,6 @@
 package com.moros.mixin.entity.projectile;
 
-import com.moros.core.config.ModConfig;
+import com.moros.config.ModConfig;
 import net.minecraft.world.entity.projectile.LlamaSpit;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;

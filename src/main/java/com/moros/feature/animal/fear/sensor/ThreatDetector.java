@@ -1,7 +1,7 @@
 package com.moros.feature.animal.fear.sensor;
 
-import com.moros.core.config.FearConfig;
-import com.moros.core.config.ModConfig;
+import com.moros.config.FearConfig;
+import com.moros.config.ModConfig;
 import com.moros.core.item.trait.LeatherTraits;
 import com.moros.feature.animal.fear.FearHandler;
 import com.moros.feature.animal.fear.FearType;
