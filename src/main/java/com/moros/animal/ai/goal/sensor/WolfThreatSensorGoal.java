@@ -1,4 +1,4 @@
-package com.moros.animal.ai.sensor;
+package com.moros.animal.ai.goal.sensor;
 
 import net.minecraft.world.entity.animal.Wolf;
 

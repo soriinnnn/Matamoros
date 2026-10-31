@@ -1,8 +1,8 @@
 package com.moros.mixin.entity.animal;
 
 import com.moros.animal.ai.GoalHandler;
-import com.moros.animal.ai.behaviour.AnimalFearPlayerGoal;
-import com.moros.animal.ai.sensor.AnimalThreatSensorGoal;
+import com.moros.animal.ai.goal.AnimalFearPlayerGoal;
+import com.moros.animal.ai.goal.sensor.AnimalThreatSensorGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.animal.Pig;
 import org.spongepowered.asm.mixin.Mixin;

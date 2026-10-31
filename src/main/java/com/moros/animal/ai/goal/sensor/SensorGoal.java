@@ -1,4 +1,4 @@
-package com.moros.animal.ai.sensor;
+package com.moros.animal.ai.goal.sensor;
 
 import java.util.EnumSet;
 import net.minecraft.world.entity.PathfinderMob;

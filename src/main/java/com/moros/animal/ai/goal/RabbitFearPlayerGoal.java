@@ -1,7 +1,7 @@
-package com.moros.animal.ai.behaviour;
+package com.moros.animal.ai.goal;
 
 import com.moros.animal.fear.FearHandler;
-import com.moros.animal.ai.sensor.AnimalThreatSensorGoal;
+import com.moros.animal.ai.goal.sensor.AnimalThreatSensorGoal;
 import net.minecraft.world.entity.animal.Rabbit;
 
 public class RabbitFearPlayerGoal extends AnimalFearPlayerGoal {

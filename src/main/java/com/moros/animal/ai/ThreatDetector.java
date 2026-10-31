@@ -1,4 +1,4 @@
-package com.moros.animal.ai.sensor;
+package com.moros.animal.ai;
 
 import com.moros.config.FearConfig;
 import com.moros.config.ModConfig;

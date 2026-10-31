@@ -1,6 +1,7 @@
 package com.moros.mixin.entity;
 
 import com.moros.milk.effect.EffectOrderAccess;
+import com.moros.animal.health.AnimalHealthHandler;
 import com.moros.equipment.durability.ArmorDecayHandler;
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -18,6 +19,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
@@ -67,6 +69,13 @@ public abstract class LivingEntityMixin implements EffectOrderAccess {
         }
         this.detectEquipmentUpdates();
         ArmorDecayHandler.updateArmorDecay(entity);
+    }
+
+    @Inject(method = "dropFromLootTable", at = @At("HEAD"), cancellable = true)
+    private void matamoros$dropFromLootTable(DamageSource damageSource, boolean hitByPlayer, CallbackInfo ci) {
+        if ((Object) this instanceof Animal animal && AnimalHealthHandler.isIll(animal)) {
+            ci.cancel();
+        }
     }
 
     @Inject(method = "onEffectAdded", at = @At("TAIL"))

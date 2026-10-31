@@ -5,11 +5,14 @@
     "minecraft:mooshroom",
     "minecraft:sheep",
     "minecraft:pig",
+    "minecraft:chicken",
     "minecraft:goat",
+    "minecraft:rabbit",
     "minecraft:horse",
     "minecraft:donkey",
     "minecraft:mule",
     "minecraft:camel",
-    "minecraft:llama"
+    "minecraft:llama",
+    "minecraft:ocelot"
   ]
 }

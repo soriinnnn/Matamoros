@@ -1,19 +1,24 @@
 package com.moros.client;
 
+import com.moros.animal.health.AnimalHealthAccess;
 import com.moros.client.renderer.MilkArrowRenderer;
+import com.moros.core.network.IllnessSyncPayload;
 import com.moros.equipment.quality.ItemQuality;
 import com.moros.core.registry.entity.ModEntities;
 import com.moros.core.registry.item.ModItems;
 import com.moros.core.registry.particle.ModParticles;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.SpellParticle;
 import net.minecraft.client.particle.SplashParticle;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.component.DyedItemColor;
 
 public class Matamoros implements ClientModInitializer {
@@ -23,9 +28,10 @@ public class Matamoros implements ClientModInitializer {
         registerItemColors();
         registerEntityRenderers();
         registerParticles();
+        registerPacketReceivers();
         com.moros.Matamoros.LOGGER.info("Initialized client");
     }
-
+    
     private static void registerTooltips() {
         ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> {
             if (ItemQuality.isQualifiable(stack)) {
@@ -36,9 +42,9 @@ public class Matamoros implements ClientModInitializer {
     }
 
     private static void registerItemColors() {
-        ColorProviderRegistry.ITEM.register((stack, tintIndex) ->
-                tintIndex == 1 ? DyedItemColor.getOrDefault(stack, 0) : -1,
-                ModItems.WOLF_ARMOR
+        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> 
+            tintIndex == 1 ? DyedItemColor.getOrDefault(stack, 0) : -1, 
+            ModItems.WOLF_ARMOR
         );
     }
 
@@ -51,5 +57,20 @@ public class Matamoros implements ClientModInitializer {
     private static void registerParticles() {
         ParticleFactoryRegistry.getInstance().register(ModParticles.MILK_SPLASH, SplashParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.MILK_EFFECT, SpellParticle.Provider::new);
+    }
+
+    private static void registerPacketReceivers() {
+        ClientPlayNetworking.registerGlobalReceiver(IllnessSyncPayload.TYPE, (payload, context) -> {
+            context.client().execute(() -> {
+                ClientLevel level = context.client().level;
+                if (level == null) {
+                    return;
+                }
+                Entity entity = level.getEntity(payload.entityId());
+                if (entity instanceof AnimalHealthAccess access) {
+                    access.matamoros$setIll(payload.isIll());
+                }
+            });
+        });
     }
 }

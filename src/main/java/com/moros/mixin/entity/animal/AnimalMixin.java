@@ -1,10 +1,14 @@
 package com.moros.mixin.entity.animal;
 
+import com.moros.animal.health.AnimalHealthAccess;
+import com.moros.animal.health.AnimalHealthHandler;
+import com.moros.animal.health.AnimalHealthState;
 import com.moros.animal.production.AnimalProductionHandler;
 import com.moros.animal.tame.Tameable;
 import com.moros.animal.tame.TamingHandler;
 import com.moros.config.AnimalsConfig;
 import com.moros.config.ModConfig;
+import com.moros.core.registry.item.ModItems;
 import com.moros.core.tag.ModTags;
 import com.moros.milk.milking.Milkable;
 import net.minecraft.nbt.CompoundTag;
@@ -24,7 +28,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Animal.class)
-public abstract class AnimalMixin implements Tameable, Milkable {
+public abstract class AnimalMixin implements Tameable, Milkable, AnimalHealthAccess {
     @Unique
     private boolean matamoros$tamed = false;
 
@@ -36,6 +40,12 @@ public abstract class AnimalMixin implements Tameable, Milkable {
 
     @Unique
     private int matamoros$manureTimer = 0;
+
+    @Unique
+    private final AnimalHealthState matamoros$healthState = new AnimalHealthState();
+
+    @Unique
+    private boolean matamoros$clientIll = false;
 
     @Override
     public boolean matamoros$isTamed() {
@@ -67,6 +77,21 @@ public abstract class AnimalMixin implements Tameable, Milkable {
         this.matamoros$lastRefusalSoundTime = time;
     }
 
+    @Override
+    public AnimalHealthState matamoros$getHealthState() {
+        return this.matamoros$healthState;
+    }
+
+    @Override
+    public boolean matamoros$isIll() {
+        return ((Animal) (Object) this).level().isClientSide() ? this.matamoros$clientIll : this.matamoros$healthState.isIll();
+    }
+
+    @Override
+    public void matamoros$setIll(boolean ill) {
+        this.matamoros$clientIll = ill;
+    }
+
     @Inject(method = "<init>", at = @At("RETURN"))
     private void matamoros$init(EntityType<? extends Animal> entityType, Level level, CallbackInfo ci) {
         if (!entityType.is(ModTags.EntityTypes.PRODUCES_MANURE)) {
@@ -80,6 +105,7 @@ public abstract class AnimalMixin implements Tameable, Milkable {
     private void matamoros$addAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
         tag.putBoolean("matamoros:tamed", this.matamoros$tamed);
         tag.putLong("matamoros:milk_timer", this.matamoros$milkTimer);
+        this.matamoros$healthState.save(tag);
         if (((Animal) (Object) this).getType().is(ModTags.EntityTypes.PRODUCES_MANURE)) {
             tag.putInt("matamoros:manure_time", this.matamoros$manureTimer);
         }
@@ -93,6 +119,7 @@ public abstract class AnimalMixin implements Tameable, Milkable {
         if (tag.contains("matamoros:milk_timer")) {
             this.matamoros$milkTimer = tag.getLong("matamoros:milk_timer");
         }
+        this.matamoros$healthState.load(tag);
         if (tag.contains("matamoros:manure_time")) {
             this.matamoros$manureTimer = tag.getInt("matamoros:manure_time");
         }
@@ -101,16 +128,23 @@ public abstract class AnimalMixin implements Tameable, Milkable {
     @Inject(method = "aiStep", at = @At("TAIL"))
     private void matamoros$aiStep(CallbackInfo ci) {
         Animal animal = (Animal) (Object) this;
+        AnimalHealthHandler.tick(animal, this.matamoros$healthState);
         if (!animal.getType().is(ModTags.EntityTypes.PRODUCES_MANURE)) {
             return;
         }
         AnimalsConfig.ManureConfig config = ModConfig.get().animals.manure;
-        this.matamoros$manureTimer = AnimalProductionHandler.getNextInterval(animal.getRandom(), config.minIntervalTicks, config.maxIntervalTicks);
+        this.matamoros$manureTimer = AnimalProductionHandler.tick(animal, this.matamoros$manureTimer, ModItems.MANURE, config.minIntervalTicks, config.maxIntervalTicks);
     }
 
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
     private void matamoros$mobInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
-        InteractionResult result = TamingHandler.handleAnimalInteract((Animal) (Object) this, player, hand);
+        Animal animal = (Animal) (Object) this;
+        InteractionResult diagResult = AnimalHealthHandler.handleDiagnostics(animal, player, hand);
+        if (diagResult != null) {
+            cir.setReturnValue(diagResult);
+            return;
+        }
+        InteractionResult result = TamingHandler.handleAnimalInteract(animal, player, hand);
         if (result != null) {
             cir.setReturnValue(result);
         }
@@ -128,7 +162,8 @@ public abstract class AnimalMixin implements Tameable, Milkable {
 
     @Inject(method = "canFallInLove", at = @At("HEAD"), cancellable = true)
     private void matamoros$canFallInLove(CallbackInfoReturnable<Boolean> cir) {
-        if (!TamingHandler.isTamed((Animal) (Object) this)) {
+        Animal animal = (Animal) (Object) this;
+        if (!TamingHandler.isTamed(animal) || AnimalHealthHandler.isIll(animal)) {
             cir.setReturnValue(false);
         }
     }

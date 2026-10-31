@@ -1,6 +1,7 @@
 package com.moros.milk.milking;
 
 import com.moros.animal.fear.FearHandler;
+import com.moros.animal.health.AnimalHealthHandler;
 import com.moros.animal.tame.TamingHandler;
 import java.util.Map;
 import java.util.Optional;
@@ -49,7 +50,7 @@ public final class MilkingHandler {
             return InteractionResult.SUCCESS;
         }
         if (mob instanceof Animal animal && !player.isCreative()) {
-            if (!TamingHandler.isTamed(animal) || FearHandler.isAfraid(animal)) {
+            if (!TamingHandler.isTamed(animal) || FearHandler.isAfraid(animal) || AnimalHealthHandler.isIll(animal)) {
                 playRefusalSound(mob);
                 return InteractionResult.CONSUME;
             }
@@ -81,7 +82,7 @@ public final class MilkingHandler {
             return true;
         }
         if (mob instanceof Animal animal && !player.isCreative()) {
-            if (!TamingHandler.isTamed(animal) || FearHandler.isAfraid(animal)) {
+            if (!TamingHandler.isTamed(animal) || FearHandler.isAfraid(animal) || AnimalHealthHandler.isIll(animal)) {
                 playRefusalSound(mob);
                 return false;
             }

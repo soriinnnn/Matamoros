@@ -2,9 +2,10 @@ package com.moros.mixin.entity.animal;
 
 import com.moros.animal.ai.GoalHandler;
 import com.moros.animal.fear.FearHandler;
-import com.moros.animal.ai.behaviour.HorseFearPlayerGoal;
-import com.moros.animal.ai.sensor.AnimalThreatSensorGoal;
+import com.moros.animal.ai.goal.HorseFearPlayerGoal;
+import com.moros.animal.ai.goal.sensor.AnimalThreatSensorGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
+import net.minecraft.world.entity.ai.goal.RunAroundLikeCrazyGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.animal.horse.Donkey;
@@ -28,6 +29,7 @@ public abstract class AbstractHorseMixin {
         GoalHandler.addGoal(mob, sensor, 0);
         GoalHandler.addGoal(mob, new HorseFearPlayerGoal(mob, sensor), 1);
         GoalHandler.changeGoalPriority(mob, PanicGoal.class, 1);
+        GoalHandler.changeGoalPriority(mob, RunAroundLikeCrazyGoal.class, 1);
         GoalHandler.addGoal(mob, new TemptGoal(mob, 1.25D, mob::isFood, false), 3);
     }
 

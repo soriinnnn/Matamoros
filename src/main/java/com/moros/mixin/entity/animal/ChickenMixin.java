@@ -1,8 +1,8 @@
 package com.moros.mixin.entity.animal;
 
 import com.moros.animal.ai.GoalHandler;
-import com.moros.animal.ai.behaviour.AnimalFearPlayerGoal;
-import com.moros.animal.ai.sensor.AnimalThreatSensorGoal;
+import com.moros.animal.ai.goal.AnimalFearPlayerGoal;
+import com.moros.animal.ai.goal.sensor.AnimalThreatSensorGoal;
 import com.moros.animal.production.AnimalProductionHandler;
 import com.moros.config.AnimalsConfig;
 import com.moros.config.ModConfig;

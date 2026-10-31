@@ -51,6 +51,7 @@ public final class ModTags {
 
         public static final TagKey<EntityType<?>> TAMABLE = tag("tamable");
         public static final TagKey<EntityType<?>> PRODUCES_MANURE = tag("produces_manure");
+        public static final TagKey<EntityType<?>> REQUIRES_WELFARE = tag("requires_welfare");
 
         private static TagKey<EntityType<?>> tag(String path) {
             return TagKey.create(Registries.ENTITY_TYPE, Matamoros.id(path));

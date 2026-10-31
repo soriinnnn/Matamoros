@@ -1,27 +1,27 @@
-package com.moros.animal.ai.behaviour;
+package com.moros.animal.ai.goal;
 
 import com.moros.animal.fear.FearHandler;
-import com.moros.animal.ai.AnimalFleeNavigator;
 import com.moros.animal.fear.FearType;
-import com.moros.animal.ai.sensor.ThreatSensor;
+import com.moros.animal.ai.ThreatSensor;
 import java.util.EnumSet;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.pathfinder.Path;
 
-public class AnimalFearPlayerGoal extends Goal {
+public class AnimalAttackPlayerGoal extends Goal {
     private static final int PATH_INTERVAL_TICKS = 10;
+    private static final int ATTACK_INTERVAL_TICKS = 10;
 
     protected final PathfinderMob mob;
     private final ThreatSensor sensor;
 
     private Player target;
-    private int pathCooldown = 0;
+    private int attackCooldown = 0;
     private int lastHandledHurtTime = 0;
 
-    public AnimalFearPlayerGoal(PathfinderMob mob, ThreatSensor sensor) {
+    public AnimalAttackPlayerGoal(PathfinderMob mob, ThreatSensor sensor) {
         this.mob = mob;
         this.sensor = sensor;
         this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
@@ -40,45 +40,40 @@ public class AnimalFearPlayerGoal extends Goal {
     @Override
     public void start() {
         updateTarget();
-        FearHandler.playFearSound(this.mob);
         this.mob.getNavigation().stop();
     }
 
     @Override
     public void stop() {
         this.target = null;
-        this.pathCooldown = 0;
+        this.attackCooldown = 0;
         this.mob.getNavigation().stop();
     }
 
     @Override
     public void tick() {
         if (FearHandler.wasAttackedSince(this.mob, this.lastHandledHurtTime)) {
-            this.lastHandledHurtTime = this.mob.getLastHurtByMobTimestamp();
             updateTarget();
-            this.pathCooldown = 0;
-            this.mob.getNavigation().stop();
+            this.lastHandledHurtTime = this.mob.getLastHurtByMobTimestamp();
         }
-        if (this.pathCooldown > 0) {
-            this.pathCooldown--;
+        this.mob.getLookControl().setLookAt(this.target, 30.0F, 30.0F);
+        if (this.mob.getNavigation().isDone() || this.mob.tickCount % PATH_INTERVAL_TICKS == 0) {
+            this.mob.getNavigation().moveTo(this.target, FearHandler.getFleeSpeed(this.mob));
         }
-        if (!this.mob.getNavigation().isDone() || (!this.mob.onGround() && !this.mob.isInWater())) {
-            return;
+        if (this.attackCooldown > 0) {
+            this.attackCooldown--;
         }
-        Path path = null;
-        if (this.pathCooldown <= 0) {
-            this.pathCooldown = this.mob.getRandom().nextInt(PATH_INTERVAL_TICKS) + PATH_INTERVAL_TICKS;
-            path = AnimalFleeNavigator.findSmartFleePath(this.mob, this.target.position());
+        if (this.attackCooldown <= 0 && this.mob.isWithinMeleeAttackRange(this.target) && this.mob.getSensing().hasLineOfSight(this.target)) {
+            this.attackCooldown = ATTACK_INTERVAL_TICKS;
+            this.mob.swing(InteractionHand.MAIN_HAND);
+            this.mob.doHurtTarget(this.target);
         }
-        if (path == null) {
-            path = AnimalFleeNavigator.findSimpleFleePath(this.mob, this.target.position());
-        }
-        AnimalFleeNavigator.moveToPath(this.mob, path, FearHandler.getFleeSpeed(this.mob));
     }
 
     private void updateTarget() {
         LivingEntity threat = this.sensor.getThreat();
         if (!(threat instanceof Player player)) {
+            this.target = null;
             return;
         }
         this.target = player;

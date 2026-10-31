@@ -5,6 +5,7 @@ public class AnimalsConfig {
     public ManureConfig manure = new ManureConfig();
     public ChickenConfig chicken = new ChickenConfig();
     public AnimalStatsConfig stats = new AnimalStatsConfig();
+    public WelfareConfig welfare = new WelfareConfig();
 
     public static class MilkConfig {
         public int cowCooldownTicks = 24000;
@@ -20,6 +21,12 @@ public class AnimalsConfig {
     public static class ChickenConfig {
         public int minFeatherIntervalTicks = 6000;
         public int maxFeatherIntervalTicks = 12000;
+    }
+
+    public static class WelfareConfig {
+        public int scanIntervalTicks = 6000;
+        public int maxLackTolerance = 3;
+        public int scanRadius = 12;
     }
 
     public static class AnimalStatsConfig {
@@ -73,6 +80,10 @@ public class AnimalsConfig {
         }
         if (this.stats == null) {
             this.stats = new AnimalStatsConfig();
+            modified = true;
+        }
+        if (this.welfare == null) {
+            this.welfare = new WelfareConfig();
             modified = true;
         }
         return modified;

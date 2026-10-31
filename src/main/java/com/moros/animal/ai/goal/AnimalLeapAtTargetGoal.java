@@ -1,6 +1,6 @@
-package com.moros.animal.ai.behaviour;
+package com.moros.animal.ai.goal;
 
-import com.moros.animal.ai.sensor.ThreatSensor;
+import com.moros.animal.ai.ThreatSensor;
 import java.util.EnumSet;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;

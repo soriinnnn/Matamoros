@@ -19,6 +19,7 @@ public final class ModPackets {
     
     public static void initialize() {
         PayloadTypeRegistry.playC2S().register(CycleQualityPayload.TYPE, CycleQualityPayload.STREAM_CODEC);
+        PayloadTypeRegistry.playS2C().register(IllnessSyncPayload.TYPE, IllnessSyncPayload.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(CycleQualityPayload.TYPE, cycleQualityHandler);
         Matamoros.LOGGER.info("Registered network packets");
     }

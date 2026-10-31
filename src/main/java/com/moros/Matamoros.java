@@ -16,6 +16,7 @@ import com.moros.core.registry.particle.ModParticles;
 import com.moros.core.registry.tab.ModCreativeTabs;
 import com.moros.core.registry.tab.VanillaCreativeTabs;
 import com.moros.animal.attribute.AnimalAttributeHandler;
+import com.moros.animal.health.AnimalHealthHandler;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
@@ -40,6 +41,7 @@ public class Matamoros implements ModInitializer {
 		CustomItemDurability.initialize();
 		CustomItemAttributes.initialize();
 		AnimalAttributeHandler.initialize();
+		AnimalHealthHandler.initialize();
 		ModBrewingRecipes.initialize();
 		MilkDispenserBehaviors.initialize();
 		ModCreativeTabs.initialize();

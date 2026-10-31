@@ -1,16 +1,18 @@
 package com.moros.animal.production;
 
+import com.moros.animal.health.AnimalHealthHandler;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.gameevent.GameEvent;
 
-public final class AnimalProductionHandler {
+public final class AnimalProductionHandler
+{
     private AnimalProductionHandler() {}
 
     public static int tick(Animal animal, int currentTimer, ItemLike item, int minInterval, int maxInterval) {
-        if (animal.level().isClientSide() || !animal.isAlive() || animal.isBaby()) {
+        if (animal.level().isClientSide() || !animal.isAlive() || animal.isBaby() || AnimalHealthHandler.isIll(animal)) {
             return currentTimer;
         }
         if (currentTimer > 0) {

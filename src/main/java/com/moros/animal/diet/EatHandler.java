@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.gameevent.GameEvent;
 
 public final class EatHandler {
     private static final Map<EntityType<?>, TagKey<Block>> FOOD_TAGS = Map.of(
@@ -59,6 +60,7 @@ public final class EatHandler {
         if (mob.getHealth() < mob.getMaxHealth()) {
             mob.heal(1.0F);
         }
+        mob.gameEvent(GameEvent.EAT);
     }
 
     public static boolean isEdibleFor(LivingEntity mob, Level level, BlockPos pos) {

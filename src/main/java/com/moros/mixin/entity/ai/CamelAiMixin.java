@@ -5,7 +5,7 @@ import com.google.common.collect.ImmutableSet;
 import com.mojang.datafixers.util.Pair;
 import com.moros.animal.fear.FearHandler;
 import com.moros.animal.ai.behaviour.CamelFearPlayerBehaviour;
-import com.moros.animal.ai.sensor.AnimalThreatSensor;
+import com.moros.animal.ai.behaviour.sensor.AnimalThreatSensor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.entity.AgeableMob;
