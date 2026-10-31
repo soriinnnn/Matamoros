@@ -1,7 +1,7 @@
 package com.moros.mixin.entity;
 
-import com.moros.feature.milk.effect.EffectOrderAccess;
-import com.moros.core.item.durability.ArmorDecayHandler;
+import com.moros.milk.effect.EffectOrderAccess;
+import com.moros.equipment.durability.ArmorDecayHandler;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Map;

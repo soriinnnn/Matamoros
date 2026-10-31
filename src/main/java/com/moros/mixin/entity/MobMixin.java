@@ -1,11 +1,11 @@
 package com.moros.mixin.entity;
 
-import com.moros.core.item.durability.ArmorDecayHandler;
-import com.moros.core.item.durability.DurabilityGenerator;
-import com.moros.core.item.filter.ModItemFilter;
-import com.moros.core.item.quality.QualityGenerator;
-import com.moros.feature.animal.fear.FearType;
-import com.moros.feature.animal.fear.Fearful;
+import com.moros.equipment.durability.ArmorDecayHandler;
+import com.moros.equipment.durability.DurabilityGenerator;
+import com.moros.equipment.item.filter.ModItemFilter;
+import com.moros.equipment.quality.QualityGenerator;
+import com.moros.animal.fear.FearType;
+import com.moros.animal.fear.Fearful;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EquipmentSlot;

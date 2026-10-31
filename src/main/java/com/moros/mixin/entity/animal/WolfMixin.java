@@ -1,11 +1,11 @@
 package com.moros.mixin.entity.animal;
 
 import com.moros.config.ModConfig;
-import com.moros.core.entity.ai.GoalHelper;
-import com.moros.feature.animal.fear.behaviour.AnimalAttackPlayerGoal;
-import com.moros.feature.animal.fear.behaviour.AnimalLeapAtTargetGoal;
-import com.moros.feature.animal.fear.sensor.WolfThreatSensorGoal;
-import com.moros.feature.animal.tame.TamingHandler;
+import com.moros.animal.ai.GoalHelper;
+import com.moros.animal.ai.behaviour.AnimalAttackPlayerGoal;
+import com.moros.animal.ai.behaviour.AnimalLeapAtTargetGoal;
+import com.moros.animal.ai.sensor.WolfThreatSensorGoal;
+import com.moros.animal.tame.TamingHandler;
 import java.util.Objects;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;

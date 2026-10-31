@@ -1,8 +1,8 @@
 package com.moros.core.network;
 
 import com.moros.Matamoros;
-import com.moros.core.item.quality.ExperienceHelper;
-import com.moros.core.item.quality.ItemQuality;
+import com.moros.equipment.quality.ExperienceHelper;
+import com.moros.equipment.quality.ItemQuality;
 import com.moros.mixin.inventory.ResultSlotAccessor;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;

@@ -1,7 +1,7 @@
 package com.moros.mixin.world;
 
-import com.moros.core.item.filter.ModItemFilter;
-import com.moros.core.item.quality.QualityGenerator;
+import com.moros.equipment.item.filter.ModItemFilter;
+import com.moros.equipment.quality.QualityGenerator;
 import java.util.function.Consumer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;

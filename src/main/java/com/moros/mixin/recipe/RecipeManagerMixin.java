@@ -3,7 +3,7 @@ package com.moros.mixin.recipe;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.moros.core.item.filter.ModItemFilter;
+import com.moros.equipment.item.filter.ModItemFilter;
 import java.util.Map;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;

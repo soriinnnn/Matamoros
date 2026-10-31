@@ -1,7 +1,7 @@
 package com.moros.client;
 
 import com.moros.client.renderer.MilkArrowRenderer;
-import com.moros.core.item.quality.ItemQuality;
+import com.moros.equipment.quality.ItemQuality;
 import com.moros.core.registry.entity.ModEntities;
 import com.moros.core.registry.item.ModItems;
 import com.moros.core.registry.particle.ModParticles;

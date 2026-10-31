@@ -1,7 +1,7 @@
 package com.moros.mixin.inventory;
 
-import com.moros.core.item.quality.ExperienceHelper;
-import com.moros.core.item.quality.ItemQuality;
+import com.moros.equipment.quality.ExperienceHelper;
+import com.moros.equipment.quality.ItemQuality;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ResultSlot;

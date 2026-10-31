@@ -1,6 +1,6 @@
 package com.moros;
 
-import com.moros.core.block.ModDispenserBehaviors;
+import com.moros.milk.dispenser.MilkDispenserBehaviors;
 import com.moros.config.ModConfig;
 import com.moros.core.network.ModPackets;
 import com.moros.core.recipe.ModBrewingRecipes;
@@ -10,12 +10,12 @@ import com.moros.core.registry.entity.ModEntities;
 import com.moros.core.registry.item.CustomItemAttributes;
 import com.moros.core.registry.item.CustomItemDurability;
 import com.moros.core.registry.item.ModItems;
-import com.moros.core.registry.material.ModArmorMaterials;
-import com.moros.core.registry.material.ModMaterialTiers;
+import com.moros.equipment.material.ModArmorMaterials;
+import com.moros.equipment.material.ModMaterialTiers;
 import com.moros.core.registry.particle.ModParticles;
 import com.moros.core.registry.tab.ModCreativeTabs;
 import com.moros.core.registry.tab.VanillaCreativeTabs;
-import com.moros.feature.animal.attribute.AnimalAttributeHandler;
+import com.moros.animal.attribute.AnimalAttributeHandler;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
@@ -41,7 +41,7 @@ public class Matamoros implements ModInitializer {
 		CustomItemAttributes.initialize();
 		AnimalAttributeHandler.initialize();
 		ModBrewingRecipes.initialize();
-		ModDispenserBehaviors.initialize();
+		MilkDispenserBehaviors.initialize();
 		ModCreativeTabs.initialize();
 		VanillaCreativeTabs.initialize();
 		LOGGER.info("{} initialized successfully!", MOD_ID);

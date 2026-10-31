@@ -1,6 +1,6 @@
 package com.moros.client.renderer;
 
-import com.moros.core.entity.milk.MilkArrow;
+import com.moros.milk.projectile.MilkArrow;
 import net.minecraft.client.renderer.entity.ArrowRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;

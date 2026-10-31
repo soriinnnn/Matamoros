@@ -1,6 +1,6 @@
 package com.moros.mixin.inventory;
 
-import com.moros.core.item.filter.ModItemFilter;
+import com.moros.equipment.item.filter.ModItemFilter;
 import net.minecraft.world.inventory.GrindstoneMenu;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;

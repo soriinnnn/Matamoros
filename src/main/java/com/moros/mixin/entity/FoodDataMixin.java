@@ -1,6 +1,6 @@
 package com.moros.mixin.entity;
 
-import com.moros.core.item.trait.MithrilTraits;
+import com.moros.equipment.trait.MithrilTraits;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.world.level.GameRules;

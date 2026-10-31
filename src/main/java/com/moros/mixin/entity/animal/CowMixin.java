@@ -1,11 +1,11 @@
 package com.moros.mixin.entity.animal;
 
 import com.moros.config.ModConfig;
-import com.moros.core.entity.ai.GoalHelper;
-import com.moros.core.entity.eat.EatBlockGoal;
-import com.moros.feature.animal.fear.behaviour.AnimalFearPlayerGoal;
-import com.moros.feature.animal.fear.sensor.AnimalThreatSensorGoal;
-import com.moros.feature.milk.milking.MilkingHandler;
+import com.moros.animal.ai.GoalHelper;
+import com.moros.animal.diet.EatBlockGoal;
+import com.moros.animal.ai.behaviour.AnimalFearPlayerGoal;
+import com.moros.animal.ai.sensor.AnimalThreatSensorGoal;
+import com.moros.milk.milking.MilkingHandler;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;

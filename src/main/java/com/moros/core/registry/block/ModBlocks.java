@@ -1,8 +1,8 @@
 package com.moros.core.registry.block;
 
 import com.moros.Matamoros;
-import com.moros.core.block.MilkCauldronBlock;
-import com.moros.core.block.MilkCauldronInteractions;
+import com.moros.milk.block.MilkCauldronBlock;
+import com.moros.milk.block.MilkCauldronInteractions;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.BlockItem;

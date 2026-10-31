@@ -1,6 +1,6 @@
 package com.moros.mixin.entity.villager;
 
-import com.moros.core.item.filter.ModItemFilter;
+import com.moros.equipment.item.filter.ModItemFilter;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 import org.spongepowered.asm.mixin.Mixin;

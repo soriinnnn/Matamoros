@@ -1,6 +1,6 @@
 package com.moros.compat.emi;
 
-import com.moros.core.item.filter.ModItemFilter;
+import com.moros.equipment.item.filter.ModItemFilter;
 import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiInitRegistry;
 import dev.emi.emi.api.EmiPlugin;

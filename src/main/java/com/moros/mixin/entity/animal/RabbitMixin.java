@@ -1,8 +1,8 @@
 package com.moros.mixin.entity.animal;
 
-import com.moros.core.entity.ai.GoalHelper;
-import com.moros.feature.animal.fear.behaviour.RabbitFearPlayerGoal;
-import com.moros.feature.animal.fear.sensor.RabbitThreatSensorGoal;
+import com.moros.animal.ai.GoalHelper;
+import com.moros.animal.ai.behaviour.RabbitFearPlayerGoal;
+import com.moros.animal.ai.sensor.RabbitThreatSensorGoal;
 import com.moros.mixin.entity.ai.AvoidEntityGoalAccessor;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;

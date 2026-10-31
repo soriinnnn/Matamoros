@@ -1,6 +1,6 @@
 package com.moros.mixin.entity.villager;
 
-import com.moros.core.item.quality.QualityGenerator;
+import com.moros.equipment.quality.QualityGenerator;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.AbstractVillager;

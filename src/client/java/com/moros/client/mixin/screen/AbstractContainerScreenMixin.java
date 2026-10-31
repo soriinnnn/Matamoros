@@ -1,6 +1,6 @@
 package com.moros.client.mixin.screen;
 
-import com.moros.core.item.quality.ItemQuality;
+import com.moros.equipment.quality.ItemQuality;
 import com.moros.core.network.CycleQualityPayload;
 import com.moros.mixin.inventory.ResultSlotAccessor;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;

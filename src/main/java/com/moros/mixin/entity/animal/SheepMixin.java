@@ -2,10 +2,10 @@ package com.moros.mixin.entity.animal;
 
 import com.moros.Matamoros;
 import com.moros.config.ModConfig;
-import com.moros.core.entity.ai.GoalHelper;
-import com.moros.feature.animal.fear.behaviour.AnimalFearPlayerGoal;
-import com.moros.feature.animal.fear.sensor.AnimalThreatSensorGoal;
-import com.moros.feature.milk.milking.MilkingHandler;
+import com.moros.animal.ai.GoalHelper;
+import com.moros.animal.ai.behaviour.AnimalFearPlayerGoal;
+import com.moros.animal.ai.sensor.AnimalThreatSensorGoal;
+import com.moros.milk.milking.MilkingHandler;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.InteractionHand;

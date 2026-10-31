@@ -1,9 +1,9 @@
 package com.moros.core.registry.entity;
 
 import com.moros.Matamoros;
-import com.moros.core.entity.milk.MilkAreaEffectCloud;
-import com.moros.core.entity.milk.MilkArrow;
-import com.moros.core.entity.milk.ThrownMilkBottle;
+import com.moros.milk.projectile.MilkAreaEffectCloud;
+import com.moros.milk.projectile.MilkArrow;
+import com.moros.milk.projectile.ThrownMilkBottle;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;

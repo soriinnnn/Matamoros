@@ -1,6 +1,6 @@
 package com.moros.mixin.entity.ai;
 
-import com.moros.feature.animal.fear.FearHandler;
+import com.moros.animal.fear.FearHandler;
 import java.util.EnumSet;
 import net.minecraft.world.entity.ai.goal.FollowParentGoal;
 import net.minecraft.world.entity.ai.goal.Goal;

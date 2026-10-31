@@ -1,7 +1,7 @@
 package com.moros.core.registry;
 
 import com.moros.Matamoros;
-import com.moros.core.item.quality.ItemQuality;
+import com.moros.equipment.quality.ItemQuality;
 import java.util.function.UnaryOperator;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
