@@ -3,6 +3,7 @@ package com.moros.mixin.entity.animal;
 import com.moros.animal.health.AnimalHealthAccess;
 import com.moros.animal.health.AnimalHealthHandler;
 import com.moros.animal.health.AnimalHealthState;
+import com.moros.animal.panic.Panickable;
 import com.moros.animal.production.AnimalProductionHandler;
 import com.moros.animal.tame.Tameable;
 import com.moros.animal.tame.TamingHandler;
@@ -28,9 +29,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Animal.class)
-public abstract class AnimalMixin implements Tameable, Milkable, AnimalHealthAccess {
+public abstract class AnimalMixin implements Tameable, Panickable, Milkable, AnimalHealthAccess {
     @Unique
     private boolean matamoros$tamed = false;
+
+    @Unique
+    private boolean matamoros$panicking = false;
 
     @Unique
     private long matamoros$milkTimer = 0L;
@@ -55,6 +59,16 @@ public abstract class AnimalMixin implements Tameable, Milkable, AnimalHealthAcc
     @Override
     public void matamoros$setTamed(boolean tamed) {
         this.matamoros$tamed = tamed;
+    }
+
+    @Override
+    public boolean matamoros$isPanicking() {
+        return this.matamoros$panicking;
+    }
+
+    @Override
+    public void matamoros$setPanicking(boolean panicking) {
+        this.matamoros$panicking = panicking;
     }
 
     @Override

@@ -1,15 +1,25 @@
 package com.moros.mixin.entity.animal;
 
-import com.moros.config.ModConfig;
 import com.moros.animal.ai.GoalHandler;
-import com.moros.animal.diet.EatBlockGoal;
+import com.moros.animal.ai.goal.AnimalBreedGoal;
 import com.moros.animal.ai.goal.AnimalFearPlayerGoal;
+import com.moros.animal.ai.goal.AnimalFollowParentGoal;
+import com.moros.animal.ai.goal.AnimalLookAtGoal;
+import com.moros.animal.ai.goal.AnimalPanicGoal;
+import com.moros.animal.ai.goal.AnimalRandomLookAroundGoal;
+import com.moros.animal.ai.goal.AnimalRandomStrollGoal;
+import com.moros.animal.ai.goal.AnimalSwimGoal;
+import com.moros.animal.ai.goal.AnimalTemptGoal;
+import com.moros.animal.ai.goal.sensor.AnimalPanicSensorGoal;
 import com.moros.animal.ai.goal.sensor.AnimalThreatSensorGoal;
+import com.moros.animal.diet.EatBlockGoal;
+import com.moros.animal.fear.FearHandler;
+import com.moros.config.ModConfig;
 import com.moros.milk.milking.MilkingHandler;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.player.Player;
@@ -26,14 +36,26 @@ public abstract class CowMixin extends Animal {
         super(entityType, level);
     }
 
-    @Inject(method = "registerGoals", at = @At("TAIL"))
+    @Inject(method = "registerGoals", at = @At("HEAD"), cancellable = true)
     private void matamoros$registerGoals(CallbackInfo ci) {
         Cow mob = (Cow) (Object) this;
+
         AnimalThreatSensorGoal sensor = new AnimalThreatSensorGoal(mob);
         GoalHandler.addGoal(mob, sensor, 0);
-        GoalHandler.addGoal(mob, new AnimalFearPlayerGoal(mob, sensor), 1);
-        GoalHandler.changeGoalPriority(mob, PanicGoal.class, 1);
-        GoalHandler.addGoal(mob, new EatBlockGoal(mob), 4);
+        GoalHandler.addGoal(mob, new AnimalPanicSensorGoal(mob), 0);
+
+        GoalHandler.addGoal(mob, new AnimalSwimGoal(mob), 1);
+        GoalHandler.addGoal(mob, new AnimalFearPlayerGoal(mob, sensor), 2);
+        GoalHandler.addGoal(mob, new AnimalPanicGoal(mob, FearHandler.getFleeSpeed(mob)), 3);
+        GoalHandler.addGoal(mob, new AnimalBreedGoal(mob, 1.0D), 4);
+        GoalHandler.addGoal(mob, new AnimalTemptGoal(mob, 1.25D, stack -> stack.is(ItemTags.COW_FOOD)), 5);
+        GoalHandler.addGoal(mob, new AnimalFollowParentGoal(mob, 1.25D), 6);
+        GoalHandler.addGoal(mob, new EatBlockGoal(mob), 7);
+        GoalHandler.addGoal(mob, new AnimalRandomStrollGoal(mob, 1.0D), 8);
+        GoalHandler.addGoal(mob, new AnimalLookAtGoal(mob, Player.class, 6.0F), 9);
+        GoalHandler.addGoal(mob, new AnimalRandomLookAroundGoal(mob), 10);
+
+        ci.cancel();
     }
 
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)

@@ -22,6 +22,16 @@ public abstract class SensorGoal<T extends PathfinderMob> extends Goal {
     }
 
     @Override
+    public boolean requiresUpdateEveryTick() {
+        return true;
+    }
+
+    @Override
+    public boolean isInterruptable() {
+        return false;
+    }
+
+    @Override
     public boolean canUse() {
         return true;
     }
@@ -29,11 +39,6 @@ public abstract class SensorGoal<T extends PathfinderMob> extends Goal {
     @Override
     public boolean canContinueToUse() {
         return true;
-    }
-
-    @Override
-    public boolean isInterruptable() {
-        return false;
     }
 
     @Override

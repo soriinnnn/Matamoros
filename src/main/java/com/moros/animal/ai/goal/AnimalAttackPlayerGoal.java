@@ -24,7 +24,7 @@ public class AnimalAttackPlayerGoal extends Goal {
     public AnimalAttackPlayerGoal(PathfinderMob mob, ThreatSensor sensor) {
         this.mob = mob;
         this.sensor = sensor;
-        this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
+        this.setFlags(EnumSet.of(Goal.Flag.MOVE));
     }
 
     @Override

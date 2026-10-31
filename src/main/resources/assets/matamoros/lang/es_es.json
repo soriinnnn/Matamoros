@@ -126,7 +126,6 @@
   "entity.matamoros.milk_arrow": "Flecha con leche",
   "entity.matamoros.thrown_milk_bottle": "Frasco con leche arrojadizo",
   "entity.matamoros.milk_area_effect_cloud": "Nube de leche",
-  "message.matamoros.animal_health.status": "Condición: %s",
   "message.matamoros.animal_health.healthy": "Saludable",
   "message.matamoros.animal_health.ill": "Enfermo",
   "message.matamoros.animal_health.water_lack": "Falta de agua",

@@ -1,6 +1,9 @@
 package com.moros.animal.diet;
 
 import java.util.EnumSet;
+
+import com.moros.animal.fear.FearHandler;
+import com.moros.animal.panic.PanicHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.PathfinderMob;
@@ -43,6 +46,9 @@ public class EatBlockGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
+        if (PanicHandler.isPanicking(this.mob) || FearHandler.isAfraid(this.mob)) {
+            return false;
+        }   
         if (!EatHandler.canEat(this.mob) || this.eatTicks <= 0) {
             return false;
         }

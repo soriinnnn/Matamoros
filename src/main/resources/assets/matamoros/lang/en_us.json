@@ -126,9 +126,8 @@
   "entity.matamoros.milk_arrow": "Milk Arrow",
   "entity.matamoros.thrown_milk_bottle": "Splash Milk Bottle",
   "entity.matamoros.milk_area_effect_cloud": "Milk Cloud",
-  "message.matamoros.animal_health.status": "Condition: %s",
   "message.matamoros.animal_health.healthy": "Healthy",
-  "message.matamoros.animal_health.ill": "Ill",
+  "message.matamoros.animal_health.ill": "Sick",
   "message.matamoros.animal_health.water_lack": "Lack of water",
   "message.matamoros.animal_health.food_lack": "Lack of food",
   "message.matamoros.animal_health.turf_lack": "Lack of pasture"
