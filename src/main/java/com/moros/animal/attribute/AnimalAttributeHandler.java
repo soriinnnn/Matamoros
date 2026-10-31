@@ -3,7 +3,10 @@ package com.moros.animal.attribute;
 import com.moros.config.AnimalsConfig.AnimalStatsConfig;
 import com.moros.config.ModConfig;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.entity.animal.Cow;
@@ -70,5 +73,15 @@ public final class AnimalAttributeHandler {
         FabricDefaultAttributeRegistry.register(EntityType.OCELOT, Ocelot.createAttributes()
             .add(Attributes.MAX_HEALTH, stats.ocelotHealth)
             .add(Attributes.MOVEMENT_SPEED, stats.ocelotMovementSpeed));
+    }
+
+    public static void randomizeHealth(LivingEntity entity, RandomSource random, double minHealth, double maxHealth) {
+        double range = Math.max(0.0D, maxHealth - minHealth);
+        double health = minHealth + (range > 0.0D ? (double) random.nextInt((int) range + 1) : 0.0D);
+        AttributeInstance attribute = entity.getAttribute(Attributes.MAX_HEALTH);
+        if (attribute != null) {
+            attribute.setBaseValue(health);
+            entity.setHealth((float) health);
+        }
     }
 }

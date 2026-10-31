@@ -9,7 +9,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class EatBlockGoal extends Goal {
-    private static final int EAT_CHANCE = 512;
+    private static final int EAT_CHANCE = 256;
     private static final int EAT_DURATION_TICKS = 40;
     private static final int CONSUME_TICK = 4;
     private static final int MIN_COOLDOWN = 200;
@@ -27,7 +27,7 @@ public class EatBlockGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (!EatHelper.canEat(this.mob)) {
+        if (!EatHandler.canEat(this.mob)) {
             return false;
         }
         if (this.cooldown > 0) {
@@ -43,10 +43,10 @@ public class EatBlockGoal extends Goal {
 
     @Override
     public boolean canContinueToUse() {
-        if (!EatHelper.canEat(this.mob) || this.eatTicks <= 0) {
+        if (!EatHandler.canEat(this.mob) || this.eatTicks <= 0) {
             return false;
         }
-        return EatHelper.isEdibleFor(this.mob, this.mob.level(), this.targetPos);
+        return EatHandler.isEdibleFor(this.mob, this.mob.level(), this.targetPos);
     }
 
     @Override
@@ -88,7 +88,7 @@ public class EatBlockGoal extends Goal {
     }
 
     private boolean checkPos(BlockPos pos, Level level) {
-        if (EatHelper.isEdibleFor(this.mob, level, pos)) {
+        if (EatHandler.isEdibleFor(this.mob, level, pos)) {
             this.targetPos = pos;
             return true;
         }
@@ -98,10 +98,9 @@ public class EatBlockGoal extends Goal {
     private void consumeTarget() {
         Level level = this.mob.level();
         BlockState state = level.getBlockState(this.targetPos);
-        EdibleBlock edible = EatHelper.getEdibleBlock(this.mob, level, this.targetPos, state);
-        if (edible != null) {
-            edible.consume(level, this.targetPos, state);
-            EatHelper.applyEatEffects(this.mob, EatHelper.getEatSound(this.mob), this.targetPos);
+        if (EatHandler.isEdibleFor(this.mob, level, this.targetPos, state)) {
+            EatHandler.consumeBlock(level, this.targetPos, state);
+            EatHandler.applyEatEffects(this.mob, EatHandler.getEatSound(this.mob), this.targetPos);
         }
     }
 }

@@ -1,12 +1,12 @@
 package com.moros.mixin.entity.animal;
 
-import com.moros.config.ModConfig;
+import com.moros.animal.attribute.AnimalAttributeHandler;
 import com.moros.animal.tame.TamingHandler;
-import java.util.Objects;
+import com.moros.config.AnimalsConfig;
+import com.moros.config.ModConfig;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.horse.AbstractChestedHorse;
 import net.minecraft.world.entity.animal.horse.Donkey;
 import net.minecraft.world.entity.animal.horse.Llama;
@@ -20,19 +20,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(AbstractChestedHorse.class)
 public abstract class AbstractChestedHorseMixin {
-    @Inject(method = "randomizeAttributes", at = @At("TAIL"))
-    private void matamoros$randomizeAttributes(RandomSource random, CallbackInfo ci) {
-        AbstractChestedHorse mob = (AbstractChestedHorse) (Object) this;
-        if (mob instanceof Donkey || mob instanceof Mule) {
-            double minHealth = ModConfig.get().animals.stats.donkeyMinHealth;
-            double maxHealth = ModConfig.get().animals.stats.donkeyMaxHealth;
-            double range = Math.max(0.0D, maxHealth - minHealth);
-            double health = minHealth + (range > 0.0D ? (double) random.nextInt((int) range + 1) : 0.0D);
-            Objects.requireNonNull(mob.getAttribute(Attributes.MAX_HEALTH)).setBaseValue(health);
-            mob.setHealth((float) health);
-        }
-    }
-
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
     private void matamoros$mobInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         AbstractChestedHorse mob = (AbstractChestedHorse) (Object) this;
@@ -43,5 +30,15 @@ public abstract class AbstractChestedHorseMixin {
         if (result != null) {
             cir.setReturnValue(result);
         }
+    }
+
+    @Inject(method = "randomizeAttributes", at = @At("TAIL"))
+    private void matamoros$randomizeAttributes(RandomSource random, CallbackInfo ci) {
+        AbstractChestedHorse mob = (AbstractChestedHorse) (Object) this;
+        if (!(mob instanceof Donkey) && !(mob instanceof Mule)) {
+            return;
+        }
+        AnimalsConfig.AnimalStatsConfig stats = ModConfig.get().animals.stats;
+        AnimalAttributeHandler.randomizeHealth(mob, random, stats.donkeyMinHealth, stats.donkeyMaxHealth);
     }
 }

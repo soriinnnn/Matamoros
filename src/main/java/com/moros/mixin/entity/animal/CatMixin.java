@@ -1,6 +1,6 @@
 package com.moros.mixin.entity.animal;
 
-import com.moros.animal.ai.GoalHelper;
+import com.moros.animal.ai.GoalHandler;
 import com.moros.animal.ai.behaviour.AnimalFearPlayerGoal;
 import com.moros.animal.ai.sensor.AnimalThreatSensorGoal;
 import net.minecraft.world.entity.EntityType;
@@ -25,12 +25,12 @@ public abstract class CatMixin extends TamableAnimal {
     private void matamoros$registerGoals(CallbackInfo ci) {
         Cat mob = (Cat) (Object) this;
         AnimalThreatSensorGoal sensor = new AnimalThreatSensorGoal(mob);
-        GoalHelper.addGoal(mob, sensor, 0);
-        GoalHelper.changeGoalPriority(mob, FloatGoal.class, 0);
-        GoalHelper.addGoal(mob, new AnimalFearPlayerGoal(mob, sensor), 1);
-        GoalHelper.changeGoalPriority(mob, PanicGoal.class, 1);
-        GoalHelper.removeGoal(mob, goal -> goal instanceof TemptGoal);
-        GoalHelper.addGoal(mob, new TemptGoal(mob, 0.8D, mob::isFood, false), 4);
+        GoalHandler.addGoal(mob, sensor, 0);
+        GoalHandler.changeGoalPriority(mob, FloatGoal.class, 0);
+        GoalHandler.addGoal(mob, new AnimalFearPlayerGoal(mob, sensor), 1);
+        GoalHandler.changeGoalPriority(mob, PanicGoal.class, 1);
+        GoalHandler.removeGoal(mob, goal -> goal instanceof TemptGoal);
+        GoalHandler.addGoal(mob, new TemptGoal(mob, 0.8D, mob::isFood, false), 4);
     }
 
     @Inject(method = "reassessTameGoals", at = @At("HEAD"), cancellable = true)

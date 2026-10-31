@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:grass_block",
+    "#matamoros:grazing_foliage",
+    "minecraft:dead_bush"
+  ]
+}

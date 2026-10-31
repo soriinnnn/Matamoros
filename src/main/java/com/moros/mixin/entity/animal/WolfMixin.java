@@ -1,7 +1,7 @@
 package com.moros.mixin.entity.animal;
 
 import com.moros.config.ModConfig;
-import com.moros.animal.ai.GoalHelper;
+import com.moros.animal.ai.GoalHandler;
 import com.moros.animal.ai.behaviour.AnimalAttackPlayerGoal;
 import com.moros.animal.ai.behaviour.AnimalLeapAtTargetGoal;
 import com.moros.animal.ai.sensor.WolfThreatSensorGoal;
@@ -36,24 +36,19 @@ public abstract class WolfMixin extends TamableAnimal {
         super(entityType, level);
     }
 
-    @Inject(method = "hasArmor", at = @At("HEAD"), cancellable = true)
-    private void matamoros$hasArmor(CallbackInfoReturnable<Boolean> cir) {
+    @Inject(method = "registerGoals", at = @At("TAIL"))
+    private void matamoros$registerGoals(CallbackInfo ci) {
         Wolf mob = (Wolf) (Object) this;
-        if (this.isCanineArmor(mob.getBodyArmorItem())) {
-            cir.setReturnValue(true);
-        }
-    }
-
-    @Inject(method = "canArmorAbsorb", at = @At("HEAD"), cancellable = true)
-    private void matamoros$canArmorAbsorb(DamageSource source, CallbackInfoReturnable<Boolean> cir) {
-        cir.setReturnValue(false);
-    }
-
-    @Inject(method = "applyTamingSideEffects", at = @At("TAIL"))
-    private void matamoros$applyTamingSideEffects(CallbackInfo ci) {
-        if (!this.isTame()) {
-            Objects.requireNonNull(this.getAttribute(Attributes.MAX_HEALTH)).setBaseValue(ModConfig.get().animals.stats.wolfHealth);
-        }
+        WolfThreatSensorGoal sensor = new WolfThreatSensorGoal(mob);
+        GoalHandler.changeGoalPriority(mob, FloatGoal.class, 0);
+        GoalHandler.addGoal(mob, sensor, 0);
+        GoalHandler.addGoal(mob, new AnimalLeapAtTargetGoal(mob, sensor, 0.4F), 1);
+        GoalHandler.addGoal(mob, new AnimalAttackPlayerGoal(mob, sensor), 2);
+        GoalHandler.changeGoalPriority(mob, TamableAnimal.TamableAnimalPanicGoal.class, 2);
+        GoalHandler.changeGoalPriority(mob, SitWhenOrderedToGoal.class, 3);
+        GoalHandler.changeGoalPriority(mob, AvoidEntityGoal.class, 4);
+        GoalHandler.removeGoal(mob, goal -> goal.getClass() == MeleeAttackGoal.class);
+        GoalHandler.addGoal(mob, new MeleeAttackGoal(mob, ModConfig.get().fear.wolf.speedModifier, true), 5);
     }
 
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
@@ -83,19 +78,38 @@ public abstract class WolfMixin extends TamableAnimal {
         cir.setReturnValue(InteractionResult.sidedSuccess(player.level().isClientSide()));
     }
 
-    @Inject(method = "registerGoals", at = @At("TAIL"))
-    private void matamoros$registerGoals(CallbackInfo ci) {
+    @Inject(method = "applyTamingSideEffects", at = @At("TAIL"))
+    private void matamoros$applyTamingSideEffects(CallbackInfo ci) {
+        if (!this.isTame()) {
+            Objects.requireNonNull(this.getAttribute(Attributes.MAX_HEALTH)).setBaseValue(ModConfig.get().animals.stats.wolfHealth);
+        }
+    }
+
+    @Inject(method = "hasArmor", at = @At("HEAD"), cancellable = true)
+    private void matamoros$hasArmor(CallbackInfoReturnable<Boolean> cir) {
         Wolf mob = (Wolf) (Object) this;
-        WolfThreatSensorGoal sensor = new WolfThreatSensorGoal(mob);
-        GoalHelper.changeGoalPriority(mob, FloatGoal.class, 0);
-        GoalHelper.addGoal(mob, sensor, 0);
-        GoalHelper.addGoal(mob, new AnimalLeapAtTargetGoal(mob, sensor, 0.4F), 1);
-        GoalHelper.addGoal(mob, new AnimalAttackPlayerGoal(mob, sensor), 2);
-        GoalHelper.changeGoalPriority(mob, TamableAnimal.TamableAnimalPanicGoal.class, 2);
-        GoalHelper.changeGoalPriority(mob, SitWhenOrderedToGoal.class, 3);
-        GoalHelper.changeGoalPriority(mob, AvoidEntityGoal.class, 4);
-        GoalHelper.removeGoal(mob, goal -> goal.getClass() == MeleeAttackGoal.class);
-        GoalHelper.addGoal(mob, new MeleeAttackGoal(mob, ModConfig.get().fear.wolf.speedModifier, true), 5);
+        if (this.isCanineArmor(mob.getBodyArmorItem())) {
+            cir.setReturnValue(true);
+        }
+    }
+
+    @Inject(method = "canArmorAbsorb", at = @At("HEAD"), cancellable = true)
+    private void matamoros$canArmorAbsorb(DamageSource source, CallbackInfoReturnable<Boolean> cir) {
+        cir.setReturnValue(false);
+    }
+
+    @Unique
+    private void tryTame(Player player, ItemStack stack) {
+        stack.consume(1, player);
+        if (this.random.nextInt(3) != 0) {
+            this.level().broadcastEntityEvent(this, EntityEvent.TAMING_FAILED);
+            return;
+        }
+        this.tame(player);
+        this.navigation.stop();
+        this.setTarget(null);
+        this.setOrderedToSit(true);
+        this.level().broadcastEntityEvent(this, EntityEvent.TAMING_SUCCEEDED);
     }
 
     @Unique
@@ -112,19 +126,5 @@ public abstract class WolfMixin extends TamableAnimal {
     @Unique
     private boolean isCanineArmor(ItemStack stack) {
         return !stack.isEmpty() && stack.getItem() instanceof AnimalArmorItem animalArmor && animalArmor.getBodyType() == AnimalArmorItem.BodyType.CANINE;
-    }
-
-    @Unique
-    private void tryTame(Player player, ItemStack stack) {
-        stack.consume(1, player);
-        if (this.random.nextInt(3) != 0) {
-            this.level().broadcastEntityEvent(this, EntityEvent.TAMING_FAILED);
-            return;
-        }
-        this.tame(player);
-        this.navigation.stop();
-        this.setTarget(null);
-        this.setOrderedToSit(true);
-        this.level().broadcastEntityEvent(this, EntityEvent.TAMING_SUCCEEDED);
     }
 }

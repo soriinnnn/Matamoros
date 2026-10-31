@@ -12,7 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class EatBlockBehaviour extends Behavior<PathfinderMob> {
-    private static final int EAT_CHANCE = 512;
+    private static final int EAT_CHANCE = 256;
     private static final int EAT_DURATION_TICKS = 40;
     private static final int CONSUME_TICK = 4;
     private static final int MIN_COOLDOWN = 200;
@@ -28,7 +28,7 @@ public class EatBlockBehaviour extends Behavior<PathfinderMob> {
 
     @Override
     protected boolean checkExtraStartConditions(ServerLevel level, PathfinderMob mob) {
-        if (!EatHelper.canEat(mob)) {
+        if (!EatHandler.canEat(mob)) {
             return false;
         }
         if (this.cooldown > 0) {
@@ -44,10 +44,10 @@ public class EatBlockBehaviour extends Behavior<PathfinderMob> {
 
     @Override
     protected boolean canStillUse(ServerLevel level, PathfinderMob mob, long gameTime) {
-        if (!EatHelper.canEat(mob) || this.eatTicks <= 0) {
+        if (!EatHandler.canEat(mob) || this.eatTicks <= 0) {
             return false;
         }
-        return EatHelper.isEdibleFor(mob, level, this.targetPos);
+        return EatHandler.isEdibleFor(mob, level, this.targetPos);
     }
 
     @Override
@@ -90,7 +90,7 @@ public class EatBlockBehaviour extends Behavior<PathfinderMob> {
     }
 
     private boolean checkPos(PathfinderMob mob, BlockPos pos, Level level) {
-        if (EatHelper.isEdibleFor(mob, level, pos)) {
+        if (EatHandler.isEdibleFor(mob, level, pos)) {
             this.targetPos = pos;
             return true;
         }
@@ -102,10 +102,9 @@ public class EatBlockBehaviour extends Behavior<PathfinderMob> {
             return;
         }
         BlockState state = level.getBlockState(this.targetPos);
-        EdibleBlock edible = EatHelper.getEdibleBlock(mob, level, this.targetPos, state);
-        if (edible != null) {
-            edible.consume(level, this.targetPos, state);
-            EatHelper.applyEatEffects(mob, EatHelper.getEatSound(mob), this.targetPos);
+        if (EatHandler.isEdibleFor(mob, level, this.targetPos, state)) {
+            EatHandler.consumeBlock(level, this.targetPos, state);
+            EatHandler.applyEatEffects(mob, EatHandler.getEatSound(mob), this.targetPos);
         }
     }
 }

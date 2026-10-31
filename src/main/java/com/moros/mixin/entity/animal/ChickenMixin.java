@@ -1,18 +1,18 @@
 package com.moros.mixin.entity.animal;
 
-import com.moros.config.ModConfig;
-import com.moros.animal.ai.GoalHelper;
+import com.moros.animal.ai.GoalHandler;
 import com.moros.animal.ai.behaviour.AnimalFearPlayerGoal;
 import com.moros.animal.ai.sensor.AnimalThreatSensorGoal;
+import com.moros.animal.production.AnimalProductionHandler;
+import com.moros.config.AnimalsConfig;
+import com.moros.config.ModConfig;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.gameevent.GameEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -28,6 +28,12 @@ public abstract class ChickenMixin extends Animal {
         super(entityType, level);
     }
 
+    @Inject(method = "<init>", at = @At("RETURN"))
+    private void matamoros$init(EntityType<? extends Animal> entityType, Level level, CallbackInfo ci) {
+        AnimalsConfig.ChickenConfig config = ModConfig.get().animals.chicken;
+        this.matamoros$featherTimer = AnimalProductionHandler.getNextInterval(this.random, config.minFeatherIntervalTicks, config.maxFeatherIntervalTicks);
+    }
+
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void matamoros$addAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
         tag.putInt("MatamorosFeatherTime", this.matamoros$featherTimer);
@@ -38,38 +44,18 @@ public abstract class ChickenMixin extends Animal {
         this.matamoros$featherTimer = tag.getInt("MatamorosFeatherTime");
     }
 
+    @Inject(method = "aiStep", at = @At("TAIL"))
+    private void matamoros$aiStep(CallbackInfo ci) {
+        AnimalsConfig.ChickenConfig config = ModConfig.get().animals.chicken;
+        this.matamoros$featherTimer = AnimalProductionHandler.tick(this, this.matamoros$featherTimer, Items.FEATHER, config.minFeatherIntervalTicks, config.maxFeatherIntervalTicks);
+    }
+
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void matamoros$registerGoals(CallbackInfo ci) {
         Chicken mob = (Chicken) (Object) this;
         AnimalThreatSensorGoal sensor = new AnimalThreatSensorGoal(mob);
-        GoalHelper.addGoal(mob, sensor, 0);
-        GoalHelper.addGoal(mob, new AnimalFearPlayerGoal(mob, sensor), 1);
-        GoalHelper.changeGoalPriority(mob, PanicGoal.class, 1);
-    }
-
-    @Inject(method = "aiStep", at = @At("TAIL"))
-    private void matamoros$aiStep(CallbackInfo ci) {
-        if (this.level().isClientSide() || !this.isAlive() || this.isBaby()) {
-            return;
-        }
-        if (this.matamoros$featherTimer <= 0) {
-            this.matamoros$resetFeatherTimer();
-            return;
-        }
-        this.matamoros$featherTimer--;
-        if (this.matamoros$featherTimer <= 0) {
-            this.playSound(SoundEvents.CHICKEN_EGG, 1.0F, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F);
-            this.spawnAtLocation(Items.FEATHER);
-            this.gameEvent(GameEvent.ENTITY_PLACE);
-            this.matamoros$resetFeatherTimer();
-        }
-    }
-
-    @Unique
-    private void matamoros$resetFeatherTimer() {
-        int min = ModConfig.get().animals.chicken.minFeatherIntervalTicks;
-        int max = ModConfig.get().animals.chicken.maxFeatherIntervalTicks;
-        int diff = Math.max(1, max - min + 1);
-        this.matamoros$featherTimer = min + this.random.nextInt(diff);
+        GoalHandler.addGoal(mob, sensor, 0);
+        GoalHandler.addGoal(mob, new AnimalFearPlayerGoal(mob, sensor), 1);
+        GoalHandler.changeGoalPriority(mob, PanicGoal.class, 1);
     }
 }

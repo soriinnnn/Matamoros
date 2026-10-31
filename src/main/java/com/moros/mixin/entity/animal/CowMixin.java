@@ -1,7 +1,7 @@
 package com.moros.mixin.entity.animal;
 
 import com.moros.config.ModConfig;
-import com.moros.animal.ai.GoalHelper;
+import com.moros.animal.ai.GoalHandler;
 import com.moros.animal.diet.EatBlockGoal;
 import com.moros.animal.ai.behaviour.AnimalFearPlayerGoal;
 import com.moros.animal.ai.sensor.AnimalThreatSensorGoal;
@@ -26,6 +26,16 @@ public abstract class CowMixin extends Animal {
         super(entityType, level);
     }
 
+    @Inject(method = "registerGoals", at = @At("TAIL"))
+    private void matamoros$registerGoals(CallbackInfo ci) {
+        Cow mob = (Cow) (Object) this;
+        AnimalThreatSensorGoal sensor = new AnimalThreatSensorGoal(mob);
+        GoalHandler.addGoal(mob, sensor, 0);
+        GoalHandler.addGoal(mob, new AnimalFearPlayerGoal(mob, sensor), 1);
+        GoalHandler.changeGoalPriority(mob, PanicGoal.class, 1);
+        GoalHandler.addGoal(mob, new EatBlockGoal(mob), 4);
+    }
+
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
     private void matamoros$mobInteract(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
         Cow mob = (Cow) (Object) this;
@@ -33,15 +43,5 @@ public abstract class CowMixin extends Animal {
         if (milkResult.consumesAction()) {
             cir.setReturnValue(milkResult);
         }
-    }
-
-    @Inject(method = "registerGoals", at = @At("TAIL"))
-    private void matamoros$registerGoals(CallbackInfo ci) {
-        Cow mob = (Cow) (Object) this;
-        AnimalThreatSensorGoal sensor = new AnimalThreatSensorGoal(mob);
-        GoalHelper.addGoal(mob, sensor, 0);
-        GoalHelper.addGoal(mob, new AnimalFearPlayerGoal(mob, sensor), 1);
-        GoalHelper.changeGoalPriority(mob, PanicGoal.class, 1);
-        GoalHelper.addGoal(mob, new EatBlockGoal(mob), 4);
     }
 }

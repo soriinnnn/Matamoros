@@ -2,7 +2,7 @@ package com.moros.mixin.entity.animal;
 
 import com.moros.Matamoros;
 import com.moros.config.ModConfig;
-import com.moros.animal.ai.GoalHelper;
+import com.moros.animal.ai.GoalHandler;
 import com.moros.animal.ai.behaviour.AnimalFearPlayerGoal;
 import com.moros.animal.ai.sensor.AnimalThreatSensorGoal;
 import com.moros.milk.milking.MilkingHandler;
@@ -31,25 +31,18 @@ public abstract class SheepMixin {
     @Unique
     private static final ResourceLocation MATAMOROS$WOOL_ARMOR_ID = Matamoros.id("sheep_wool_armor");
 
-    @Unique
-    private void matamoros$updateWoolArmor() {
-        Sheep sheep = (Sheep) (Object) this;
-        if (sheep.level().isClientSide()) {
-            return;
-        }
-        AttributeInstance armor = sheep.getAttribute(Attributes.ARMOR);
-        if (armor == null) {
-            return;
-        }
-        armor.removeModifier(MATAMOROS$WOOL_ARMOR_ID);
-        if (!sheep.isSheared() && ModConfig.get().animals.stats.sheepWoolArmor > 0.0D) {
-            armor.addTransientModifier(new AttributeModifier(MATAMOROS$WOOL_ARMOR_ID, ModConfig.get().animals.stats.sheepWoolArmor, AttributeModifier.Operation.ADD_VALUE));
-        }
+    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+    private void matamoros$readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag, CallbackInfo ci) {
+        this.updateWoolArmor();
     }
 
-    @Inject(method = "finalizeSpawn", at = @At("TAIL"))
-    private void matamoros$finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, SpawnGroupData spawnGroupData, CallbackInfoReturnable<SpawnGroupData> cir) {
-        this.matamoros$updateWoolArmor();
+    @Inject(method = "registerGoals", at = @At("TAIL"))
+    private void matamoros$registerGoals(CallbackInfo ci) {
+        Sheep mob = (Sheep) (Object) this;
+        AnimalThreatSensorGoal sensor = new AnimalThreatSensorGoal(mob);
+        GoalHandler.addGoal(mob, sensor, 0);
+        GoalHandler.addGoal(mob, new AnimalFearPlayerGoal(mob, sensor), 1);
+        GoalHandler.changeGoalPriority(mob, PanicGoal.class, 1);
     }
 
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)
@@ -63,20 +56,27 @@ public abstract class SheepMixin {
 
     @Inject(method = "setSheared", at = @At("TAIL"))
     private void matamoros$setSheared(boolean sheared, CallbackInfo ci) {
-        this.matamoros$updateWoolArmor();
+        this.updateWoolArmor();
+    }
+    
+    @Inject(method = "finalizeSpawn", at = @At("TAIL"))
+    private void matamoros$finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, SpawnGroupData spawnGroupData, CallbackInfoReturnable<SpawnGroupData> cir) {
+        this.updateWoolArmor();
     }
 
-    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
-    private void matamoros$readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag, CallbackInfo ci) {
-        this.matamoros$updateWoolArmor();
-    }
-
-    @Inject(method = "registerGoals", at = @At("TAIL"))
-    private void matamoros$registerGoals(CallbackInfo ci) {
-        Sheep mob = (Sheep) (Object) this;
-        AnimalThreatSensorGoal sensor = new AnimalThreatSensorGoal(mob);
-        GoalHelper.addGoal(mob, sensor, 0);
-        GoalHelper.addGoal(mob, new AnimalFearPlayerGoal(mob, sensor), 1);
-        GoalHelper.changeGoalPriority(mob, PanicGoal.class, 1);
+    @Unique
+    private void updateWoolArmor() {
+        Sheep sheep = (Sheep) (Object) this;
+        if (sheep.level().isClientSide()) {
+            return;
+        }
+        AttributeInstance armor = sheep.getAttribute(Attributes.ARMOR);
+        if (armor == null) {
+            return;
+        }
+        armor.removeModifier(MATAMOROS$WOOL_ARMOR_ID);
+        if (!sheep.isSheared() && ModConfig.get().animals.stats.sheepWoolArmor > 0.0D) {
+            armor.addTransientModifier(new AttributeModifier(MATAMOROS$WOOL_ARMOR_ID, ModConfig.get().animals.stats.sheepWoolArmor, AttributeModifier.Operation.ADD_VALUE));
+        }
     }
 }

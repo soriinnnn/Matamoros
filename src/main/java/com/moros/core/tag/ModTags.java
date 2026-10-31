@@ -13,6 +13,13 @@ public final class ModTags {
     public static final class Blocks {
         private Blocks() {}
 
+        public static final TagKey<Block> GRAZING_TURF = tag("grazing_turf");
+        public static final TagKey<Block> GRAZING_FOLIAGE = tag("grazing_foliage");
+        public static final TagKey<Block> EDIBLE_MUSHROOMS = tag("edible_mushrooms");
+        public static final TagKey<Block> COW_FOOD = tag("cow_food");
+        public static final TagKey<Block> MOOSHROOM_FOOD = tag("mooshroom_food");
+        public static final TagKey<Block> GOAT_FOOD = tag("goat_food");
+
         private static TagKey<Block> tag(String path) {
             return TagKey.create(Registries.BLOCK, Matamoros.id(path));
         }

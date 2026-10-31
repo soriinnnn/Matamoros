@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#matamoros:grazing_turf",
+    "#matamoros:grazing_foliage",
+    "#matamoros:edible_mushrooms"
+  ]
+}

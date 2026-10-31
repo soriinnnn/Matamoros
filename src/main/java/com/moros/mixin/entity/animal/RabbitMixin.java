@@ -1,6 +1,6 @@
 package com.moros.mixin.entity.animal;
 
-import com.moros.animal.ai.GoalHelper;
+import com.moros.animal.ai.GoalHandler;
 import com.moros.animal.ai.behaviour.RabbitFearPlayerGoal;
 import com.moros.animal.ai.sensor.RabbitThreatSensorGoal;
 import com.moros.mixin.entity.ai.AvoidEntityGoalAccessor;
@@ -28,11 +28,11 @@ public abstract class RabbitMixin extends Animal {
     private void matamoros$registerGoals(CallbackInfo ci) {
         Rabbit mob = (Rabbit) (Object) this;
         RabbitThreatSensorGoal sensor = new RabbitThreatSensorGoal(mob);
-        GoalHelper.addGoal(mob, sensor, 0);
-        GoalHelper.changeGoalPriority(mob, FloatGoal.class, 0);
-        GoalHelper.addGoal(mob, new RabbitFearPlayerGoal(mob, sensor), 1);
-        GoalHelper.changeGoalPriority(mob, ClimbOnTopOfPowderSnowGoal.class, 1);
-        GoalHelper.changeGoalPriority(mob, PanicGoal.class, 1);
-        GoalHelper.removeGoal(mob, goal -> goal instanceof AvoidEntityGoal<?> avoid && ((AvoidEntityGoalAccessor) avoid).matamoros$getAvoidClass() == Player.class);
+        GoalHandler.addGoal(mob, sensor, 0);
+        GoalHandler.changeGoalPriority(mob, FloatGoal.class, 0);
+        GoalHandler.addGoal(mob, new RabbitFearPlayerGoal(mob, sensor), 1);
+        GoalHandler.changeGoalPriority(mob, ClimbOnTopOfPowderSnowGoal.class, 1);
+        GoalHandler.changeGoalPriority(mob, PanicGoal.class, 1);
+        GoalHandler.removeGoal(mob, goal -> goal instanceof AvoidEntityGoal<?> avoid && ((AvoidEntityGoalAccessor) avoid).matamoros$getAvoidClass() == Player.class);
     }
 }

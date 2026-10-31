@@ -7,7 +7,7 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.entity.ai.goal.WrappedGoal;
 
-public final class GoalHelper {
+public final class GoalHandler {
     public static void addGoal(PathfinderMob mob, Goal goal, int priority) {
         GoalSelector selector = ((MobAccessor) mob).matamoros$getGoalSelector();
         selector.addGoal(priority, goal);

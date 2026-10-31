@@ -1,6 +1,6 @@
 package com.moros.mixin.entity.animal;
 
-import com.moros.animal.ai.GoalHelper;
+import com.moros.animal.ai.GoalHandler;
 import com.moros.animal.ai.behaviour.AnimalFearPlayerGoal;
 import com.moros.animal.ai.sensor.AnimalThreatSensorGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
@@ -16,8 +16,8 @@ public abstract class PigMixin {
     private void matamoros$registerGoals(CallbackInfo ci) {
         Pig mob = (Pig) (Object) this;
         AnimalThreatSensorGoal sensor = new AnimalThreatSensorGoal(mob);
-        GoalHelper.addGoal(mob, sensor, 0);
-        GoalHelper.addGoal(mob, new AnimalFearPlayerGoal(mob, sensor), 1);
-        GoalHelper.changeGoalPriority(mob, PanicGoal.class, 1);
+        GoalHandler.addGoal(mob, sensor, 0);
+        GoalHandler.addGoal(mob, new AnimalFearPlayerGoal(mob, sensor), 1);
+        GoalHandler.changeGoalPriority(mob, PanicGoal.class, 1);
     }
 }

@@ -1,6 +1,6 @@
 package com.moros.mixin.entity.animal;
 
-import com.moros.animal.ai.GoalHelper;
+import com.moros.animal.ai.GoalHandler;
 import com.moros.animal.ai.behaviour.HorseFearPlayerGoal;
 import com.moros.animal.ai.sensor.AnimalThreatSensorGoal;
 import net.minecraft.world.entity.ai.goal.RunAroundLikeCrazyGoal;
@@ -17,14 +17,14 @@ public abstract class LlamaMixin {
     private void matamoros$registerGoals(CallbackInfo ci) {
         Llama mob = (Llama) (Object) this;
         if (mob.isTraderLlama()) {
-            GoalHelper.addGoal(mob, new TemptGoal(mob, 1.25D, mob::isFood, false), 2);
+            GoalHandler.addGoal(mob, new TemptGoal(mob, 1.25D, mob::isFood, false), 2);
             return;
         }
         AnimalThreatSensorGoal sensor = new AnimalThreatSensorGoal(mob);
-        GoalHelper.addGoal(mob, sensor, 0);
-        GoalHelper.addGoal(mob, new HorseFearPlayerGoal(mob, sensor), 1);
-        GoalHelper.changeGoalPriority(mob, RunAroundLikeCrazyGoal.class, 1);
-        GoalHelper.removeGoal(mob, goal -> goal instanceof TemptGoal);
-        GoalHelper.addGoal(mob, new TemptGoal(mob, 1.25D, mob::isFood, false), 5);
+        GoalHandler.addGoal(mob, sensor, 0);
+        GoalHandler.addGoal(mob, new HorseFearPlayerGoal(mob, sensor), 1);
+        GoalHandler.changeGoalPriority(mob, RunAroundLikeCrazyGoal.class, 1);
+        GoalHandler.removeGoal(mob, goal -> goal instanceof TemptGoal);
+        GoalHandler.addGoal(mob, new TemptGoal(mob, 1.25D, mob::isFood, false), 5);
     }
 }
