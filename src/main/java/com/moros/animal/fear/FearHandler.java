@@ -5,13 +5,15 @@ import com.moros.animal.tame.TamingHandler;
 import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.Set;
+
+import com.moros.core.tag.ModTags;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 
 public final class FearHandler {
@@ -60,13 +62,20 @@ public final class FearHandler {
     public static Set<FearType> getFearsOf(Mob mob) {
         return FearProfiles.getProfile(mob.getType()).getFears();
     }
+    
+    public static Set<EntityType<?>> getSpecificFearsOf(Mob mob) {
+        return FearProfiles.getProfile(mob.getType()).getSpecificFears();
+    }
 
     public static FearType getFearTypeOf(LivingEntity target) {
         if (target instanceof Player) {
             return FearType.PLAYER;
         }
-        if (target instanceof Enemy) {
+        if (target instanceof Monster) {
             return FearType.MONSTER;
+        }
+        if (target != null && target.getType().is(ModTags.EntityTypes.PREDATORS)) {
+            return FearType.PREDATOR;
         }
         return FearType.NONE;
     }
