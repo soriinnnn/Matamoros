@@ -1,5 +1,7 @@
 package com.moros.mixin.entity.animal;
 
+import com.moros.animal.fear.FearType;
+import com.moros.animal.fear.Fearful;
 import com.moros.animal.health.AnimalHealthAccess;
 import com.moros.animal.health.AnimalHealthHandler;
 import com.moros.animal.health.AnimalHealthState;
@@ -29,12 +31,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Animal.class)
-public abstract class AnimalMixin implements Tameable, Panickable, Milkable, AnimalHealthAccess {
+public abstract class AnimalMixin implements Tameable, Panickable, Fearful, Milkable, AnimalHealthAccess {
     @Unique
     private boolean matamoros$tamed = false;
 
     @Unique
     private boolean matamoros$panicking = false;
+
+    @Unique
+    private FearType matamoros$currentFear = FearType.NONE;
 
     @Unique
     private long matamoros$milkTimer = 0L;
@@ -69,6 +74,20 @@ public abstract class AnimalMixin implements Tameable, Panickable, Milkable, Ani
     @Override
     public void matamoros$setPanicking(boolean panicking) {
         this.matamoros$panicking = panicking;
+    }
+
+    @Override
+    public FearType matamoros$getCurrentFear() {
+        return this.matamoros$currentFear;
+    }
+
+    @Override
+    public void matamoros$setCurrentFear(FearType type) {
+        if (type == null) {
+            this.matamoros$currentFear = FearType.NONE;
+            return;
+        }
+        this.matamoros$currentFear = type;
     }
 
     @Override

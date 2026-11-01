@@ -10,6 +10,7 @@
 		"entity.ai.GoatAiMixin",
 		"entity.ai.HurtByTargetGoalMixin",
 		"entity.ai.LeapAtTargetGoalMixin",
+		"entity.ai.PathNavigationAccessor",
 		"entity.animal.AbstractChestedHorseMixin",
 		"entity.animal.AbstractHorseMixin",
 		"entity.animal.AnimalMixin",

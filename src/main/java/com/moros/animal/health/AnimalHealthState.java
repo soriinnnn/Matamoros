@@ -1,9 +1,10 @@
 package com.moros.animal.health;
 
+import com.moros.config.ModConfig;
 import net.minecraft.nbt.CompoundTag;
 
 public class AnimalHealthState {
-    private int checkTimer = 0;
+    private int checkTimer = ModConfig.get().animals.welfare.scanIntervalTicks;
     private int grassLackTimes = 0;
     private int waterLackTimes = 0;
     private int turfLackTimes = 0;

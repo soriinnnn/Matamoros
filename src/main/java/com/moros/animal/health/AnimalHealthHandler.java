@@ -48,6 +48,9 @@ public final class AnimalHealthHandler {
             }
             return;
         }
+        if (!animal.onGround()) {
+            return;
+        }
         state.setCheckTimer(ModConfig.get().animals.welfare.scanIntervalTicks);
         performCheck(animal, state);
     }
@@ -78,8 +81,8 @@ public final class AnimalHealthHandler {
     }
 
     private static void performCheck(Animal animal, AnimalHealthState state) {
-        boolean water = EnvironmentScanner.hasAccessibleWater(animal, ModConfig.get().animals.welfare.scanRadius);
-        boolean food = EnvironmentScanner.hasAccessibleFood(animal, ModConfig.get().animals.welfare.scanRadius);
+        boolean water = EnvironmentScanner.canReachWater(animal, ModConfig.get().animals.welfare.scanRadius);
+        boolean food = EnvironmentScanner.canReachFood(animal, ModConfig.get().animals.welfare.scanRadius);
         boolean turf = EnvironmentScanner.isStandingOnTurf(animal);
 
         state.setWaterLackTimes(water ? 0 : state.getWaterLackTimes() + 1);

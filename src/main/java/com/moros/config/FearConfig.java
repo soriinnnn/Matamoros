@@ -25,7 +25,7 @@ public class FearConfig {
     public static class CamelConfig {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 6.0F;
-        public float fleeSpeedModifier = 2.8F;
+        public float fleeSpeedModifier = 2.4F;
     }
 
     public static class CatConfig {
@@ -49,7 +49,7 @@ public class FearConfig {
     public static class GoatConfig {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 6.0F;
-        public float fleeSpeedModifier = 2.4F;
+        public float fleeSpeedModifier = 2.2F;
         public boolean counterAttack = true;
         public float counterAttackChance = 0.5F;
         public int counterAttackDurationTicks = 60;
