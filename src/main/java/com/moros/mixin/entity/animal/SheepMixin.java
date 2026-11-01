@@ -13,7 +13,7 @@ import com.moros.animal.ai.goal.AnimalRandomStrollGoal;
 import com.moros.animal.ai.goal.AnimalSwimGoal;
 import com.moros.animal.ai.goal.AnimalTemptGoal;
 import com.moros.animal.ai.goal.sensor.AnimalPanicSensorGoal;
-import com.moros.animal.ai.goal.sensor.AnimalThreatSensorGoal;
+import com.moros.animal.fear.ThreatSensorGoal;
 import com.moros.animal.fear.FearHandler;
 import com.moros.milk.milking.MilkingHandler;
 import net.minecraft.resources.ResourceLocation;
@@ -50,7 +50,7 @@ public abstract class SheepMixin {
     private void matamoros$registerGoals(CallbackInfo ci) {
         Sheep mob = (Sheep) (Object) this;
 
-        AnimalThreatSensorGoal sensor = new AnimalThreatSensorGoal(mob);
+        ThreatSensorGoal sensor = new ThreatSensorGoal(mob);
         GoalHandler.addGoal(mob, sensor, 0);
         GoalHandler.addGoal(mob, new AnimalPanicSensorGoal(mob), 0);
 

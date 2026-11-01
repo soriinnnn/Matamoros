@@ -3,7 +3,7 @@ package com.moros.animal.fear;
 import java.util.Set;
 import java.util.function.Supplier;
 
-public record AnimalFearProfile(
+public record FearProfile(
     Supplier<Float> detectionDistance,
     Supplier<Float> sneakDetectionDistance,
     Supplier<Float> fleeSpeedModifier,
@@ -22,6 +22,6 @@ public record AnimalFearProfile(
     }
 
     public Set<FearType> getFears() {
-        return this.fears != null ? this.fears : AnimalFearProfiles.DEFAULT_FEARS;
+        return this.fears != null ? this.fears : FearProfiles.DEFAULT_FEARS;
     }
 }

@@ -1,7 +1,7 @@
 package com.moros.animal.ai.behaviour.sensor;
 
 import com.google.common.collect.ImmutableSet;
-import com.moros.animal.ai.ThreatDetector;
+import com.moros.animal.fear.ThreatDetector;
 import com.moros.config.ModConfig;
 import com.moros.animal.fear.FearHandler;
 import java.util.Set;

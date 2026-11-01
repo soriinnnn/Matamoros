@@ -1,15 +1,28 @@
 package com.moros.mixin.entity.animal;
 
 import com.moros.animal.ai.GoalHandler;
+import com.moros.animal.ai.goal.AnimalBreedGoal;
 import com.moros.animal.ai.goal.AnimalFearPlayerGoal;
-import com.moros.animal.ai.goal.sensor.AnimalThreatSensorGoal;
+import com.moros.animal.ai.goal.AnimalLookAtGoal;
+import com.moros.animal.ai.goal.AnimalPanicGoal;
+import com.moros.animal.ai.goal.AnimalRandomLookAroundGoal;
+import com.moros.animal.ai.goal.AnimalRandomStrollGoal;
+import com.moros.animal.ai.goal.AnimalSwimGoal;
+import com.moros.animal.ai.goal.AnimalTemptGoal;
+import com.moros.animal.ai.goal.sensor.AnimalPanicSensorGoal;
+import com.moros.animal.fear.ThreatSensorGoal;
+import com.moros.animal.fear.FearHandler;
 import com.moros.animal.tame.TamingHandler;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.goal.BreedGoal;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.PanicGoal;
+import net.minecraft.world.entity.ai.goal.LeapAtTargetGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.OcelotAttackGoal;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Ocelot;
 import net.minecraft.world.entity.player.Player;
@@ -29,13 +42,29 @@ public abstract class OcelotMixin extends Animal {
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void matamoros$registerGoals(CallbackInfo ci) {
         Ocelot mob = (Ocelot) (Object) this;
-        AnimalThreatSensorGoal sensor = new AnimalThreatSensorGoal(mob);
+
+        GoalHandler.removeGoal(mob, goal ->
+            goal instanceof FloatGoal ||
+            goal instanceof BreedGoal ||
+            goal instanceof TemptGoal ||
+            goal instanceof WaterAvoidingRandomStrollGoal ||
+            goal instanceof LookAtPlayerGoal
+        );
+        
+        ThreatSensorGoal sensor = new ThreatSensorGoal(mob);
         GoalHandler.addGoal(mob, sensor, 0);
-        GoalHandler.changeGoalPriority(mob, FloatGoal.class, 0);
-        GoalHandler.addGoal(mob, new AnimalFearPlayerGoal(mob, sensor), 1);
-        GoalHandler.addGoal(mob, new PanicGoal(mob, 1.5D), 1);
-        GoalHandler.removeGoal(mob, goal -> goal instanceof TemptGoal);
-        GoalHandler.addGoal(mob, new TemptGoal(mob, 0.8D, mob::isFood, false), 3);
+        GoalHandler.addGoal(mob, new AnimalPanicSensorGoal(mob), 0);
+
+        GoalHandler.addGoal(mob, new AnimalSwimGoal(mob), 1);
+        GoalHandler.addGoal(mob, new AnimalFearPlayerGoal(mob, sensor), 2);
+        GoalHandler.addGoal(mob, new AnimalPanicGoal(mob, FearHandler.getFleeSpeed(mob)), 3);
+        GoalHandler.addGoal(mob, new AnimalBreedGoal(mob, 0.8D), 4);
+        GoalHandler.addGoal(mob, new AnimalTemptGoal(mob, 0.8D, mob::isFood), 5);
+        GoalHandler.changeGoalPriority(mob, LeapAtTargetGoal.class, 6);
+        GoalHandler.changeGoalPriority(mob, OcelotAttackGoal.class, 7);
+        GoalHandler.addGoal(mob, new AnimalRandomStrollGoal(mob, 0.8D), 8);
+        GoalHandler.addGoal(mob, new AnimalLookAtGoal(mob, Player.class, 10.0F), 9);
+        GoalHandler.addGoal(mob, new AnimalRandomLookAroundGoal(mob), 10);
     }
 
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)

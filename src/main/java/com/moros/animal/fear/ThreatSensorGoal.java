@@ -1,21 +1,18 @@
-package com.moros.animal.ai.goal.sensor;
+package com.moros.animal.fear;
 
-import com.moros.animal.ai.ThreatDetector;
-import com.moros.animal.ai.ThreatSensor;
+import com.moros.animal.ai.goal.sensor.SensorGoal;
 import com.moros.config.ModConfig;
-import com.moros.animal.fear.FearHandler;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 
-public class AnimalThreatSensorGoal extends SensorGoal<PathfinderMob> implements ThreatSensor
-{
+public class ThreatSensorGoal extends SensorGoal<PathfinderMob> implements ThreatSensor {
     private static final int SCAN_INTERVAL_TICKS = 10;
 
     protected LivingEntity threat;
     private int lastHandledHurtTime = 0;
     private int lostSightTicks = 0;
 
-    public AnimalThreatSensorGoal(PathfinderMob mob) {
+    public ThreatSensorGoal(PathfinderMob mob) {
         super(mob);
     }
 

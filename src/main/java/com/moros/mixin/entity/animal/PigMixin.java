@@ -11,7 +11,7 @@ import com.moros.animal.ai.goal.AnimalRandomStrollGoal;
 import com.moros.animal.ai.goal.AnimalSwimGoal;
 import com.moros.animal.ai.goal.AnimalTemptGoal;
 import com.moros.animal.ai.goal.sensor.AnimalPanicSensorGoal;
-import com.moros.animal.ai.goal.sensor.AnimalThreatSensorGoal;
+import com.moros.animal.fear.ThreatSensorGoal;
 import com.moros.animal.fear.FearHandler;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.animal.Pig;
@@ -28,7 +28,7 @@ public abstract class PigMixin {
     private void matamoros$registerGoals(CallbackInfo ci) {
         Pig mob = (Pig) (Object) this;
 
-        AnimalThreatSensorGoal sensor = new AnimalThreatSensorGoal(mob);
+        ThreatSensorGoal sensor = new ThreatSensorGoal(mob);
         GoalHandler.addGoal(mob, sensor, 0);
         GoalHandler.addGoal(mob, new AnimalPanicSensorGoal(mob), 0);
 

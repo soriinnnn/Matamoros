@@ -1,10 +1,8 @@
-package com.moros.animal.ai;
+package com.moros.animal.fear;
 
 import com.moros.config.FearConfig;
 import com.moros.config.ModConfig;
 import com.moros.equipment.trait.LeatherTraits;
-import com.moros.animal.fear.FearHandler;
-import com.moros.animal.fear.FearType;
 import com.moros.animal.tame.TamingHandler;
 import java.util.Comparator;
 import java.util.List;
@@ -13,8 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 
-public final class ThreatDetector
-{
+public final class ThreatDetector {
     private ThreatDetector() {}
 
     public static boolean validateThreat(Mob mob, LivingEntity threat) {

@@ -58,7 +58,7 @@ public final class FearHandler {
     }
 
     public static Set<FearType> getFearsOf(Mob mob) {
-        return AnimalFearProfiles.getProfile(mob.getType()).getFears();
+        return FearProfiles.getProfile(mob.getType()).getFears();
     }
 
     public static FearType getFearTypeOf(LivingEntity target) {
@@ -128,14 +128,14 @@ public final class FearHandler {
     }
 
     public static float getFleeSpeed(Mob mob) {
-        return AnimalFearProfiles.getProfile(mob.getType()).getFleeSpeedModifier();
+        return FearProfiles.getProfile(mob.getType()).getFleeSpeedModifier();
     }
 
     public static float getDetectionDistance(Mob mob) {
-        return AnimalFearProfiles.getProfile(mob.getType()).getDetectionDistance();
+        return FearProfiles.getProfile(mob.getType()).getDetectionDistance();
     }
 
     public static float getSneakDetectionDistance(Mob mob) {
-        return AnimalFearProfiles.getProfile(mob.getType()).getSneakDetectionDistance();
+        return FearProfiles.getProfile(mob.getType()).getSneakDetectionDistance();
     }
 }

@@ -22,15 +22,19 @@ public final class GoalHandler {
             .forEach(selector::removeGoal);
     }
 
-    public static void changeGoalPriority(PathfinderMob mob, Class<? extends Goal> goalClass, int priority) {
+    public static void changeGoalPriority(PathfinderMob mob, Predicate<Goal> filter, int priority) {
         GoalSelector selector = ((MobAccessor) mob).matamoros$getGoalSelector();
         selector.getAvailableGoals().stream()
             .map(WrappedGoal::getGoal)
-            .filter(goalClass::isInstance)
+            .filter(filter)
             .findFirst()
             .ifPresent(targetGoal -> {
                 selector.removeGoal(targetGoal);
                 selector.addGoal(priority, targetGoal);
             });
+    }
+
+    public static void changeGoalPriority(PathfinderMob mob, Class<? extends Goal> goalClass, int priority) {
+        changeGoalPriority(mob, goalClass::isInstance, priority);
     }
 }

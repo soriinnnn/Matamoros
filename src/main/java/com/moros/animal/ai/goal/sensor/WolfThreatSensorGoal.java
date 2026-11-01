@@ -1,8 +1,9 @@
 package com.moros.animal.ai.goal.sensor;
 
+import com.moros.animal.fear.ThreatSensorGoal;
 import net.minecraft.world.entity.animal.Wolf;
 
-public class WolfThreatSensorGoal extends AnimalThreatSensorGoal {
+public class WolfThreatSensorGoal extends ThreatSensorGoal {
     private final Wolf wolf;
 
     public WolfThreatSensorGoal(Wolf mob) {

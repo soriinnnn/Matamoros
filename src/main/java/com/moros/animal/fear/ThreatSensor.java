@@ -1,4 +1,4 @@
-package com.moros.animal.ai;
+package com.moros.animal.fear;
 
 import net.minecraft.world.entity.LivingEntity;
 

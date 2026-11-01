@@ -2,7 +2,7 @@ package com.moros.animal.ai.goal;
 
 import com.moros.animal.fear.FearHandler;
 import com.moros.animal.fear.FearType;
-import com.moros.animal.ai.ThreatSensor;
+import com.moros.animal.fear.ThreatSensor;
 import java.util.EnumSet;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;

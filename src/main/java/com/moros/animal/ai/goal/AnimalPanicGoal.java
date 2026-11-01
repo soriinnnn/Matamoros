@@ -5,6 +5,7 @@ import com.moros.animal.panic.PanicHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.level.Level;
@@ -46,6 +47,13 @@ public class AnimalPanicGoal extends Goal {
         }
         if (targetPos != null) {
             this.mob.getNavigation().moveTo(targetPos.getX() + 0.5D, targetPos.getY(), targetPos.getZ() + 0.5D, this.speedModifier);
+        }
+    }
+
+    @Override
+    public void tick() {
+        if (this.mob instanceof TamableAnimal tamable && !tamable.unableToMoveToOwner() && tamable.shouldTryTeleportToOwner()) {
+            tamable.tryToTeleportToOwner();
         }
     }
     

@@ -11,7 +11,7 @@ import com.moros.animal.ai.goal.AnimalSwimGoal;
 import com.moros.animal.ai.goal.AnimalTemptGoal;
 import com.moros.animal.ai.goal.HorseFearPlayerGoal;
 import com.moros.animal.ai.goal.sensor.AnimalPanicSensorGoal;
-import com.moros.animal.ai.goal.sensor.AnimalThreatSensorGoal;
+import com.moros.animal.fear.ThreatSensorGoal;
 import com.moros.animal.fear.FearHandler;
 import com.moros.animal.panic.PanicHandler;
 import net.minecraft.tags.ItemTags;
@@ -41,7 +41,7 @@ public abstract class AbstractHorseMixin {
             return;
         }
 
-        AnimalThreatSensorGoal sensor = new AnimalThreatSensorGoal(mob);
+        ThreatSensorGoal sensor = new ThreatSensorGoal(mob);
         GoalHandler.addGoal(mob, sensor, 0);
         GoalHandler.addGoal(mob, new AnimalPanicSensorGoal(mob), 0);
 

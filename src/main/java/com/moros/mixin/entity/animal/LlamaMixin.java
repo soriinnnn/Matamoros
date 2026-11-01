@@ -11,7 +11,7 @@ import com.moros.animal.ai.goal.AnimalSwimGoal;
 import com.moros.animal.ai.goal.AnimalTemptGoal;
 import com.moros.animal.ai.goal.HorseFearPlayerGoal;
 import com.moros.animal.ai.goal.sensor.AnimalPanicSensorGoal;
-import com.moros.animal.ai.goal.sensor.AnimalThreatSensorGoal;
+import com.moros.animal.fear.ThreatSensorGoal;
 import com.moros.animal.fear.FearHandler;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.animal.horse.Llama;
@@ -39,7 +39,7 @@ public abstract class LlamaMixin {
         );
         
         if (!mob.isTraderLlama()) {
-            AnimalThreatSensorGoal sensor = new AnimalThreatSensorGoal(mob);
+            ThreatSensorGoal sensor = new ThreatSensorGoal(mob);
             GoalHandler.addGoal(mob, sensor, 0);
             GoalHandler.addGoal(mob, new HorseFearPlayerGoal(mob, sensor), 2);
         }

@@ -7,12 +7,12 @@ import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.world.entity.EntityType;
 
-public final class AnimalFearProfiles {
+public final class FearProfiles {
     public static final Set<FearType> DEFAULT_FEARS = Set.of(FearType.PLAYER);
     public static final Set<FearType> PREY_FEARS = Set.of(FearType.PLAYER, FearType.MONSTER, FearType.PREDATOR);
 
-    private static final Map<EntityType<?>, AnimalFearProfile> PROFILES = new IdentityHashMap<>();
-    private static final AnimalFearProfile DEFAULT_PROFILE = new AnimalFearProfile(
+    private static final Map<EntityType<?>, FearProfile> PROFILES = new IdentityHashMap<>();
+    private static final FearProfile DEFAULT_PROFILE = new FearProfile(
         () -> 16.0F,
         () -> 8.0F,
         () -> 1.8F,
@@ -37,13 +37,13 @@ public final class AnimalFearProfiles {
         register(EntityType.WOLF, () -> ModConfig.get().fear.wolf.detectionDistance, () -> ModConfig.get().fear.wolf.sneakDetectionDistance, () -> ModConfig.get().fear.wolf.speedModifier, DEFAULT_FEARS);
     }
 
-    private AnimalFearProfiles() {}
+    private FearProfiles() {}
 
     public static void register(EntityType<?> type, Supplier<Float> detection, Supplier<Float> sneakDetection, Supplier<Float> fleeSpeed, Set<FearType> fears) {
-        PROFILES.put(type, new AnimalFearProfile(detection, sneakDetection, fleeSpeed, fears));
+        PROFILES.put(type, new FearProfile(detection, sneakDetection, fleeSpeed, fears));
     }
 
-    public static AnimalFearProfile getProfile(EntityType<?> type) {
+    public static FearProfile getProfile(EntityType<?> type) {
         return PROFILES.getOrDefault(type, DEFAULT_PROFILE);
     }
 }

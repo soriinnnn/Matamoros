@@ -1,6 +1,6 @@
 package com.moros.animal.ai.goal;
 
-import com.moros.animal.ai.ThreatSensor;
+import com.moros.animal.fear.ThreatSensor;
 import net.minecraft.world.entity.animal.horse.AbstractHorse;
 
 public class HorseFearPlayerGoal extends AnimalFearPlayerGoal {

@@ -1,11 +1,19 @@
 package com.moros.mixin.entity.animal;
 
-import com.moros.config.ModConfig;
 import com.moros.animal.ai.GoalHandler;
 import com.moros.animal.ai.goal.AnimalAttackPlayerGoal;
+import com.moros.animal.ai.goal.AnimalBreedGoal;
 import com.moros.animal.ai.goal.AnimalLeapAtTargetGoal;
+import com.moros.animal.ai.goal.AnimalLookAtGoal;
+import com.moros.animal.ai.goal.AnimalPanicGoal;
+import com.moros.animal.ai.goal.AnimalRandomLookAroundGoal;
+import com.moros.animal.ai.goal.AnimalRandomStrollGoal;
+import com.moros.animal.ai.goal.AnimalSwimGoal;
+import com.moros.animal.ai.goal.sensor.AnimalPanicSensorGoal;
 import com.moros.animal.ai.goal.sensor.WolfThreatSensorGoal;
+import com.moros.animal.fear.FearHandler;
 import com.moros.animal.tame.TamingHandler;
+import com.moros.config.ModConfig;
 import java.util.Objects;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -14,10 +22,7 @@ import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
-import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
-import net.minecraft.world.entity.ai.goal.SitWhenOrderedToGoal;
+import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.AnimalArmorItem;
@@ -39,16 +44,35 @@ public abstract class WolfMixin extends TamableAnimal {
     @Inject(method = "registerGoals", at = @At("TAIL"))
     private void matamoros$registerGoals(CallbackInfo ci) {
         Wolf mob = (Wolf) (Object) this;
+
+        GoalHandler.removeGoal(mob, goal ->
+            goal instanceof FloatGoal ||
+            goal instanceof PanicGoal ||
+            goal instanceof BreedGoal ||
+            goal instanceof WaterAvoidingRandomStrollGoal ||
+            goal instanceof LookAtPlayerGoal ||
+            goal instanceof RandomLookAroundGoal ||
+            goal instanceof MeleeAttackGoal
+        );
+
         WolfThreatSensorGoal sensor = new WolfThreatSensorGoal(mob);
-        GoalHandler.changeGoalPriority(mob, FloatGoal.class, 0);
         GoalHandler.addGoal(mob, sensor, 0);
-        GoalHandler.addGoal(mob, new AnimalLeapAtTargetGoal(mob, sensor, 0.4F), 1);
-        GoalHandler.addGoal(mob, new AnimalAttackPlayerGoal(mob, sensor), 2);
-        GoalHandler.changeGoalPriority(mob, TamableAnimal.TamableAnimalPanicGoal.class, 2);
-        GoalHandler.changeGoalPriority(mob, SitWhenOrderedToGoal.class, 3);
-        GoalHandler.changeGoalPriority(mob, AvoidEntityGoal.class, 4);
-        GoalHandler.removeGoal(mob, goal -> goal.getClass() == MeleeAttackGoal.class);
-        GoalHandler.addGoal(mob, new MeleeAttackGoal(mob, ModConfig.get().fear.wolf.speedModifier, true), 5);
+        GoalHandler.addGoal(mob, new AnimalPanicSensorGoal(mob), 0);
+
+        GoalHandler.addGoal(mob, new AnimalSwimGoal(mob), 1);
+        GoalHandler.addGoal(mob, new AnimalLeapAtTargetGoal(mob, sensor, 0.4F), 2);
+        GoalHandler.addGoal(mob, new AnimalAttackPlayerGoal(mob, sensor), 3);
+        GoalHandler.addGoal(mob, new AnimalPanicGoal(mob, FearHandler.getFleeSpeed(mob)), 4);
+        GoalHandler.changeGoalPriority(mob, SitWhenOrderedToGoal.class, 5);
+        GoalHandler.changeGoalPriority(mob, AvoidEntityGoal.class, 6);
+        GoalHandler.changeGoalPriority(mob, LeapAtTargetGoal.class, 7);
+        GoalHandler.addGoal(mob, new MeleeAttackGoal(mob, ModConfig.get().fear.wolf.speedModifier, true), 8);
+        GoalHandler.changeGoalPriority(mob, FollowOwnerGoal.class, 9);
+        GoalHandler.addGoal(mob, new AnimalBreedGoal(mob, 1.0D), 10);
+        GoalHandler.addGoal(mob, new AnimalRandomStrollGoal(mob, 1.0D), 11);
+        GoalHandler.changeGoalPriority(mob, BegGoal.class, 12);
+        GoalHandler.addGoal(mob, new AnimalLookAtGoal(mob, Player.class, 8.0F), 13);
+        GoalHandler.addGoal(mob, new AnimalRandomLookAroundGoal(mob), 14);
     }
 
     @Inject(method = "mobInteract", at = @At("HEAD"), cancellable = true)

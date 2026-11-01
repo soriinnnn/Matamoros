@@ -7,7 +7,6 @@
 		"entity.ai.AvoidEntityGoalAccessor",
 		"entity.ai.BegGoalMixin",
 		"entity.ai.CamelAiMixin",
-		"entity.ai.FollowParentGoalMixin",
 		"entity.ai.GoatAiMixin",
 		"entity.ai.HurtByTargetGoalMixin",
 		"entity.ai.LeapAtTargetGoalMixin",
