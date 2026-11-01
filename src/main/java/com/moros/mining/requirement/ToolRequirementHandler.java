@@ -4,6 +4,7 @@ import com.moros.config.ModConfig;
 import com.moros.config.ToolsConfig;
 import com.moros.core.tag.ModTags;
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -67,21 +68,42 @@ public final class ToolRequirementHandler {
         return true;
     }
 
-    public static int getMiningWear(BlockState state, Level level, BlockPos pos) {
+    public static boolean isBlockMineableByAnyTool(BlockState state) {
+        return state.is(BlockTags.MINEABLE_WITH_PICKAXE)
+                || state.is(BlockTags.MINEABLE_WITH_AXE)
+                || state.is(BlockTags.MINEABLE_WITH_SHOVEL)
+                || state.is(BlockTags.MINEABLE_WITH_HOE);
+    }
+
+    public static boolean isIncorrectToolForBlock(ItemStack tool, BlockState state) {
+        if (!isBlockMineableByAnyTool(state)) {
+            return false;
+        }
+        return tool.getDestroySpeed(state) <= 1.0F;
+    }
+
+    public static int getMiningWear(ItemStack tool, BlockState state, Level level, BlockPos pos) {
         float destroySpeed = state.getDestroySpeed(level, pos);
         if (destroySpeed <= 0.0F) {
             return 0;
         }
         ToolsConfig.MiningConfig.HardnessWearConfig wearConfig = ModConfig.get().tools.mining.wear;
+        int baseWear;
         if (destroySpeed <= wearConfig.softThreshold) {
-            return wearConfig.soft;
+            baseWear = wearConfig.soft;
+        } 
+        else if (destroySpeed <= wearConfig.standardThreshold) {
+            baseWear = wearConfig.standard;
+        } 
+        else if (destroySpeed <= wearConfig.hardThreshold) {
+            baseWear = wearConfig.hard;
+        } 
+        else {
+            baseWear = wearConfig.veryHard;
         }
-        if (destroySpeed <= wearConfig.standardThreshold) {
-            return wearConfig.standard;
+        if (isIncorrectToolForBlock(tool, state)) {
+            baseWear *= wearConfig.incorrectToolMultiplier;
         }
-        if (destroySpeed <= wearConfig.hardThreshold) {
-            return wearConfig.hard;
-        }
-        return wearConfig.veryHard;
+        return baseWear;
     }
 }

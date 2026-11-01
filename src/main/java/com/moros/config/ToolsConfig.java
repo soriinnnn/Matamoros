@@ -28,7 +28,10 @@ public class ToolsConfig {
     }
 
     public static class MiningConfig {
-        public float incorrectHarvestSpeedMultiplier = 0.10F;
+        public float globalMiningSpeedMultiplier = 0.05F;
+        public float experienceSpeedMultiplierPerLevel = 0.20F;
+        public int maxExperienceLevelForBonus = 100;
+        public float incorrectHarvestSpeedMultiplier = 0.25F;
         public HardnessWearConfig wear = new HardnessWearConfig();
 
         public static class HardnessWearConfig {
@@ -36,6 +39,7 @@ public class ToolsConfig {
             public int standard = 2;
             public int hard = 4;
             public int veryHard = 8;
+            public int incorrectToolMultiplier = 2;
             public float softThreshold = 1.0F;
             public float standardThreshold = 2.5F;
             public float hardThreshold = 5.0F;
@@ -58,6 +62,10 @@ public class ToolsConfig {
                     this.veryHard = 8;
                     modified = true;
                 }
+                if (this.incorrectToolMultiplier < 1) {
+                    this.incorrectToolMultiplier = 2;
+                    modified = true;
+                }
                 if (this.softThreshold < 0.0F) {
                     this.softThreshold = 1.0F;
                     modified = true;
@@ -76,8 +84,20 @@ public class ToolsConfig {
 
         public boolean validate() {
             boolean modified = false;
+            if (this.globalMiningSpeedMultiplier <= 0.0F) {
+                this.globalMiningSpeedMultiplier = 0.05F;
+                modified = true;
+            }
+            if (this.experienceSpeedMultiplierPerLevel < 0.0F) {
+                this.experienceSpeedMultiplierPerLevel = 0.20F;
+                modified = true;
+            }
+            if (this.maxExperienceLevelForBonus < 0) {
+                this.maxExperienceLevelForBonus = 100;
+                modified = true;
+            }
             if (this.incorrectHarvestSpeedMultiplier < 0.0F || this.incorrectHarvestSpeedMultiplier > 1.0F) {
-                this.incorrectHarvestSpeedMultiplier = 0.10F;
+                this.incorrectHarvestSpeedMultiplier = 0.25F;
                 modified = true;
             }
             if (this.wear == null) {

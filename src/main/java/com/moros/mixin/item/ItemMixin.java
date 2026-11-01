@@ -23,7 +23,7 @@ public abstract class ItemMixin {
             return false;
         }
         if (!level.isClientSide && tool.damagePerBlock() > 0) {
-            int wear = ToolRequirementHandler.getMiningWear(state, level, pos);
+            int wear = ToolRequirementHandler.getMiningWear(stack, state, level, pos);
             if (wear > 0) {
                 stack.hurtAndBreak(wear, entity, EquipmentSlot.MAINHAND);
             }

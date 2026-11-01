@@ -17,10 +17,22 @@ public abstract class PlayerMixin {
         if (player.isCreative()) {
             return;
         }
-        if (!ToolRequirementHandler.canHarvest(player.getMainHandItem(), state)) {
-            float multiplier = ModConfig.get().tools.mining.incorrectHarvestSpeedMultiplier;
-            cir.setReturnValue(cir.getReturnValue() * multiplier);
+        
+        float speed = cir.getReturnValue();
+        if (speed <= 0.0F) {
+            return;
         }
+        
+        float globalMultiplier = ModConfig.get().tools.mining.globalMiningSpeedMultiplier;
+        int xpLevelBonus = Math.min(player.experienceLevel, ModConfig.get().tools.mining.maxExperienceLevelForBonus);
+        float xpMultiplier = 1.0F + (xpLevelBonus * ModConfig.get().tools.mining.experienceSpeedMultiplierPerLevel);
+        
+        speed *= (globalMultiplier * xpMultiplier);
+        if (!ToolRequirementHandler.canHarvest(player.getMainHandItem(), state)) {
+            float incorrectMultiplier = ModConfig.get().tools.mining.incorrectHarvestSpeedMultiplier;
+            speed *= incorrectMultiplier;
+        }
+        cir.setReturnValue(speed);
     }
 
     @Inject(method = "hasCorrectToolForDrops", at = @At("HEAD"), cancellable = true)
