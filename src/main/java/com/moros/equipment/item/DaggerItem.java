@@ -46,7 +46,7 @@ public class DaggerItem extends TieredItem {
     @Override
     public float getAttackDamageBonus(Entity target, float damage, DamageSource damageSource) {
         float bonus = super.getAttackDamageBonus(target, damage, damageSource);
-        float multiplier = ModConfig.get().tools.dagger.animalDamageMultiplier;
+        float multiplier = ModConfig.get().tools.combat.daggerAnimalMultiplier;
         if (target instanceof Animal) {
             bonus += damage * (multiplier - 1.0F);
         }
@@ -64,7 +64,7 @@ public class DaggerItem extends TieredItem {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-        float multiplier = ModConfig.get().tools.dagger.animalDamageMultiplier;
+        float multiplier = ModConfig.get().tools.combat.daggerAnimalMultiplier;
         tooltipComponents.add(Component.translatable("item.matamoros.dagger.tooltip", ModFormatting.formatNumber(multiplier)).withColor(ModColors.CRIMSON));
         SilverTraits.appendToolHoverText(stack, getTier(), tooltipComponents);
     }

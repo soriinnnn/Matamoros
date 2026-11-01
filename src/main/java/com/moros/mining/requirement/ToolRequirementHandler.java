@@ -1,7 +1,11 @@
 package com.moros.mining.requirement;
 
+import com.moros.config.ModConfig;
+import com.moros.config.ToolsConfig;
 import com.moros.core.tag.ModTags;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class ToolRequirementHandler {
@@ -61,5 +65,23 @@ public final class ToolRequirementHandler {
             return tool.isCorrectToolForDrops(state);
         }
         return true;
+    }
+
+    public static int getMiningWear(BlockState state, Level level, BlockPos pos) {
+        float destroySpeed = state.getDestroySpeed(level, pos);
+        if (destroySpeed <= 0.0F) {
+            return 0;
+        }
+        ToolsConfig.MiningConfig.HardnessWearConfig wearConfig = ModConfig.get().tools.mining.wear;
+        if (destroySpeed <= wearConfig.softThreshold) {
+            return wearConfig.soft;
+        }
+        if (destroySpeed <= wearConfig.standardThreshold) {
+            return wearConfig.standard;
+        }
+        if (destroySpeed <= wearConfig.hardThreshold) {
+            return wearConfig.hard;
+        }
+        return wearConfig.veryHard;
     }
 }

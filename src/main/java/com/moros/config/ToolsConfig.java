@@ -1,37 +1,106 @@
 package com.moros.config;
 
 public class ToolsConfig {
-    public int toolCombatPenalty = 4;
-    public DaggerConfig dagger = new DaggerConfig();
-    public HammerConfig hammer = new HammerConfig();
+    public CombatConfig combat = new CombatConfig();
     public MiningConfig mining = new MiningConfig();
-    
-    public static class DaggerConfig {
-        public float animalDamageMultiplier = 1.5F;
-    }
 
-    public static class HammerConfig {  
-        public float skeletonDamageMultiplier = 1.5F;
+    public static class CombatConfig {
+        public int incorrectToolPenalty = 4;
+        public float daggerAnimalMultiplier = 1.5F;
+        public float hammerSkeletonMultiplier = 1.5F;
+
+        public boolean validate() {
+            boolean modified = false;
+            if (this.incorrectToolPenalty < 0) {
+                this.incorrectToolPenalty = 4;
+                modified = true;
+            }
+            if (this.daggerAnimalMultiplier < 1.0F) {
+                this.daggerAnimalMultiplier = 1.5F;
+                modified = true;
+            }
+            if (this.hammerSkeletonMultiplier < 1.0F) {
+                this.hammerSkeletonMultiplier = 1.5F;
+                modified = true;
+            }
+            return modified;
+        }
     }
 
     public static class MiningConfig {
         public float incorrectHarvestSpeedMultiplier = 0.10F;
+        public HardnessWearConfig wear = new HardnessWearConfig();
+
+        public static class HardnessWearConfig {
+            public int soft = 1;
+            public int standard = 2;
+            public int hard = 4;
+            public int veryHard = 8;
+            public float softThreshold = 1.0F;
+            public float standardThreshold = 2.5F;
+            public float hardThreshold = 5.0F;
+
+            public boolean validate() {
+                boolean modified = false;
+                if (this.soft < 0) {
+                    this.soft = 1;
+                    modified = true;
+                }
+                if (this.standard < 0) {
+                    this.standard = 2;
+                    modified = true;
+                }
+                if (this.hard < 0) {
+                    this.hard = 4;
+                    modified = true;
+                }
+                if (this.veryHard < 0) {
+                    this.veryHard = 8;
+                    modified = true;
+                }
+                if (this.softThreshold < 0.0F) {
+                    this.softThreshold = 1.0F;
+                    modified = true;
+                }
+                if (this.standardThreshold < this.softThreshold) {
+                    this.standardThreshold = 2.5F;
+                    modified = true;
+                }
+                if (this.hardThreshold < this.standardThreshold) {
+                    this.hardThreshold = 5.0F;
+                    modified = true;
+                }
+                return modified;
+            }
+        }
+
+        public boolean validate() {
+            boolean modified = false;
+            if (this.incorrectHarvestSpeedMultiplier < 0.0F || this.incorrectHarvestSpeedMultiplier > 1.0F) {
+                this.incorrectHarvestSpeedMultiplier = 0.10F;
+                modified = true;
+            }
+            if (this.wear == null) {
+                this.wear = new HardnessWearConfig();
+                modified = true;
+            }
+            modified |= this.wear.validate();
+            return modified;
+        }
     }
 
     public boolean validate() {
         boolean modified = false;
-        if (this.dagger == null) {
-            this.dagger = new DaggerConfig();
+        if (this.combat == null) {
+            this.combat = new CombatConfig();
             modified = true;
         }
-        if (this.hammer == null) {
-            this.hammer = new HammerConfig();
-            modified = true;
-        }
+        modified |= this.combat.validate();
         if (this.mining == null) {
             this.mining = new MiningConfig();
             modified = true;
         }
+        modified |= this.mining.validate();
         return modified;
     }
 }

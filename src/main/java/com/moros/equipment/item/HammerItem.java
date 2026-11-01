@@ -24,7 +24,7 @@ public class HammerItem extends DiggerItem {
     @Override
     public float getAttackDamageBonus(Entity target, float damage, DamageSource damageSource) {
         float bonus = super.getAttackDamageBonus(target, damage, damageSource);
-        float multiplier = ModConfig.get().tools.hammer.skeletonDamageMultiplier;
+        float multiplier = ModConfig.get().tools.combat.hammerSkeletonMultiplier;
         if (target.getType().is(EntityTypeTags.SKELETONS)) {
             bonus += damage * (multiplier - 1.0F);
         }
@@ -41,7 +41,7 @@ public class HammerItem extends DiggerItem {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-        float multiplier = ModConfig.get().tools.hammer.skeletonDamageMultiplier;
+        float multiplier = ModConfig.get().tools.combat.hammerSkeletonMultiplier;
         tooltipComponents.add(Component.translatable("item.matamoros.hammer.tooltip", ModFormatting.formatNumber(multiplier)).withColor(ModColors.RUST));
         SilverTraits.appendToolHoverText(stack, getTier(), tooltipComponents);
     }

@@ -46,6 +46,7 @@
 		"inventory.SmithingMenuMixin",
 		"item.CreativeModeTabMixin",
 		"item.DiggerItemMixin",
+		"item.ItemMixin",
 		"item.ItemStackMixin",
 		"item.MilkBucketItemMixin",
 		"recipe.IngredientMixin",
