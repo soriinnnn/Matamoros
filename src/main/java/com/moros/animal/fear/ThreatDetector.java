@@ -57,7 +57,8 @@ public final class ThreatDetector {
         if (entity instanceof Player player) {
             return isValidThreat(mob, player, herdAfraid);
         }
-        
+        return false;
+        /*
         Set<EntityType<?>> specificFears = FearHandler.getSpecificFearsOf(mob);
         if (!specificFears.isEmpty() && !specificFears.contains(entity.getType())) {
             return false;
@@ -65,7 +66,7 @@ public final class ThreatDetector {
         if (herdAfraid) {
             return true;
         }
-        return FearHandler.isNearby(mob, entity, FearHandler.getDetectionDistance(mob)) && mob.getSensing().hasLineOfSight(entity);
+        return FearHandler.isNearby(mob, entity, FearHandler.getDetectionDistance(mob)) && mob.getSensing().hasLineOfSight(entity);*/
     }
 
     private static boolean isValidThreat(Mob mob, Player player, boolean herdAfraid) {

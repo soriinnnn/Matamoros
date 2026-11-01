@@ -15,6 +15,7 @@ import com.moros.animal.ai.goal.AnimalTemptGoal;
 import com.moros.animal.ai.goal.sensor.AnimalPanicSensorGoal;
 import com.moros.animal.fear.ThreatSensorGoal;
 import com.moros.animal.fear.FearHandler;
+import com.moros.animal.health.AnimalHealthHandler;
 import com.moros.milk.milking.MilkingHandler;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
@@ -86,6 +87,13 @@ public abstract class SheepMixin {
     @Inject(method = "finalizeSpawn", at = @At("TAIL"))
     private void matamoros$finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, SpawnGroupData spawnGroupData, CallbackInfoReturnable<SpawnGroupData> cir) {
         this.updateWoolArmor();
+    }
+
+    @Inject(method = "readyForShearing", at = @At("HEAD"), cancellable = true)
+    private void matamoros$readyForShearing(CallbackInfoReturnable<Boolean> cir) {
+        if (AnimalHealthHandler.isIll((Sheep) (Object) this)) {
+            cir.setReturnValue(false);
+        }
     }
 
     @Inject(method = "setSheared", at = @At("TAIL"))

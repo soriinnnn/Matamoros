@@ -9,13 +9,7 @@ import net.minecraft.world.entity.EntityType;
 
 public final class FearProfiles {
     private static final Map<EntityType<?>, FearProfile> PROFILES = new IdentityHashMap<>();
-    private static final FearProfile DEFAULT_PROFILE = new FearProfile(
-        () -> 16.0F,
-        () -> 8.0F,
-        () -> 1.8F,
-        FearProfile.DEFAULT_FEARS,
-        Set.of()
-    );
+    private static final FearProfile DEFAULT_PROFILE = new FearProfile(() -> 16.0F, () -> 8.0F, () -> 1.8F, FearProfile.DEFAULT_FEARS, Set.of());
 
     static {
         register(EntityType.COW, () -> ModConfig.get().fear.cow.detectionDistance, () -> ModConfig.get().fear.cow.sneakDetectionDistance, () -> ModConfig.get().fear.cow.fleeSpeedModifier, FearProfile.PREY_FEARS);

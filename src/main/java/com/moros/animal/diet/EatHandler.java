@@ -68,10 +68,7 @@ public final class EatHandler {
     }
 
     public static boolean isEdibleFor(LivingEntity mob, Level level, BlockPos pos, BlockState state) {
-        TagKey<Block> foodTag = FOOD_TAGS.get(mob.getType());
-        if (foodTag == null) {
-            return false;
-        }
+        TagKey<Block> foodTag = FOOD_TAGS.getOrDefault(mob.getType(), ModTags.Blocks.COW_FOOD);
         if (state.is(Blocks.SNOW) && state.getValue(SnowLayerBlock.LAYERS) <= 2) {
             BlockState belowState = level.getBlockState(pos.below());
             return belowState.is(Blocks.GRASS_BLOCK);
