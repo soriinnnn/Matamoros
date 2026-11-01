@@ -19,6 +19,11 @@ public final class ModTags {
         public static final TagKey<Block> COW_FOOD = tag("cow_food");
         public static final TagKey<Block> MOOSHROOM_FOOD = tag("mooshroom_food");
         public static final TagKey<Block> GOAT_FOOD = tag("goat_food");
+        public static final TagKey<Block> HARVEST_LEVEL_1 = tag("block_harvest_1");
+        public static final TagKey<Block> HARVEST_LEVEL_2 = tag("block_harvest_2");
+        public static final TagKey<Block> HARVEST_LEVEL_3 = tag("block_harvest_3");
+        public static final TagKey<Block> HARVEST_LEVEL_4 = tag("block_harvest_4");
+        public static final TagKey<Block> HARVEST_LEVEL_5 = tag("block_harvest_5");
 
         private static TagKey<Block> tag(String path) {
             return TagKey.create(Registries.BLOCK, Matamoros.id(path));
@@ -40,6 +45,11 @@ public final class ModTags {
         public static final TagKey<Item> ANCIENT_METAL = tag("ancient_metal");
         public static final TagKey<Item> NETHERITE = tag("netherite");
         public static final TagKey<Item> QUALIFIABLE = tag("qualifiable");
+        public static final TagKey<Item> TOOL_HARVEST_LEVEL_1 = tag("tool_harvest_1");
+        public static final TagKey<Item> TOOL_HARVEST_LEVEL_2 = tag("tool_harvest_2");
+        public static final TagKey<Item> TOOL_HARVEST_LEVEL_3 = tag("tool_harvest_3");
+        public static final TagKey<Item> TOOL_HARVEST_LEVEL_4 = tag("tool_harvest_4");
+        public static final TagKey<Item> TOOL_HARVEST_LEVEL_5 = tag("tool_harvest_5");
 
         private static TagKey<Item> tag(String path) {
             return TagKey.create(Registries.ITEM, Matamoros.id(path));

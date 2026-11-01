@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:netherite_pickaxe",
+    "minecraft:netherite_axe",
+    "minecraft:netherite_shovel",
+    "minecraft:netherite_hoe",
+    "minecraft:netherite_sword",
+    "matamoros:adamantium_pickaxe",
+    "matamoros:adamantium_axe",
+    "matamoros:adamantium_shovel",
+    "matamoros:adamantium_hoe",
+    "matamoros:adamantium_sword",
+    "matamoros:adamantium_hammer",
+    "matamoros:adamantium_dagger"
+  ]
+}

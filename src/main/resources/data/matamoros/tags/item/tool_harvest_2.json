@@ -1,0 +1,30 @@
+{
+  "values": [
+    "minecraft:stone_pickaxe",
+    "minecraft:stone_axe",
+    "minecraft:stone_shovel",
+    "minecraft:stone_hoe",
+    "minecraft:stone_sword",
+    "minecraft:golden_pickaxe",
+    "minecraft:golden_axe",
+    "minecraft:golden_shovel",
+    "minecraft:golden_hoe",
+    "minecraft:golden_sword",
+    "matamoros:gold_hammer",
+    "matamoros:gold_dagger",
+    "matamoros:copper_pickaxe",
+    "matamoros:copper_axe",
+    "matamoros:copper_shovel",
+    "matamoros:copper_hoe",
+    "matamoros:copper_sword",
+    "matamoros:copper_hammer",
+    "matamoros:copper_dagger",
+    "matamoros:silver_pickaxe",
+    "matamoros:silver_axe",
+    "matamoros:silver_shovel",
+    "matamoros:silver_hoe",
+    "matamoros:silver_sword",
+    "matamoros:silver_hammer",
+    "matamoros:silver_dagger"
+  ]
+}

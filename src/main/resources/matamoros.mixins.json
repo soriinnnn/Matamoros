@@ -33,6 +33,7 @@
 		"entity.LivingEntityMixin",
 		"entity.MobAccessor",
 		"entity.MobMixin",
+		"entity.PlayerMixin",
 		"entity.projectile.LlamaSpitMixin",
 		"entity.villager.AbstractVillagerMixin",
 		"entity.villager.MerchantOfferMixin",

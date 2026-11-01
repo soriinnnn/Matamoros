@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:diamond_pickaxe",
+    "minecraft:diamond_axe",
+    "minecraft:diamond_shovel",
+    "minecraft:diamond_hoe",
+    "minecraft:diamond_sword",
+    "matamoros:mithril_pickaxe",
+    "matamoros:mithril_axe",
+    "matamoros:mithril_shovel",
+    "matamoros:mithril_hoe",
+    "matamoros:mithril_sword",
+    "matamoros:mithril_hammer",
+    "matamoros:mithril_dagger"
+  ]
+}

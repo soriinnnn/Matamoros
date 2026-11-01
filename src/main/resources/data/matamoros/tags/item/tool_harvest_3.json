@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:iron_pickaxe",
+    "minecraft:iron_axe",
+    "minecraft:iron_shovel",
+    "minecraft:iron_hoe",
+    "minecraft:iron_sword",
+    "matamoros:iron_hammer",
+    "matamoros:iron_dagger"
+  ]
+}
