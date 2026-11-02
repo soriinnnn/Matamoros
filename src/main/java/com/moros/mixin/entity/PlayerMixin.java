@@ -1,8 +1,9 @@
 package com.moros.mixin.entity;
 
-import com.moros.config.ModConfig;
 import com.moros.equipment.durability.ArmorDecayHandler;
+import com.moros.equipment.reach.PlayerReachHandler;
 import com.moros.mining.requirement.ToolRequirementHandler;
+import com.moros.mining.speed.MiningSpeedHandler;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
@@ -14,27 +15,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Player.class)
 public abstract class PlayerMixin {
+    @Inject(method = "entityInteractionRange", at = @At("HEAD"), cancellable = true)
+    private void matamoros$getEntityInteractionRange(CallbackInfoReturnable<Double> cir) {
+        cir.setReturnValue(PlayerReachHandler.getEntityInteractionRange((Player) (Object) this));
+    }
+
+    @Inject(method = "blockInteractionRange", at = @At("HEAD"), cancellable = true)
+    private void matamoros$getBlockInteractionRange(CallbackInfoReturnable<Double> cir) {
+        cir.setReturnValue(PlayerReachHandler.getBlockInteractionRange((Player) (Object) this));
+    }
+    
     @Inject(method = "getDestroySpeed", at = @At("RETURN"), cancellable = true)
     private void matamoros$getDestroySpeed(BlockState state, CallbackInfoReturnable<Float> cir) {
-        Player player = (Player) (Object) this;
-        if (player.isCreative()) {
-            return;
-        }
-        float speed = cir.getReturnValue();
-        if (speed <= 0.0F) {
-            return;
-        }
-        
-        float globalMultiplier = ModConfig.get().tools.mining.globalMiningSpeedMultiplier;
-        int xpLevelBonus = Math.min(player.experienceLevel, ModConfig.get().tools.mining.maxExperienceLevelForBonus);
-        float xpMultiplier = 1.0F + (xpLevelBonus * ModConfig.get().tools.mining.experienceSpeedMultiplierPerLevel);
-        
-        speed *= (globalMultiplier * xpMultiplier);
-        if (!ToolRequirementHandler.canHarvest(player.getMainHandItem(), state)) {
-            float incorrectMultiplier = ModConfig.get().tools.mining.incorrectHarvestSpeedMultiplier;
-            speed *= incorrectMultiplier;
-        }
-        cir.setReturnValue(speed);
+        cir.setReturnValue(MiningSpeedHandler.calculateDestroySpeed((Player) (Object) this, state, cir.getReturnValue()));
     }
 
     @Inject(method = "hasCorrectToolForDrops", at = @At("HEAD"), cancellable = true)

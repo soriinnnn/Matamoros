@@ -93,7 +93,7 @@ public final class CustomItemAttributes {
         set(context, Items.NETHERITE_HOE, 6.0F, 3.2F);
 
         set(context, Items.MACE, 12.0F, 1.0F);
-        set(context, Items.TRIDENT, 7.0F, 1.6F); // highest attack range weapon
+        set(context, Items.TRIDENT, 7.0F, 1.6F);
     }
 
     private static void set(DefaultItemComponentEvents.ModifyContext context, Item item, float damage, float speed) {
