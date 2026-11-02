@@ -5,6 +5,7 @@
 	"mixins": [
 		"block.AbstractFurnaceBlockEntityMixin",
 		"block.BrewingStandBlockEntityMixin",
+		"effect.MobEffectInstanceMixin",
 		"entity.ai.AvoidEntityGoalAccessor",
 		"entity.ai.BegGoalMixin",
 		"entity.ai.CamelAiMixin",
@@ -35,6 +36,7 @@
 		"entity.MobAccessor",
 		"entity.MobMixin",
 		"entity.PlayerMixin",
+		"entity.ServerPlayerMixin",
 		"entity.projectile.LlamaSpitMixin",
 		"entity.villager.AbstractVillagerMixin",
 		"entity.villager.MerchantOfferMixin",

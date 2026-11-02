@@ -86,21 +86,23 @@ public abstract class LivingEntityMixin implements EffectOrderAccess {
 
     @Inject(method = "onEffectAdded", at = @At("TAIL"))
     private void matamoros$onEffectAdded(MobEffectInstance effect, Entity entity, CallbackInfo ci) {
+        if (effect.isInfiniteDuration()) {
+            return;
+        }
         this.matamoros$effectOrder.addLast(effect.getEffect());
     }
 
     @Inject(method = "onEffectUpdated", at = @At("TAIL"))
     private void matamoros$onEffectUpdated(MobEffectInstance effect, boolean bl, Entity entity, CallbackInfo ci) {
         this.matamoros$effectOrder.remove(effect.getEffect());
-        this.matamoros$effectOrder.addLast(effect.getEffect());
+        if (!effect.isInfiniteDuration()) {
+            this.matamoros$effectOrder.addLast(effect.getEffect());
+        }
     }
 
     @Inject(method = "onEffectRemoved", at = @At("TAIL"))
     private void matamoros$onEffectRemoved(MobEffectInstance effect, CallbackInfo ci) {
         this.matamoros$effectOrder.remove(effect.getEffect());
-        if (effect.getEffect().equals(MobEffects.DAMAGE_RESISTANCE)) {
-            ArmorResistanceHandler.updateResistance((LivingEntity) (Object) this);
-        }
     }
 
     @Inject(method = "removeAllEffects", at = @At("RETURN"))
@@ -148,8 +150,10 @@ public abstract class LivingEntityMixin implements EffectOrderAccess {
             }
             this.matamoros$effectOrder.pollLast();
         }
-        if (!entity.getActiveEffects().isEmpty()) {
-            return entity.getActiveEffects().iterator().next().getEffect();
+        for (MobEffectInstance instance : entity.getActiveEffects()) {
+            if (!instance.isInfiniteDuration()) {
+                return instance.getEffect();
+            }
         }
         return null;
     }
