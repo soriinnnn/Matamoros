@@ -1,6 +1,6 @@
 package com.moros.mixin.block;
 
-import com.moros.core.registry.item.ModItems;
+import com.moros.core.item.ModItems;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BrewingStandBlockEntity;
 import org.spongepowered.asm.mixin.Mixin;

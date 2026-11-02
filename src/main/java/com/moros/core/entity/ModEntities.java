@@ -1,0 +1,50 @@
+package com.moros.core.entity;
+
+import com.moros.Matamoros;
+import com.moros.milk.projectile.MilkAreaEffectCloud;
+import com.moros.milk.projectile.MilkArrow;
+import com.moros.milk.projectile.ThrownMilkBottle;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+
+public final class ModEntities {
+    private ModEntities() {}
+
+    public static final EntityType<ThrownMilkBottle> THROWN_MILK_BOTTLE = register(
+        "thrown_milk_bottle",
+        EntityType.Builder.<ThrownMilkBottle>of(ThrownMilkBottle::new, MobCategory.MISC)
+            .sized(0.25F, 0.25F)
+            .clientTrackingRange(4)
+            .updateInterval(10)
+            .build()
+    );
+
+    public static final EntityType<MilkAreaEffectCloud> MILK_AREA_EFFECT_CLOUD = register(
+        "milk_area_effect_cloud",
+        EntityType.Builder.<MilkAreaEffectCloud>of(MilkAreaEffectCloud::new, MobCategory.MISC)
+            .fireImmune()
+            .sized(6.0F, 0.5F)
+            .clientTrackingRange(10)
+            .updateInterval(Integer.MAX_VALUE)
+            .build()
+    );
+
+    public static final EntityType<MilkArrow> MILK_ARROW = register(
+        "milk_arrow",
+        EntityType.Builder.<MilkArrow>of(MilkArrow::new, MobCategory.MISC)
+            .sized(0.5F, 0.5F)
+            .clientTrackingRange(4)
+            .updateInterval(20)
+            .build()
+    );
+
+    public static void initialize() {
+        Matamoros.LOGGER.info("Registered entities");
+    }
+
+    private static <T extends net.minecraft.world.entity.Entity> EntityType<T> register(String name, EntityType<T> type) {
+        return Registry.register(BuiltInRegistries.ENTITY_TYPE, Matamoros.id(name), type);
+    }
+}

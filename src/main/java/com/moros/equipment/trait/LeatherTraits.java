@@ -7,6 +7,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.AnimalArmorItem;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ArmorMaterials;
@@ -40,7 +41,7 @@ public final class LeatherTraits {
     }
 
     public static void appendArmorHoverText(ItemStack stack, Holder<ArmorMaterial> material, List<Component> tooltipComponents) {
-        if (!material.equals(ArmorMaterials.LEATHER)) {
+        if (!material.equals(ArmorMaterials.LEATHER) || stack.getItem() instanceof AnimalArmorItem) {
             return;
         }
         int index = Math.min(1, tooltipComponents.size());

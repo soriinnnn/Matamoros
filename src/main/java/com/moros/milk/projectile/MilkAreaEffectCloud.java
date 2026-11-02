@@ -1,7 +1,7 @@
 package com.moros.milk.projectile;
 
-import com.moros.core.registry.entity.ModEntities;
-import com.moros.core.registry.particle.ModParticles;
+import com.moros.core.entity.ModEntities;
+import com.moros.core.particle.ModParticles;
 import com.moros.milk.effect.MilkEffectHandler;
 import java.util.HashMap;
 import java.util.List;

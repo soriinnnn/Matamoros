@@ -1,6 +1,6 @@
 package com.moros.equipment.quality;
 
-import com.moros.core.registry.ModDataComponents;
+import com.moros.core.ModDataComponents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 

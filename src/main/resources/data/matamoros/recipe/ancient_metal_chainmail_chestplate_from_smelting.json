@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "matamoros:ancient_metal_chainmail_chestplate"
+  },
+  "result": {
+    "count": 4,
+    "id": "matamoros:ancient_metal_nugget"
+  }
+}

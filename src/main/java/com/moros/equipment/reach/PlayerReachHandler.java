@@ -2,7 +2,7 @@ package com.moros.equipment.reach;
 
 import com.moros.config.EquipmentConfig;
 import com.moros.config.ModConfig;
-import com.moros.core.registry.item.ModItems;
+import com.moros.core.item.ModItems;
 import com.moros.equipment.item.DaggerItem;
 import com.moros.equipment.item.HammerItem;
 import net.minecraft.tags.ItemTags;

@@ -11,7 +11,7 @@ import com.moros.animal.tame.Tameable;
 import com.moros.animal.tame.TamingHandler;
 import com.moros.config.AnimalsConfig;
 import com.moros.config.ModConfig;
-import com.moros.core.registry.item.ModItems;
+import com.moros.core.item.ModItems;
 import com.moros.core.tag.ModTags;
 import com.moros.milk.milking.Milkable;
 import net.minecraft.nbt.CompoundTag;

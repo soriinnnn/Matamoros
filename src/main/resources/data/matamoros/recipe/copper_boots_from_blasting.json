@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "matamoros:copper_boots"
+  },
+  "result": {
+    "count": 4,
+    "id": "matamoros:copper_nugget"
+  }
+}

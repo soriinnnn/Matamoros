@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "matamoros:adamantium_hoe"
+  },
+  "result": {
+    "count": 2,
+    "id": "matamoros:adamantium_nugget"
+  }
+}

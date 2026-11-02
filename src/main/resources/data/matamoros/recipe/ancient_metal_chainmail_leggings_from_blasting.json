@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "matamoros:ancient_metal_chainmail_leggings"
+  },
+  "result": {
+    "count": 3,
+    "id": "matamoros:ancient_metal_nugget"
+  }
+}

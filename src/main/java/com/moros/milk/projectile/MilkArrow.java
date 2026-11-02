@@ -1,7 +1,7 @@
 package com.moros.milk.projectile;
 
-import com.moros.core.registry.entity.ModEntities;
-import com.moros.core.registry.item.ModItems;
+import com.moros.core.entity.ModEntities;
+import com.moros.core.item.ModItems;
 import com.moros.milk.effect.MilkEffectHandler;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;

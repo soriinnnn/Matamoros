@@ -1,6 +1,7 @@
 package com.moros.mixin.inventory;
 
 import com.moros.equipment.item.filter.ModItemFilter;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
@@ -25,12 +26,20 @@ public abstract class AnvilMenuMixin extends ItemCombinerMenu {
     }
 
     @Inject(method = "createResult", at = @At("HEAD"), cancellable = true)
-    private void matamoros$createResult(CallbackInfo ci) {
+    private void matamoros$createResult$head(CallbackInfo ci) {
         if (ModItemFilter.isDisabled(this.inputSlots.getItem(0)) || ModItemFilter.isDisabled(this.inputSlots.getItem(1))) {
             this.resultSlots.setItem(0, ItemStack.EMPTY);
             this.cost.set(0);
             this.broadcastChanges();
             ci.cancel();
+        }
+    }
+
+    @Inject(method = "createResult", at = @At("RETURN"))
+    private void matamoros$createResult$return(CallbackInfo ci) {
+        ItemStack result = this.resultSlots.getItem(0);
+        if (!result.isEmpty()) {
+            result.remove(DataComponents.REPAIR_COST);
         }
     }
 }

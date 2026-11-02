@@ -1,6 +1,6 @@
 package com.moros.milk.milking;
 
-import com.moros.core.registry.item.ModItems;
+import com.moros.core.item.ModItems;
 import java.util.Optional;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;

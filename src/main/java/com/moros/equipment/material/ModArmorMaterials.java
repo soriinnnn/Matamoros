@@ -1,7 +1,7 @@
 package com.moros.equipment.material;
 
 import com.moros.Matamoros;
-import com.moros.core.registry.item.ModItems;
+import com.moros.core.item.ModItems;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -27,7 +27,7 @@ public final class ModArmorMaterials {
         SoundEvents.ARMOR_EQUIP_IRON, 
         0.0F, 
         0.0F, 
-        () -> Ingredient.of(Items.COPPER_INGOT)
+        () -> Ingredient.of(ModItems.COPPER_NUGGET)
     );
 
     public static final Holder<ArmorMaterial> ANCIENT_METAL_CHAINMAIL = register(
@@ -37,7 +37,7 @@ public final class ModArmorMaterials {
         SoundEvents.ARMOR_EQUIP_CHAIN, 
         0.0F,
         0.05F, 
-        () -> Ingredient.of(ModItems.ANCIENT_METAL_INGOT)
+        () -> Ingredient.of(ModItems.ANCIENT_METAL_NUGGET)
     );
 
     public static final Holder<ArmorMaterial> MITHRIL = register(
@@ -47,7 +47,7 @@ public final class ModArmorMaterials {
         SoundEvents.ARMOR_EQUIP_DIAMOND, 
         2.0F, 
         0.0F, 
-        () -> Ingredient.of(ModItems.MITHRIL_INGOT)
+        () -> Ingredient.of(ModItems.MITHRIL_NUGGET)
     );
 
     public static final Holder<ArmorMaterial> NETHERITE = register(

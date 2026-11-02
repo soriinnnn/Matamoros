@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "matamoros:adamantium_pickaxe"
+  },
+  "result": {
+    "count": 3,
+    "id": "matamoros:adamantium_nugget"
+  }
+}

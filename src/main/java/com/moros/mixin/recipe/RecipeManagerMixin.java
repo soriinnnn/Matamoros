@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.moros.equipment.item.filter.ModItemFilter;
 import java.util.Map;
+import java.util.Set;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -18,8 +19,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(RecipeManager.class)
 public abstract class RecipeManagerMixin {
+    @Unique
+    private static final Set<ResourceLocation> BLOCKED_RECIPES = Set.of(
+        ResourceLocation.withDefaultNamespace("iron_nugget_from_smelting"),
+        ResourceLocation.withDefaultNamespace("iron_nugget_from_blasting"),
+        ResourceLocation.withDefaultNamespace("gold_nugget_from_smelting"),
+        ResourceLocation.withDefaultNamespace("gold_nugget_from_blasting")
+    );
+
     @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At("HEAD"))
     private void matamoros$apply(Map<ResourceLocation, JsonElement> map, ResourceManager resourceManager, ProfilerFiller profiler, CallbackInfo ci) {
+        for (ResourceLocation id : BLOCKED_RECIPES) {
+            map.remove(id);
+        }
         map.entrySet().removeIf(entry -> {
             if (!entry.getValue().isJsonObject()) {
                 return false;

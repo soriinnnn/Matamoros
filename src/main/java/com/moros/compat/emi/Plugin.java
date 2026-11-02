@@ -20,6 +20,7 @@ public class Plugin implements EmiPlugin {
     public void register(EmiRegistry registry) {
         registry.removeEmiStacks(stack -> ModItemFilter.isDisabled(stack.getItemStack()));
         registry.removeRecipes(this::shouldRemoveRecipe);
+        EmiLeatherRepairRecipe.register(registry);
     }
 
     private boolean shouldRemoveRecipe(EmiRecipe recipe) {

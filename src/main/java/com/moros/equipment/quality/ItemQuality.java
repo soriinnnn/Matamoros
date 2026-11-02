@@ -3,7 +3,7 @@ package com.moros.equipment.quality;
 import com.mojang.serialization.Codec;
 import com.moros.Matamoros;
 import com.moros.config.ModConfig;
-import com.moros.core.registry.ModDataComponents;
+import com.moros.core.ModDataComponents;
 import com.moros.core.tag.ModTags;
 import io.netty.buffer.ByteBuf;
 import java.util.function.IntFunction;

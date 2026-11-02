@@ -1,6 +1,6 @@
 package com.moros.core.recipe;
 
-import com.moros.core.registry.item.ModItems;
+import com.moros.core.item.ModItems;
 import net.fabricmc.fabric.api.registry.FabricBrewingRecipeRegistryBuilder;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;

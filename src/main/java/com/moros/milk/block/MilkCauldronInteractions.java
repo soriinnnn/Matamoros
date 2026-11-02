@@ -1,7 +1,7 @@
 package com.moros.milk.block;
 
-import com.moros.core.registry.block.ModBlocks;
-import com.moros.core.registry.item.ModItems;
+import com.moros.core.block.ModBlocks;
+import com.moros.core.item.ModItems;
 import java.util.Map;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.sounds.SoundEvents;
