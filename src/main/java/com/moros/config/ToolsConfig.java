@@ -8,6 +8,10 @@ public class ToolsConfig {
         public int incorrectToolPenalty = 4;
         public float daggerAnimalMultiplier = 1.5F;
         public float hammerSkeletonMultiplier = 1.5F;
+        public float earlyDamageBonusPerLevel = 0.05F;
+        public int earlyDamageBonusMaxLevel = 5;
+        public float lateDamageBonusPerLevel = 0.01F;
+        public float maxDamageBonusMultiplier = 1.0F;
     }
 
     public static class MiningConfig {

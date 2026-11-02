@@ -1,5 +1,6 @@
 package com.moros.mixin.entity;
 
+import com.moros.equipment.combat.ExperienceDamageHandler;
 import com.moros.equipment.durability.ArmorDecayHandler;
 import com.moros.equipment.reach.PlayerReachHandler;
 import com.moros.mining.requirement.ToolRequirementHandler;
@@ -10,6 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -42,5 +44,10 @@ public abstract class PlayerMixin {
     private void matamoros$hurtArmor(DamageSource damageSource, float damageAmount, CallbackInfo ci) {
         ArmorDecayHandler.hurtArmor((Player) (Object) this, damageSource, damageAmount);
         ci.cancel();
+    }
+
+    @ModifyVariable(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;getWeaponItem()Lnet/minecraft/world/item/ItemStack;"), ordinal = 0)
+    private float matamoros$attack(float damage) {
+        return ExperienceDamageHandler.applyDamageBonus((Player) (Object) this, damage);
     }
 }
