@@ -61,8 +61,15 @@ public final class CustomItemDurability {
         override(Items.MACE, 1024);
         override(Items.TRIDENT, 512);
         override(Items.SHIELD, 128);
-        override(Items.FISHING_ROD, 64);
         override(Items.TURTLE_HELMET, 256);
+        override(Items.ELYTRA, 512);
+
+        override(Items.BRUSH, 64);
+        override(Items.SHEARS, 64);
+        override(Items.FISHING_ROD, 64);
+        override(Items.CARROT_ON_A_STICK, 64);
+        override(Items.WARPED_FUNGUS_ON_A_STICK, 64);
+        override(Items.FLINT_AND_STEEL, 32);
     }
 
     private static void registerToolSet(int baseUnit, Item shovel, Item sword, Item hoe, Item pickaxe, Item axe) {

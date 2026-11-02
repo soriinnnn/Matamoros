@@ -12,8 +12,9 @@ public class ToolsConfig {
 
     public static class MiningConfig {
         public float globalMiningSpeedMultiplier = 0.05F;
-        public float experienceSpeedMultiplierPerLevel = 0.20F;
-        public int maxExperienceLevelForBonus = 100;
+        public float hammerMiningSpeedMultiplier = 0.75F;
+        public float experienceSpeedMultiplierPerLevel = 0.125F;
+        public int maxExperienceLevelForBonus = 160;
         public float incorrectHarvestSpeedMultiplier = 0.25F;
         public HardnessWearConfig wear = new HardnessWearConfig();
     }

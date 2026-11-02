@@ -22,7 +22,7 @@ public final class ModArmorMaterials {
 
     public static final Holder<ArmorMaterial> COPPER = register(
         "copper", 
-        makeDefense(2, 4, 3, 1, 4), 
+        makeDefense(2, 5, 3, 1, 4), 
         8, 
         SoundEvents.ARMOR_EQUIP_IRON, 
         0.0F, 
@@ -32,7 +32,7 @@ public final class ModArmorMaterials {
 
     public static final Holder<ArmorMaterial> ANCIENT_METAL_CHAINMAIL = register(
         "ancient_metal_chainmail", 
-        makeDefense(2, 5, 4, 1, 0), 
+        makeDefense(2, 7, 5, 2, 0), 
         12, 
         SoundEvents.ARMOR_EQUIP_CHAIN, 
         0.0F, 
