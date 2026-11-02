@@ -3,7 +3,6 @@ package com.moros.config;
 public class DurabilityConfig {
     public ArmorConfig armor = new ArmorConfig();
     public MaterialsConfig materials = new MaterialsConfig();
-    public QualityConfig quality = new QualityConfig();
 
     public static class ArmorConfig {
         public float globalMultiplier = 0.35F;
@@ -27,10 +26,6 @@ public class DurabilityConfig {
         public int helmet = 5;
         public int leggings = 7;
         public int chestplate = 8;
-    }
-
-    public static class QualityConfig {
-        public float xpCostMultiplier = 1.25F;
     }
 
     public static class MaterialsConfig {

@@ -18,6 +18,7 @@ public final class ModConfig {
 
     public AnimalsConfig animals = new AnimalsConfig();
     public DurabilityConfig durability = new DurabilityConfig();
+    public EquipmentConfig equipment = new EquipmentConfig();
     public FearConfig fear = new FearConfig();
     public ToolsConfig tools = new ToolsConfig();
     public TraitsConfig traits = new TraitsConfig();
@@ -29,6 +30,7 @@ public final class ModConfig {
     public static void load() {
         INSTANCE.animals = loadConfig(CONFIG_DIR.resolve("animals.json"), AnimalsConfig.class, AnimalsConfig::new);
         INSTANCE.durability = loadConfig(CONFIG_DIR.resolve("durability.json"), DurabilityConfig.class, DurabilityConfig::new);
+        INSTANCE.equipment = loadConfig(CONFIG_DIR.resolve("equipment.json"), EquipmentConfig.class, EquipmentConfig::new);
         INSTANCE.fear = loadConfig(CONFIG_DIR.resolve("fear.json"), FearConfig.class, FearConfig::new);
         INSTANCE.tools = loadConfig(CONFIG_DIR.resolve("tools.json"), ToolsConfig.class, ToolsConfig::new);
         INSTANCE.traits = loadConfig(CONFIG_DIR.resolve("traits.json"), TraitsConfig.class, TraitsConfig::new);
@@ -37,6 +39,7 @@ public final class ModConfig {
     public static void save() {
         saveConfig(CONFIG_DIR.resolve("animals.json"), INSTANCE.animals);
         saveConfig(CONFIG_DIR.resolve("durability.json"), INSTANCE.durability);
+        saveConfig(CONFIG_DIR.resolve("equipment.json"), INSTANCE.equipment);
         saveConfig(CONFIG_DIR.resolve("fear.json"), INSTANCE.fear);
         saveConfig(CONFIG_DIR.resolve("tools.json"), INSTANCE.tools);
         saveConfig(CONFIG_DIR.resolve("traits.json"), INSTANCE.traits);

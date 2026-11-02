@@ -1,7 +1,7 @@
 package com.moros.equipment.reach;
 
+import com.moros.config.EquipmentConfig;
 import com.moros.config.ModConfig;
-import com.moros.config.ToolsConfig;
 import com.moros.core.registry.item.ModItems;
 import com.moros.equipment.item.DaggerItem;
 import com.moros.equipment.item.HammerItem;
@@ -18,7 +18,7 @@ public final class PlayerReachHandler {
             return 5.0D;
         }
 
-        ToolsConfig.ReachConfig config = ModConfig.get().tools.reach;
+        EquipmentConfig.ReachConfig config = ModConfig.get().equipment.reach;
         double reach = config.playerBaseEntityReach;
         ItemStack held = player.getMainHandItem();
 
@@ -48,7 +48,7 @@ public final class PlayerReachHandler {
         if (player.isCreative()) {
             return 5.0D;
         }
-        ToolsConfig.ReachConfig config = ModConfig.get().tools.reach;
+        EquipmentConfig.ReachConfig config = ModConfig.get().equipment.reach;
         double reach = config.playerBaseBlockReach;
         if (player.isCrouching() && player.getXRot() > 0.0F) {
             reach += config.sneakLookingDownBlockReachBonus;

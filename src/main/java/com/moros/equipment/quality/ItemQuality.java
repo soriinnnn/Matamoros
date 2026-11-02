@@ -73,7 +73,7 @@ public enum ItemQuality implements StringRepresentable {
     }
 
     public int calculateXpCost(int baseMaxDamage) {
-        float multiplier = ModConfig.get().durability.quality.xpCostMultiplier;
+        float multiplier = ModConfig.get().equipment.quality.xpCostMultiplier;
         return Math.round(baseMaxDamage * multiplier * this.level);
     }
 

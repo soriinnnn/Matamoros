@@ -35,8 +35,8 @@ public final class ModArmorMaterials {
         makeDefense(2, 7, 5, 2, 0), 
         18, 
         SoundEvents.ARMOR_EQUIP_CHAIN, 
-        0.0F, 
-        0.0F, 
+        0.0F,
+        0.05F, 
         () -> Ingredient.of(ModItems.ANCIENT_METAL_INGOT)
     );
 
