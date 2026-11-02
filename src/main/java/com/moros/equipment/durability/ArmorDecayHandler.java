@@ -41,9 +41,11 @@ public final class ArmorDecayHandler {
         if (armorInstance == null) {
             return;
         }
+        
         double maxProtection = 0.0D;
         double actualProtection = 0.0D;
         boolean hasArmor = false;
+        
         for (ItemStack stack : entity.getArmorAndBodyArmorSlots()) {
             if (stack.isEmpty() || !(stack.getItem() instanceof ArmorItem item)) {
                 continue;
@@ -59,6 +61,7 @@ public final class ArmorDecayHandler {
             armorInstance.removeModifier(ARMOR_DECAY_MODIFIER_ID);
             return;
         }
+        
         double penalty = actualProtection - maxProtection;
         armorInstance.addOrUpdateTransientModifier(new AttributeModifier(ARMOR_DECAY_MODIFIER_ID, penalty, AttributeModifier.Operation.ADD_VALUE));
     }

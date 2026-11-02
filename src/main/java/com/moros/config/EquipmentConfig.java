@@ -3,6 +3,7 @@ package com.moros.config;
 public class EquipmentConfig {
     public QualityConfig quality = new QualityConfig();
     public ReachConfig reach = new ReachConfig();
+    public ResistanceConfig resistance = new ResistanceConfig();
 
     public static class QualityConfig {
         public float xpCostMultiplier = 1.25F;
@@ -18,5 +19,10 @@ public class EquipmentConfig {
         public double tridentEntityReachBonus = 1.25D;
         public double sneakLookingDownEntityReachBonus = 0.5D;
         public double sneakLookingDownBlockReachBonus = 0.5D;
+    }
+
+    public static class ResistanceConfig {
+        public int threshold = 10;
+        public boolean showIcon = false;
     }
 }

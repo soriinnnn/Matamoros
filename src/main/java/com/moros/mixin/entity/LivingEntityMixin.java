@@ -3,6 +3,7 @@ package com.moros.mixin.entity;
 import com.moros.milk.effect.EffectOrderAccess;
 import com.moros.animal.health.AnimalHealthHandler;
 import com.moros.equipment.durability.ArmorDecayHandler;
+import com.moros.equipment.effect.ArmorResistanceHandler;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Map;
@@ -16,6 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -29,6 +31,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin implements EffectOrderAccess {
@@ -47,6 +50,7 @@ public abstract class LivingEntityMixin implements EffectOrderAccess {
         for (EquipmentSlot slot : changes.keySet()) {
             if (slot.isArmor()) {
                 ArmorDecayHandler.updateArmorDecay(entity);
+                ArmorResistanceHandler.updateResistance(entity);
                 break;
             }
         }
@@ -59,6 +63,7 @@ public abstract class LivingEntityMixin implements EffectOrderAccess {
             return;
         }
         ArmorDecayHandler.updateArmorDecay(entity);
+        ArmorResistanceHandler.updateResistance(entity);
     }
 
     @Inject(method = "onEquippedItemBroken", at = @At("TAIL"))
@@ -69,6 +74,7 @@ public abstract class LivingEntityMixin implements EffectOrderAccess {
         }
         this.detectEquipmentUpdates();
         ArmorDecayHandler.updateArmorDecay(entity);
+        ArmorResistanceHandler.updateResistance(entity);
     }
 
     @Inject(method = "dropFromLootTable", at = @At("HEAD"), cancellable = true)
@@ -92,6 +98,14 @@ public abstract class LivingEntityMixin implements EffectOrderAccess {
     @Inject(method = "onEffectRemoved", at = @At("TAIL"))
     private void matamoros$onEffectRemoved(MobEffectInstance effect, CallbackInfo ci) {
         this.matamoros$effectOrder.remove(effect.getEffect());
+        if (effect.getEffect().equals(MobEffects.DAMAGE_RESISTANCE)) {
+            ArmorResistanceHandler.updateResistance((LivingEntity) (Object) this);
+        }
+    }
+
+    @Inject(method = "removeAllEffects", at = @At("RETURN"))
+    private void matamoros$onRemoveAllEffects(CallbackInfoReturnable<Boolean> cir) {
+        ArmorResistanceHandler.updateResistance((LivingEntity) (Object) this);
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
