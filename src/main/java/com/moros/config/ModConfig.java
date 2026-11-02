@@ -8,7 +8,6 @@ import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.function.Predicate;
 import java.util.function.Supplier;
 import net.fabricmc.loader.api.FabricLoader;
 
@@ -28,11 +27,11 @@ public final class ModConfig {
     }
 
     public static void load() {
-        INSTANCE.animals = loadConfig(CONFIG_DIR.resolve("animals.json"), AnimalsConfig.class, AnimalsConfig::new, AnimalsConfig::validate);
-        INSTANCE.durability = loadConfig(CONFIG_DIR.resolve("durability.json"), DurabilityConfig.class, DurabilityConfig::new, DurabilityConfig::validate);
-        INSTANCE.fear = loadConfig(CONFIG_DIR.resolve("fear.json"), FearConfig.class, FearConfig::new, FearConfig::validate);
-        INSTANCE.tools = loadConfig(CONFIG_DIR.resolve("tools.json"), ToolsConfig.class, ToolsConfig::new, ToolsConfig::validate);
-        INSTANCE.traits = loadConfig(CONFIG_DIR.resolve("traits.json"), TraitsConfig.class, TraitsConfig::new, TraitsConfig::validate);
+        INSTANCE.animals = loadConfig(CONFIG_DIR.resolve("animals.json"), AnimalsConfig.class, AnimalsConfig::new);
+        INSTANCE.durability = loadConfig(CONFIG_DIR.resolve("durability.json"), DurabilityConfig.class, DurabilityConfig::new);
+        INSTANCE.fear = loadConfig(CONFIG_DIR.resolve("fear.json"), FearConfig.class, FearConfig::new);
+        INSTANCE.tools = loadConfig(CONFIG_DIR.resolve("tools.json"), ToolsConfig.class, ToolsConfig::new);
+        INSTANCE.traits = loadConfig(CONFIG_DIR.resolve("traits.json"), TraitsConfig.class, TraitsConfig::new);
     }
 
     public static void save() {
@@ -43,15 +42,11 @@ public final class ModConfig {
         saveConfig(CONFIG_DIR.resolve("traits.json"), INSTANCE.traits);
     }
 
-    private static <T> T loadConfig(Path path, Class<T> clazz, Supplier<T> defaultSupplier, Predicate<T> validator) {
+    private static <T> T loadConfig(Path path, Class<T> clazz, Supplier<T> defaultSupplier) {
         if (Files.exists(path)) {
             try (BufferedReader reader = Files.newBufferedReader(path)) {
                 T loaded = GSON.fromJson(reader, clazz);
                 if (loaded != null) {
-                    boolean modified = validator.test(loaded);
-                    if (modified) {
-                        saveConfig(path, loaded);
-                    }
                     return loaded;
                 }
             } 
@@ -71,7 +66,7 @@ public final class ModConfig {
                 GSON.toJson(config, writer);
             }
         } 
-        catch (IOException e) {
+            catch (IOException e) {
             Matamoros.LOGGER.error("Failed to write configuration file: {}", path, e);
         }
     }

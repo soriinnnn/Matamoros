@@ -21,21 +21,4 @@ public class TraitsConfig {
         public int hoeCooldownTicks = 400;
         public int hoeSpeedDurationTicks = 400;
     }
-
-    public boolean validate() {
-        boolean modified = false;
-        if (this.leather == null) {
-            this.leather = new LeatherConfig();
-            modified = true;
-        }
-        if (this.silver == null) {
-            this.silver = new SilverConfig();
-            modified = true;
-        }
-        if (this.adamantium == null) {
-            this.adamantium = new AdamantiumConfig();
-            modified = true;
-        }
-        return modified;
-    }
 }

@@ -1,16 +1,23 @@
 package com.moros.equipment.durability;
 
 import com.moros.Matamoros;
+import com.moros.config.DurabilityConfig;
+import com.moros.config.ModConfig;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 
-public final class ArmorDecayHandler
-{
+public final class ArmorDecayHandler {
+    private static final EquipmentSlot[] ARMOR_SLOTS = {EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD};
+
     private ArmorDecayHandler() {}
 
     private static final ResourceLocation ARMOR_DECAY_MODIFIER_ID = Matamoros.id("armor_decay");
@@ -54,5 +61,34 @@ public final class ArmorDecayHandler
         }
         double penalty = actualProtection - maxProtection;
         armorInstance.addOrUpdateTransientModifier(new AttributeModifier(ARMOR_DECAY_MODIFIER_ID, penalty, AttributeModifier.Operation.ADD_VALUE));
+    }
+
+    public static int getAttackWear(float damageAmount) {
+        DurabilityConfig.AttackWearConfig wearConfig = ModConfig.get().durability.armor.wear;
+        if (damageAmount <= wearConfig.lightThreshold) {
+            return wearConfig.light;
+        }
+        else if (damageAmount <= wearConfig.mediumThreshold) {
+            return wearConfig.medium;
+        }
+        else if (damageAmount <= wearConfig.heavyThreshold) {
+            return wearConfig.heavy;
+        }
+        else {
+            return wearConfig.massive;
+        }
+    }
+
+    public static void hurtArmor(Player player, DamageSource damageSource, float damageAmount) {
+        if (damageAmount <= 0.0F) {
+            return;
+        }
+        int wear = getAttackWear(damageAmount);
+        for (EquipmentSlot slot : ARMOR_SLOTS) {
+            ItemStack stack = player.getItemBySlot(slot);
+            if (stack.getItem() instanceof ArmorItem && stack.canBeHurtBy(damageSource)) {
+                stack.hurtAndBreak(wear, player, slot);
+            }
+        }
     }
 }

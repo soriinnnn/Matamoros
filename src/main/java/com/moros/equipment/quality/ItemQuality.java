@@ -2,6 +2,7 @@ package com.moros.equipment.quality;
 
 import com.mojang.serialization.Codec;
 import com.moros.Matamoros;
+import com.moros.config.ModConfig;
 import com.moros.core.registry.ModDataComponents;
 import com.moros.core.tag.ModTags;
 import io.netty.buffer.ByteBuf;
@@ -68,11 +69,12 @@ public enum ItemQuality implements StringRepresentable {
     }
 
     public int calculateMaxDamage(int baseMaxDamage) {
-        return (int) (baseMaxDamage * this.multiplier);
+        return Math.round(baseMaxDamage * this.multiplier);
     }
 
     public int calculateXpCost(int baseMaxDamage) {
-        return (int) (baseMaxDamage * 0.1D * this.level);
+        float multiplier = ModConfig.get().durability.quality.xpCostMultiplier;
+        return Math.round(baseMaxDamage * multiplier * this.level);
     }
 
     public static ItemQuality fromLevel(int level) {

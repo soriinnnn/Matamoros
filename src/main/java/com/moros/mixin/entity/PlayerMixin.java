@@ -1,12 +1,15 @@
 package com.moros.mixin.entity;
 
 import com.moros.config.ModConfig;
+import com.moros.equipment.durability.ArmorDecayHandler;
 import com.moros.mining.requirement.ToolRequirementHandler;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Player.class)
@@ -17,7 +20,6 @@ public abstract class PlayerMixin {
         if (player.isCreative()) {
             return;
         }
-        
         float speed = cir.getReturnValue();
         if (speed <= 0.0F) {
             return;
@@ -41,5 +43,11 @@ public abstract class PlayerMixin {
         if (!ToolRequirementHandler.canHarvest(player.getMainHandItem(), state)) {
             cir.setReturnValue(false);
         }
+    }
+
+    @Inject(method = "hurtArmor", at = @At("HEAD"), cancellable = true)
+    private void matamoros$hurtArmor(DamageSource damageSource, float damageAmount, CallbackInfo ci) {
+        ArmorDecayHandler.hurtArmor((Player) (Object) this, damageSource, damageAmount);
+        ci.cancel();
     }
 }

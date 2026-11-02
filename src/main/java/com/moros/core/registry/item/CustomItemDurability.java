@@ -56,13 +56,13 @@ public final class CustomItemDurability {
         override(ModItems.FLINT_HATCHET, materials.flint);
         override(ModItems.FLINT_AXE, materials.flint * 2);
 
-        override(Items.BOW, 96);
-        override(Items.CROSSBOW, 128);
-        override(Items.MACE, 200);
-        override(Items.TRIDENT, 180);
-        override(Items.SHIELD, 180);
-        override(Items.FISHING_ROD, 16);
-        override(Items.TURTLE_HELMET, 150);
+        override(Items.BOW, 128);
+        override(Items.CROSSBOW, 256);
+        override(Items.MACE, 1024);
+        override(Items.TRIDENT, 512);
+        override(Items.SHIELD, 128);
+        override(Items.FISHING_ROD, 64);
+        override(Items.TURTLE_HELMET, 256);
     }
 
     private static void registerToolSet(int baseUnit, Item shovel, Item sword, Item hoe, Item pickaxe, Item axe) {

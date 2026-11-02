@@ -63,29 +63,4 @@ public class AnimalsConfig {
         public double ocelotHealth = 20.0D;
         public double ocelotMovementSpeed = 0.35D;
     }
-
-    public boolean validate() {
-        boolean modified = false;
-        if (this.milk == null) {
-            this.milk = new MilkConfig();
-            modified = true;
-        }
-        if (this.manure == null) {
-            this.manure = new ManureConfig();
-            modified = true;
-        }
-        if (this.chicken == null) {
-            this.chicken = new ChickenConfig();
-            modified = true;
-        }
-        if (this.stats == null) {
-            this.stats = new AnimalStatsConfig();
-            modified = true;
-        }
-        if (this.welfare == null) {
-            this.welfare = new WelfareConfig();
-            modified = true;
-        }
-        return modified;
-    }
 }

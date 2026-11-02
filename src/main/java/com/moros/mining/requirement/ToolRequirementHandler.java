@@ -87,7 +87,7 @@ public final class ToolRequirementHandler {
         if (destroySpeed <= 0.0F) {
             return 0;
         }
-        ToolsConfig.MiningConfig.HardnessWearConfig wearConfig = ModConfig.get().tools.mining.wear;
+        ToolsConfig.HardnessWearConfig wearConfig = ModConfig.get().tools.mining.wear;
         int baseWear;
         if (destroySpeed <= wearConfig.softThreshold) {
             baseWear = wearConfig.soft;

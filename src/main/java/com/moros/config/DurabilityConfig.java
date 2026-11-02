@@ -3,19 +3,23 @@ package com.moros.config;
 public class DurabilityConfig {
     public ArmorConfig armor = new ArmorConfig();
     public MaterialsConfig materials = new MaterialsConfig();
+    public QualityConfig quality = new QualityConfig();
 
     public static class ArmorConfig {
-        public float globalMultiplier = 1.0F;
-        public float chainmailMultiplier = 0.5F;
+        public float globalMultiplier = 0.35F;
+        public float chainmailMultiplier = 0.40F;
+        public AttackWearConfig wear = new AttackWearConfig();
         public PieceMultipliersConfig pieceMultipliers = new PieceMultipliersConfig();
+    }
 
-        public boolean validate() {
-            if (this.pieceMultipliers == null) {
-                this.pieceMultipliers = new PieceMultipliersConfig();
-                return true;
-            }
-            return false;
-        }
+    public static class AttackWearConfig {
+        public int light = 1;
+        public int medium = 2;
+        public int heavy = 4;
+        public int massive = 8;
+        public float lightThreshold = 4.0F;
+        public float mediumThreshold = 8.0F;
+        public float heavyThreshold = 16.0F;
     }
 
     public static class PieceMultipliersConfig {
@@ -25,33 +29,23 @@ public class DurabilityConfig {
         public int chestplate = 8;
     }
 
-    public static class MaterialsConfig {
-        public int wood = 15;
-        public int leather = 15;
-        public int stone = 25;
-        public int flint = 40;
-        public int gold = 30;
-        public int copper = 40;
-        public int silver = 40;
-        public int iron = 60;
-        public int ancientMetal = 28;
-        public int diamond = 150;
-        public int netherite = 250;
-        public int mithril = 500;
-        public int adamantium = 1500;
+    public static class QualityConfig {
+        public float xpCostMultiplier = 1.25F;
     }
 
-    public boolean validate() {
-        boolean modified = false;
-        if (this.armor == null) {
-            this.armor = new ArmorConfig();
-            modified = true;
-        }
-        modified |= this.armor.validate();
-        if (this.materials == null) {
-            this.materials = new MaterialsConfig();
-            modified = true;
-        }
-        return modified;
+    public static class MaterialsConfig {
+        public int wood = 16;
+        public int leather = 32;
+        public int stone = 32;
+        public int flint = 16;
+        public int copper = 80;
+        public int silver = 64;
+        public int gold = 64;
+        public int iron = 128;
+        public int ancientMetal = 160;
+        public int diamond = 256;
+        public int mithril = 256;
+        public int netherite = 512;
+        public int adamantium = 512;
     }
 }
