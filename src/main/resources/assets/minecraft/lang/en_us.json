@@ -1,0 +1,6 @@
+{
+  "container.repair.cost": "Cost: %s XP",
+  "block.minecraft.anvil": "Iron Anvil",
+  "block.minecraft.chipped_anvil": "Chipped Iron Anvil",
+  "block.minecraft.damaged_anvil": "Damaged Iron Anvil"
+}

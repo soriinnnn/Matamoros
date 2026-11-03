@@ -17,6 +17,7 @@ public final class ModConfig {
     private static final ModConfig INSTANCE = new ModConfig();
 
     public AnimalsConfig animals = new AnimalsConfig();
+    public AnvilConfig anvil = new AnvilConfig();
     public DurabilityConfig durability = new DurabilityConfig();
     public EquipmentConfig equipment = new EquipmentConfig();
     public FearConfig fear = new FearConfig();
@@ -29,6 +30,7 @@ public final class ModConfig {
 
     public static void load() {
         INSTANCE.animals = loadConfig(CONFIG_DIR.resolve("animals.json"), AnimalsConfig.class, AnimalsConfig::new);
+        INSTANCE.anvil = loadConfig(CONFIG_DIR.resolve("anvil.json"), AnvilConfig.class, AnvilConfig::new);
         INSTANCE.durability = loadConfig(CONFIG_DIR.resolve("durability.json"), DurabilityConfig.class, DurabilityConfig::new);
         INSTANCE.equipment = loadConfig(CONFIG_DIR.resolve("equipment.json"), EquipmentConfig.class, EquipmentConfig::new);
         INSTANCE.fear = loadConfig(CONFIG_DIR.resolve("fear.json"), FearConfig.class, FearConfig::new);
@@ -38,6 +40,7 @@ public final class ModConfig {
 
     public static void save() {
         saveConfig(CONFIG_DIR.resolve("animals.json"), INSTANCE.animals);
+        saveConfig(CONFIG_DIR.resolve("anvil.json"), INSTANCE.anvil);
         saveConfig(CONFIG_DIR.resolve("durability.json"), INSTANCE.durability);
         saveConfig(CONFIG_DIR.resolve("equipment.json"), INSTANCE.equipment);
         saveConfig(CONFIG_DIR.resolve("fear.json"), INSTANCE.fear);

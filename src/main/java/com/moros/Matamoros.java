@@ -1,5 +1,6 @@
 package com.moros;
 
+import com.moros.anvil.interaction.AnvilInteractionHandler;
 import com.moros.milk.dispenser.MilkDispenserBehaviors;
 import com.moros.config.ModConfig;
 import com.moros.core.network.ModPackets;
@@ -46,6 +47,7 @@ public class Matamoros implements ModInitializer {
 		ModBrewingRecipes.initialize();
 		ModRecipes.initialize();
 		MilkDispenserBehaviors.initialize();
+		AnvilInteractionHandler.initialize();
 		ModCreativeTabs.initialize();
 		VanillaCreativeTabs.initialize();
 		LOGGER.info("{} initialized successfully!", MOD_ID);

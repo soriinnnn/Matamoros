@@ -140,5 +140,9 @@
   "message.matamoros.animal_health.ill": "Sick",
   "message.matamoros.animal_health.water_lack": "Lack of water",
   "message.matamoros.animal_health.food_lack": "Lack of food",
-  "message.matamoros.animal_health.turf_lack": "Lack of pasture"
+  "message.matamoros.animal_health.turf_lack": "Lack of pasture",
+  "container.repair.cost.points": "Cost: %s XP",
+  "info.need.advance.anvil": "Higher tier anvil required",
+  "tag.item.matamoros.anvil_tier_1": "Level 1 Anvil",
+  "tag.item.matamoros.anvil_tier_2": "Level 2 Anvil"
 }

@@ -1,0 +1,21 @@
+{
+  "values": [
+    "minecraft:netherite_helmet",
+    "minecraft:netherite_chestplate",
+    "minecraft:netherite_leggings",
+    "minecraft:netherite_boots",
+    "minecraft:netherite_sword",
+    "minecraft:netherite_shovel",
+    "minecraft:netherite_pickaxe",
+    "minecraft:netherite_axe",
+    "minecraft:netherite_hoe",
+    "matamoros:netherite_horse_armor",
+    "matamoros:adamantium_sword",
+    "matamoros:adamantium_shovel",
+    "matamoros:adamantium_pickaxe",
+    "matamoros:adamantium_axe",
+    "matamoros:adamantium_hoe",
+    "matamoros:adamantium_dagger",
+    "matamoros:adamantium_hammer"
+  ]
+}

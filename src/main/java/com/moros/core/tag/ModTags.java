@@ -50,6 +50,8 @@ public final class ModTags {
         public static final TagKey<Item> TOOL_HARVEST_LEVEL_3 = tag("tool_harvest_3");
         public static final TagKey<Item> TOOL_HARVEST_LEVEL_4 = tag("tool_harvest_4");
         public static final TagKey<Item> TOOL_HARVEST_LEVEL_5 = tag("tool_harvest_5");
+        public static final TagKey<Item> ANVIL_TIER_1 = tag("anvil_tier_1");
+        public static final TagKey<Item> ANVIL_TIER_2 = tag("anvil_tier_2");
 
         private static TagKey<Item> tag(String path) {
             return TagKey.create(Registries.ITEM, Matamoros.id(path));

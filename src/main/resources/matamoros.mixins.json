@@ -4,6 +4,8 @@
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"block.AbstractFurnaceBlockEntityMixin",
+		"block.AnvilBlockLandingMixin",
+		"block.AnvilBlockLifecycleMixin",
 		"block.BrewingStandBlockEntityMixin",
 		"effect.MobEffectInstanceMixin",
 		"entity.ai.AvoidEntityGoalAccessor",
@@ -31,6 +33,7 @@
 		"entity.animal.StriderMixin",
 		"entity.animal.WaterAnimalMixin",
 		"entity.animal.WolfMixin",
+		"entity.FallingBlockEntityMixin",
 		"entity.FoodDataMixin",
 		"entity.LivingEntityMixin",
 		"entity.MobAccessor",

@@ -140,5 +140,9 @@
   "message.matamoros.animal_health.ill": "Enfermo",
   "message.matamoros.animal_health.water_lack": "Falta de agua",
   "message.matamoros.animal_health.food_lack": "Falta de alimento",
-  "message.matamoros.animal_health.turf_lack": "Falta de pasto"
+  "message.matamoros.animal_health.turf_lack": "Falta de pasto",
+  "container.repair.cost.points": "Coste: %s XP",
+  "info.need.advance.anvil": "Requiere un yunque mejor",
+  "tag.item.matamoros.anvil_tier_1": "Yunque de nivel 1",
+  "tag.item.matamoros.anvil_tier_2": "Yunque de nivel 2"
 }
