@@ -1,20 +1,20 @@
 package com.moros.config;
 
 public class FearConfig {
-    public GeneralConfig general = new GeneralConfig();
-    public CamelConfig camel = new CamelConfig();
-    public CatConfig cat = new CatConfig();
-    public ChickenConfig chicken = new ChickenConfig();
-    public CowConfig cow = new CowConfig();
-    public GoatConfig goat = new GoatConfig();
-    public HorseConfig horse = new HorseConfig();
-    public OcelotConfig ocelot = new OcelotConfig();
-    public PigConfig pig = new PigConfig();
-    public RabbitConfig rabbit = new RabbitConfig();
-    public SheepConfig sheep = new SheepConfig();
-    public WolfConfig wolf = new WolfConfig();
+    public General general = new General();
+    public Camel camel = new Camel();
+    public Cat cat = new Cat();
+    public Chicken chicken = new Chicken();
+    public Cow cow = new Cow();
+    public Goat goat = new Goat();
+    public Horse horse = new Horse();
+    public Ocelot ocelot = new Ocelot();
+    public Pig pig = new Pig();
+    public Rabbit rabbit = new Rabbit();
+    public Sheep sheep = new Sheep();
+    public Wolf wolf = new Wolf();
 
-    public static class GeneralConfig {
+    public static class General {
         public boolean sneakStealth = true;
         public boolean herdPanic = true;
         public double herdPanicRange = 12.0D;
@@ -22,31 +22,31 @@ public class FearConfig {
         public int lostSightTicks = 100;
     }
 
-    public static class CamelConfig {
+    public static class Camel {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 6.0F;
         public float fleeSpeedModifier = 2.4F;
     }
 
-    public static class CatConfig {
+    public static class Cat {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 10.0F;
         public float fleeSpeedModifier = 2.0F;
     }
 
-    public static class ChickenConfig {
+    public static class Chicken {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 10.0F;
         public float fleeSpeedModifier = 1.8F;
     }
 
-    public static class CowConfig {
+    public static class Cow {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 6.0F;
         public float fleeSpeedModifier = 2.0F;
     }
 
-    public static class GoatConfig {
+    public static class Goat {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 6.0F;
         public float fleeSpeedModifier = 2.2F;
@@ -55,37 +55,37 @@ public class FearConfig {
         public int counterAttackDurationTicks = 60;
     }
 
-    public static class HorseConfig {
+    public static class Horse {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 10.0F;
         public float fleeSpeedModifier = 2.0F;
     }
 
-    public static class OcelotConfig {
+    public static class Ocelot {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 10.0F;
         public float fleeSpeedModifier = 2.0F;
     }
 
-    public static class PigConfig {
+    public static class Pig {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 6.0F;
         public float fleeSpeedModifier = 1.8F;
     }
 
-    public static class RabbitConfig {
+    public static class Rabbit {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 10.0F;
         public float fleeSpeedModifier = 2.2F;
     }
 
-    public static class SheepConfig {
+    public static class Sheep {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 6.0F;
         public float fleeSpeedModifier = 2.0F;
     }
 
-    public static class WolfConfig {
+    public static class Wolf {
         public float detectionDistance = 12.0F;
         public float sneakDetectionDistance = 6.0F;
         public float speedModifier = 1.8F;

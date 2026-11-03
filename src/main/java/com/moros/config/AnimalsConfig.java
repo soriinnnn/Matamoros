@@ -1,35 +1,35 @@
 package com.moros.config;
 
 public class AnimalsConfig {
-    public MilkConfig milk = new MilkConfig();
-    public ManureConfig manure = new ManureConfig();
-    public ChickenConfig chicken = new ChickenConfig();
-    public AnimalStatsConfig stats = new AnimalStatsConfig();
-    public WelfareConfig welfare = new WelfareConfig();
+    public Milk milk = new Milk();
+    public Manure manure = new Manure();
+    public Chicken chicken = new Chicken();
+    public Welfare welfare = new Welfare();
+    public AnimalStats stats = new AnimalStats();
 
-    public static class MilkConfig {
+    public static class Milk {
         public int cowCooldownTicks = 24000;
         public int goatCooldownTicks = 24000;
         public int sheepCooldownTicks = 48000;
     }
 
-    public static class ManureConfig {
+    public static class Manure {
         public int minIntervalTicks = 12000;
         public int maxIntervalTicks = 24000;
     }
 
-    public static class ChickenConfig {
+    public static class Chicken {
         public int minFeatherIntervalTicks = 6000;
         public int maxFeatherIntervalTicks = 12000;
     }
 
-    public static class WelfareConfig {
+    public static class Welfare {
         public int scanIntervalTicks = 6000;
         public int maxLackTolerance = 3;
         public int scanRadius = 12;
     }
 
-    public static class AnimalStatsConfig {
+    public static class AnimalStats {
         public double cowHealth = 20.0D;
         public double sheepHealth = 16.0D;
         public double sheepWoolArmor = 4.0D;

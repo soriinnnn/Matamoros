@@ -1,7 +1,9 @@
 package com.moros.mixin.block;
 
 import com.moros.anvil.durability.AnvilDurabilityManager;
+import com.moros.config.AnvilConfig;
 import com.moros.config.ModConfig;
+import com.moros.core.block.ModBlocks;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -13,7 +15,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
@@ -29,41 +30,39 @@ public abstract class AnvilBlockLifecycleMixin {
         if (!AnvilDurabilityManager.isAnvil(state)) {
             return;
         }
+        if (AnvilDurabilityManager.isAdamantiumAnvil(state)) {
+            AnvilDurabilityManager.removeDurability(level, pos);
+            return;
+        }
 
+        int maxDurability = AnvilDurabilityManager.getMaxDurability(state);
         int durability = AnvilDurabilityManager.getDurability(level, pos, state);
-        int maxDurability = ModConfig.get().anvil.maxDurability;
         int damage = Math.max(0, maxDurability - durability);
-
+        
         for (ItemStack stack : cir.getReturnValue()) {
-            if (stack.is(Blocks.ANVIL.asItem()) || stack.is(Blocks.CHIPPED_ANVIL.asItem()) || stack.is(Blocks.DAMAGED_ANVIL.asItem())) {
+            if (stack.is(state.getBlock().asItem())) {
                 stack.set(DataComponents.MAX_STACK_SIZE, 1);
                 stack.set(DataComponents.MAX_DAMAGE, maxDurability);
                 stack.set(DataComponents.DAMAGE, damage);
             }
         }
-        AnvilDurabilityManager.remove(level, pos);
+        AnvilDurabilityManager.removeDurability(level, pos);
     }
 
     @Inject(method = "setPlacedBy", at = @At("HEAD"))
     private void matamoros$onSetPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack, CallbackInfo ci) {
-        if (level.isClientSide() || !(level instanceof ServerLevel serverLevel) || !AnvilDurabilityManager.isAnvil(state)) {
+        if (level.isClientSide() || !(level instanceof ServerLevel serverLevel)) {
             return;
         }
-
-        int maxDurability = ModConfig.get().anvil.maxDurability;
-        int durability;
+        if (!AnvilDurabilityManager.isAnvil(state) || AnvilDurabilityManager.isAdamantiumAnvil(state)) {
+            return;
+        }
+        
+        int maxDurability = AnvilDurabilityManager.getMaxDurability(state);
+        int durability = AnvilDurabilityManager.getInitialDurability(state);
         if (stack.has(DataComponents.DAMAGE)) {
             int damage = stack.getOrDefault(DataComponents.DAMAGE, 0);
             durability = Math.max(1, maxDurability - damage);
-        } 
-        else if (state.is(Blocks.DAMAGED_ANVIL)) {
-            durability = ModConfig.get().anvil.damagedThreshold;
-        } 
-        else if (state.is(Blocks.CHIPPED_ANVIL)) {
-            durability = ModConfig.get().anvil.chippedThreshold;
-        } 
-        else {
-            durability = maxDurability;
         }
         AnvilDurabilityManager.setDurability(serverLevel, pos, durability);
     }
@@ -71,14 +70,14 @@ public abstract class AnvilBlockLifecycleMixin {
     @Inject(method = "playerWillDestroy", at = @At("HEAD"))
     private void matamoros$onPlayerWillDestroy(Level level, BlockPos pos, BlockState state, Player player, CallbackInfoReturnable<BlockState> cir) {
         if (!level.isClientSide() && player.isCreative() && level instanceof ServerLevel serverLevel && AnvilDurabilityManager.isAnvil(state)) {
-            AnvilDurabilityManager.remove(serverLevel, pos);
+            AnvilDurabilityManager.removeDurability(serverLevel, pos);
         }
     }
 
     @Inject(method = "wasExploded", at = @At("HEAD"))
     private void matamoros$onWasExploded(Level level, BlockPos pos, Explosion explosion, CallbackInfo ci) {
         if (!level.isClientSide() && level instanceof ServerLevel serverLevel && AnvilDurabilityManager.isAnvil(level.getBlockState(pos))) {
-            AnvilDurabilityManager.remove(serverLevel, pos);
+            AnvilDurabilityManager.removeDurability(serverLevel, pos);
         }
     }
 }

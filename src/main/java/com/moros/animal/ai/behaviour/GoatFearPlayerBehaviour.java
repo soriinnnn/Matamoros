@@ -124,7 +124,7 @@ public class GoatFearPlayerBehaviour extends Behavior<Goat> {
     }
 
     private boolean shouldCounterAttack(Goat mob) {
-        FearConfig.GoatConfig config = ModConfig.get().fear.goat;
+        FearConfig.Goat config = ModConfig.get().fear.goat;
         return config.counterAttack && !this.isCounterAttacking && !mob.isBaby() && mob.getRandom().nextFloat() < config.counterAttackChance;
     }
 

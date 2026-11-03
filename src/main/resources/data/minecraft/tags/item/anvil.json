@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:mithril_anvil",
+    "matamoros:chipped_mithril_anvil",
+    "matamoros:damaged_mithril_anvil",
+    "matamoros:adamantium_anvil"
+  ]
+}

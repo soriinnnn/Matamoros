@@ -1,10 +1,10 @@
 package com.moros.config;
 
 public class ToolsConfig {
-    public CombatConfig combat = new CombatConfig();
-    public MiningConfig mining = new MiningConfig();
+    public Combat combat = new Combat();
+    public Mining mining = new Mining();
 
-    public static class CombatConfig {
+    public static class Combat {
         public int incorrectToolPenalty = 4;
         public float daggerAnimalMultiplier = 1.5F;
         public float hammerSkeletonMultiplier = 1.5F;
@@ -14,16 +14,16 @@ public class ToolsConfig {
         public float maxDamageBonusMultiplier = 1.0F;
     }
 
-    public static class MiningConfig {
+    public static class Mining {
         public float globalMiningSpeedMultiplier = 0.05F;
         public float hammerMiningSpeedMultiplier = 0.75F;
         public float experienceSpeedMultiplierPerLevel = 0.125F;
         public int maxExperienceLevelForBonus = 160;
         public float incorrectHarvestSpeedMultiplier = 0.25F;
-        public HardnessWearConfig wear = new HardnessWearConfig();
+        public HardnessWear wear = new HardnessWear();
     }
 
-    public static class HardnessWearConfig {
+    public static class HardnessWear {
         public int soft = 1;
         public int standard = 2;
         public int hard = 4;

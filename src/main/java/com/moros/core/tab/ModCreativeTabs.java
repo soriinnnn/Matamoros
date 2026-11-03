@@ -35,6 +35,9 @@ public final class ModCreativeTabs {
                 output.accept(ModBlocks.RAW_MITHRIL_BLOCK);
                 output.accept(ModItems.RAW_MITHRIL);
                 output.accept(ModBlocks.MITHRIL_BLOCK);
+                output.accept(ModBlocks.MITHRIL_ANVIL);
+                output.accept(ModBlocks.CHIPPED_MITHRIL_ANVIL);
+                output.accept(ModBlocks.DAMAGED_MITHRIL_ANVIL);
                 output.accept(ModItems.MITHRIL_INGOT);
                 output.accept(ModItems.MITHRIL_NUGGET);
 
@@ -43,6 +46,7 @@ public final class ModCreativeTabs {
                 output.accept(ModBlocks.RAW_ADAMANTIUM_BLOCK);
                 output.accept(ModItems.RAW_ADAMANTIUM);
                 output.accept(ModBlocks.ADAMANTIUM_BLOCK);
+                output.accept(ModBlocks.ADAMANTIUM_ANVIL);
                 output.accept(ModItems.ADAMANTIUM_INGOT);
                 output.accept(ModItems.ADAMANTIUM_NUGGET);
 

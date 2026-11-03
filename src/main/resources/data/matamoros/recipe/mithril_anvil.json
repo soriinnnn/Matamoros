@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": {
+      "item": "matamoros:mithril_block"
+    },
+    "Y": {
+      "item": "matamoros:mithril_ingot"
+    }
+  },
+  "pattern": [
+    "XXX",
+    " Y ",
+    "YYY"
+  ],
+  "result": {
+    "count": 1,
+    "id": "matamoros:mithril_anvil"
+  }
+}

@@ -1,6 +1,6 @@
 package com.moros.animal.attribute;
 
-import com.moros.config.AnimalsConfig.AnimalStatsConfig;
+import com.moros.config.AnimalsConfig.AnimalStats;
 import com.moros.config.ModConfig;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.util.RandomSource;
@@ -29,7 +29,7 @@ public final class AnimalAttributeHandler {
     private AnimalAttributeHandler() {}
     
     public static void initialize() {
-        AnimalStatsConfig stats = ModConfig.get().animals.stats;
+        AnimalStats stats = ModConfig.get().animals.stats;
 
         FabricDefaultAttributeRegistry.register(EntityType.COW, Cow.createAttributes()
             .add(Attributes.MAX_HEALTH, stats.cowHealth));

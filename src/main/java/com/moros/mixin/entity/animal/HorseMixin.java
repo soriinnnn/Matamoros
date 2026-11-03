@@ -27,7 +27,7 @@ public abstract class HorseMixin {
 
     @Inject(method = "randomizeAttributes", at = @At("TAIL"))
     private void matamoros$randomizeAttributes(RandomSource random, CallbackInfo ci) {
-        AnimalsConfig.AnimalStatsConfig stats = ModConfig.get().animals.stats;
+        AnimalsConfig.AnimalStats stats = ModConfig.get().animals.stats;
         AnimalAttributeHandler.randomizeHealth((Horse) (Object) this, random, stats.horseMinHealth, stats.horseMaxHealth);
     }
 }

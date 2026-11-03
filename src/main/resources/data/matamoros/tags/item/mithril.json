@@ -19,6 +19,9 @@
     "matamoros:mithril_chestplate",
     "matamoros:mithril_leggings",
     "matamoros:mithril_boots",
-    "matamoros:mithril_horse_armor"
+    "matamoros:mithril_horse_armor",
+    "matamoros:mithril_anvil",
+    "matamoros:chipped_mithril_anvil",
+    "matamoros:damaged_mithril_anvil"
   ]
 }

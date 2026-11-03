@@ -1,6 +1,8 @@
 package com.moros.core.block;
 
 import com.moros.Matamoros;
+import com.moros.anvil.block.AdamantiumAnvilBlock;
+import com.moros.anvil.block.MithrilAnvilBlock;
 import com.moros.milk.block.MilkCauldronBlock;
 import com.moros.milk.block.MilkCauldronInteractions;
 import net.minecraft.core.Registry;
@@ -12,6 +14,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 
 public final class ModBlocks {
     private ModBlocks() {}
@@ -32,6 +35,11 @@ public final class ModBlocks {
     public static final Block ANCIENT_METAL_BLOCK = registerBlock("ancient_metal_block", MapColor.COLOR_LIGHT_GREEN, SoundType.METAL, 5.0F, 6.0F);
     public static final Block MITHRIL_BLOCK = registerBlock("mithril_block", MapColor.COLOR_LIGHT_BLUE, SoundType.METAL, 5.0F, 1200.0F);
     public static final Block ADAMANTIUM_BLOCK = registerBlock("adamantium_block", MapColor.COLOR_RED, SoundType.METAL, 5.0F, 1200.0F);
+
+    public static final Block MITHRIL_ANVIL = registerBlock("mithril_anvil", new MithrilAnvilBlock(anvilProperties(MapColor.COLOR_LIGHT_BLUE)));
+    public static final Block CHIPPED_MITHRIL_ANVIL = registerBlock("chipped_mithril_anvil", new MithrilAnvilBlock(anvilProperties(MapColor.COLOR_LIGHT_BLUE)));
+    public static final Block DAMAGED_MITHRIL_ANVIL = registerBlock("damaged_mithril_anvil", new MithrilAnvilBlock(anvilProperties(MapColor.COLOR_LIGHT_BLUE)));
+    public static final Block ADAMANTIUM_ANVIL = registerBlock("adamantium_anvil", new AdamantiumAnvilBlock(anvilProperties(MapColor.COLOR_RED)));
 
     public static final Block MILK_CAULDRON = registerBlockWithoutItem("milk_cauldron", new MilkCauldronBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
     
@@ -60,5 +68,14 @@ public final class ModBlocks {
 
     private static void registerBlockItem(String name, Block block) {
         Registry.register(BuiltInRegistries.ITEM, Matamoros.id(name), new BlockItem(block, new Item.Properties()));
+    }
+
+    private static BlockBehaviour.Properties anvilProperties(MapColor mapColor) {
+        return BlockBehaviour.Properties.of()
+            .mapColor(mapColor)
+            .requiresCorrectToolForDrops()
+            .strength(5.0F, 1200.0F)
+            .sound(SoundType.ANVIL)
+            .pushReaction(PushReaction.BLOCK);
     }
 }

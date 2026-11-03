@@ -13,6 +13,10 @@
     "matamoros:deepslate_adamantium_ore",
     "matamoros:raw_adamantium_block",
     "matamoros:adamantium_block",
-    "matamoros:ancient_metal_block"
+    "matamoros:ancient_metal_block",
+    "matamoros:mithril_anvil",
+    "matamoros:chipped_mithril_anvil",
+    "matamoros:damaged_mithril_anvil",
+    "matamoros:adamantium_anvil"
   ]
 }

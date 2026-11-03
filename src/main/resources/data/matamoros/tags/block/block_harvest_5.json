@@ -1,6 +1,7 @@
 {
   "values": [
     "minecraft:netherite_block",
-    "matamoros:adamantium_block"
+    "matamoros:adamantium_block",
+    "matamoros:adamantium_anvil"
   ]
 }

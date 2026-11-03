@@ -1,15 +1,15 @@
 package com.moros.config;
 
 public class EquipmentConfig {
-    public QualityConfig quality = new QualityConfig();
-    public ReachConfig reach = new ReachConfig();
-    public ResistanceConfig resistance = new ResistanceConfig();
+    public Quality quality = new Quality();
+    public Reach reach = new Reach();
+    public Resistance resistance = new Resistance();
 
-    public static class QualityConfig {
+    public static class Quality {
         public float xpCostMultiplier = 1.25F;
     }
 
-    public static class ReachConfig {
+    public static class Reach {
         public double playerBaseEntityReach = 1.75D;
         public double playerBaseBlockReach = 2.25D;
         public double stickEntityReachBonus = 0.5D;
@@ -21,7 +21,7 @@ public class EquipmentConfig {
         public double sneakLookingDownBlockReachBonus = 0.5D;
     }
 
-    public static class ResistanceConfig {
+    public static class Resistance {
         public int threshold = 10;
         public boolean showIcon = false;
     }

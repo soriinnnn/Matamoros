@@ -23,6 +23,12 @@ public enum AnvilTier {
         if (state == null) {
             return IRON;
         }
+        if (state.is(ModTags.Blocks.ADAMANTIUM_ANVILS)) {
+            return ADAMANTIUM;
+        }
+        if (state.is(ModTags.Blocks.MITHRIL_ANVILS)) {
+            return MITHRIL;
+        }
         return IRON;
     }
 

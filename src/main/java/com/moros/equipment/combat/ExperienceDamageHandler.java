@@ -11,7 +11,7 @@ public final class ExperienceDamageHandler {
         if (experienceLevel <= 0) {
             return 1.0F;
         }
-        ToolsConfig.CombatConfig config = ModConfig.get().tools.combat;
+        ToolsConfig.Combat config = ModConfig.get().tools.combat;
         float bonus;
         if (experienceLevel <= config.earlyDamageBonusMaxLevel) {
             bonus = experienceLevel * config.earlyDamageBonusPerLevel;

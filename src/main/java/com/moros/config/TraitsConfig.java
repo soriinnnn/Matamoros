@@ -1,15 +1,15 @@
 package com.moros.config;
 
 public class TraitsConfig {
-    public LeatherConfig leather = new LeatherConfig();
-    public SilverConfig silver = new SilverConfig();
-    public AdamantiumConfig adamantium = new AdamantiumConfig();
+    public Leather leather = new Leather();
+    public Silver silver = new Silver();
+    public Adamantium adamantium = new Adamantium();
 
-    public static class LeatherConfig {
+    public static class Leather {
         public int requiredPieces = 1;
     }
 
-    public static class SilverConfig {
+    public static class Silver {
         public double attackSpeedThreshold = 3.0D;
         public float fastToolDamageMultiplier = 1.25F;
         public float slowToolDamageMultiplier = 1.50F;
@@ -17,7 +17,7 @@ public class TraitsConfig {
         public int slowToolRegenTicks = 100;
     }
 
-    public static class AdamantiumConfig {
+    public static class Adamantium {
         public int hoeCooldownTicks = 400;
         public int hoeSpeedDurationTicks = 400;
     }

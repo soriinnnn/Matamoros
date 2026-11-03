@@ -7,7 +7,7 @@ import com.moros.animal.tame.TamingHandler;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
-import net.minecraft.world.entity.EntityType;
+
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
@@ -22,13 +22,13 @@ public final class ThreatDetector {
         if (threat instanceof Player player && (player.isSpectator() || TamingHandler.isTamed(mob))) {
             return false;
         }
-        FearConfig.GeneralConfig config = ModConfig.get().fear.general;
+        FearConfig.General config = ModConfig.get().fear.general;
         float detectionDistance = FearHandler.getDetectionDistance(mob);
         return FearHandler.isNearby(mob, threat, detectionDistance * config.herdPanicMultiplier);
     }
 
     public static LivingEntity findNearbyThreat(Mob mob) {
-        FearConfig.GeneralConfig config = ModConfig.get().fear.general;
+        FearConfig.General config = ModConfig.get().fear.general;
         float detectionDistance = FearHandler.getDetectionDistance(mob);
         boolean herdAfraid = config.herdPanic && FearHandler.isHerdAfraid(mob, config.herdPanicRange);
         float panicDistance = herdAfraid ? detectionDistance * config.herdPanicMultiplier : detectionDistance;

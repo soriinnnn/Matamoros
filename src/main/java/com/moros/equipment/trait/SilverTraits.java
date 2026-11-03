@@ -45,7 +45,7 @@ public final class SilverTraits {
         if (tier != ModMaterialTiers.SILVER) {
             return;
         }
-        TraitsConfig.SilverConfig config = ModConfig.get().traits.silver;
+        TraitsConfig.Silver config = ModConfig.get().traits.silver;
         boolean isFast = isFastTool(stack);
         float multiplier = isFast ? config.fastToolDamageMultiplier : config.slowToolDamageMultiplier;
         int ticks = isFast ? config.fastToolRegenTicks : config.slowToolRegenTicks;

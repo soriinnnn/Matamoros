@@ -4,7 +4,6 @@ import com.moros.Matamoros;
 import com.moros.config.DurabilityConfig;
 import com.moros.config.ModConfig;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -67,7 +66,7 @@ public final class ArmorDecayHandler {
     }
 
     public static int getAttackWear(float damageAmount) {
-        DurabilityConfig.AttackWearConfig wearConfig = ModConfig.get().durability.armor.wear;
+        DurabilityConfig.AttackWear wearConfig = ModConfig.get().durability.armor.wear;
         if (damageAmount <= wearConfig.lightThreshold) {
             return wearConfig.light;
         }

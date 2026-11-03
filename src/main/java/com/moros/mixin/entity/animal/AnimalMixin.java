@@ -130,7 +130,7 @@ public abstract class AnimalMixin implements Tameable, Panickable, Fearful, Milk
         if (!entityType.is(ModTags.EntityTypes.PRODUCES_MANURE)) {
             return;
         }
-        AnimalsConfig.ManureConfig config = ModConfig.get().animals.manure;
+        AnimalsConfig.Manure config = ModConfig.get().animals.manure;
         this.matamoros$manureTimer = AnimalProductionHandler.getNextInterval(((Animal) (Object) this).getRandom(), config.minIntervalTicks, config.maxIntervalTicks);
     }
 
@@ -165,7 +165,7 @@ public abstract class AnimalMixin implements Tameable, Panickable, Fearful, Milk
         if (!animal.getType().is(ModTags.EntityTypes.PRODUCES_MANURE)) {
             return;
         }
-        AnimalsConfig.ManureConfig config = ModConfig.get().animals.manure;
+        AnimalsConfig.Manure config = ModConfig.get().animals.manure;
         this.matamoros$manureTimer = AnimalProductionHandler.tick(animal, this.matamoros$manureTimer, ModItems.MANURE, config.minIntervalTicks, config.maxIntervalTicks);
     }
 

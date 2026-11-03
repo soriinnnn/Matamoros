@@ -1,11 +1,13 @@
 package com.moros.compat.emi;
 
+import com.moros.core.block.ModBlocks;
 import com.moros.equipment.item.filter.ModItemFilter;
 import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiInitRegistry;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiRecipe;
+import dev.emi.emi.api.recipe.VanillaEmiRecipeCategories;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 
@@ -21,6 +23,11 @@ public class Plugin implements EmiPlugin {
         registry.removeEmiStacks(stack -> ModItemFilter.isDisabled(stack.getItemStack()));
         registry.removeRecipes(this::shouldRemoveRecipe);
         EmiLeatherRepairRecipe.register(registry);
+
+        registry.addWorkstation(VanillaEmiRecipeCategories.ANVIL_REPAIRING, EmiStack.of(ModBlocks.MITHRIL_ANVIL));
+        registry.addWorkstation(VanillaEmiRecipeCategories.ANVIL_REPAIRING, EmiStack.of(ModBlocks.CHIPPED_MITHRIL_ANVIL));
+        registry.addWorkstation(VanillaEmiRecipeCategories.ANVIL_REPAIRING, EmiStack.of(ModBlocks.DAMAGED_MITHRIL_ANVIL));
+        registry.addWorkstation(VanillaEmiRecipeCategories.ANVIL_REPAIRING, EmiStack.of(ModBlocks.ADAMANTIUM_ANVIL));
     }
 
     private boolean shouldRemoveRecipe(EmiRecipe recipe) {

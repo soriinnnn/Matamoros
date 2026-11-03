@@ -40,13 +40,31 @@ public abstract class AnvilMenuMixin extends ItemCombinerMenu implements AnvilTi
     @Shadow
     private String itemName;
 
+    @Unique
+    private final DataSlot matamoros$anvilTierSlot = DataSlot.standalone();
+
     public AnvilMenuMixin(MenuType<?> menuType, int i, Inventory inventory, ContainerLevelAccess containerLevelAccess) {
         super(menuType, i, inventory, containerLevelAccess);
     }
 
-    @Unique
-    private AnvilTier matamoros$getAnvilTier() {
-        return this.access.evaluate((level, pos) -> AnvilTier.fromBlockState(level.getBlockState(pos))).orElse(AnvilTier.IRON);
+    @Inject(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V", at = @At("RETURN"))
+    private void matamoros$initTierSlot(int i, Inventory inventory, ContainerLevelAccess containerLevelAccess, CallbackInfo ci) {
+        this.addDataSlot(this.matamoros$anvilTierSlot);
+        containerLevelAccess.execute((level, pos) -> {
+            AnvilTier tier = AnvilTier.fromBlockState(level.getBlockState(pos));
+            this.matamoros$anvilTierSlot.set(tier.getLevel());
+        });
+    }
+
+    @Override
+    public AnvilTier matamoros$getAnvilTier() {
+        int level = this.matamoros$anvilTierSlot.get();
+        for (AnvilTier tier : AnvilTier.values()) {
+            if (tier.getLevel() == level) {
+                return tier;
+            }
+        }
+        return AnvilTier.IRON;
     }
 
     @Override

@@ -26,7 +26,7 @@ public final class CustomItemDurability {
     }
 
     private static void populateItemsDurability() {
-        DurabilityConfig.MaterialsConfig materials = ModConfig.get().durability.materials;
+        DurabilityConfig.Materials materials = ModConfig.get().durability.materials;
         float chainmailMultiplier = ModConfig.get().durability.armor.chainmailMultiplier;
 
         registerToolSet(materials.wood, Items.WOODEN_SHOVEL, Items.WOODEN_SWORD, Items.WOODEN_HOE, Items.WOODEN_PICKAXE, Items.WOODEN_AXE);
@@ -88,7 +88,7 @@ public final class CustomItemDurability {
 
     private static void registerArmorSet(int baseUnit, Item boots, Item leggings, Item chestplate, Item helmet) {
         float globalMultiplier = ModConfig.get().durability.armor.globalMultiplier;
-        DurabilityConfig.PieceMultipliersConfig pieceMultipliers = ModConfig.get().durability.armor.pieceMultipliers;
+        DurabilityConfig.PieceMultipliers pieceMultipliers = ModConfig.get().durability.armor.pieceMultipliers;
         ITEMS_DURABILITY.put(boots, Math.round(baseUnit * pieceMultipliers.boots * globalMultiplier));
         ITEMS_DURABILITY.put(helmet, Math.round(baseUnit * pieceMultipliers.helmet * globalMultiplier));
         ITEMS_DURABILITY.put(leggings, Math.round(baseUnit * pieceMultipliers.leggings * globalMultiplier));

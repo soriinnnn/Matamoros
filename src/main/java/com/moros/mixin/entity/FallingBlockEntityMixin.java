@@ -2,7 +2,6 @@ package com.moros.mixin.entity;
 
 import com.moros.anvil.durability.AnvilDurabilityManager;
 import com.moros.anvil.durability.AnvilFallingEntityAccess;
-import com.moros.config.ModConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -37,27 +36,36 @@ public abstract class FallingBlockEntityMixin implements AnvilFallingEntityAcces
     }
 
     @Inject(method = "fall", at = @At("RETURN"))
-    private static void matamoros$onFall(Level level, BlockPos pos, BlockState state, CallbackInfoReturnable<FallingBlockEntity> cir) {
+    private static void matamoros$fall(Level level, BlockPos pos, BlockState state, CallbackInfoReturnable<FallingBlockEntity> cir) {
         FallingBlockEntity entity = cir.getReturnValue();
-        if (entity != null && !level.isClientSide() && level instanceof ServerLevel serverLevel && AnvilDurabilityManager.isAnvil(state)) {
-            int durability = AnvilDurabilityManager.getDurability(serverLevel, pos, state);
-            ((AnvilFallingEntityAccess) entity).matamoros$setAnvilDurability(durability);
-            AnvilDurabilityManager.remove(serverLevel, pos);
+        if (entity == null || level.isClientSide() || !(level instanceof ServerLevel serverLevel)) {
+            return;
         }
+        if (!AnvilDurabilityManager.isAnvil(state)) {
+            return;
+        }
+        int durability = AnvilDurabilityManager.getDurability(serverLevel, pos, state);
+        ((AnvilFallingEntityAccess) entity).matamoros$setAnvilDurability(durability);
+        AnvilDurabilityManager.removeDurability(serverLevel, pos);
     }
 
     @Redirect(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/item/FallingBlockEntity;spawnAtLocation(Lnet/minecraft/world/level/ItemLike;)Lnet/minecraft/world/entity/item/ItemEntity;"))
     private ItemEntity matamoros$redirectSpawnAtLocation(FallingBlockEntity entity, ItemLike itemLike) {
-        if (this.matamoros$anvilDurability >= 0 && itemLike != null) {
-            ItemStack stack = new ItemStack(itemLike);
-            int maxDurability = ModConfig.get().anvil.maxDurability;
-            int damage = Math.max(0, maxDurability - this.matamoros$anvilDurability);
-            stack.set(DataComponents.MAX_STACK_SIZE, 1);
-            stack.set(DataComponents.MAX_DAMAGE, maxDurability);
-            stack.set(DataComponents.DAMAGE, damage);
-            return entity.spawnAtLocation(stack);
+        BlockState state = entity.getBlockState();
+        if (this.matamoros$anvilDurability < 0 || !AnvilDurabilityManager.isAnvil(state)) {
+            return entity.spawnAtLocation(itemLike);
         }
-        return entity.spawnAtLocation(itemLike);
+        if (AnvilDurabilityManager.isAdamantiumAnvil(state)) {
+            return entity.spawnAtLocation(itemLike);
+        }
+        
+        int maxDurability = AnvilDurabilityManager.getMaxDurability(state);
+        ItemStack stack = new ItemStack(itemLike);
+        int damage = Math.max(0, maxDurability - this.matamoros$anvilDurability);
+        stack.set(DataComponents.MAX_STACK_SIZE, 1);
+        stack.set(DataComponents.MAX_DAMAGE, maxDurability);
+        stack.set(DataComponents.DAMAGE, damage);
+        return entity.spawnAtLocation(stack);
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))

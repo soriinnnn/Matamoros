@@ -1,17 +1,17 @@
 package com.moros.config;
 
 public class DurabilityConfig {
-    public ArmorConfig armor = new ArmorConfig();
-    public MaterialsConfig materials = new MaterialsConfig();
+    public Armor armor = new Armor();
+    public Materials materials = new Materials();
 
-    public static class ArmorConfig {
+    public static class Armor {
         public float globalMultiplier = 0.35F;
         public float chainmailMultiplier = 0.40F;
-        public AttackWearConfig wear = new AttackWearConfig();
-        public PieceMultipliersConfig pieceMultipliers = new PieceMultipliersConfig();
+        public AttackWear wear = new AttackWear();
+        public PieceMultipliers pieceMultipliers = new PieceMultipliers();
     }
 
-    public static class AttackWearConfig {
+    public static class AttackWear {
         public int light = 1;
         public int medium = 2;
         public int heavy = 4;
@@ -21,14 +21,14 @@ public class DurabilityConfig {
         public float heavyThreshold = 16.0F;
     }
 
-    public static class PieceMultipliersConfig {
+    public static class PieceMultipliers {
         public int boots = 4;
         public int helmet = 5;
         public int leggings = 7;
         public int chestplate = 8;
     }
 
-    public static class MaterialsConfig {
+    public static class Materials {
         public int wood = 16;
         public int leather = 32;
         public int stone = 32;

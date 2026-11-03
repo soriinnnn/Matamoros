@@ -38,7 +38,7 @@ public abstract class AbstractChestedHorseMixin {
         if (!(mob instanceof Donkey) && !(mob instanceof Mule)) {
             return;
         }
-        AnimalsConfig.AnimalStatsConfig stats = ModConfig.get().animals.stats;
+        AnimalsConfig.AnimalStats stats = ModConfig.get().animals.stats;
         AnimalAttributeHandler.randomizeHealth(mob, random, stats.donkeyMinHealth, stats.donkeyMaxHealth);
     }
 }

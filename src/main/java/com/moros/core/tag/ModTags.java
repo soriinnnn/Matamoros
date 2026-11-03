@@ -5,6 +5,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
 
 public final class ModTags {
@@ -24,6 +25,11 @@ public final class ModTags {
         public static final TagKey<Block> HARVEST_LEVEL_3 = tag("block_harvest_3");
         public static final TagKey<Block> HARVEST_LEVEL_4 = tag("block_harvest_4");
         public static final TagKey<Block> HARVEST_LEVEL_5 = tag("block_harvest_5");
+        public static final TagKey<Block> CHIPPED_ANVILS = tag("chipped_anvils");
+        public static final TagKey<Block> DAMAGED_ANVILS = tag("damaged_anvils");
+        public static final TagKey<Block> IRON_ANVILS = tag("iron_anvils");
+        public static final TagKey<Block> MITHRIL_ANVILS = tag("mithril_anvils");
+        public static final TagKey<Block> ADAMANTIUM_ANVILS = tag("adamantium_anvils");
 
         private static TagKey<Block> tag(String path) {
             return TagKey.create(Registries.BLOCK, Matamoros.id(path));
@@ -55,6 +61,16 @@ public final class ModTags {
 
         private static TagKey<Item> tag(String path) {
             return TagKey.create(Registries.ITEM, Matamoros.id(path));
+        }
+    }
+
+    public static final class Enchantments {
+        private Enchantments() {}
+
+        public static final TagKey<Enchantment> UNIQUE_ENCHANTMENTS = tag("unique_enchantments");
+
+        private static TagKey<Enchantment> tag(String path) {
+            return TagKey.create(Registries.ENCHANTMENT, Matamoros.id(path));
         }
     }
 

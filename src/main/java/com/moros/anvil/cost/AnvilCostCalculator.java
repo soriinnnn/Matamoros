@@ -1,7 +1,7 @@
 package com.moros.anvil.cost;
 
-import com.moros.config.AnvilConfig;
 import com.moros.config.ModConfig;
+import com.moros.core.tag.ModTags;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
@@ -17,66 +17,71 @@ public final class AnvilCostCalculator {
         if (result.isEmpty()) {
             return 0;
         }
-        AnvilConfig.Costs costs = ModConfig.get().anvil.costs;
-        int totalCost = 0;
-
-        boolean isRenamed = false;
-        if (newItemName != null && !newItemName.isBlank()) {
-            if (!newItemName.equals(input1.getHoverName().getString())) {
-                isRenamed = true;
-            }
-        } 
-        else if (input1.has(DataComponents.CUSTOM_NAME)) {
-            isRenamed = true;
-        }
-        if (isRenamed) {
-            totalCost += costs.rename;
-        }
-
-        if (repairUnitsUsed > 0) {
-            totalCost += repairUnitsUsed * costs.materialRepairPerUnit;
-        }
-        if (repairUnitsUsed == 0 && !input2.isEmpty() && input1.is(input2.getItem()) && input1.isDamageableItem()) {
-            if (result.getDamageValue() < input1.getDamageValue()) {
-                totalCost += costs.itemMergeRepair;
-            }
-        }
-
-        ItemEnchantments in1Enchantments = EnchantmentHelper.getEnchantmentsForCrafting(input1);
-        ItemEnchantments outEnchantments = EnchantmentHelper.getEnchantmentsForCrafting(result);
-        boolean isBookMerge = input1.is(Items.ENCHANTED_BOOK) && input2.is(Items.ENCHANTED_BOOK);
-        for (Holder<Enchantment> holder : outEnchantments.keySet()) {
-            int outLevel = outEnchantments.getLevel(holder);
-            int inLevel = in1Enchantments.getLevel(holder);
-            if (outLevel > inLevel) {
-                if (isBookMerge && inLevel > 0 && outLevel == inLevel + 1) {
-                    totalCost += costs.bookMergeUpgrade;
-                } 
-                else {
-                    totalCost += getEnchantmentCost(holder, outLevel, costs);
-                }
-            }
-        }
-
-        return totalCost;
+        return renameCost(input1, newItemName) + materialRepairCost(repairUnitsUsed) + mergeRepairCost(input1, input2, result, repairUnitsUsed) + enchantmentCost(input1, input2, result);
+    }
+    
+    private static int renameCost(ItemStack input, String newName) {
+        return isRenamed(input, newName) ? ModConfig.get().anvil.costs.rename : 0;
     }
 
-    private static int getEnchantmentCost(Holder<Enchantment> holder, int level, AnvilConfig.Costs costs) {
-        Enchantment enchantment = holder.value();
-        String path = holder.unwrapKey().map(key -> key.location().getPath()).orElse("");
-
-        if (path.equals("silk_touch") || path.equals("infinity") || path.equals("mending")
-                || path.equals("channeling") || path.equals("wind_burst") || path.equals("swift_sneak")
-                || enchantment.getAnvilCost() >= 8) {
-            return costs.highValueEnchantment;
+    private static int materialRepairCost(int repairUnitsUsed) {
+        if (repairUnitsUsed < 0) {
+            return 0;
         }
+        return repairUnitsUsed * ModConfig.get().anvil.costs.itemMaterialRepair;
+    }
 
-        return switch (level) {
-            case 1 -> costs.enchantmentLevel1;
-            case 2 -> costs.enchantmentLevel2;
-            case 3 -> costs.enchantmentLevel3;
-            case 4 -> costs.enchantmentLevel4;
-            default -> costs.enchantmentLevel5Plus;
-        };
+    private static int mergeRepairCost(ItemStack input1, ItemStack input2, ItemStack result, int repairUnitsUsed) {
+        boolean canMerge = repairUnitsUsed == 0 && !input2.isEmpty() && input1.isDamageableItem() && input1.is(input2.getItem());
+        boolean isRepaired = result.getDamageValue() < input1.getDamageValue();
+        return canMerge && isRepaired ? ModConfig.get().anvil.costs.itemMergeRepair : 0;
+    }
+
+    private static int enchantmentCost(ItemStack input1, ItemStack input2, ItemStack result) {
+        ItemEnchantments before = EnchantmentHelper.getEnchantmentsForCrafting(input1);
+        ItemEnchantments after = EnchantmentHelper.getEnchantmentsForCrafting(result);
+        boolean canMerge = input1.is(Items.ENCHANTED_BOOK) && input2.is(Items.ENCHANTED_BOOK);
+
+        int total = 0;
+        for (Holder<Enchantment> holder : after.keySet()) {
+            int beforeLevel = before.getLevel(holder);
+            int afterLevel = after.getLevel(holder);
+            if (afterLevel <= beforeLevel) {
+                continue;
+            }
+            boolean canUpgrade = canMerge && beforeLevel > 0 && afterLevel == beforeLevel + 1;
+            total += canUpgrade ? ModConfig.get().anvil.costs.bookMergeUpgrade : getEnchantmentCost(holder, afterLevel);
+        }
+        return total;
+    }
+    
+    private static boolean isRenamed(ItemStack input, String newName) {
+        if (newName == null || newName.isBlank()) {
+            return input.has(DataComponents.CUSTOM_NAME);
+        }
+        return !newName.equals(input.getHoverName().getString());
+    }
+    
+    private static boolean isUnique(Holder<Enchantment> holder) {
+        return holder.is(ModTags.Enchantments.UNIQUE_ENCHANTMENTS);
+    }
+
+    private static int getEnchantmentCost(Holder<Enchantment> holder, int level) {
+        if (isUnique(holder)) {
+            return ModConfig.get().anvil.costs.uniqueEnchantment;
+        }
+        if (level == 1) {
+            return ModConfig.get().anvil.costs.enchantmentLevel1;
+        }
+        if (level == 2) {
+            return ModConfig.get().anvil.costs.enchantmentLevel2;
+        }
+        if (level == 3) {
+            return ModConfig.get().anvil.costs.enchantmentLevel3;
+        }
+        if (level == 4) {
+            return ModConfig.get().anvil.costs.enchantmentLevel4;
+        }
+        return ModConfig.get().anvil.costs.enchantmentLevel5;
     }
 }

@@ -41,7 +41,7 @@ public abstract class ChickenMixin extends Animal {
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void matamoros$init(EntityType<? extends Animal> entityType, Level level, CallbackInfo ci) {
-        AnimalsConfig.ChickenConfig config = ModConfig.get().animals.chicken;
+        AnimalsConfig.Chicken config = ModConfig.get().animals.chicken;
         this.matamoros$featherTimer = AnimalProductionHandler.getNextInterval(this.random, config.minFeatherIntervalTicks, config.maxFeatherIntervalTicks);
     }
 
@@ -57,7 +57,7 @@ public abstract class ChickenMixin extends Animal {
 
     @Inject(method = "aiStep", at = @At("TAIL"))
     private void matamoros$aiStep(CallbackInfo ci) {
-        AnimalsConfig.ChickenConfig config = ModConfig.get().animals.chicken;
+        AnimalsConfig.Chicken config = ModConfig.get().animals.chicken;
         this.matamoros$featherTimer = AnimalProductionHandler.tick(this, this.matamoros$featherTimer, Items.FEATHER, config.minFeatherIntervalTicks, config.maxFeatherIntervalTicks);
     }
 

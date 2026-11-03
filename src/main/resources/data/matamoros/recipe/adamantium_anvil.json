@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": {
+      "item": "matamoros:adamantium_block"
+    },
+    "Y": {
+      "item": "matamoros:adamantium_ingot"
+    }
+  },
+  "pattern": [
+    "XXX",
+    " Y ",
+    "YYY"
+  ],
+  "result": {
+    "count": 1,
+    "id": "matamoros:adamantium_anvil"
+  }
+}

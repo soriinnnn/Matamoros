@@ -11,7 +11,7 @@ public final class ArmorResistanceHandler {
     private ArmorResistanceHandler() {}
 
     public static void updateResistance(LivingEntity entity) {
-        EquipmentConfig.ResistanceConfig config = ModConfig.get().equipment.resistance;
+        EquipmentConfig.Resistance config = ModConfig.get().equipment.resistance;
         double armor = entity.getAttributeValue(Attributes.ARMOR);
 
         MobEffectInstance currentEffect = entity.getEffect(MobEffects.DAMAGE_RESISTANCE);
