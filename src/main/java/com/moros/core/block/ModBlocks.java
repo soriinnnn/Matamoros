@@ -3,12 +3,15 @@ package com.moros.core.block;
 import com.moros.Matamoros;
 import com.moros.anvil.block.AdamantiumAnvilBlock;
 import com.moros.anvil.block.MithrilAnvilBlock;
+import com.moros.furnace.block.TieredFurnaceBlock;
+import com.moros.furnace.tier.FurnaceTier;
 import com.moros.milk.block.MilkCauldronBlock;
 import com.moros.milk.block.MilkCauldronInteractions;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
@@ -40,6 +43,10 @@ public final class ModBlocks {
     public static final Block CHIPPED_MITHRIL_ANVIL = registerBlock("chipped_mithril_anvil", new MithrilAnvilBlock(anvilProperties(MapColor.COLOR_LIGHT_BLUE)));
     public static final Block DAMAGED_MITHRIL_ANVIL = registerBlock("damaged_mithril_anvil", new MithrilAnvilBlock(anvilProperties(MapColor.COLOR_LIGHT_BLUE)));
     public static final Block ADAMANTIUM_ANVIL = registerBlock("adamantium_anvil", new AdamantiumAnvilBlock(anvilProperties(MapColor.COLOR_RED)));
+
+    public static final Block BRICK_FURNACE = registerBlock("brick_furnace", new TieredFurnaceBlock(furnaceProperties(MapColor.COLOR_RED, SoundType.STONE, 2.0F, 6.0F, 13), FurnaceTier.BRICK));
+    public static final Block DEEPSLATE_FURNACE = registerBlock("deepslate_furnace", new TieredFurnaceBlock(furnaceProperties(MapColor.DEEPSLATE, SoundType.DEEPSLATE, 4.5F, 6.0F, 13), FurnaceTier.DEEPSLATE));
+    public static final Block NETHERRACK_FURNACE = registerBlock("netherrack_furnace", new TieredFurnaceBlock(furnaceProperties(MapColor.NETHER, SoundType.NETHERRACK, 2.0F, 1200.0F, 10), FurnaceTier.NETHERRACK));
 
     public static final Block MILK_CAULDRON = registerBlockWithoutItem("milk_cauldron", new MilkCauldronBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
     
@@ -77,5 +84,14 @@ public final class ModBlocks {
             .strength(5.0F, 1200.0F)
             .sound(SoundType.ANVIL)
             .pushReaction(PushReaction.BLOCK);
+    }
+
+    private static BlockBehaviour.Properties furnaceProperties(MapColor mapColor, SoundType sound, float destroyTime, float blastResistance, int lightLevel) {
+        return BlockBehaviour.Properties.of()
+            .mapColor(mapColor)
+            .sound(sound)
+            .strength(destroyTime, blastResistance)
+            .requiresCorrectToolForDrops()
+            .lightLevel(state -> state.getValue(AbstractFurnaceBlock.LIT) ? lightLevel : 0);
     }
 }

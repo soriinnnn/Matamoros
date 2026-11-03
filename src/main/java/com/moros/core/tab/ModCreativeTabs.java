@@ -54,6 +54,10 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.ANCIENT_METAL_INGOT);
                 output.accept(ModItems.ANCIENT_METAL_NUGGET);
 
+                output.accept(ModBlocks.BRICK_FURNACE);
+                output.accept(ModBlocks.DEEPSLATE_FURNACE);
+                output.accept(ModBlocks.NETHERRACK_FURNACE);
+
                 output.accept(ModItems.FLINT_SHARD);
                 output.accept(ModItems.DIAMOND_SHARD);
                 output.accept(ModItems.EMERALD_SHARD);

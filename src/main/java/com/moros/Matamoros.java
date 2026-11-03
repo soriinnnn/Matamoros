@@ -7,6 +7,7 @@ import com.moros.core.network.ModPackets;
 import com.moros.core.recipe.ModBrewingRecipes;
 import com.moros.core.recipe.ModRecipes;
 import com.moros.core.ModDataComponents;
+import com.moros.core.block.ModBlockEntities;
 import com.moros.core.block.ModBlocks;
 import com.moros.core.entity.ModEntities;
 import com.moros.core.item.CustomItemAttributes;
@@ -35,6 +36,7 @@ public class Matamoros implements ModInitializer {
 		ModDataComponents.initialize();
 		ModPackets.initialize();
 		ModBlocks.initialize();
+		ModBlockEntities.initialize();
 		ModMaterialTiers.initialize();
 		ModArmorMaterials.initialize();
 		ModParticles.initialize();

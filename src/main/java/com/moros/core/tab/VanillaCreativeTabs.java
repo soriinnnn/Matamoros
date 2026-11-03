@@ -1,6 +1,7 @@
 package com.moros.core.tab;
 
 import com.moros.Matamoros;
+import com.moros.core.block.ModBlocks;
 import com.moros.core.item.ModItems;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -23,6 +24,11 @@ public final class VanillaCreativeTabs {
             entries.addAfter(ModItems.MILK_BOWL, ModItems.MILK_BOTTLE);
             entries.addAfter(ModItems.MILK_BOTTLE, ModItems.SPLASH_MILK_BOTTLE);
             entries.addAfter(ModItems.SPLASH_MILK_BOTTLE, ModItems.LINGERING_MILK_BOTTLE);
+        });
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> {
+            entries.addAfter(Items.FURNACE, ModBlocks.BRICK_FURNACE);
+            entries.addAfter(ModBlocks.BRICK_FURNACE, ModBlocks.DEEPSLATE_FURNACE);
+            entries.addAfter(ModBlocks.DEEPSLATE_FURNACE, ModBlocks.NETHERRACK_FURNACE);
         });
         Matamoros.LOGGER.info("Registered vanilla creative tab entries");
     }

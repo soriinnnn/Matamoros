@@ -154,5 +154,11 @@
   "block.matamoros.mithril_anvil": "Yunque de mitril",
   "block.matamoros.chipped_mithril_anvil": "Yunque de mitril dañado",
   "block.matamoros.damaged_mithril_anvil": "Yunque de mitril muy dañado",
-  "block.matamoros.adamantium_anvil": "Yunque de adamanti"
+  "block.matamoros.adamantium_anvil": "Yunque de adamantio",
+  "block.matamoros.brick_furnace": "Horno de ladrillos",
+  "block.matamoros.deepslate_furnace": "Horno de pizarra profunda",
+  "block.matamoros.netherrack_furnace": "Horno de netherrack",
+  "container.matamoros.brick_furnace": "Horno de ladrillos",
+  "container.matamoros.deepslate_furnace": "Horno de pizarra profunda",
+  "container.matamoros.netherrack_furnace": "Horno de netherrack"
 }

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "matamoros:block/furnace/brick/top",
+    "front": "matamoros:block/furnace/brick/front_on",
+    "side": "matamoros:block/furnace/brick/side",
+    "bottom": "matamoros:block/furnace/brick/side"
+  }
+}

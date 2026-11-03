@@ -154,5 +154,11 @@
   "block.matamoros.mithril_anvil": "Mithril Anvil",
   "block.matamoros.chipped_mithril_anvil": "Chipped Mithril Anvil",
   "block.matamoros.damaged_mithril_anvil": "Damaged Mithril Anvil",
-  "block.matamoros.adamantium_anvil": "Adamantium Anvil"
+  "block.matamoros.adamantium_anvil": "Adamantium Anvil",
+  "block.matamoros.brick_furnace": "Brick Furnace",
+  "block.matamoros.deepslate_furnace": "Deepslate Furnace",
+  "block.matamoros.netherrack_furnace": "Netherrack Furnace",
+  "container.matamoros.brick_furnace": "Brick Furnace",
+  "container.matamoros.deepslate_furnace": "Deepslate Furnace",
+  "container.matamoros.netherrack_furnace": "Netherrack Furnace"
 }

@@ -58,6 +58,14 @@ public final class ModTags {
         public static final TagKey<Item> TOOL_HARVEST_LEVEL_5 = tag("tool_harvest_5");
         public static final TagKey<Item> ANVIL_TIER_1 = tag("anvil_tier_1");
         public static final TagKey<Item> ANVIL_TIER_2 = tag("anvil_tier_2");
+        public static final TagKey<Item> FUEL_HEAT_TIER_1 = tag("fuel_heat_tier_1");
+        public static final TagKey<Item> FUEL_HEAT_TIER_2 = tag("fuel_heat_tier_2");
+        public static final TagKey<Item> FUEL_HEAT_TIER_3 = tag("fuel_heat_tier_3");
+        public static final TagKey<Item> FUEL_HEAT_TIER_4 = tag("fuel_heat_tier_4");
+        public static final TagKey<Item> ITEM_HEAT_TIER_1 = tag("item_heat_tier_1");
+        public static final TagKey<Item> ITEM_HEAT_TIER_2 = tag("item_heat_tier_2");
+        public static final TagKey<Item> ITEM_HEAT_TIER_3 = tag("item_heat_tier_3");
+        public static final TagKey<Item> ITEM_HEAT_TIER_4 = tag("item_heat_tier_4");
 
         private static TagKey<Item> tag(String path) {
             return TagKey.create(Registries.ITEM, Matamoros.id(path));
