@@ -28,6 +28,10 @@ public class Plugin implements EmiPlugin {
         registry.addWorkstation(VanillaEmiRecipeCategories.ANVIL_REPAIRING, EmiStack.of(ModBlocks.CHIPPED_MITHRIL_ANVIL));
         registry.addWorkstation(VanillaEmiRecipeCategories.ANVIL_REPAIRING, EmiStack.of(ModBlocks.DAMAGED_MITHRIL_ANVIL));
         registry.addWorkstation(VanillaEmiRecipeCategories.ANVIL_REPAIRING, EmiStack.of(ModBlocks.ADAMANTIUM_ANVIL));
+
+        registry.addWorkstation(VanillaEmiRecipeCategories.SMELTING, EmiStack.of(ModBlocks.BRICK_FURNACE));
+        registry.addWorkstation(VanillaEmiRecipeCategories.SMELTING, EmiStack.of(ModBlocks.DEEPSLATE_FURNACE));
+        registry.addWorkstation(VanillaEmiRecipeCategories.SMELTING, EmiStack.of(ModBlocks.NETHERRACK_FURNACE));
     }
 
     private boolean shouldRemoveRecipe(EmiRecipe recipe) {

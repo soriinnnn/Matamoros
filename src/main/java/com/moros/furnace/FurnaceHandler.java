@@ -15,7 +15,7 @@ public final class FurnaceHandler {
 
     private FurnaceHandler() {}
 
-    public static boolean burn(RegistryAccess registryAccess, @Nullable RecipeHolder<?> recipeHolder, NonNullList<ItemStack> slots, int maxStackSize) {
+    public static boolean burn(RegistryAccess registryAccess, @Nullable RecipeHolder<?> recipeHolder, NonNullList<ItemStack> slots) {
         if (recipeHolder == null) {
             return false;
         }

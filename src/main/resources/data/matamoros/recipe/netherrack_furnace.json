@@ -6,7 +6,7 @@
       "item": "minecraft:netherrack"
     },
     "Y": {
-      "item": "minecraft:magma_cream"
+      "tag": "minecraft:soul_fire_base_blocks"
     }
   },
   "pattern": [

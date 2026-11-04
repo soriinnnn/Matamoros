@@ -71,8 +71,8 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> {
             Component text = Component.translatable("info.need.advance.anvil");
             int textWidth = this.font.width(text);
             int x = this.imageWidth - 8 - textWidth;
-            int y = (this.topPos - 11 < 1) ? (1 - this.topPos) : -11;
-            guiGraphics.drawString(this.font, text, x, y, 16777045);
+            int y = Math.max(1, this.topPos - 11);
+            guiGraphics.drawString(this.font, text, x, y, 0xFFFFFF55);
         }
     }
 }

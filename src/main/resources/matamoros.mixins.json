@@ -44,6 +44,7 @@
 		"entity.villager.AbstractVillagerMixin",
 		"entity.villager.MerchantOfferMixin",
 		"interaction.ServerPlayerGameModeMixin",
+		"inventory.AbstractFurnaceMenuMixin",
 		"inventory.AnvilMenuMixin",
 		"inventory.BrewingStandPotionSlotMixin",
 		"inventory.GrindstoneMenuMixin",

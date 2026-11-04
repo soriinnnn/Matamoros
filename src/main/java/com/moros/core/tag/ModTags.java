@@ -30,6 +30,7 @@ public final class ModTags {
         public static final TagKey<Block> IRON_ANVILS = tag("iron_anvils");
         public static final TagKey<Block> MITHRIL_ANVILS = tag("mithril_anvils");
         public static final TagKey<Block> ADAMANTIUM_ANVILS = tag("adamantium_anvils");
+        public static final TagKey<Block> FURNACES = tag("furnaces");
 
         private static TagKey<Block> tag(String path) {
             return TagKey.create(Registries.BLOCK, Matamoros.id(path));
@@ -66,6 +67,7 @@ public final class ModTags {
         public static final TagKey<Item> ITEM_HEAT_TIER_2 = tag("item_heat_tier_2");
         public static final TagKey<Item> ITEM_HEAT_TIER_3 = tag("item_heat_tier_3");
         public static final TagKey<Item> ITEM_HEAT_TIER_4 = tag("item_heat_tier_4");
+        public static final TagKey<Item> FURNACES = tag("furnaces");
 
         private static TagKey<Item> tag(String path) {
             return TagKey.create(Registries.ITEM, Matamoros.id(path));

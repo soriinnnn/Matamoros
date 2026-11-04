@@ -1,6 +1,7 @@
 package com.moros.mixin.block;
 
 import com.moros.furnace.FurnaceHandler;
+import com.moros.furnace.heat.FurnaceHeatAccess;
 import com.moros.furnace.heat.FurnaceHeatManager;
 import com.moros.furnace.tier.FurnaceTier;
 import net.minecraft.core.BlockPos;
@@ -25,16 +26,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(AbstractFurnaceBlockEntity.class)
-public abstract class AbstractFurnaceBlockEntityMixin extends BlockEntity {
+public abstract class AbstractFurnaceBlockEntityMixin extends BlockEntity implements FurnaceHeatAccess {
     @Shadow int litTime;
     @Shadow int cookingProgress;
     @Shadow protected NonNullList<ItemStack> items;
 
     @Unique
-    private int matamoros$currentFuelHeatLevel = 0;
+    private int matamoros$currentFuelHeatLevel = FurnaceHeatManager.NO_HEAT;
 
     protected AbstractFurnaceBlockEntityMixin(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
+    }
+
+    @Override
+    public int matamoros$getActiveFuelHeatLevel() {
+        return this.matamoros$currentFuelHeatLevel;
     }
 
     @Inject(method = "canBurn", at = @At("HEAD"), cancellable = true)
@@ -44,7 +50,7 @@ public abstract class AbstractFurnaceBlockEntityMixin extends BlockEntity {
 
     @Inject(method = "burn", at = @At("HEAD"), cancellable = true)
     private static void matamoros$burn(RegistryAccess registryAccess, @Nullable RecipeHolder<?> recipeHolder, NonNullList<ItemStack> slots, int maxStackSize, CallbackInfoReturnable<Boolean> cir) {
-        cir.setReturnValue(FurnaceHandler.burn(registryAccess, recipeHolder, slots, maxStackSize));
+        cir.setReturnValue(FurnaceHandler.burn(registryAccess, recipeHolder, slots));
     }
 
     @Inject(method = "getBurnDuration", at = @At("HEAD"), cancellable = true)
@@ -61,11 +67,11 @@ public abstract class AbstractFurnaceBlockEntityMixin extends BlockEntity {
         cir.setReturnValue(burnDuration);
     }
 
-    @Inject(method = "getTotalCookTime", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "getTotalCookTime", at = @At("RETURN"), cancellable = true)
     private static void matamoros$getTotalCookTime(Level level, AbstractFurnaceBlockEntity furnace, CallbackInfoReturnable<Integer> cir) {
         BlockState state = furnace.getBlockState();
         FurnaceTier tier = FurnaceTier.of(state.getBlock());
-        cir.setReturnValue(tier.getCookTime());
+        cir.setReturnValue(tier.getCookTime(cir.getReturnValueI()));
     }
 
     @Inject(method = "serverTick", at = @At("TAIL"))
@@ -75,7 +81,7 @@ public abstract class AbstractFurnaceBlockEntityMixin extends BlockEntity {
             return;
         }
         if (furnace.litTime <= 0) {
-            furnace.matamoros$currentFuelHeatLevel = 0;
+            furnace.matamoros$currentFuelHeatLevel = FurnaceHeatManager.NO_HEAT;
             return;
         }
         ItemStack input = furnace.items.get(FurnaceHandler.INPUT_SLOT);
@@ -96,6 +102,6 @@ public abstract class AbstractFurnaceBlockEntityMixin extends BlockEntity {
 
     @Inject(method = "loadAdditional", at = @At("TAIL"))
     private void matamoros$loadAdditional(CompoundTag tag, HolderLookup.Provider provider, CallbackInfo ci) {
-        this.matamoros$currentFuelHeatLevel = tag.getInt("MatamorosFuelHeat");
+        this.matamoros$currentFuelHeatLevel = tag.contains("MatamorosFuelHeat") ? tag.getInt("MatamorosFuelHeat") : FurnaceHeatManager.NO_HEAT;
     }
 }

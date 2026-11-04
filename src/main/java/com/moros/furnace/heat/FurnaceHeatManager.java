@@ -6,11 +6,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 
 public final class FurnaceHeatManager {
+    public static final int NO_HEAT = -1;
+
     private FurnaceHeatManager() {}
 
     public static int getItemHeatRequirement(ItemStack stack) {
         if (stack.isEmpty()) {
-            return -1;
+            return NO_HEAT;
         }
         if (stack.is(ModTags.Items.ITEM_HEAT_TIER_4)) {
             return 4;
@@ -28,8 +30,8 @@ public final class FurnaceHeatManager {
     }
 
     public static int getFuelHeatLevel(ItemStack fuel) {
-        if (fuel.isEmpty()) {
-            return -1;
+        if (fuel.isEmpty() || !AbstractFurnaceBlockEntity.isFuel(fuel)) {
+            return NO_HEAT;
         }
         if (fuel.is(ModTags.Items.FUEL_HEAT_TIER_4)) {
             return 4;

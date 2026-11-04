@@ -50,7 +50,7 @@ public class TieredFurnaceBlock extends AbstractFurnaceBlock implements TieredFu
         return tier;
     }
 
-    @Override @NotNull
+    @SuppressWarnings("unchecked") @Override @NotNull
     protected MapCodec<? extends AbstractFurnaceBlock> codec() {
         return (MapCodec<? extends AbstractFurnaceBlock>) (MapCodec<?>) CODEC;
     }
