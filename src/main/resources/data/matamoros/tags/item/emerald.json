@@ -3,6 +3,7 @@
   "values": [
     "minecraft:emerald_block",
     "minecraft:emerald",
-    "matamoros:emerald_shard"
+    "matamoros:emerald_shard",
+    "matamoros:emerald_enchanting_table"
   ]
 }

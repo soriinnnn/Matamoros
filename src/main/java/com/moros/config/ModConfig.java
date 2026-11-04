@@ -23,6 +23,7 @@ public final class ModConfig {
     public FearConfig fear = new FearConfig();
     public ToolsConfig tools = new ToolsConfig();
     public TraitsConfig traits = new TraitsConfig();
+    public EnchantingConfig enchanting = new EnchantingConfig();
 
     public static ModConfig get() {
         return INSTANCE;
@@ -36,6 +37,7 @@ public final class ModConfig {
         INSTANCE.fear = loadConfig(CONFIG_DIR.resolve("fear.json"), FearConfig.class, FearConfig::new);
         INSTANCE.tools = loadConfig(CONFIG_DIR.resolve("tools.json"), ToolsConfig.class, ToolsConfig::new);
         INSTANCE.traits = loadConfig(CONFIG_DIR.resolve("traits.json"), TraitsConfig.class, TraitsConfig::new);
+        INSTANCE.enchanting = loadConfig(CONFIG_DIR.resolve("enchanting.json"), EnchantingConfig.class, EnchantingConfig::new);
     }
 
     public static void save() {
@@ -46,6 +48,7 @@ public final class ModConfig {
         saveConfig(CONFIG_DIR.resolve("fear.json"), INSTANCE.fear);
         saveConfig(CONFIG_DIR.resolve("tools.json"), INSTANCE.tools);
         saveConfig(CONFIG_DIR.resolve("traits.json"), INSTANCE.traits);
+        saveConfig(CONFIG_DIR.resolve("enchanting.json"), INSTANCE.enchanting);
     }
 
     private static <T> T loadConfig(Path path, Class<T> clazz, Supplier<T> defaultSupplier) {

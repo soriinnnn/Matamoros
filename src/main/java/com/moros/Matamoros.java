@@ -13,6 +13,7 @@ import com.moros.core.entity.ModEntities;
 import com.moros.core.item.CustomItemAttributes;
 import com.moros.core.item.CustomItemDurability;
 import com.moros.core.item.ModItems;
+import com.moros.core.menu.ModMenus;
 import com.moros.equipment.material.ModArmorMaterials;
 import com.moros.equipment.material.ModMaterialTiers;
 import com.moros.core.particle.ModParticles;
@@ -37,6 +38,7 @@ public class Matamoros implements ModInitializer {
 		ModPackets.initialize();
 		ModBlocks.initialize();
 		ModBlockEntities.initialize();
+		ModMenus.initialize();
 		ModMaterialTiers.initialize();
 		ModArmorMaterials.initialize();
 		ModParticles.initialize();

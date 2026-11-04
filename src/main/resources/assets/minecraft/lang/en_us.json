@@ -4,5 +4,7 @@
   "block.minecraft.chipped_anvil": "Chipped Iron Anvil",
   "block.minecraft.damaged_anvil": "Damaged Iron Anvil",
   "block.minecraft.furnace": "Stone Furnace",
-  "container.furnace": "Stone Furnace"
+  "container.furnace": "Stone Furnace",
+  "block.minecraft.enchanting_table": "Diamond Enchanting Table",
+  "container.enchant": "Diamond Enchanting Table"
 }

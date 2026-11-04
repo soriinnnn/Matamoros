@@ -1,6 +1,7 @@
 package com.moros.core.block;
 
 import com.moros.Matamoros;
+import com.moros.enchanting.block.entity.TieredEnchantingTableBlockEntity;
 import com.moros.furnace.block.entity.TieredFurnaceBlockEntity;
 import com.moros.furnace.tier.FurnaceTier;
 import net.minecraft.core.Registry;
@@ -17,6 +18,14 @@ public final class ModBlockEntities {
             ModBlocks.BRICK_FURNACE,
             ModBlocks.DEEPSLATE_FURNACE,
             ModBlocks.NETHERRACK_FURNACE
+        ).build(null)
+    );
+
+    public static final BlockEntityType<TieredEnchantingTableBlockEntity> TIERED_ENCHANTING_TABLE = Registry.register(
+        BuiltInRegistries.BLOCK_ENTITY_TYPE,
+        Matamoros.id("tiered_enchanting_table"),
+        BlockEntityType.Builder.of(TieredEnchantingTableBlockEntity::new,
+            ModBlocks.EMERALD_ENCHANTING_TABLE
         ).build(null)
     );
 

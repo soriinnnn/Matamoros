@@ -3,6 +3,8 @@ package com.moros.core.block;
 import com.moros.Matamoros;
 import com.moros.anvil.block.AdamantiumAnvilBlock;
 import com.moros.anvil.block.MithrilAnvilBlock;
+import com.moros.enchanting.block.TieredEnchantingTableBlock;
+import com.moros.enchanting.tier.EnchantingTier;
 import com.moros.furnace.block.TieredFurnaceBlock;
 import com.moros.furnace.tier.FurnaceTier;
 import com.moros.milk.block.MilkCauldronBlock;
@@ -16,6 +18,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -47,6 +50,8 @@ public final class ModBlocks {
     public static final Block BRICK_FURNACE = registerBlock("brick_furnace", new TieredFurnaceBlock(furnaceProperties(MapColor.COLOR_RED, SoundType.STONE, 2.0F, 6.0F, 13), FurnaceTier.BRICK));
     public static final Block DEEPSLATE_FURNACE = registerBlock("deepslate_furnace", new TieredFurnaceBlock(furnaceProperties(MapColor.DEEPSLATE, SoundType.DEEPSLATE, 4.5F, 6.0F, 13), FurnaceTier.DEEPSLATE));
     public static final Block NETHERRACK_FURNACE = registerBlock("netherrack_furnace", new TieredFurnaceBlock(furnaceProperties(MapColor.NETHER, SoundType.NETHERRACK, 2.0F, 1200.0F, 10), FurnaceTier.NETHERRACK));
+
+    public static final Block EMERALD_ENCHANTING_TABLE = registerBlock("emerald_enchanting_table", new TieredEnchantingTableBlock(enchantingTableProperties(MapColor.EMERALD), EnchantingTier.EMERALD));
 
     public static final Block MILK_CAULDRON = registerBlockWithoutItem("milk_cauldron", new MilkCauldronBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
     
@@ -93,5 +98,14 @@ public final class ModBlocks {
             .strength(destroyTime, blastResistance)
             .requiresCorrectToolForDrops()
             .lightLevel(state -> state.getValue(AbstractFurnaceBlock.LIT) ? lightLevel : 0);
+    }
+
+    private static BlockBehaviour.Properties enchantingTableProperties(MapColor mapColor) {
+        return BlockBehaviour.Properties.of()
+            .mapColor(mapColor)
+            .instrument(NoteBlockInstrument.BASEDRUM)
+            .requiresCorrectToolForDrops()
+            .lightLevel(state -> 7)
+            .strength(5.0F, 1200.0F);
     }
 }

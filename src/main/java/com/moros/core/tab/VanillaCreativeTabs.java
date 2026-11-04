@@ -29,6 +29,7 @@ public final class VanillaCreativeTabs {
             entries.addAfter(Items.FURNACE, ModBlocks.BRICK_FURNACE);
             entries.addAfter(ModBlocks.BRICK_FURNACE, ModBlocks.DEEPSLATE_FURNACE);
             entries.addAfter(ModBlocks.DEEPSLATE_FURNACE, ModBlocks.NETHERRACK_FURNACE);
+            entries.addAfter(Items.ENCHANTING_TABLE, ModBlocks.EMERALD_ENCHANTING_TABLE);
         });
         Matamoros.LOGGER.info("Registered vanilla creative tab entries");
     }

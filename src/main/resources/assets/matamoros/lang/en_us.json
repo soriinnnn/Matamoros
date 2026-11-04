@@ -175,5 +175,10 @@
   "block.matamoros.netherrack_furnace": "Netherrack Furnace",
   "container.matamoros.brick_furnace": "Brick Furnace",
   "container.matamoros.deepslate_furnace": "Deepslate Furnace",
-  "container.matamoros.netherrack_furnace": "Netherrack Furnace"
+  "container.matamoros.netherrack_furnace": "Netherrack Furnace",
+  "container.xp.requirement": "XP requirement: %s",
+  "container.xp.cost": "XP cost: %s",
+  "container.enchant.reroll.title": "Reroll Enchantments",
+  "container.enchant.cost.xp": "%s XP",
+  "block.matamoros.emerald_enchanting_table": "Emerald Enchanting Table"
 }

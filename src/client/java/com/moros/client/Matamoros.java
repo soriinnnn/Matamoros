@@ -2,20 +2,26 @@ package com.moros.client;
 
 import com.moros.animal.health.AnimalHealthAccess;
 import com.moros.client.renderer.MilkArrowRenderer;
-import com.moros.core.network.IllnessSyncPayload;
-import com.moros.equipment.quality.ItemQuality;
+import com.moros.client.renderer.block.TieredEnchantingTableBlockEntityRenderer;
+import com.moros.client.screen.TieredEnchantmentScreen;
+import com.moros.core.block.ModBlockEntities;
 import com.moros.core.entity.ModEntities;
 import com.moros.core.item.ModItems;
+import com.moros.core.menu.ModMenus;
+import com.moros.core.network.IllnessSyncPayload;
 import com.moros.core.particle.ModParticles;
+import com.moros.equipment.quality.ItemQuality;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.SpellParticle;
 import net.minecraft.client.particle.SplashParticle;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.world.entity.Entity;
@@ -27,6 +33,8 @@ public class Matamoros implements ClientModInitializer {
         registerTooltips();
         registerItemColors();
         registerEntityRenderers();
+        registerBlockEntityRenderers();
+        registerScreens();
         registerParticles();
         registerPacketReceivers();
         com.moros.Matamoros.LOGGER.info("Initialized client");
@@ -52,6 +60,14 @@ public class Matamoros implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.THROWN_MILK_BOTTLE, ThrownItemRenderer::new);
         EntityRendererRegistry.register(ModEntities.MILK_AREA_EFFECT_CLOUD, NoopRenderer::new);
         EntityRendererRegistry.register(ModEntities.MILK_ARROW, MilkArrowRenderer::new);
+    }
+
+    private static void registerBlockEntityRenderers() {
+        BlockEntityRenderers.register(ModBlockEntities.TIERED_ENCHANTING_TABLE, TieredEnchantingTableBlockEntityRenderer::new);
+    }
+
+    private static void registerScreens() {
+        MenuScreens.register(ModMenus.TIERED_ENCHANTMENT, TieredEnchantmentScreen::new);
     }
 
     private static void registerParticles() {
