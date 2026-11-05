@@ -26,6 +26,11 @@ public final class VanillaCreativeTabs {
             entries.addAfter(ModItems.SPLASH_MILK_BOTTLE, ModItems.LINGERING_MILK_BOTTLE);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> {
+            entries.addAfter(Items.CRAFTING_TABLE, ModBlocks.FLINT_CRAFTING_TABLE);
+            entries.addAfter(ModBlocks.FLINT_CRAFTING_TABLE, ModBlocks.COPPER_CRAFTING_TABLE);
+            entries.addAfter(ModBlocks.COPPER_CRAFTING_TABLE, ModBlocks.SILVER_CRAFTING_TABLE);
+            entries.addAfter(ModBlocks.SILVER_CRAFTING_TABLE, ModBlocks.MITHRIL_CRAFTING_TABLE);
+            entries.addAfter(ModBlocks.MITHRIL_CRAFTING_TABLE, ModBlocks.ADAMANTIUM_CRAFTING_TABLE);
             entries.addAfter(Items.FURNACE, ModBlocks.BRICK_FURNACE);
             entries.addAfter(ModBlocks.BRICK_FURNACE, ModBlocks.DEEPSLATE_FURNACE);
             entries.addAfter(ModBlocks.DEEPSLATE_FURNACE, ModBlocks.NETHERRACK_FURNACE);

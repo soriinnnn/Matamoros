@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "matamoros:block/crafting_table/mithril/front",
+    "down": "minecraft:block/oak_planks",
+    "up": "minecraft:block/crafting_table_top",
+    "north": "matamoros:block/crafting_table/mithril/front",
+    "east": "matamoros:block/crafting_table/mithril/side",
+    "south": "matamoros:block/crafting_table/mithril/side",
+    "west": "matamoros:block/crafting_table/mithril/front"
+  }
+}

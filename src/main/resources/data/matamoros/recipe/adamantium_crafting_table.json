@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "W": {
+      "tag": "minecraft:logs"
+    },
+    "X": {
+      "item": "matamoros:adamantium_ingot"
+    },
+    "Y": {
+      "item": "minecraft:stick"
+    },
+    "Z": {
+      "item": "minecraft:leather"
+    }
+  },
+  "pattern": [
+    "XZ ",
+    "YW ",
+    "  N"
+  ],
+  "result": {
+    "count": 1,
+    "id": "matamoros:adamantium_crafting_table"
+  }
+}

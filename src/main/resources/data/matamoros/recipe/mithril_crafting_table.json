@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "matamoros:ancient_metal_ingot"
+    },
+    "W": {
+      "tag": "minecraft:logs"
+    },
+    "X": {
+      "item": "matamoros:mithril_ingot"
+    },
+    "Y": {
+      "item": "minecraft:stick"
+    },
+    "Z": {
+      "item": "minecraft:leather"
+    }
+  },
+  "pattern": [
+    "XZ ",
+    "YW ",
+    "  A"
+  ],
+  "result": {
+    "count": 1,
+    "id": "matamoros:mithril_crafting_table"
+  }
+}

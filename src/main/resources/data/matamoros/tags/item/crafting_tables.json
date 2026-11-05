@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:crafting_table",
+    "matamoros:flint_crafting_table",
+    "matamoros:copper_crafting_table",
+    "matamoros:silver_crafting_table",
+    "matamoros:mithril_crafting_table",
+    "matamoros:adamantium_crafting_table"
+  ]
+}

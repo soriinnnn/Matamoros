@@ -3,6 +3,8 @@ package com.moros.core.block;
 import com.moros.Matamoros;
 import com.moros.anvil.block.AdamantiumAnvilBlock;
 import com.moros.anvil.block.MithrilAnvilBlock;
+import com.moros.crafting.block.TieredCraftingTableBlock;
+import com.moros.crafting.tier.CraftingTier;
 import com.moros.enchanting.block.TieredEnchantingTableBlock;
 import com.moros.enchanting.tier.EnchantingTier;
 import com.moros.furnace.block.TieredFurnaceBlock;
@@ -52,6 +54,12 @@ public final class ModBlocks {
     public static final Block NETHERRACK_FURNACE = registerBlock("netherrack_furnace", new TieredFurnaceBlock(furnaceProperties(MapColor.NETHER, SoundType.NETHERRACK, 2.0F, 1200.0F, 10), FurnaceTier.NETHERRACK));
 
     public static final Block EMERALD_ENCHANTING_TABLE = registerBlock("emerald_enchanting_table", new TieredEnchantingTableBlock(enchantingTableProperties(MapColor.EMERALD), EnchantingTier.EMERALD));
+
+    public static final Block FLINT_CRAFTING_TABLE = registerBlock("flint_crafting_table", new TieredCraftingTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).sound(SoundType.WOOD).strength(2.0F, 3.0F), CraftingTier.FLINT));
+    public static final Block COPPER_CRAFTING_TABLE = registerBlock("copper_crafting_table", new TieredCraftingTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).sound(SoundType.WOOD).strength(2.5F, 3.0F), CraftingTier.COPPER));
+    public static final Block SILVER_CRAFTING_TABLE = registerBlock("silver_crafting_table", new TieredCraftingTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).sound(SoundType.WOOD).strength(2.5F, 3.0F), CraftingTier.SILVER));
+    public static final Block MITHRIL_CRAFTING_TABLE = registerBlock("mithril_crafting_table", new TieredCraftingTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).sound(SoundType.NETHERITE_BLOCK).strength(4.0F, 1200.0F).requiresCorrectToolForDrops(), CraftingTier.MITHRIL));
+    public static final Block ADAMANTIUM_CRAFTING_TABLE = registerBlock("adamantium_crafting_table", new TieredCraftingTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).sound(SoundType.NETHERITE_BLOCK).strength(5.0F, 1200.0F).requiresCorrectToolForDrops(), CraftingTier.ADAMANTIUM));
 
     public static final Block MILK_CAULDRON = registerBlockWithoutItem("milk_cauldron", new MilkCauldronBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
     

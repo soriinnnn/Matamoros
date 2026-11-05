@@ -45,6 +45,7 @@ public final class ModTags {
         public static final TagKey<Block> MITHRIL_ANVILS = tag("mithril_anvils");
         public static final TagKey<Block> ADAMANTIUM_ANVILS = tag("adamantium_anvils");
         public static final TagKey<Block> FURNACES = tag("furnaces");
+        public static final TagKey<Block> CRAFTING_TABLES = tag("crafting_tables");
 
         private static TagKey<Block> tag(String path) {
             return TagKey.create(Registries.BLOCK, Matamoros.id(path));
@@ -87,6 +88,12 @@ public final class ModTags {
         public static final TagKey<Item> MITHRIL_ORES = tag("mithril_ores");
         public static final TagKey<Item> ADAMANTIUM_ORES = tag("adamantium_ores");
         public static final TagKey<Item> OBSIDIAN = tag("obsidian");
+        public static final TagKey<Item> CRAFTING_TABLES = tag("crafting_tables");
+        public static final TagKey<Item> CRAFT_TIER_1 = tag("craft_tier_1");
+        public static final TagKey<Item> CRAFT_TIER_2 = tag("craft_tier_2");
+        public static final TagKey<Item> CRAFT_TIER_3 = tag("craft_tier_3");
+        public static final TagKey<Item> CRAFT_TIER_4 = tag("craft_tier_4");
+        public static final TagKey<Item> CRAFT_TIER_5 = tag("craft_tier_5");
 
         private static TagKey<Item> tag(String path) {
             return TagKey.create(Registries.ITEM, Matamoros.id(path));

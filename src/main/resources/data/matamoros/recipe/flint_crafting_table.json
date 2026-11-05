@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": {
+      "item": "matamoros:flint_knife"
+    },
+    "Y": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "pattern": [
+    "X",
+    "Y"
+  ],
+  "result": {
+    "count": 1,
+    "id": "matamoros:flint_crafting_table"
+  }
+}
