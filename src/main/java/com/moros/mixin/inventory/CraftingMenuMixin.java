@@ -1,36 +1,215 @@
 package com.moros.mixin.inventory;
 
+import com.moros.core.tag.ModTags;
 import com.moros.crafting.tier.CraftingTier;
+import com.moros.crafting.time.CraftingProgressAccess;
+import com.moros.crafting.time.CraftingSpeedCalculator;
 import com.moros.crafting.validation.CraftingTierValidator;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.CraftingMenu;
+import net.minecraft.world.inventory.DataSlot;
+import net.minecraft.world.inventory.ResultContainer;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(CraftingMenu.class)
-public abstract class CraftingMenuMixin {
-    @ModifyVariable(method = "slotChangedCraftingGrid", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/ResultContainer;setItem(ILnet/minecraft/world/item/ItemStack;)V"), argsOnly = false, name = "itemStack")
-    private static ItemStack matamoros$validateCraftingTier(ItemStack itemStack, AbstractContainerMenu abstractContainerMenu, Level level, Player player, CraftingContainer craftingContainer) {
-        if (itemStack.isEmpty()) {
-            return itemStack;
+public abstract class CraftingMenuMixin extends AbstractContainerMenu implements CraftingProgressAccess {
+    @Unique
+    private static final int RESULT_SLOT = 0;
+
+    @Shadow @Final private CraftingContainer craftSlots;
+    @Shadow @Final private ResultContainer resultSlots;
+    @Shadow @Final private ContainerLevelAccess access;
+    @Shadow @Final private Player player;
+
+    @Unique
+    private final DataSlot matamoros$progressSlot = DataSlot.standalone();
+    @Unique
+    private final DataSlot matamoros$totalTicksSlot = DataSlot.standalone();
+    @Unique
+    private final DataSlot matamoros$tierSlot = DataSlot.standalone();
+
+    @Unique
+    private int matamoros$craftProgress;
+    @Unique
+    private int matamoros$totalCraftTicks;
+    @Unique
+    private boolean matamoros$isCrafting;
+    @Unique
+    private Item matamoros$targetItem;
+
+    public CraftingMenuMixin(int i, Inventory inventory, ContainerLevelAccess containerLevelAccess) {
+        super(null, i);
+    }
+
+    @Inject(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V", at = @At("RETURN"))
+    private void matamoros$init(int i, Inventory inventory, ContainerLevelAccess containerLevelAccess, CallbackInfo ci) {
+        this.addDataSlot(this.matamoros$progressSlot);
+        this.addDataSlot(this.matamoros$totalTicksSlot);
+        this.addDataSlot(this.matamoros$tierSlot);
+        containerLevelAccess.execute((level, pos) -> {
+            CraftingTier tier = CraftingTier.of(level.getBlockState(pos).getBlock());
+            this.matamoros$tierSlot.set(tier.ordinal());
+        });
+    }
+
+    @Unique
+    private CraftingTier matamoros$getTier() {
+        int ordinal = this.matamoros$tierSlot.get();
+        if (ordinal >= 0 && ordinal < CraftingTier.values().length) {
+            return CraftingTier.values()[ordinal];
         }
-        CraftingTier tier = CraftingTier.HAND;
-        if (abstractContainerMenu instanceof CraftingMenu craftingMenu) {
-            ContainerLevelAccess access = ((CraftingMenuAccessor) craftingMenu).matamoros$getAccess();
-            Block block = access.evaluate((lvl, pos) -> lvl.getBlockState(pos).getBlock()).orElse(Blocks.CRAFTING_TABLE);
-            tier = CraftingTier.of(block);
+        return CraftingTier.IRON;
+    }
+
+    @Override
+    public CraftingTier matamoros$getCraftingTier() {
+        return matamoros$getTier();
+    }
+
+    @Override
+    public boolean matamoros$isRejected() {
+        ItemStack result = this.resultSlots.getItem(RESULT_SLOT);
+        if (result.isEmpty()) {
+            return false;
         }
-        if (!CraftingTierValidator.canCraft(tier, craftingContainer, itemStack)) {
-            return ItemStack.EMPTY;
+        return !CraftingTierValidator.canCraft(matamoros$getTier(), this.craftSlots, result);
+    }
+
+    @Override
+    public int matamoros$getCraftProgress() {
+        return this.matamoros$progressSlot.get();
+    }
+
+    @Override
+    public int matamoros$getTotalCraftTicks() {
+        return this.matamoros$totalTicksSlot.get();
+    }
+
+    @Override
+    public boolean matamoros$isCrafting() {
+        if (this.player.level().isClientSide()) {
+            return this.matamoros$totalTicksSlot.get() > 0;
         }
-        return itemStack;
+        return this.matamoros$isCrafting;
+    }
+
+    @Override
+    public void matamoros$startCrafting() {
+        ItemStack result = this.resultSlots.getItem(RESULT_SLOT);
+        if (result.isEmpty()) {
+            return;
+        }
+        CraftingTier tier = matamoros$getTier();
+        if (!CraftingTierValidator.canCraft(tier, this.craftSlots, result)) {
+            return;
+        }
+        this.matamoros$targetItem = result.getItem();
+        this.matamoros$totalCraftTicks = CraftingSpeedCalculator.calculateRequiredTicks(this.craftSlots, tier, this.player);
+        this.matamoros$craftProgress = 0;
+        this.matamoros$isCrafting = true;
+        this.matamoros$progressSlot.set(0);
+        this.matamoros$totalTicksSlot.set(this.matamoros$totalCraftTicks);
+    }
+
+    @Override
+    public void matamoros$stopCrafting() {
+        this.matamoros$isCrafting = false;
+        this.matamoros$targetItem = null;
+        this.matamoros$craftProgress = 0;
+        this.matamoros$totalCraftTicks = 0;
+        this.matamoros$progressSlot.set(0);
+        this.matamoros$totalTicksSlot.set(0);
+    }
+
+    @Override
+    public void matamoros$tickCrafting() {
+        if (!this.matamoros$isCrafting || this.player.level().isClientSide()) {
+            return;
+        }
+        ItemStack result = this.resultSlots.getItem(RESULT_SLOT);
+        if (result.isEmpty() || this.matamoros$targetItem == null || !result.is(this.matamoros$targetItem)) {
+            matamoros$stopCrafting();
+            return;
+        }
+        CraftingTier tier = matamoros$getTier();
+        if (!CraftingTierValidator.canCraft(tier, this.craftSlots, result)) {
+            matamoros$stopCrafting();
+            return;
+        }
+        this.matamoros$craftProgress++;
+        this.matamoros$progressSlot.set(this.matamoros$craftProgress);
+        if (this.matamoros$craftProgress >= this.matamoros$totalCraftTicks) {
+            matamoros$completeCraft(tier);
+        }
+    }
+
+    @Unique
+    private void matamoros$completeCraft(CraftingTier tier) {
+        ItemStack result = this.resultSlots.getItem(RESULT_SLOT);
+        if (result.isEmpty() || this.matamoros$targetItem == null || !result.is(this.matamoros$targetItem)) {
+            matamoros$stopCrafting();
+            return;
+        }
+        
+        ItemStack crafted = result.copy();
+        Slot resultSlot = this.getSlot(RESULT_SLOT);
+        resultSlot.onTake(this.player, result);
+        if (!this.player.getInventory().add(crafted)) {
+            this.player.drop(crafted, false);
+        }
+        this.player.level().playSound(null, this.player.getX(), this.player.getY(), this.player.getZ(), SoundEvents.SMITHING_TABLE_USE, SoundSource.PLAYERS, 0.2F, 1.0F);
+
+        ItemStack nextResult = this.resultSlots.getItem(RESULT_SLOT);
+        if (!nextResult.isEmpty() && nextResult.is(this.matamoros$targetItem) && CraftingTierValidator.canCraft(tier, this.craftSlots, nextResult)) {
+            this.matamoros$craftProgress = 0;
+            this.matamoros$totalCraftTicks = CraftingSpeedCalculator.calculateRequiredTicks(this.craftSlots, tier, this.player);
+            this.matamoros$progressSlot.set(0);
+            this.matamoros$totalTicksSlot.set(this.matamoros$totalCraftTicks);
+        } 
+        else {
+            matamoros$stopCrafting();
+        }
+    }
+
+    @Inject(method = "stillValid", at = @At("HEAD"), cancellable = true)
+    private void matamoros$stillValid(Player player, CallbackInfoReturnable<Boolean> cir) {
+        cir.setReturnValue(this.access.evaluate((level, pos) -> level.getBlockState(pos).is(ModTags.Blocks.CRAFTING_TABLES) && player.canInteractWithBlock(pos, 4.0), true));
+    }
+
+    @Inject(method = "removed", at = @At("HEAD"))
+    private void matamoros$removed(Player player, CallbackInfo ci) {
+        matamoros$stopCrafting();
+    }
+
+    @Inject(method = "slotsChanged", at = @At("RETURN"))
+    private void matamoros$slotsChanged(Container container, CallbackInfo ci) {
+        if (!this.matamoros$isCrafting) {
+            return;
+        }
+        ItemStack result = this.resultSlots.getItem(RESULT_SLOT);
+        if (result.isEmpty() || this.matamoros$targetItem == null || !result.is(this.matamoros$targetItem)) {
+            matamoros$stopCrafting();
+        }
     }
 }

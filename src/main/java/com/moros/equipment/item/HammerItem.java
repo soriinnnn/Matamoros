@@ -5,7 +5,6 @@ import com.moros.equipment.trait.SilverTraits;
 import com.moros.core.util.ModColors;
 import com.moros.core.util.ModFormatting;
 import java.util.List;
-import java.util.Set;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -53,7 +52,7 @@ public class HammerItem extends TieredItem {
     }
 
     private static Tool createToolProperties(Tier tier) {
-        float speedMultiplier = ModConfig.get().tools.mining.hammerMiningSpeedMultiplier;
+        float speedMultiplier = ModConfig.get().tools.mining.hammerSpeedMultiplier;
         List<Tool.Rule> rules = List.of(Tool.Rule.deniesDrops(tier.getIncorrectBlocksForDrops()), Tool.Rule.minesAndDrops(BlockTags.MINEABLE_WITH_PICKAXE, tier.getSpeed() * speedMultiplier));
         return new Tool(rules, 1.0F, 1);
     }

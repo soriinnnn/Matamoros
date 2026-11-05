@@ -1,5 +1,6 @@
 package com.moros.mixin.entity;
 
+import com.moros.crafting.time.CraftingProgressAccess;
 import com.moros.equipment.effect.ArmorResistanceHandler;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -15,6 +16,14 @@ public abstract class ServerPlayerMixin {
     private void matamoros$onEffectRemoved(MobEffectInstance effect, CallbackInfo ci) {
         if (effect.is(MobEffects.DAMAGE_RESISTANCE)) {
             ArmorResistanceHandler.updateResistance((ServerPlayer) (Object) this);
+        }
+    }
+
+    @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/AbstractContainerMenu;broadcastChanges()V"))
+    private void matamoros$tickCrafting(CallbackInfo ci) {
+        ServerPlayer player = (ServerPlayer) (Object) this;
+        if (player.containerMenu instanceof CraftingProgressAccess access && access.matamoros$isCrafting()) {
+            access.matamoros$tickCrafting();
         }
     }
 }

@@ -2,30 +2,31 @@ package com.moros.crafting.validation;
 
 import com.moros.core.tag.ModTags;
 import com.moros.crafting.tier.CraftingTier;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import java.util.List;
 
 public final class CraftingTierValidator {
+    private static final List<TagKey<Item>> CRAFT_TIER_TAGS = List.of(
+        ModTags.Items.CRAFT_TIER_1, 
+        ModTags.Items.CRAFT_TIER_2, 
+        ModTags.Items.CRAFT_TIER_3, 
+        ModTags.Items.CRAFT_TIER_4, 
+        ModTags.Items.CRAFT_TIER_5
+    );
+
     private CraftingTierValidator() {}
 
     public static int getItemTier(ItemStack stack) {
         if (stack.isEmpty()) {
             return 0;
         }
-        if (stack.is(ModTags.Items.CRAFT_TIER_5)) {
-            return 5;
-        }
-        if (stack.is(ModTags.Items.CRAFT_TIER_4)) {
-            return 4;
-        }
-        if (stack.is(ModTags.Items.CRAFT_TIER_3)) {
-            return 3;
-        }
-        if (stack.is(ModTags.Items.CRAFT_TIER_2)) {
-            return 2;
-        }
-        if (stack.is(ModTags.Items.CRAFT_TIER_1)) {
-            return 1;
+        for (int i = CRAFT_TIER_TAGS.size() - 1; i >= 0; i--) {
+            if (stack.is(CRAFT_TIER_TAGS.get(i))) {
+                return i + 1;
+            }
         }
         return 0;
     }

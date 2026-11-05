@@ -5,7 +5,7 @@ public class ToolsConfig {
     public Mining mining = new Mining();
 
     public static class Combat {
-        public int incorrectToolPenalty = 4;
+        public int incorrectToolPenalty = 8;
         public float daggerAnimalMultiplier = 1.5F;
         public float hammerSkeletonMultiplier = 1.5F;
         public float earlyDamageBonusPerLevel = 0.05F;
@@ -15,9 +15,9 @@ public class ToolsConfig {
     }
 
     public static class Mining {
-        public float globalMiningSpeedMultiplier = 0.05F;
-        public float hammerMiningSpeedMultiplier = 0.75F;
-        public float experienceSpeedMultiplierPerLevel = 0.125F;
+        public float globalSpeedMultiplier = 0.05F;
+        public float hammerSpeedMultiplier = 0.75F;
+        public float experienceMultiplierPerLevel = 0.125F;
         public int maxExperienceLevelForBonus = 160;
         public float incorrectHarvestSpeedMultiplier = 0.25F;
         public HardnessWear wear = new HardnessWear();

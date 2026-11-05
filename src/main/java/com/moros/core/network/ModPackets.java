@@ -1,6 +1,7 @@
 package com.moros.core.network;
 
 import com.moros.Matamoros;
+import com.moros.crafting.time.CraftingProgressAccess;
 import com.moros.equipment.quality.ExperienceHelper;
 import com.moros.equipment.quality.ItemQuality;
 import com.moros.mixin.inventory.ResultSlotAccessor;
@@ -19,8 +20,10 @@ public final class ModPackets {
     
     public static void initialize() {
         PayloadTypeRegistry.playC2S().register(CycleQualityPayload.TYPE, CycleQualityPayload.STREAM_CODEC);
+        PayloadTypeRegistry.playC2S().register(ToggleCraftingPayload.TYPE, ToggleCraftingPayload.STREAM_CODEC);
         PayloadTypeRegistry.playS2C().register(IllnessSyncPayload.TYPE, IllnessSyncPayload.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(CycleQualityPayload.TYPE, cycleQualityHandler);
+        ServerPlayNetworking.registerGlobalReceiver(ToggleCraftingPayload.TYPE, toggleCraftingHandler);
         Matamoros.LOGGER.info("Registered network packets");
     }
 
@@ -56,6 +59,24 @@ public final class ModPackets {
             }
             ItemQuality.applyQuality(stack, next);
             player.containerMenu.broadcastChanges();
+        });
+    };
+
+    private static final PlayPayloadHandler<ToggleCraftingPayload> toggleCraftingHandler = (payload, context) -> {
+        context.server().execute(() -> {
+            ServerPlayer player = context.player();
+            if (player.containerMenu.containerId != payload.containerId()) {
+                return;
+            }
+            if (!(player.containerMenu instanceof CraftingProgressAccess access)) {
+                return;
+            }
+            if (access.matamoros$isCrafting()) {
+                access.matamoros$stopCrafting();
+            } 
+            else {
+                access.matamoros$startCrafting();
+            }
         });
     };
 }

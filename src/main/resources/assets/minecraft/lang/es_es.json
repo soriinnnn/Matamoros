@@ -5,5 +5,7 @@
   "block.minecraft.damaged_anvil": "Yunque de hierro muy dañado",
   "block.minecraft.furnace": "Horno de piedra",
   "container.furnace": "Horno de piedra",
-  "block.minecraft.enchanting_table": "Mesa de encantamientos de diamante"
+  "block.minecraft.enchanting_table": "Mesa de encantamientos de diamante",
+  "block.minecraft.crafting_table": "Mesa de crafteo de hierro",
+  "container.crafting": "Fabricación con hierro"
 }

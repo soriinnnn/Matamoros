@@ -13,9 +13,9 @@ public final class MiningSpeedHandler {
             return baseSpeed;
         }
 
-        float globalMultiplier = ModConfig.get().tools.mining.globalMiningSpeedMultiplier;
+        float globalMultiplier = ModConfig.get().tools.mining.globalSpeedMultiplier;
         int xpLevelBonus = Math.min(player.experienceLevel, ModConfig.get().tools.mining.maxExperienceLevelForBonus);
-        float xpMultiplier = 1.0F + (xpLevelBonus * ModConfig.get().tools.mining.experienceSpeedMultiplierPerLevel);
+        float xpMultiplier = 1.0F + (xpLevelBonus * ModConfig.get().tools.mining.experienceMultiplierPerLevel);
 
         float speed = baseSpeed * (globalMultiplier * xpMultiplier);
         if (!ToolRequirementHandler.canHarvest(player.getMainHandItem(), state)) {
