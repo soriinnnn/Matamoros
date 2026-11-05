@@ -1,10 +1,6 @@
 {
   "replace": false,
   "values": [
-    "matamoros:silver_ore",
-    "matamoros:deepslate_silver_ore",
-    "matamoros:raw_silver_block",
-    "matamoros:raw_silver",
     "matamoros:silver_block",
     "matamoros:silver_ingot",
     "matamoros:silver_nugget",

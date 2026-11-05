@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:emerald_block",
+    "matamoros:emerald_enchanting_table"
+  ]
+}

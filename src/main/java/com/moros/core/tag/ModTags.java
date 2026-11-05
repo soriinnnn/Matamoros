@@ -28,6 +28,20 @@ public final class ModTags {
         public static final TagKey<Block> CHIPPED_ANVILS = tag("chipped_anvils");
         public static final TagKey<Block> DAMAGED_ANVILS = tag("damaged_anvils");
         public static final TagKey<Block> IRON_ANVILS = tag("iron_anvils");
+        public static final TagKey<Block> COPPER = tag("copper");
+        public static final TagKey<Block> SILVER = tag("silver");
+        public static final TagKey<Block> IRON = tag("iron");
+        public static final TagKey<Block> GOLD = tag("gold");
+        public static final TagKey<Block> MITHRIL = tag("mithril");
+        public static final TagKey<Block> ADAMANTIUM = tag("adamantium");
+        public static final TagKey<Block> ANCIENT_METAL = tag("ancient_metal");
+        public static final TagKey<Block> DIAMOND = tag("diamond");
+        public static final TagKey<Block> EMERALD = tag("emerald");
+        public static final TagKey<Block> NETHERITE = tag("netherite");
+        public static final TagKey<Block> SILVER_ORES = tag("silver_ores");
+        public static final TagKey<Block> MITHRIL_ORES = tag("mithril_ores");
+        public static final TagKey<Block> ADAMANTIUM_ORES = tag("adamantium_ores");
+        public static final TagKey<Block> OBSIDIAN = tag("obsidian");
         public static final TagKey<Block> MITHRIL_ANVILS = tag("mithril_anvils");
         public static final TagKey<Block> ADAMANTIUM_ANVILS = tag("adamantium_anvils");
         public static final TagKey<Block> FURNACES = tag("furnaces");
@@ -68,6 +82,11 @@ public final class ModTags {
         public static final TagKey<Item> ITEM_HEAT_TIER_3 = tag("item_heat_tier_3");
         public static final TagKey<Item> ITEM_HEAT_TIER_4 = tag("item_heat_tier_4");
         public static final TagKey<Item> FURNACES = tag("furnaces");
+        public static final TagKey<Item> STICKS = tag("sticks");
+        public static final TagKey<Item> SILVER_ORES = tag("silver_ores");
+        public static final TagKey<Item> MITHRIL_ORES = tag("mithril_ores");
+        public static final TagKey<Item> ADAMANTIUM_ORES = tag("adamantium_ores");
+        public static final TagKey<Item> OBSIDIAN = tag("obsidian");
 
         private static TagKey<Item> tag(String path) {
             return TagKey.create(Registries.ITEM, Matamoros.id(path));

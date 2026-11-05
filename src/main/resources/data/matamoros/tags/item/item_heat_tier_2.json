@@ -65,8 +65,7 @@
     "#minecraft:iron_ores",
     "#minecraft:lapis_ores",
     "#minecraft:redstone_ores",
-    "minecraft:nether_quartz_ore",
-    "matamoros:silver_ore",
-    "matamoros:deepslate_silver_ore"
+    "#matamoros:silver_ores",
+    "minecraft:nether_quartz_ore"
   ]
 }

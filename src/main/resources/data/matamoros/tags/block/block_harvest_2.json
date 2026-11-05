@@ -1,14 +1,15 @@
 {
   "values": [
+    "#matamoros:copper",
+  
     "#minecraft:copper_ores",
     "#minecraft:gold_ores",
     "#minecraft:iron_ores",
-    "matamoros:silver_ore",
-    "matamoros:deepslate_silver_ore",
+    "#matamoros:silver_ores",
+    
     "minecraft:raw_copper_block",
-    "minecraft:raw_iron_block",
     "minecraft:raw_gold_block",
-    "matamoros:raw_silver_block",
-    "minecraft:copper_block"
+    "minecraft:raw_iron_block",
+    "matamoros:raw_silver_block"
   ]
 }

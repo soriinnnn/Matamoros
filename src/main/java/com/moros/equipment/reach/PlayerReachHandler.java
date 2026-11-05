@@ -3,6 +3,7 @@ package com.moros.equipment.reach;
 import com.moros.config.EquipmentConfig;
 import com.moros.config.ModConfig;
 import com.moros.core.item.ModItems;
+import com.moros.core.tag.ModTags;
 import com.moros.equipment.item.DaggerItem;
 import com.moros.equipment.item.HammerItem;
 import net.minecraft.tags.ItemTags;
@@ -34,7 +35,7 @@ public final class PlayerReachHandler {
         else if (held.is(ItemTags.PICKAXES) || held.is(ItemTags.AXES) || held.is(ItemTags.SHOVELS) || held.is(ItemTags.HOES) || held.getItem() instanceof HammerItem || held.is(Items.MACE) || held.is(ModItems.FLINT_HATCHET)) {
             reach += config.toolsEntityReachBonus;
         } 
-        else if (held.is(Items.STICK) || held.is(Items.BONE)) {
+        else if (held.is(ModTags.Items.STICKS)) {
             reach += config.stickEntityReachBonus;
         }
 

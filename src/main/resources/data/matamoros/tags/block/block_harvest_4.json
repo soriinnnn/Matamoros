@@ -1,18 +1,15 @@
 {
   "values": [
+    "#matamoros:diamond",
+    "#matamoros:mithril",
+  
     "#minecraft:diamond_ores",
+    "#matamoros:adamantium_ores",
     "minecraft:ancient_debris",
-    "matamoros:adamantium_ore",
-    "matamoros:deepslate_adamantium_ore",
     "matamoros:raw_adamantium_block",
-    "minecraft:diamond_block",
-    "matamoros:mithril_block",
-    "matamoros:mithril_anvil",
-    "matamoros:chipped_mithril_anvil",
-    "matamoros:damaged_mithril_anvil",
-    "minecraft:lodestone",
-    "minecraft:heavy_core",
+    
     "minecraft:trial_spawner",
+    "minecraft:heavy_core",
     "minecraft:vault"
   ]
 }

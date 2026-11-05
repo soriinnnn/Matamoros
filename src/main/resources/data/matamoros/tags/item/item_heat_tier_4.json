@@ -10,8 +10,7 @@
 
     "matamoros:raw_adamantium",
 
-    "minecraft:ancient_debris",
-    "matamoros:adamantium_ore",
-    "matamoros:deepslate_adamantium_ore"
+    "#matamoros:adamantium_ores",
+    "minecraft:ancient_debris"
   ]
 }

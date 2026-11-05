@@ -1,23 +1,16 @@
 {
   "values": [
+    "#matamoros:gold",
+    "#matamoros:iron",
+    "#matamoros:emerald",
+    "#matamoros:silver",
+    "#matamoros:ancient_metal",
+    
     "#minecraft:emerald_ores",
-    "matamoros:mithril_ore",
-    "matamoros:deepslate_mithril_ore",
+    "#matamoros:mithril_ores",
     "matamoros:raw_mithril_block",
-    "minecraft:gold_block",
-    "minecraft:iron_block",
-    "minecraft:emerald_block",
-    "matamoros:silver_block",
-    "matamoros:ancient_metal_block",
-    "minecraft:anvil",
-    "minecraft:chipped_anvil",
-    "minecraft:damaged_anvil",
-    "minecraft:obsidian",
-    "minecraft:crying_obsidian",
-    "minecraft:respawn_anchor",
-    "minecraft:enchanting_table",
-    "minecraft:ender_chest",
-    "minecraft:spawner",
-    "minecraft:beacon"
+    
+    "#matamoros:obsidian",
+    "minecraft:spawner"
   ]
 }

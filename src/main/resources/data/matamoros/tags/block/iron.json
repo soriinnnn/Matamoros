@@ -1,0 +1,26 @@
+{
+  "values": [
+    "minecraft:iron_block",
+    "minecraft:iron_bars",
+    "minecraft:iron_door",
+    "minecraft:iron_trapdoor",
+    "minecraft:heavy_weighted_pressure_plate",
+    "minecraft:chain",
+    "#matamoros:iron_anvils",
+    "#minecraft:cauldrons",
+    "matamoros:milk_cauldron",
+    "minecraft:hopper",
+    "minecraft:tripwire_hook",
+    "minecraft:piston",
+    "minecraft:sticky_piston",
+    "minecraft:smithing_table",
+    "minecraft:blast_furnace",
+    "minecraft:lantern",
+    "minecraft:soul_lantern",
+    "minecraft:stonecutter",
+    "minecraft:rail",
+    "minecraft:activator_rail",
+    "minecraft:detector_rail",
+    "minecraft:crafter"
+  ]
+}

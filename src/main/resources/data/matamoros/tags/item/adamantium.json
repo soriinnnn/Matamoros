@@ -1,10 +1,6 @@
 {
   "replace": false,
   "values": [
-    "matamoros:adamantium_ore",
-    "matamoros:deepslate_adamantium_ore",
-    "matamoros:raw_adamantium_block",
-    "matamoros:raw_adamantium",
     "matamoros:adamantium_block",
     "matamoros:adamantium_ingot",
     "matamoros:adamantium_nugget",

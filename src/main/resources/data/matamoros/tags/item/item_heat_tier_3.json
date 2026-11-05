@@ -20,7 +20,6 @@
 
     "matamoros:raw_mithril",
 
-    "matamoros:mithril_ore",
-    "matamoros:deepslate_mithril_ore"
+    "#matamoros:mithril_ores"
   ]
 }

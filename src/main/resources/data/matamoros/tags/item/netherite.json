@@ -2,7 +2,6 @@
   "replace": false,
   "values": [
     "minecraft:netherite_block",
-    "minecraft:netherite_scrap",
     "minecraft:netherite_ingot",
     "minecraft:netherite_sword",
     "minecraft:netherite_shovel",
