@@ -40,6 +40,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EnchantingTableBlock;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 public class TieredEnchantmentMenu extends AbstractContainerMenu {
     public static final int ITEM_SLOT = 0;
@@ -51,6 +52,7 @@ public class TieredEnchantmentMenu extends AbstractContainerMenu {
 
 
     private final EnchantingTier tier;
+    private final DataSlot tierSlot = DataSlot.standalone();
     private final ContainerLevelAccess access;
     private final Container enchantSlots;
     private final DataSlot enchantmentSeed = DataSlot.standalone();
@@ -61,12 +63,13 @@ public class TieredEnchantmentMenu extends AbstractContainerMenu {
     public final int[] levelClue = new int[OPTIONS_COUNT];
 
     public TieredEnchantmentMenu(int syncId, Inventory playerInventory) {
-        this(syncId, playerInventory, ContainerLevelAccess.NULL, EnchantingTier.DIAMOND);
+        this(syncId, playerInventory, ContainerLevelAccess.NULL, null);
     }
 
-    public TieredEnchantmentMenu(int syncId, Inventory playerInventory, ContainerLevelAccess access, EnchantingTier tier) {
+    public TieredEnchantmentMenu(int syncId, Inventory playerInventory, ContainerLevelAccess access, @Nullable EnchantingTier tier) {
         super(ModMenus.TIERED_ENCHANTMENT, syncId);
         this.tier = tier;
+        this.tierSlot.set(tier != null ? tier.ordinal() : EnchantingTier.DIAMOND.ordinal());
         this.access = access;
         Arrays.fill(enchantClue, -1);
         Arrays.fill(levelClue, -1);
@@ -76,6 +79,7 @@ public class TieredEnchantmentMenu extends AbstractContainerMenu {
         this.addSlot(new LapisSlot(this.enchantSlots, LAPIS_SLOT, 35, 47));
         this.addPlayerInventory(playerInventory, 8, 84);
         this.addEnchantingDataSlots(playerInventory.player);
+        this.addDataSlot(this.tierSlot);
     }
 
     public boolean isSpecialItem() {
@@ -83,16 +87,25 @@ public class TieredEnchantmentMenu extends AbstractContainerMenu {
         return stack.is(Items.GOLDEN_APPLE);
     }
 
+    public boolean canReroll() {
+        ItemStack stack = this.enchantSlots.getItem(ITEM_SLOT);
+        return !stack.isEmpty() && !isSpecialItem();
+    }
+
     public EnchantingTier getTier() {
-        return tier;
+        return this.tier;
     }
 
     public int getEnchantmentSeed() {
         return this.enchantmentSeed.get();
     }
 
-    public int getGoldCount() {
+    public int getLapisCount() {
         return this.enchantSlots.getItem(LAPIS_SLOT).getCount();
+    }
+
+    public boolean canAfford(Player player, int xpCost, int lapisCost) {
+        return player.isCreative() || (player.totalExperience >= xpCost && this.enchantSlots.getItem(LAPIS_SLOT).getCount() >= lapisCost);
     }
     
     @Override
@@ -100,15 +113,24 @@ public class TieredEnchantmentMenu extends AbstractContainerMenu {
         if (container != this.enchantSlots) {
             return;
         }
-        resetOptions();
         
         ItemStack stack = container.getItem(ITEM_SLOT);
         if (stack.is(Items.GOLDEN_APPLE)) {
+            resetOptions();
             this.xpCosts[0] = ModConfig.get().enchanting.goldenApple.experienceCost;
+            this.broadcastChanges();
+            return;
         }
-        else if (isEnchantable(stack)) {
-            this.access.execute((level, pos) -> updateOptions(level, pos, stack));
+        if (isEnchantable(stack)) {
+            this.access.execute((level, pos) -> {
+                resetOptions();
+                updateOptions(level, pos, stack);
+                this.broadcastChanges();
+            });
+            return;
         }
+
+        resetOptions();
         this.broadcastChanges();
     }
 
@@ -187,7 +209,7 @@ public class TieredEnchantmentMenu extends AbstractContainerMenu {
     }
     
     private static boolean isEnchantable(ItemStack stack) {
-        return !stack.isEmpty() && (stack.isEnchantable() || stack.is(Items.GOLDEN_APPLE));
+        return !stack.isEmpty() && stack.isEnchantable();
     }
 
     private static int countBookshelves(Level level, BlockPos pos) {
@@ -198,10 +220,6 @@ public class TieredEnchantmentMenu extends AbstractContainerMenu {
             }
         }
         return count;
-    }
-
-    private boolean canAfford(Player player, int xpCost, int lapisCost) {
-        return player.isCreative() || (player.totalExperience >= xpCost && this.enchantSlots.getItem(LAPIS_SLOT).getCount() >= lapisCost);
     }
 
     private void addPlayerInventory(Inventory inventory, int x, int y) {
@@ -237,7 +255,7 @@ public class TieredEnchantmentMenu extends AbstractContainerMenu {
     }
 
     private void updateOptions(Level level, BlockPos pos, ItemStack stack) {
-        int bookshelves = Math.min(this.tier.getMaxBookshelves(), countBookshelves(level, pos));
+        int bookshelves = Math.min(this.getTier().getMaxBookshelves(), countBookshelves(level, pos));
         int[] rawLevels = getRawLevels(bookshelves);
         applyCosts(rawLevels);
         rollClues(level.registryAccess(), stack, rawLevels);
@@ -249,11 +267,13 @@ public class TieredEnchantmentMenu extends AbstractContainerMenu {
         int lower = max / 3;
         int upper = 2 * max / 3;
 
-        return new int[] {
+        int[] levels = {
             Math.max(1, 1 + this.random.nextInt(2) + this.random.nextInt(lower + 1)), 
             Math.max(2, (int) (2 + this.random.nextInt(3) + this.random.triangle((upper - lower) * 1.5, 2.0))), 
             Math.max(3, this.random.nextInt(4) - 2 + max)
         };
+        Arrays.sort(levels);
+        return levels;
     }
 
     private void applyCosts(int[] rawLevels) {
@@ -305,6 +325,9 @@ public class TieredEnchantmentMenu extends AbstractContainerMenu {
     }
 
     private boolean reroll(Player player) {
+        if (!canReroll()) {
+            return false;
+        }
         int xpCost = ModConfig.get().enchanting.reroll.experienceCost;
         int lapisCost = ModConfig.get().enchanting.reroll.lapisCost;
         if (!canAfford(player, xpCost, lapisCost)) {

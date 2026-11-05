@@ -32,4 +32,11 @@ public enum EnchantingTier implements StringRepresentable {
     public String getSerializedName() {
         return name;
     }
+
+    public static EnchantingTier of(int ordinal) {
+        if (ordinal < 0 || ordinal >= values().length) {
+            return DIAMOND;
+        }
+        return values()[ordinal];
+    }
 }

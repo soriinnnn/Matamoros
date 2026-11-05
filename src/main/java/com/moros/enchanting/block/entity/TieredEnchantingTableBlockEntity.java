@@ -57,7 +57,7 @@ public class TieredEnchantingTableBlockEntity extends BlockEntity implements Nam
 
     @Override @NotNull
     public Component getName() {
-        return this.name != null ? this.name : this.getBlockState().getBlock().getName();
+        return this.name != null ? this.name : Component.translatable("container.enchant");
     }
 
     public void setCustomName(@Nullable Component name) {
