@@ -49,6 +49,8 @@
 		"inventory.AbstractFurnaceMenuMixin",
 		"inventory.AnvilMenuMixin",
 		"inventory.BrewingStandPotionSlotMixin",
+		"inventory.CraftingMenuAccessor",
+		"inventory.CraftingMenuMixin",
 		"inventory.GrindstoneMenuMixin",
 		"inventory.ResultSlotAccessor",
 		"inventory.ResultSlotMixin",

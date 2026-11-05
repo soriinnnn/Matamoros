@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:iron_nugget",
+    "minecraft:iron_ingot",
+    "minecraft:iron_block",
+
+    "matamoros:ancient_metal_nugget",
+    "matamoros:ancient_metal_ingot",
+    "matamoros:ancient_metal_block"
+  ]
+}

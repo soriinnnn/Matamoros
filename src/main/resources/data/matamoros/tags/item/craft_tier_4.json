@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:mithril_nugget",
+    "matamoros:mithril_ingot",
+    "matamoros:mithril_block",
+
+    "matamoros:diamond_shard",
+    "minecraft:diamond",
+    "minecraft:diamond_block",
+    
+    "minecraft:netherite_ingot",
+    "minecraft:netherite_block"
+  ]
+}
