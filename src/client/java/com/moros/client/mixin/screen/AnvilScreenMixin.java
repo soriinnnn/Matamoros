@@ -65,14 +65,15 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> {
         return key;
     }
 
-    @Inject(method = "renderLabels", at = @At("TAIL"))
-    protected void matamoros$renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY, CallbackInfo ci) {
-        if (this.menu instanceof AnvilTierAccess access && access.matamoros$isItemRejected()) {
-            Component text = Component.translatable("info.need.advance.anvil");
-            int textWidth = this.font.width(text);
-            int x = this.imageWidth - 8 - textWidth;
-            int y = Math.max(1, this.topPos - 11);
-            guiGraphics.drawString(this.font, text, x, y, 0xFFFFFF55);
+    @Inject(method = "renderFg", at = @At("TAIL"))
+    protected void matamoros$renderRejection(GuiGraphics graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+        if (!(this.menu instanceof AnvilTierAccess access) || !access.matamoros$isItemRejected()) {
+            return;
         }
+        Component text = Component.translatable("info.need.advance.anvil");
+        int textWidth = this.font.width(text);
+        int x = this.leftPos + this.imageWidth - 8 - textWidth;
+        int y = Math.max(1, this.topPos - 11);
+        graphics.drawString(this.font, text, x, y, 0xFFFFFF55);
     }
 }

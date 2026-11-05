@@ -180,5 +180,6 @@
   "container.xp.cost": "Coste de XP: %s",
   "container.enchant.reroll.title": "Reiniciar encantamientos",
   "container.enchant.cost.xp": "%s XP",
-  "block.matamoros.emerald_enchanting_table": "Mesa de encantamientos de esmeralda"
+  "block.matamoros.emerald_enchanting_table": "Mesa de encantamientos de esmeralda",
+  "actionbar.matamoros.enchanting.experience": "%s XP"
 }

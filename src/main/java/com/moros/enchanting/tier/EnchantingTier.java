@@ -5,8 +5,8 @@ import net.minecraft.util.StringRepresentable;
 import org.jetbrains.annotations.NotNull;
 
 public enum EnchantingTier implements StringRepresentable {
-    EMERALD(12, 15, "emerald"),
-    DIAMOND(24, 31, "diamond");
+    EMERALD(15, 15, "emerald"),
+    DIAMOND(30, 31, "diamond");
 
     public static final Codec<EnchantingTier> CODEC = StringRepresentable.fromEnum(EnchantingTier::values);
 

@@ -49,8 +49,7 @@ public class TieredEnchantmentMenu extends AbstractContainerMenu {
     public static final int REROLL_BUTTON_ID = 3;
     private static final int PLAYER_START = 2;
     private static final int PLAYER_END = PLAYER_START + 36;
-
-
+    
     private final EnchantingTier tier;
     private final DataSlot tierSlot = DataSlot.standalone();
     private final ContainerLevelAccess access;
@@ -93,7 +92,7 @@ public class TieredEnchantmentMenu extends AbstractContainerMenu {
     }
 
     public EnchantingTier getTier() {
-        return this.tier;
+        return this.tier != null ? this.tier : EnchantingTier.of(this.tierSlot.get());
     }
 
     public int getEnchantmentSeed() {
@@ -261,16 +260,16 @@ public class TieredEnchantmentMenu extends AbstractContainerMenu {
         rollClues(level.registryAccess(), stack, rawLevels);
     }
 
-    private int[] getRawLevels(int bookshelves) {
+    private int[] getRawLevels(int max) {
         this.random.setSeed(this.enchantmentSeed.get());
-        int max = (int) (bookshelves * 1.25F);
         int lower = max / 3;
         int upper = 2 * max / 3;
+        int tierMax = this.getTier().getMaxEnchantmentLevel();
 
         int[] levels = {
-            Math.max(1, 1 + this.random.nextInt(2) + this.random.nextInt(lower + 1)), 
-            Math.max(2, (int) (2 + this.random.nextInt(3) + this.random.triangle((upper - lower) * 1.5, 2.0))), 
-            Math.max(3, this.random.nextInt(4) - 2 + max)
+            Math.clamp(1 + this.random.nextInt(2) + this.random.nextInt(lower + 1), 1, tierMax), 
+            Math.clamp((int) (2 + this.random.nextInt(3) + this.random.triangle((upper - lower) * 1.5, 2.0)), 2, tierMax), 
+            Math.clamp(this.random.nextInt(4) - 2 + max, 3, tierMax)
         };
         Arrays.sort(levels);
         return levels;
