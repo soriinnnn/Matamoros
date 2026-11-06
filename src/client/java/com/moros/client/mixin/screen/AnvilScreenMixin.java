@@ -3,13 +3,17 @@ package com.moros.client.mixin.screen;
 import com.moros.anvil.tier.AnvilTier;
 import com.moros.anvil.tier.AnvilTierAccess;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AnvilScreen;
 import net.minecraft.client.gui.screens.inventory.ItemCombinerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AnvilMenu;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
@@ -21,6 +25,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(AnvilScreen.class)
 public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> {
+    @Shadow
+    private EditBox name;
+
     @Unique
     private static final ResourceLocation matamoros$IRON_TEXTURE = ResourceLocation.withDefaultNamespace("textures/gui/container/anvil.png");
     @Unique
@@ -63,6 +70,19 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> {
             return "container.repair.cost.points";
         }
         return key;
+    }
+
+    @Inject(method = "subInit", at = @At("RETURN"))
+    private void matamoros$restoreItemName(CallbackInfo ci) {
+        Slot slot = this.menu.getSlot(0);
+        if (slot == null || !slot.hasItem()) {
+            return;
+        }
+        ItemStack stack = slot.getItem();
+        if (this.name != null && this.name.getValue().isEmpty()) {
+            this.name.setValue(stack.getHoverName().getString());
+            this.name.setEditable(true);
+        }
     }
 
     @Inject(method = "renderFg", at = @At("TAIL"))

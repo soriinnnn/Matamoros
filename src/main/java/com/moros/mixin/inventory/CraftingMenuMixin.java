@@ -198,7 +198,9 @@ public abstract class CraftingMenuMixin extends AbstractContainerMenu implements
 
     @Inject(method = "removed", at = @At("HEAD"))
     private void matamoros$removed(Player player, CallbackInfo ci) {
-        matamoros$stopCrafting();
+        if (!player.level().isClientSide()) {
+            matamoros$stopCrafting();
+        }
     }
 
     @Inject(method = "quickMoveStack", at = @At("HEAD"), cancellable = true)

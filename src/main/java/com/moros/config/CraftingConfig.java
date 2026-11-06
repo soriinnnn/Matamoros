@@ -1,8 +1,10 @@
 package com.moros.config;
 
 public class CraftingConfig {
-    public float baseSpeed = 1.0f;
-    public float globalSpeedMultiplier = 1.0f;
-    public float experienceBonusPerLevel = 0.05f;
+    public float globalSpeedMultiplier = 1.0F;
+    public float baseSpeedMultiplier = 1.0F;
+    public float earlySpeedBonusPerLevel = 0.02F;
+    public int earlySpeedBonusMaxLevel = 35;
+    public float lateSpeedBonusPerLevel = 0.0503F;
     public int maxExperienceLevelForBonus = 200;
 }

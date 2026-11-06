@@ -181,8 +181,12 @@ public abstract class InventoryMenuMixin extends RecipeBookMenu<CraftingInput, C
         }
     }
 
-    @Inject(method = "removed", at = @At("HEAD"))
+    @Inject(method = "removed", at = @At("HEAD"), cancellable = true)
     private void matamoros$removed(Player player, CallbackInfo ci) {
+        if (player.level().isClientSide()) {
+            ci.cancel();
+            return;
+        }
         matamoros$stopCrafting();
     }
 

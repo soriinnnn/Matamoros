@@ -29,7 +29,7 @@ public abstract class PlayerMixin {
     
     @Inject(method = "getDestroySpeed", at = @At("RETURN"), cancellable = true)
     private void matamoros$getDestroySpeed(BlockState state, CallbackInfoReturnable<Float> cir) {
-        cir.setReturnValue(MiningSpeedHandler.calculateDestroySpeed((Player) (Object) this, state, cir.getReturnValue()));
+        cir.setReturnValue(MiningSpeedHandler.calculateSpeed((Player) (Object) this, state, cir.getReturnValue()));
     }
 
     @Inject(method = "hasCorrectToolForDrops", at = @At("HEAD"), cancellable = true)
