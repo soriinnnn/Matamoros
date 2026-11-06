@@ -7,9 +7,9 @@ import net.minecraft.world.item.ItemStack;
 import java.util.Map;
 
 public final class CraftingDifficultyHandler {
-    private static final float[] TIER_DIFFICULTY = {20.0F, 80.0F, 650.0F, 800.0F, 4000.0F, 9000.0F};
-    private static final Map<String, Float> MATERIAL_OVERRIDES = Map.of("gold", 600.0F, "silver", 700.0F, "ancient_metal", 1600.0F, "diamond", 5000.0F, "netherite", 7000.0F);
-    private static final float MIN_DIFFICULTY = 15.0F;
+    private static final float[] TIER_DIFFICULTY = {20.0F, 100.0F, 500.0F, 1000.0F, 5000.0F, 10000.0F};
+    private static final Map<String, Float> MATERIAL_OVERRIDES = Map.of("gold", 750.0F, "silver", 750.0F, "ancient_metal", 2000.0F, "diamond", 7500.0F, "netherite", 10000.0F);
+    private static final float MIN_DIFFICULTY = 20.0F;
 
     private CraftingDifficultyHandler() {}
 
@@ -43,7 +43,7 @@ public final class CraftingDifficultyHandler {
     }
 
     public static float calculateDifficulty(CraftingContainer container) {
-        double sum = 0.5D;
+        double sum = 0.0D;
         for (int i = 0; i < container.getContainerSize(); i++) {
             ItemStack stack = container.getItem(i);
             if (!stack.isEmpty()) {

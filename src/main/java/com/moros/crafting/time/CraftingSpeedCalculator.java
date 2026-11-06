@@ -6,20 +6,22 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.CraftingContainer;
 
 public final class CraftingSpeedCalculator {
+    private static final float MIN_SPEED = 0.1F;
+    private static final int MIN_TICKS = 1;
+
     private CraftingSpeedCalculator() {}
 
     public static int calculateRequiredTicks(CraftingContainer container, CraftingTier tier, Player player) {
         float difficulty = CraftingDifficultyHandler.calculateDifficulty(container);
-        float tierMultiplier = tier.getTimeMultiplier();
-        float playerSpeed = getPlayerSpeed(player);
-        float adjustedDifficulty = difficulty * tierMultiplier;
-        return Math.max(1, Math.round(adjustedDifficulty / playerSpeed));
+        float speed = Math.max(MIN_SPEED, calculateSpeedMultiplier(player.experienceLevel));
+        float factor = tier.getTimeMultiplier() / speed;
+        return Math.max(MIN_TICKS, Math.round(difficulty * factor));
     }
 
-    public static float getPlayerSpeed(Player player) {
-        int effectiveLevel = Math.clamp(player.experienceLevel, 0, ModConfig.get().crafting.maxExperienceLevelForBonus);
+    private static float calculateSpeedMultiplier(int experienceLevel) {
+        int effectiveLevel = Math.clamp(experienceLevel, 0, ModConfig.get().crafting.maxExperienceLevelForBonus);
         float multiplier = calculateMultiplier(effectiveLevel);
-        return Math.max(0.1F, multiplier * ModConfig.get().crafting.globalSpeedMultiplier);
+        return multiplier * ModConfig.get().crafting.globalSpeedMultiplier;
     }
 
     private static float calculateMultiplier(int level) {

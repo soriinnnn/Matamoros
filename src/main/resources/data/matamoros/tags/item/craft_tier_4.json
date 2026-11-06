@@ -7,9 +7,6 @@
 
     "matamoros:diamond_shard",
     "minecraft:diamond",
-    "minecraft:diamond_block",
-    
-    "minecraft:netherite_ingot",
-    "minecraft:netherite_block"
+    "minecraft:diamond_block"
   ]
 }

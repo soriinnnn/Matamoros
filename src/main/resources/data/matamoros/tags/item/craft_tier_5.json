@@ -3,6 +3,9 @@
   "values": [
     "matamoros:adamantium_nugget",
     "matamoros:adamantium_ingot",
-    "matamoros:adamantium_block"
+    "matamoros:adamantium_block",
+
+    "minecraft:netherite_ingot",
+    "minecraft:netherite_block"
   ]
 }
