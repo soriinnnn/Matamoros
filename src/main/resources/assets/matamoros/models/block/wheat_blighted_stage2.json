@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "matamoros:block/wheat_blighted/wheat_blighted_stage2"
+  }
+}

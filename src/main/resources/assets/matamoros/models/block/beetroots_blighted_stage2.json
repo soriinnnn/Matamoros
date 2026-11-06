@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "matamoros:block/beetroots_blighted/beetroots_blighted_stage2"
+  }
+}

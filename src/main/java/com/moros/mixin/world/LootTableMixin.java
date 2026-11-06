@@ -2,6 +2,7 @@ package com.moros.mixin.world;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.moros.agriculture.crop.CropBlightHandler;
 import com.moros.equipment.item.filter.ModItemFilter;
 import com.moros.equipment.quality.QualityGenerator;
 import com.moros.mining.requirement.ToolRequirementHandler;
@@ -21,6 +22,9 @@ public abstract class LootTableMixin {
     private void matamoros$getRandomItemsRaw(LootContext context, Consumer<ItemStack> output, Operation<Void> original) {
         if (context.hasParam(LootContextParams.BLOCK_STATE)) {
             BlockState state = context.getParam(LootContextParams.BLOCK_STATE);
+            if (CropBlightHandler.isBlighted(state)) {
+                return;
+            }
             Entity entity = context.getParamOrNull(LootContextParams.THIS_ENTITY);
             if (entity instanceof Player player && !player.isCreative()) {
                 ItemStack tool = context.getParamOrNull(LootContextParams.TOOL);
