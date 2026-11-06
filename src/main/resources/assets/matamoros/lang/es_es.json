@@ -145,6 +145,7 @@
   "info.need.advance.anvil": "Requiere un yunque mejor",
   "info.need.advance.furnace": "Requiere un horno mejor",
   "info.need.advance.crafting": "Requiere una mesa mejor",
+  "info.need.crafting_table": "Requiere una mesa de trabajo",
   "info.need.higher.heat": "Requiere un mejor combustible",
   "info.furnace.fuel.unsupported": "Combustible no soportado",
   "tag.item.matamoros.anvil_tier_1": "Yunque de nivel 1",
@@ -207,6 +208,7 @@
   "container.flint_crafting": "Fabricación con pedernal",
   "container.copper_crafting": "Fabricación con cobre",
   "container.silver_crafting": "Fabricación con plata",
+  "container.iron_crafting": "Fabricación con hierro",
   "container.mithril_crafting": "Fabricación con mitril",
   "container.adamantium_crafting": "Fabricación con adamantio"
 }

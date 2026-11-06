@@ -145,6 +145,7 @@
   "info.need.advance.anvil": "Higher tier anvil required",
   "info.need.advance.furnace": "Higher tier furnace required",
   "info.need.advance.crafting": "Higher tier table required",
+  "info.need.crafting_table": "Requires a crafting table",
   "info.need.higher.heat": "Higher tier fuel required",
   "info.furnace.fuel.unsupported": "Unsupported fuel",
   "tag.item.matamoros.anvil_tier_1": "Level 1 Anvil",
@@ -207,6 +208,7 @@
   "container.flint_crafting": "Flint Crafting",
   "container.copper_crafting": "Copper Crafting",
   "container.silver_crafting": "Silver Crafting",
+  "container.iron_crafting": "Iron Crafting",
   "container.mithril_crafting": "Mithril Crafting",
   "container.adamantium_crafting": "Adamantium Crafting"
 }

@@ -12,7 +12,7 @@ public enum CraftingTier implements StringRepresentable {
     FLINT(1, 1.0F, "container.flint_crafting", "flint"),
     COPPER(2, 0.7F, "container.copper_crafting", "copper"),
     SILVER(2, 0.7F, "container.silver_crafting", "silver"),
-    IRON(3, 0.5F, "container.crafting", "iron"),
+    IRON(3, 0.5F, "container.iron_crafting", "iron"),
     MITHRIL(4, 0.3F, "container.mithril_crafting", "mithril"),
     ADAMANTIUM(5, 0.1F, "container.adamantium_crafting", "adamantium");
 

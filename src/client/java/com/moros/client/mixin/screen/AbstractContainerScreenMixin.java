@@ -57,14 +57,15 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
     
     @Unique
     private void handleCraftingToggle(ResultSlot slot, CallbackInfo ci) {
-        if (!(this.getMenu() instanceof CraftingMenu menu)) {
+        T menu = this.getMenu();
+        if (!(menu instanceof CraftingProgressAccess access)) {
             return;
         }
         Player player = Minecraft.getInstance().player;
         if (player == null || player.isCreative()) {
             return;
         }
-        if (menu instanceof CraftingProgressAccess access && access.matamoros$isCrafting()) {
+        if (access.matamoros$isCrafting()) {
             ci.cancel();
             ClientPlayNetworking.send(new ToggleCraftingPayload(menu.containerId));
             return;

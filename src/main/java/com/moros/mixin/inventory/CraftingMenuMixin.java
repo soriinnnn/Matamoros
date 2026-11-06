@@ -32,6 +32,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class CraftingMenuMixin extends AbstractContainerMenu implements CraftingProgressAccess {
     @Unique
     private static final int RESULT_SLOT = 0;
+    @Unique
+    private static final int CRAFTING_SOUND_COOLDOWN = 10;
 
     @Shadow @Final private CraftingContainer craftSlots;
     @Shadow @Final private ResultContainer resultSlots;
@@ -53,6 +55,8 @@ public abstract class CraftingMenuMixin extends AbstractContainerMenu implements
     private boolean matamoros$isCrafting;
     @Unique
     private Item matamoros$targetItem;
+    @Unique
+    private long matamoros$lastSoundTick;
 
     public CraftingMenuMixin(int i, Inventory inventory, ContainerLevelAccess containerLevelAccess) {
         super(null, i);
@@ -174,7 +178,11 @@ public abstract class CraftingMenuMixin extends AbstractContainerMenu implements
         if (!this.player.getInventory().add(crafted)) {
             this.player.drop(crafted, false);
         }
-        this.player.level().playSound(null, this.player.getX(), this.player.getY(), this.player.getZ(), SoundEvents.SMITHING_TABLE_USE, SoundSource.PLAYERS, 0.2F, 1.0F);
+        long currentTick = this.player.level().getGameTime();
+        if (currentTick - this.matamoros$lastSoundTick >= CRAFTING_SOUND_COOLDOWN) {
+            this.player.level().playSound(null, this.player.getX(), this.player.getY(), this.player.getZ(), SoundEvents.SMITHING_TABLE_USE, SoundSource.PLAYERS, 0.2F, 1.0F);
+            this.matamoros$lastSoundTick = currentTick;
+        }
 
         ItemStack next = this.resultSlots.getItem(RESULT_SLOT);
         if (!next.isEmpty() && next.is(this.matamoros$targetItem) && CraftingTierValidator.canCraft(tier, this.craftSlots, next) && !ItemQuality.isQualifiable(next)) {
@@ -191,6 +199,13 @@ public abstract class CraftingMenuMixin extends AbstractContainerMenu implements
     @Inject(method = "removed", at = @At("HEAD"))
     private void matamoros$removed(Player player, CallbackInfo ci) {
         matamoros$stopCrafting();
+    }
+
+    @Inject(method = "quickMoveStack", at = @At("HEAD"), cancellable = true)
+    private void matamoros$quickMoveStack(Player player, int slotIndex, CallbackInfoReturnable<ItemStack> cir) {
+        if (slotIndex == RESULT_SLOT && !player.isCreative()) {
+            cir.setReturnValue(ItemStack.EMPTY);
+        }
     }
 
     @Inject(method = "stillValid", at = @At("HEAD"), cancellable = true)
