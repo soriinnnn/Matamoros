@@ -9,6 +9,7 @@
 		"block.BrewingStandBlockEntityMixin",
 		"block.CraftingTableBlockMixin",
 		"block.EnchantingTableBlockMixin",
+		"block.FarmBlockMixin",
 		"effect.MobEffectInstanceMixin",
 		"entity.ai.AvoidEntityGoalAccessor",
 		"entity.ai.BegGoalMixin",
