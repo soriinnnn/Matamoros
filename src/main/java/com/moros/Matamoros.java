@@ -19,7 +19,6 @@ import com.moros.equipment.material.ModMaterialTiers;
 import com.moros.core.particle.ModParticles;
 import com.moros.core.tab.ModCreativeTabs;
 import com.moros.core.tab.VanillaCreativeTabs;
-import com.moros.agriculture.crop.CropBlightHandler;
 import com.moros.animal.attribute.AnimalAttributeHandler;
 import com.moros.animal.health.AnimalHealthHandler;
 import com.moros.core.world.loot.ModLootHandler;
@@ -51,7 +50,6 @@ public class Matamoros implements ModInitializer {
 		CustomItemAttributes.initialize();
 		AnimalAttributeHandler.initialize();
 		AnimalHealthHandler.initialize();
-		CropBlightHandler.initialize();
 		ModBrewingRecipes.initialize();
 		ModRecipes.initialize();
 		MilkDispenserBehaviors.initialize();

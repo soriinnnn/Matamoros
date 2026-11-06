@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "matamoros:block/blue_berry_bush_stage2"
+    "cross": "matamoros:block/blue_berry/blue_berry_bush_stage2"
   }
 }

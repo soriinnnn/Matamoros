@@ -1,6 +1,6 @@
 {
   "parent": "matamoros:block/template_adamantium_anvil",
   "textures": {
-    "top": "matamoros:block/adamantium/top_damaged_0"
+    "top": "matamoros:block/anvils/adamantium/top_damaged_0"
   }
 }

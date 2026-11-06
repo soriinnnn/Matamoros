@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
 public class MilkBowlItem extends Item {
     public static final FoodProperties FOOD_PROPERTIES = new FoodProperties.Builder()
             .nutrition(1)
-            .saturationModifier(0.0F)
+            .saturationModifier(0.3F)
             .alwaysEdible()
             .usingConvertsTo(Items.BOWL)
             .build();

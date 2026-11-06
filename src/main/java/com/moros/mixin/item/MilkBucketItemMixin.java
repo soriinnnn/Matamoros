@@ -15,7 +15,7 @@ public abstract class MilkBucketItemMixin {
     @Inject(method = "finishUsingItem", at = @At("HEAD"))
     private void matamoros$finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity, CallbackInfoReturnable<ItemStack> cir) {
         if (!level.isClientSide() && livingEntity instanceof Player player) {
-            player.getFoodData().eat(4, 0.0F);
+            player.getFoodData().eat(4, 0.3F);
         }
     }
 }
