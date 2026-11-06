@@ -5,9 +5,9 @@ import com.moros.crafting.tier.CraftingTier;
 import com.moros.crafting.time.CraftingProgressAccess;
 import com.moros.crafting.time.CraftingSpeedCalculator;
 import com.moros.crafting.validation.CraftingTierValidator;
+import com.moros.equipment.quality.ItemQuality;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -19,16 +19,12 @@ import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -173,15 +169,15 @@ public abstract class CraftingMenuMixin extends AbstractContainerMenu implements
         }
         
         ItemStack crafted = result.copy();
-        Slot resultSlot = this.getSlot(RESULT_SLOT);
-        resultSlot.onTake(this.player, result);
+        Slot slot = this.getSlot(RESULT_SLOT);
+        slot.onTake(this.player, result);
         if (!this.player.getInventory().add(crafted)) {
             this.player.drop(crafted, false);
         }
         this.player.level().playSound(null, this.player.getX(), this.player.getY(), this.player.getZ(), SoundEvents.SMITHING_TABLE_USE, SoundSource.PLAYERS, 0.2F, 1.0F);
 
-        ItemStack nextResult = this.resultSlots.getItem(RESULT_SLOT);
-        if (!nextResult.isEmpty() && nextResult.is(this.matamoros$targetItem) && CraftingTierValidator.canCraft(tier, this.craftSlots, nextResult)) {
+        ItemStack next = this.resultSlots.getItem(RESULT_SLOT);
+        if (!next.isEmpty() && next.is(this.matamoros$targetItem) && CraftingTierValidator.canCraft(tier, this.craftSlots, next) && !ItemQuality.isQualifiable(next)) {
             this.matamoros$craftProgress = 0;
             this.matamoros$totalCraftTicks = CraftingSpeedCalculator.calculateRequiredTicks(this.craftSlots, tier, this.player);
             this.matamoros$progressSlot.set(0);
@@ -192,24 +188,13 @@ public abstract class CraftingMenuMixin extends AbstractContainerMenu implements
         }
     }
 
-    @Inject(method = "stillValid", at = @At("HEAD"), cancellable = true)
-    private void matamoros$stillValid(Player player, CallbackInfoReturnable<Boolean> cir) {
-        cir.setReturnValue(this.access.evaluate((level, pos) -> level.getBlockState(pos).is(ModTags.Blocks.CRAFTING_TABLES) && player.canInteractWithBlock(pos, 4.0), true));
-    }
-
     @Inject(method = "removed", at = @At("HEAD"))
     private void matamoros$removed(Player player, CallbackInfo ci) {
         matamoros$stopCrafting();
     }
 
-    @Inject(method = "slotsChanged", at = @At("RETURN"))
-    private void matamoros$slotsChanged(Container container, CallbackInfo ci) {
-        if (!this.matamoros$isCrafting) {
-            return;
-        }
-        ItemStack result = this.resultSlots.getItem(RESULT_SLOT);
-        if (result.isEmpty() || this.matamoros$targetItem == null || !result.is(this.matamoros$targetItem)) {
-            matamoros$stopCrafting();
-        }
+    @Inject(method = "stillValid", at = @At("HEAD"), cancellable = true)
+    private void matamoros$stillValid(Player player, CallbackInfoReturnable<Boolean> cir) {
+        cir.setReturnValue(this.access.evaluate((level, pos) -> level.getBlockState(pos).is(ModTags.Blocks.CRAFTING_TABLES) && player.canInteractWithBlock(pos, 4.0), true));
     }
 }
