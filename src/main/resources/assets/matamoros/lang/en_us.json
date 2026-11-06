@@ -210,5 +210,7 @@
   "container.silver_crafting": "Silver Crafting",
   "container.iron_crafting": "Iron Crafting",
   "container.mithril_crafting": "Mithril Crafting",
-  "container.adamantium_crafting": "Adamantium Crafting"
+  "container.adamantium_crafting": "Adamantium Crafting",
+  "block.matamoros.blue_berry_bush": "Blue Berry Bush",
+  "item.matamoros.blue_berry": "Blue Berries"
 }

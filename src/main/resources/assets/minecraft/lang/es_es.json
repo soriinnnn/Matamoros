@@ -6,5 +6,7 @@
   "block.minecraft.furnace": "Horno de piedra",
   "container.furnace": "Horno de piedra",
   "block.minecraft.enchanting_table": "Mesa de encantamientos de diamante",
-  "block.minecraft.crafting_table": "Mesa de crafteo de hierro"
+  "block.minecraft.crafting_table": "Mesa de crafteo de hierro",
+  "block.minecraft.sweet_berry_bush": "Arbusto de bayas rojas",
+  "item.minecraft.sweet_berries": "Bayas rojas"
 }

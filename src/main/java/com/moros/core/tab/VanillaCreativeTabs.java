@@ -24,6 +24,10 @@ public final class VanillaCreativeTabs {
             entries.addAfter(ModItems.MILK_BOWL, ModItems.MILK_BOTTLE);
             entries.addAfter(ModItems.MILK_BOTTLE, ModItems.SPLASH_MILK_BOTTLE);
             entries.addAfter(ModItems.SPLASH_MILK_BOTTLE, ModItems.LINGERING_MILK_BOTTLE);
+            entries.addAfter(Items.SWEET_BERRIES, ModItems.BLUE_BERRY);
+        });
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> {
+            entries.addAfter(Items.SWEET_BERRIES, ModItems.BLUE_BERRY);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> {
             entries.addAfter(Items.CRAFTING_TABLE, ModBlocks.FLINT_CRAFTING_TABLE);

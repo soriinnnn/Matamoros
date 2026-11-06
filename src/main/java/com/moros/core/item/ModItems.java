@@ -1,6 +1,7 @@
 package com.moros.core.item;
 
 import com.moros.Matamoros;
+import com.moros.core.block.ModBlocks;
 import com.moros.equipment.item.DaggerItem;
 import com.moros.equipment.item.HammerItem;
 import com.moros.milk.item.LingeringMilkBottleItem;
@@ -21,6 +22,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.AnimalArmorItem;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
@@ -28,6 +30,7 @@ import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
@@ -58,6 +61,7 @@ public final class ModItems {
     public static final Item GLASS_FRAGMENT = registerItem("glass_fragment", new Item(new Item.Properties()));
     public static final Item LEATHER_CORD = registerItem("leather_cord", new Item(new Item.Properties()));
     public static final Item MANURE = registerItem("manure", new ManureItem(new Item.Properties()));
+    public static final Item BLUE_BERRY = registerItem("blue_berry", new ItemNameBlockItem(ModBlocks.BLUE_BERRY_BUSH, new Item.Properties().food(Foods.SWEET_BERRIES)));
     public static final Item MILK_BOWL = registerItem("milk_bowl", new MilkBowlItem(new Item.Properties()));
     public static final Item MILK_BOTTLE = registerItem("milk_bottle", new MilkBottleItem(new Item.Properties()));
     public static final Item SPLASH_MILK_BOTTLE = registerItem("splash_milk_bottle", new SplashMilkBottleItem(new Item.Properties()));

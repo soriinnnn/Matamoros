@@ -15,6 +15,7 @@
 		"block.SaplingBlockMixin",
 		"block.StemBlockMixin",
 		"block.SugarCaneBlockMixin",
+		"block.SweetBerryBushBlockMixin",
 		"effect.MobEffectInstanceMixin",
 		"entity.ai.AvoidEntityGoalAccessor",
 		"entity.ai.BegGoalMixin",

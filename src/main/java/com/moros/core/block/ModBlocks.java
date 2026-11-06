@@ -1,6 +1,7 @@
 package com.moros.core.block;
 
 import com.moros.Matamoros;
+import com.moros.agriculture.block.BlueBerryBushBlock;
 import com.moros.anvil.block.AdamantiumAnvilBlock;
 import com.moros.anvil.block.MithrilAnvilBlock;
 import com.moros.crafting.block.TieredCraftingTableBlock;
@@ -62,6 +63,7 @@ public final class ModBlocks {
     public static final Block ADAMANTIUM_CRAFTING_TABLE = registerBlock("adamantium_crafting_table", new TieredCraftingTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).sound(SoundType.NETHERITE_BLOCK).strength(5.0F, 1200.0F).requiresCorrectToolForDrops(), CraftingTier.ADAMANTIUM));
 
     public static final Block MILK_CAULDRON = registerBlockWithoutItem("milk_cauldron", new MilkCauldronBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON)));
+    public static final Block BLUE_BERRY_BUSH = registerBlockWithoutItem("blue_berry_bush", new BlueBerryBushBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
     
     public static void initialize() {
         MilkCauldronInteractions.initialize();

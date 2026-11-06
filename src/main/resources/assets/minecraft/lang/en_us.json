@@ -6,5 +6,7 @@
   "block.minecraft.furnace": "Stone Furnace",
   "container.furnace": "Stone Furnace",
   "block.minecraft.enchanting_table": "Diamond Enchanting Table",
-  "block.minecraft.crafting_table": "Iron Crafting Table"
+  "block.minecraft.crafting_table": "Iron Crafting Table",
+  "block.minecraft.sweet_berry_bush": "Red Berry Bush",
+  "item.minecraft.sweet_berries": "Red Berries"
 }

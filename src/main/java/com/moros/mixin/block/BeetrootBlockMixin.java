@@ -20,7 +20,9 @@ public abstract class BeetrootBlockMixin extends CropBlock {
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void matamoros$initDefaultState(BlockBehaviour.Properties properties, CallbackInfo ci) {
-        this.registerDefaultState(this.defaultBlockState().setValue(CropStateProperties.BLIGHTED, false));
+        if (this.stateDefinition.getProperties().contains(CropStateProperties.BLIGHTED)) {
+            this.registerDefaultState(this.defaultBlockState().setValue(CropStateProperties.BLIGHTED, false));
+        }
     }
 
     @Inject(method = "createBlockStateDefinition", at = @At("TAIL"))

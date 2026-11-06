@@ -210,5 +210,7 @@
   "container.silver_crafting": "Fabricación con plata",
   "container.iron_crafting": "Fabricación con hierro",
   "container.mithril_crafting": "Fabricación con mitril",
-  "container.adamantium_crafting": "Fabricación con adamantio"
+  "container.adamantium_crafting": "Fabricación con adamantio",
+  "block.matamoros.blue_berry_bush": "Arbusto de bayas azules",
+  "item.matamoros.blue_berry": "Bayas azules"
 }

@@ -4,6 +4,7 @@ import com.moros.animal.health.AnimalHealthAccess;
 import com.moros.client.renderer.MilkArrowRenderer;
 import com.moros.client.renderer.block.TieredEnchantingTableBlockEntityRenderer;
 import com.moros.client.screen.TieredEnchantmentScreen;
+import com.moros.core.block.ModBlocks;
 import com.moros.core.block.ModBlockEntities;
 import com.moros.core.entity.ModEntities;
 import com.moros.core.item.ModItems;
@@ -12,12 +13,14 @@ import com.moros.core.network.IllnessSyncPayload;
 import com.moros.core.particle.ModParticles;
 import com.moros.equipment.quality.ItemQuality;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.SpellParticle;
 import net.minecraft.client.particle.SplashParticle;
@@ -32,12 +35,17 @@ public class Matamoros implements ClientModInitializer {
     public void onInitializeClient() {
         registerTooltips();
         registerItemColors();
+        registerRenderLayers();
         registerEntityRenderers();
         registerBlockEntityRenderers();
         registerScreens();
         registerParticles();
         registerPacketReceivers();
         com.moros.Matamoros.LOGGER.info("Initialized client");
+    }
+
+    private static void registerRenderLayers() {
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BLUE_BERRY_BUSH, RenderType.cutout());
     }
     
     private static void registerTooltips() {
