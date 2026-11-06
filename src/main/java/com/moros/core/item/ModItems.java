@@ -23,6 +23,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.food.Foods;
+import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.item.AnimalArmorItem;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
@@ -61,7 +62,7 @@ public final class ModItems {
     public static final Item GLASS_FRAGMENT = registerItem("glass_fragment", new Item(new Item.Properties()));
     public static final Item LEATHER_CORD = registerItem("leather_cord", new Item(new Item.Properties()));
     public static final Item MANURE = registerItem("manure", new ManureItem(new Item.Properties()));
-    public static final Item BLUE_BERRY = registerItem("blue_berry", new ItemNameBlockItem(ModBlocks.BLUE_BERRY_BUSH, new Item.Properties().food(Foods.SWEET_BERRIES)));
+    public static final Item BLUE_BERRY = registerCrop("blue_berry", new ItemNameBlockItem(ModBlocks.BLUE_BERRY_BUSH, new Item.Properties().food(Foods.SWEET_BERRIES)), 0.3F);
     public static final Item MILK_BOWL = registerItem("milk_bowl", new MilkBowlItem(new Item.Properties()));
     public static final Item MILK_BOTTLE = registerItem("milk_bottle", new MilkBottleItem(new Item.Properties()));
     public static final Item SPLASH_MILK_BOTTLE = registerItem("splash_milk_bottle", new SplashMilkBottleItem(new Item.Properties()));
@@ -179,6 +180,12 @@ public final class ModItems {
         Item item = registerItem(name, new AnimalArmorItem(material, AnimalArmorItem.BodyType.CANINE, true, new Item.Properties().stacksTo(1)));
         CauldronInteraction.WATER.map().put(item, CauldronInteraction.DYED_ITEM);
         return item;
+    }
+    
+    private static Item registerCrop(String name, Item item, float compostChance) {
+        Item registered = registerItem(name, item);
+        ComposterBlock.COMPOSTABLES.put(registered, compostChance);
+        return registered;
     }
 
     private static Item registerItem(String name, Item item) {

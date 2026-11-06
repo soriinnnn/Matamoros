@@ -19,8 +19,11 @@ import com.moros.equipment.material.ModMaterialTiers;
 import com.moros.core.particle.ModParticles;
 import com.moros.core.tab.ModCreativeTabs;
 import com.moros.core.tab.VanillaCreativeTabs;
+import com.moros.agriculture.crop.CropBlightHandler;
 import com.moros.animal.attribute.AnimalAttributeHandler;
 import com.moros.animal.health.AnimalHealthHandler;
+import com.moros.core.world.loot.ModLootHandler;
+import com.moros.core.world.worldgen.ModWorldGen;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
@@ -48,12 +51,15 @@ public class Matamoros implements ModInitializer {
 		CustomItemAttributes.initialize();
 		AnimalAttributeHandler.initialize();
 		AnimalHealthHandler.initialize();
+		CropBlightHandler.initialize();
 		ModBrewingRecipes.initialize();
 		ModRecipes.initialize();
 		MilkDispenserBehaviors.initialize();
 		AnvilInteractionHandler.initialize();
 		ModCreativeTabs.initialize();
 		VanillaCreativeTabs.initialize();
+		ModWorldGen.initialize();
+		ModLootHandler.initialize();
 		LOGGER.info("{} initialized successfully!", MOD_ID);
 	}
 

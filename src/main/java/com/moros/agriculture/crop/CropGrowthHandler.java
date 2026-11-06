@@ -47,6 +47,14 @@ public final class CropGrowthHandler {
         return random.nextInt(chance) == 0;
     }
 
+    public static boolean shouldBerryBushGrow(ServerLevel level, BlockPos pos, RandomSource random) {
+        if (!canGrowUnderSky(level, pos, random)) {
+            return false;
+        }
+        int chance = Math.max(1, Math.round(ModConfig.get().agriculture.berryBushGrowthSlowdownFactor));
+        return random.nextInt(chance) == 0;
+    }
+
     public static boolean canGrowUnderSky(ServerLevel level, BlockPos pos, RandomSource random) {
         if (!ModConfig.get().agriculture.requireDirectSkyLight) {
             return true;

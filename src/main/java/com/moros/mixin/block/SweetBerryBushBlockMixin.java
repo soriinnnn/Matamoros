@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class SweetBerryBushBlockMixin {
     @Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)
     private void matamoros$onRandomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
-        if (!CropGrowthHandler.canGrowUnderSky(level, pos, random)) {
+        if (!CropGrowthHandler.shouldBerryBushGrow(level, pos, random)) {
             ci.cancel();
         }
     }

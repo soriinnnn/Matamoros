@@ -1,6 +1,11 @@
 package com.moros.mixin.block;
 
+import com.moros.agriculture.crop.CropBlightHandler;
+import com.moros.agriculture.crop.CropGrowthHandler;
 import com.moros.agriculture.crop.CropStateProperties;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.BeetrootBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
@@ -28,5 +33,16 @@ public abstract class BeetrootBlockMixin extends CropBlock {
     @Inject(method = "createBlockStateDefinition", at = @At("TAIL"))
     private void matamoros$appendProperties(StateDefinition.Builder<Block, BlockState> builder, CallbackInfo ci) {
         builder.add(CropStateProperties.BLIGHTED);
+    }
+
+    @Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)
+    private void matamoros$onRandomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
+        if (CropBlightHandler.handleBlightTick(level, pos, state, random)) {
+            ci.cancel();
+            return;
+        }
+        if (!CropGrowthHandler.shouldCropGrow(level, pos, random)) {
+            ci.cancel();
+        }
     }
 }

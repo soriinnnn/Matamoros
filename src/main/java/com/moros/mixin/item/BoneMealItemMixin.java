@@ -17,6 +17,14 @@ public abstract class BoneMealItemMixin {
     @Inject(method = "growCrop", at = @At("HEAD"), cancellable = true)
     private static void matamoros$growCrop(ItemStack stack, Level level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
         BlockState state = level.getBlockState(pos);
+        if (CropBlightHandler.isBlighted(state)) {
+            if (!level.isClientSide()) {
+                CropBlightHandler.cure(level, pos, state);
+                stack.shrink(1);
+            }
+            cir.setReturnValue(true);
+            return;
+        }
         if (state.getBlock() instanceof BonemealableBlock block && block.isValidBonemealTarget(level, pos, state)) {
             if (CropBlightHandler.handleBoneMeal(stack, level, pos, state, level.getRandom())) {
                 cir.setReturnValue(true);

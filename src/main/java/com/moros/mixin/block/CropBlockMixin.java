@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(CropBlock.class)
 public abstract class CropBlockMixin extends Block {
@@ -32,6 +33,13 @@ public abstract class CropBlockMixin extends Block {
     @Inject(method = "createBlockStateDefinition", at = @At("TAIL"))
     private void matamoros$appendProperties(StateDefinition.Builder<Block, BlockState> builder, CallbackInfo ci) {
         builder.add(CropStateProperties.BLIGHTED);
+    }
+
+    @Inject(method = "isRandomlyTicking", at = @At("HEAD"), cancellable = true)
+    private void matamoros$isRandomlyTicking(BlockState state, CallbackInfoReturnable<Boolean> cir) {
+        if (CropBlightHandler.isBlighted(state)) {
+            cir.setReturnValue(true);
+        }
     }
 
     @Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)
