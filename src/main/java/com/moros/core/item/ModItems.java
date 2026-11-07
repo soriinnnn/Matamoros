@@ -22,6 +22,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.Foods;
 import net.minecraft.world.level.block.ComposterBlock;
@@ -33,6 +35,7 @@ import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemNameBlockItem;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
@@ -71,7 +74,38 @@ public final class ModItems {
     public static final Item CABBAGE = registerCrop("cabbage", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.4F).build())), 0.65F);
     public static final Item CABBAGE_LEAF = registerCrop("cabbage_leaf", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.2F).build())), 0.3F);
     public static final Item RICE = registerCrop("rice", new ItemNameBlockItem(ModBlocks.RICE, new Item.Properties()), 0.65F);
+    public static final Item PUMPKIN_SLICE = registerFood("pumpkin_slice", new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build(), 0.5F);
+    public static final Item BARBECUE_STICK = registerFood("barbecue_stick", new FoodProperties.Builder().nutrition(8).saturationModifier(1.2F).usingConvertsTo(Items.STICK).build(), 0.0F);
+    public static final Item FRIED_EGG = registerFood("fried_egg", new FoodProperties.Builder().nutrition(4).saturationModifier(0.4F).build(), 0.0F);
+    public static final Item EGG_SANDWICH = registerFood("egg_sandwich", new FoodProperties.Builder().nutrition(8).saturationModifier(0.8F).build(), 0.0F);
+    public static final Item CHICKEN_SANDWICH = registerFood("chicken_sandwich", new FoodProperties.Builder().nutrition(10).saturationModifier(0.8F).build(), 0.0F);
+    public static final Item HAMBURGER = registerFood("hamburger", new FoodProperties.Builder().nutrition(11).saturationModifier(0.8F).build(), 0.0F);
+    public static final Item BACON_SANDWICH = registerFood("bacon_sandwich", new FoodProperties.Builder().nutrition(10).saturationModifier(0.8F).build(), 0.0F);
+    public static final Item MUTTON_WRAP = registerFood("mutton_wrap", new FoodProperties.Builder().nutrition(10).saturationModifier(0.8F).build(), 0.0F);
+    public static final Item TROPICAL_FISH_ROLL = registerFood("tropical_fish_roll", new FoodProperties.Builder().nutrition(7).saturationModifier(0.8F).build(), 0.0F);
+    public static final Item KELP_ROLL = registerFood("kelp_roll", new FoodProperties.Builder().nutrition(12).saturationModifier(0.8F).build(), 0.0F);
+    public static final Item KELP_ROLL_SLICE = registerFood("kelp_roll_slice", new FoodProperties.Builder().nutrition(4).saturationModifier(0.8F).build(), 0.0F);
+    public static final Item FRUIT_SALAD = registerItem("fruit_salad", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).effect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0), 1.0F).usingConvertsTo(Items.BOWL).build()).craftRemainder(Items.BOWL).stacksTo(16)));
+    public static final Item MIXED_SALAD = registerItem("mixed_salad", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).usingConvertsTo(Items.BOWL).build()).craftRemainder(Items.BOWL).stacksTo(16)));
+    public static final Item NETHER_SALAD = registerItem("nether_salad", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).effect(new MobEffectInstance(MobEffects.CONFUSION, 300, 0), 1.0F).usingConvertsTo(Items.BOWL).build()).craftRemainder(Items.BOWL).stacksTo(16)));
+    public static final Item CHICKEN_SOUP = registerItem("chicken_soup", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(12).saturationModifier(1.0F).usingConvertsTo(Items.BOWL).build()).craftRemainder(Items.BOWL).stacksTo(16)));
+    public static final Item VEGETABLE_SOUP = registerItem("vegetable_soup", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(12).saturationModifier(1.0F).usingConvertsTo(Items.BOWL).build()).craftRemainder(Items.BOWL).stacksTo(16)));
+    public static final Item FISH_STEW = registerItem("fish_stew", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(12).saturationModifier(1.0F).usingConvertsTo(Items.BOWL).build()).craftRemainder(Items.BOWL).stacksTo(16)));
+    public static final Item FRIED_RICE = registerItem("fried_rice", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(12).saturationModifier(1.0F).usingConvertsTo(Items.BOWL).build()).craftRemainder(Items.BOWL).stacksTo(16)));
+    public static final Item PUMPKIN_SOUP = registerItem("pumpkin_soup", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(12).saturationModifier(1.0F).usingConvertsTo(Items.BOWL).build()).craftRemainder(Items.BOWL).stacksTo(16)));
+    public static final Item APPLE_PIE = registerItem("apple_pie", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0), 1.0F).build())));
+    public static final Item CHOCOLATE_PIE = registerItem("chocolate_pie", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0), 1.0F).build())));
+    public static final Item SWEET_BERRY_CHEESECAKE = registerItem("sweet_berry_cheesecake", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0), 1.0F).build())));
+    public static final Item BLUE_BERRY_CHEESECAKE = registerItem("blue_berry_cheesecake", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0), 1.0F).build())));
+    public static final Item GLOW_BERRY_CHEESECAKE = registerItem("glow_berry_cheesecake", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0), 1.0F).build())));
+    public static final Item HONEY_COOKIE = registerFood("honey_cookie", new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build(), 0.85F);
+    public static final Item SWEET_BERRY_COOKIE = registerFood("sweet_berry_cookie", new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build(), 0.85F);
+    public static final Item BLUE_BERRY_COOKIE = registerFood("blue_berry_cookie", new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build(), 0.85F);
+    public static final Item GLOW_BERRY_COOKIE = registerFood("glow_berry_cookie", new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build(), 0.85F);
+    public static final Item MELON_POPSICLE = registerFood("melon_popsicle", new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).effect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 400, 0), 1.0F).usingConvertsTo(Items.STICK).build(), 0.0F);
     public static final Item MILK_BOWL = registerItem("milk_bowl", new MilkBowlItem(new Item.Properties()));
+    public static final Item RICE_BOWL = registerItem("rice_bowl", new Item(new Item.Properties().craftRemainder(Items.BOWL).stacksTo(16)));
+    public static final Item COOKED_RICE = registerItem("cooked_rice", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6F).usingConvertsTo(Items.BOWL).build()).craftRemainder(Items.BOWL).stacksTo(16)));
     public static final Item MILK_BOTTLE = registerItem("milk_bottle", new MilkBottleItem(new Item.Properties()));
     public static final Item SPLASH_MILK_BOTTLE = registerItem("splash_milk_bottle", new SplashMilkBottleItem(new Item.Properties()));
     public static final Item LINGERING_MILK_BOTTLE = registerItem("lingering_milk_bottle", new LingeringMilkBottleItem(new Item.Properties()));
@@ -190,6 +224,14 @@ public final class ModItems {
         return item;
     }
     
+    private static Item registerFood(String name, FoodProperties foodProperties, float compostChance) {
+        Item item = registerItem(name, new Item(new Item.Properties().food(foodProperties)));
+        if (compostChance > 0) {
+            ComposterBlock.COMPOSTABLES.put(item, compostChance);
+        }
+        return item;
+    }
+
     private static Item registerCrop(String name, Item item, float compostChance) {
         Item registered = registerItem(name, item);
         ComposterBlock.COMPOSTABLES.put(registered, compostChance);

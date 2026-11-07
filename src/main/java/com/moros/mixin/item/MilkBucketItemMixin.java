@@ -1,5 +1,6 @@
 package com.moros.mixin.item;
 
+import com.moros.core.item.CustomItemFood;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -15,7 +16,7 @@ public abstract class MilkBucketItemMixin {
     @Inject(method = "finishUsingItem", at = @At("HEAD"))
     private void matamoros$finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity, CallbackInfoReturnable<ItemStack> cir) {
         if (!level.isClientSide() && livingEntity instanceof Player player) {
-            player.getFoodData().eat(4, 0.3F);
+            player.getFoodData().eat(CustomItemFood.MILK_BUCKET_NUTRITION, CustomItemFood.MILK_BUCKET_SATURATION);
         }
     }
 }

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    [
+      {
+        "item": "minecraft:cooked_salmon"
+      },
+      {
+        "item": "minecraft:cooked_cod"
+      }
+    ],
+    {
+      "item": "matamoros:tomato"
+    },
+    {
+      "item": "matamoros:onion"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "matamoros:fish_stew"
+  }
+}

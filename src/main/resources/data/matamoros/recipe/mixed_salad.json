@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    [
+      {
+        "item": "matamoros:cabbage"
+      },
+      {
+        "item": "matamoros:cabbage_leaf"
+      }
+    ],
+    {
+      "item": "matamoros:tomato"
+    },
+    {
+      "item": "minecraft:beetroot"
+    },
+    {
+      "item": "matamoros:onion"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "matamoros:mixed_salad"
+  }
+}

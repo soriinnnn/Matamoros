@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:beetroot_soup",
+    "minecraft:mushroom_stew",
+    "minecraft:suspicious_stew",
+    "minecraft:rabbit_stew",
+    "matamoros:chicken_soup",
+    "matamoros:vegetable_soup",
+    "matamoros:fish_stew",
+    "matamoros:pumpkin_soup"
+  ]
+}

@@ -8,6 +8,7 @@
 		"block.AnvilBlockLifecycleMixin",
 		"block.BeetrootBlockMixin",
 		"block.BrewingStandBlockEntityMixin",
+		"block.CakeBlockMixin",
 		"block.CraftingTableBlockMixin",
 		"block.CropBlockMixin",
 		"block.EnchantingTableBlockMixin",

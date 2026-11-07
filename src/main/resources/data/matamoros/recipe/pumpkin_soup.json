@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "matamoros:pumpkin_slice"
+    },
+    [
+      {
+        "item": "matamoros:cabbage"
+      },
+      {
+        "item": "matamoros:cabbage_leaf"
+      }
+    ],
+    {
+      "item": "minecraft:cooked_porkchop"
+    },
+    [
+      {
+        "item": "matamoros:milk_bottle"
+      },
+      {
+        "item": "matamoros:milk_bowl"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "matamoros:pumpkin_soup"
+  }
+}

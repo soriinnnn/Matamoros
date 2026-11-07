@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bread"
+    },
+    "C": {
+      "item": "minecraft:cooked_beef"
+    },
+    "K": [
+      {
+        "item": "matamoros:cabbage"
+      },
+      {
+        "item": "matamoros:cabbage_leaf"
+      }
+    ],
+    "T": {
+      "item": "matamoros:tomato"
+    },
+    "O": {
+      "item": "matamoros:onion"
+    }
+  },
+  "pattern": [
+    "BCK",
+    "TO "
+  ],
+  "result": {
+    "count": 1,
+    "id": "matamoros:hamburger"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": {
+      "item": "minecraft:tropical_fish"
+    },
+    "R": {
+      "item": "matamoros:cooked_rice"
+    }
+  },
+  "pattern": [
+    "FFR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "matamoros:tropical_fish_roll"
+  }
+}

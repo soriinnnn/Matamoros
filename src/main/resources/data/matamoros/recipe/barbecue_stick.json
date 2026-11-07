@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "item": "matamoros:tomato"
+    },
+    "O": {
+      "item": "matamoros:onion"
+    },
+    "M": {
+      "tag": "c:foods/cooked_meats"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "TOM",
+    "S  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "matamoros:barbecue_stick"
+  }
+}

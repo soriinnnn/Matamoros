@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "matamoros:blue_berry"
+    },
+    "M": [
+      {
+        "item": "matamoros:milk_bottle"
+      },
+      {
+        "item": "matamoros:milk_bowl"
+      }
+    ],
+    "E": {
+      "item": "minecraft:egg"
+    },
+    "W": {
+      "item": "minecraft:wheat"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "MEM",
+    "WWW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "matamoros:blue_berry_cheesecake"
+  }
+}

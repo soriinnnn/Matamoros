@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bread"
+    },
+    "C": {
+      "item": "minecraft:cooked_chicken"
+    },
+    "K": [
+      {
+        "item": "matamoros:cabbage"
+      },
+      {
+        "item": "matamoros:cabbage_leaf"
+      }
+    ],
+    "R": {
+      "item": "minecraft:carrot"
+    }
+  },
+  "pattern": [
+    "BCK",
+    "R  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "matamoros:chicken_sandwich"
+  }
+}

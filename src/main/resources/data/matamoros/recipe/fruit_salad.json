@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "item": "minecraft:melon_slice"
+    },
+    {
+      "item": "minecraft:melon_slice"
+    },
+    {
+      "tag": "c:foods/berries"
+    },
+    {
+      "tag": "c:foods/berries"
+    },
+    {
+      "item": "matamoros:pumpkin_slice"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "matamoros:fruit_salad"
+  }
+}

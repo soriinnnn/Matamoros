@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:bread"
+    },
+    "E": {
+      "item": "matamoros:fried_egg"
+    }
+  },
+  "pattern": [
+    "BEE"
+  ],
+  "result": {
+    "count": 1,
+    "id": "matamoros:egg_sandwich"
+  }
+}

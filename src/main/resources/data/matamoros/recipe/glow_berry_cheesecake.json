@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "minecraft:glow_berries"
+    },
+    "M": [
+      {
+        "item": "matamoros:milk_bottle"
+      },
+      {
+        "item": "matamoros:milk_bowl"
+      }
+    ],
+    "E": {
+      "item": "minecraft:egg"
+    },
+    "W": {
+      "item": "minecraft:wheat"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "MEM",
+    "WWW"
+  ],
+  "result": {
+    "count": 1,
+    "id": "matamoros:glow_berry_cheesecake"
+  }
+}

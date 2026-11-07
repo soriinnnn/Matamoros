@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "item": "matamoros:cooked_rice"
+    },
+    "O": {
+      "item": "matamoros:onion"
+    },
+    "K": {
+      "item": "minecraft:dried_kelp"
+    }
+  },
+  "pattern": [
+    "ROR",
+    "KKK"
+  ],
+  "result": {
+    "count": 1,
+    "id": "matamoros:kelp_roll"
+  }
+}
