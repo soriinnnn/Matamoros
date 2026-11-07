@@ -221,5 +221,7 @@
   "block.matamoros.cabbage": "Col",
   "item.matamoros.cabbage": "Col",
   "item.matamoros.cabbage_seeds": "Semillas de col",
-  "item.matamoros.cabbage_leaf": "Hoja de col"
+  "item.matamoros.cabbage_leaf": "Hoja de col",
+  "block.matamoros.rice": "Arroz",
+  "item.matamoros.rice": "Arroz"
 }

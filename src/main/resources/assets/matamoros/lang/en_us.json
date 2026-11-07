@@ -221,5 +221,7 @@
   "block.matamoros.cabbage": "Cabbage",
   "item.matamoros.cabbage": "Cabbage",
   "item.matamoros.cabbage_seeds": "Cabbage Seeds",
-  "item.matamoros.cabbage_leaf": "Cabbage Leaf"
+  "item.matamoros.cabbage_leaf": "Cabbage Leaf",
+  "block.matamoros.rice": "Rice",
+  "item.matamoros.rice": "Rice"
 }

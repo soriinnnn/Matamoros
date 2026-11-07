@@ -1,0 +1,100 @@
+{
+  "variants": {
+    "age=0,crop_illness=false,waterlogged=false": {
+      "model": "matamoros:block/rice_stage0"
+    },
+    "age=0,crop_illness=true,waterlogged=false": {
+      "model": "matamoros:block/rice_blighted_stage0"
+    },
+    "age=0,crop_illness=false,waterlogged=true": {
+      "model": "matamoros:block/rice_stage0"
+    },
+    "age=0,crop_illness=true,waterlogged=true": {
+      "model": "matamoros:block/rice_blighted_stage0"
+    },
+    "age=1,crop_illness=false,waterlogged=false": {
+      "model": "matamoros:block/rice_stage0"
+    },
+    "age=1,crop_illness=true,waterlogged=false": {
+      "model": "matamoros:block/rice_blighted_stage0"
+    },
+    "age=1,crop_illness=false,waterlogged=true": {
+      "model": "matamoros:block/rice_stage0"
+    },
+    "age=1,crop_illness=true,waterlogged=true": {
+      "model": "matamoros:block/rice_blighted_stage0"
+    },
+    "age=2,crop_illness=false,waterlogged=false": {
+      "model": "matamoros:block/rice_stage1"
+    },
+    "age=2,crop_illness=true,waterlogged=false": {
+      "model": "matamoros:block/rice_blighted_stage1"
+    },
+    "age=2,crop_illness=false,waterlogged=true": {
+      "model": "matamoros:block/rice_stage1"
+    },
+    "age=2,crop_illness=true,waterlogged=true": {
+      "model": "matamoros:block/rice_blighted_stage1"
+    },
+    "age=3,crop_illness=false,waterlogged=false": {
+      "model": "matamoros:block/rice_stage1"
+    },
+    "age=3,crop_illness=true,waterlogged=false": {
+      "model": "matamoros:block/rice_blighted_stage1"
+    },
+    "age=3,crop_illness=false,waterlogged=true": {
+      "model": "matamoros:block/rice_stage1"
+    },
+    "age=3,crop_illness=true,waterlogged=true": {
+      "model": "matamoros:block/rice_blighted_stage1"
+    },
+    "age=4,crop_illness=false,waterlogged=false": {
+      "model": "matamoros:block/rice_stage2"
+    },
+    "age=4,crop_illness=true,waterlogged=false": {
+      "model": "matamoros:block/rice_blighted_stage2"
+    },
+    "age=4,crop_illness=false,waterlogged=true": {
+      "model": "matamoros:block/rice_stage2"
+    },
+    "age=4,crop_illness=true,waterlogged=true": {
+      "model": "matamoros:block/rice_blighted_stage2"
+    },
+    "age=5,crop_illness=false,waterlogged=false": {
+      "model": "matamoros:block/rice_stage2"
+    },
+    "age=5,crop_illness=true,waterlogged=false": {
+      "model": "matamoros:block/rice_blighted_stage2"
+    },
+    "age=5,crop_illness=false,waterlogged=true": {
+      "model": "matamoros:block/rice_stage2"
+    },
+    "age=5,crop_illness=true,waterlogged=true": {
+      "model": "matamoros:block/rice_blighted_stage2"
+    },
+    "age=6,crop_illness=false,waterlogged=false": {
+      "model": "matamoros:block/rice_stage2"
+    },
+    "age=6,crop_illness=true,waterlogged=false": {
+      "model": "matamoros:block/rice_blighted_stage2"
+    },
+    "age=6,crop_illness=false,waterlogged=true": {
+      "model": "matamoros:block/rice_stage2"
+    },
+    "age=6,crop_illness=true,waterlogged=true": {
+      "model": "matamoros:block/rice_blighted_stage2"
+    },
+    "age=7,crop_illness=false,waterlogged=false": {
+      "model": "matamoros:block/rice_stage3"
+    },
+    "age=7,crop_illness=true,waterlogged=false": {
+      "model": "matamoros:block/rice_blighted_stage3"
+    },
+    "age=7,crop_illness=false,waterlogged=true": {
+      "model": "matamoros:block/rice_stage3"
+    },
+    "age=7,crop_illness=true,waterlogged=true": {
+      "model": "matamoros:block/rice_blighted_stage3"
+    }
+  }
+}

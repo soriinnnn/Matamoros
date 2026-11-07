@@ -55,6 +55,31 @@ public final class CropGrowthHandler {
         return random.nextInt(chance) == 0;
     }
 
+    public static boolean shouldUnderwaterCropGrow(ServerLevel level, BlockPos pos, RandomSource random) {
+        if (!canGrowUnderWater(level, pos, random)) {
+            return false;
+        }
+        boolean isFertilized = FertilizedSoilHandler.isFertilized(level, pos.below());
+        float baseSlowdown = ModConfig.get().agriculture.cropGrowthSlowdownFactor;
+        float speedMultiplier = isFertilized ? ModConfig.get().agriculture.fertilizedSpeedMultiplier : 1.0F;
+        int chance = Math.max(1, Math.round(baseSlowdown / Math.max(0.1F, speedMultiplier)));
+        return random.nextInt(chance) == 0;
+    }
+
+    public static boolean canGrowUnderWater(ServerLevel level, BlockPos pos, RandomSource random) {
+        if (!ModConfig.get().agriculture.requireDirectSkyLight) {
+            return true;
+        }
+        if (level.canSeeSky(pos.above())) {
+            return true;
+        }
+        int breakChance = ModConfig.get().agriculture.skyLightFailureBreakChance;
+        if (breakChance > 0 && random.nextInt(breakChance) == 0) {
+            level.destroyBlock(pos, true);
+        }
+        return false;
+    }
+
     public static boolean canGrowUnderSky(ServerLevel level, BlockPos pos, RandomSource random) {
         if (!ModConfig.get().agriculture.requireDirectSkyLight) {
             return true;

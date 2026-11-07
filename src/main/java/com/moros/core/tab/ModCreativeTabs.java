@@ -71,6 +71,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.CABBAGE);
                 output.accept(ModItems.CABBAGE_LEAF);
                 output.accept(ModItems.CABBAGE_SEEDS);
+                output.accept(ModItems.RICE);
                 output.accept(ModItems.MILK_BOWL);
                 output.accept(ModItems.MILK_BOTTLE);
                 output.accept(ModItems.SPLASH_MILK_BOTTLE);

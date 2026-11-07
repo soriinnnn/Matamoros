@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "matamoros:block/rice_blighted/rice_blighted_stage3"
+  }
+}

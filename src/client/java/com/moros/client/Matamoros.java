@@ -49,6 +49,7 @@ public class Matamoros implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.ONION, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.TOMATO, RenderType.cutout());
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.CABBAGE, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.RICE, RenderType.cutout());
     }
     
     private static void registerTooltips() {
