@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "matamoros:block/onion_blighted/onion_blighted_stage0"
+  }
+}

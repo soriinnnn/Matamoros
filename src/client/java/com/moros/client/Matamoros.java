@@ -46,6 +46,7 @@ public class Matamoros implements ClientModInitializer {
 
     private static void registerRenderLayers() {
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.BLUE_BERRY_BUSH, RenderType.cutout());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.ONION, RenderType.cutout());
     }
     
     private static void registerTooltips() {

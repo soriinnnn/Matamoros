@@ -1,7 +1,7 @@
 {   "parent": "block/block",
     "textures": {
-        "particle": "matamoros:block/anvils/mithril/base",
-        "body":  "matamoros:block/anvils/mithril/base"
+        "particle": "matamoros:block/anvil/mithril/base",
+        "body":  "matamoros:block/anvil/mithril/base"
     },
     "display": {
         "fixed": {

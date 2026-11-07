@@ -1,7 +1,7 @@
 {   "parent": "block/block",
     "textures": {
-        "particle": "matamoros:block/anvils/adamantium/base",
-        "body":  "matamoros:block/anvils/adamantium/base"
+        "particle": "matamoros:block/anvil/adamantium/base",
+        "body":  "matamoros:block/anvil/adamantium/base"
     },
     "display": {
         "fixed": {

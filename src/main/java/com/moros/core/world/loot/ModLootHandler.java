@@ -16,28 +16,51 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 public class ModLootHandler {
     public static void initialize() {
-        LootTableEvents.MODIFY.register(ModLootHandler::registerBlueBerry);
+        LootTableEvents.MODIFY.register(ModLootHandler::registerLoot);
     }
 
-    private static void registerBlueBerry(ResourceKey<LootTable> key, LootTable.Builder tableBuilder, LootTableSource source, HolderLookup.Provider registries) {
+    private static void registerLoot(ResourceKey<LootTable> key, LootTable.Builder tableBuilder, LootTableSource source, HolderLookup.Provider registries) {
         if (!source.isBuiltin()) {
             return;
         }
+
         if (BuiltInLootTables.VILLAGE_PLAINS_HOUSE.equals(key)) {
-            LootPool.Builder pool = LootPool.lootPool()
+            tableBuilder.withPool(LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1.0F))
                 .when(LootItemRandomChanceCondition.randomChance(0.35F))
                 .add(LootItem.lootTableItem(ModItems.BLUE_BERRY)
-                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 4.0F))));
-            tableBuilder.withPool(pool);
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 4.0F)))));
+            tableBuilder.withPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .when(LootItemRandomChanceCondition.randomChance(0.30F))
+                .add(LootItem.lootTableItem(ModItems.ONION)
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))));
+        } 
+        else if (BuiltInLootTables.VILLAGE_DESERT_HOUSE.equals(key) || BuiltInLootTables.VILLAGE_SAVANNA_HOUSE.equals(key)) {
+            tableBuilder.withPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .when(LootItemRandomChanceCondition.randomChance(0.25F))
+                .add(LootItem.lootTableItem(ModItems.ONION)
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))));
         } 
         else if (BuiltInLootTables.ABANDONED_MINESHAFT.equals(key)) {
-            LootPool.Builder pool = LootPool.lootPool()
+            tableBuilder.withPool(LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(1.0F))
                 .when(LootItemRandomChanceCondition.randomChance(0.30F))
                 .add(LootItem.lootTableItem(ModItems.BLUE_BERRY)
-                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 5.0F))));
-            tableBuilder.withPool(pool);
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 5.0F)))));
+            tableBuilder.withPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .when(LootItemRandomChanceCondition.randomChance(0.25F))
+                .add(LootItem.lootTableItem(ModItems.ONION)
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 4.0F)))));
+        } 
+        else if (BuiltInLootTables.SIMPLE_DUNGEON.equals(key)) {
+            tableBuilder.withPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .when(LootItemRandomChanceCondition.randomChance(0.25F))
+                .add(LootItem.lootTableItem(ModItems.ONION)
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 4.0F)))));
         }
     }
 }

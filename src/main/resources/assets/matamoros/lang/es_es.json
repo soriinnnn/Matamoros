@@ -212,5 +212,7 @@
   "container.mithril_crafting": "Fabricación con mitril",
   "container.adamantium_crafting": "Fabricación con adamantio",
   "block.matamoros.blue_berry_bush": "Arbusto de bayas azules",
-  "item.matamoros.blue_berry": "Bayas azules"
+  "item.matamoros.blue_berry": "Bayas azules",
+  "block.matamoros.onion": "Cebolla",
+  "item.matamoros.onion": "Cebolla"
 }

@@ -13,16 +13,16 @@
       "model": "minecraft:block/beetroots_stage3"
     },
     "age=0,crop_illness=true": {
-      "model": "matamoros:block/beetroots_blighted_stage0"
+      "model": "matamoros:block/beetroot_blighted_stage0"
     },
     "age=1,crop_illness=true": {
-      "model": "matamoros:block/beetroots_blighted_stage1"
+      "model": "matamoros:block/beetroot_blighted_stage1"
     },
     "age=2,crop_illness=true": {
-      "model": "matamoros:block/beetroots_blighted_stage2"
+      "model": "matamoros:block/beetroot_blighted_stage2"
     },
     "age=3,crop_illness=true": {
-      "model": "matamoros:block/beetroots_blighted_stage3"
+      "model": "matamoros:block/beetroot_blighted_stage3"
     }
   }
 }

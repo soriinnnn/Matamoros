@@ -65,6 +65,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.LEATHER_CORD);
                 output.accept(ModItems.MANURE);
                 output.accept(ModItems.BLUE_BERRY);
+                output.accept(ModItems.ONION);
                 output.accept(ModItems.MILK_BOWL);
                 output.accept(ModItems.MILK_BOTTLE);
                 output.accept(ModItems.SPLASH_MILK_BOTTLE);

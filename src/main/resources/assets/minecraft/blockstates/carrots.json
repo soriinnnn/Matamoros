@@ -26,28 +26,28 @@
       "model": "minecraft:block/carrots_stage3"
     },
     "age=0,crop_illness=true": {
-      "model": "matamoros:block/carrots_blighted_stage0"
+      "model": "matamoros:block/carrot_blighted_stage0"
     },
     "age=1,crop_illness=true": {
-      "model": "matamoros:block/carrots_blighted_stage0"
+      "model": "matamoros:block/carrot_blighted_stage0"
     },
     "age=2,crop_illness=true": {
-      "model": "matamoros:block/carrots_blighted_stage1"
+      "model": "matamoros:block/carrot_blighted_stage1"
     },
     "age=3,crop_illness=true": {
-      "model": "matamoros:block/carrots_blighted_stage1"
+      "model": "matamoros:block/carrot_blighted_stage1"
     },
     "age=4,crop_illness=true": {
-      "model": "matamoros:block/carrots_blighted_stage2"
+      "model": "matamoros:block/carrot_blighted_stage2"
     },
     "age=5,crop_illness=true": {
-      "model": "matamoros:block/carrots_blighted_stage2"
+      "model": "matamoros:block/carrot_blighted_stage2"
     },
     "age=6,crop_illness=true": {
-      "model": "matamoros:block/carrots_blighted_stage2"
+      "model": "matamoros:block/carrot_blighted_stage2"
     },
     "age=7,crop_illness=true": {
-      "model": "matamoros:block/carrots_blighted_stage3"
+      "model": "matamoros:block/carrot_blighted_stage3"
     }
   }
 }

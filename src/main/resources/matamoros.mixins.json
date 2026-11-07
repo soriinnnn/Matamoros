@@ -52,6 +52,7 @@
 		"entity.ServerPlayerMixin",
 		"entity.projectile.LlamaSpitMixin",
 		"entity.villager.AbstractVillagerMixin",
+		"entity.villager.HarvestFarmlandMixin",
 		"entity.villager.MerchantOfferMixin",
 		"interaction.ServerPlayerGameModeMixin",
 		"inventory.AbstractFurnaceMenuMixin",

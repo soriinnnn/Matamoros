@@ -22,6 +22,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.Foods;
 import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.item.AnimalArmorItem;
@@ -63,6 +64,7 @@ public final class ModItems {
     public static final Item LEATHER_CORD = registerItem("leather_cord", new Item(new Item.Properties()));
     public static final Item MANURE = registerItem("manure", new ManureItem(new Item.Properties()));
     public static final Item BLUE_BERRY = registerCrop("blue_berry", new ItemNameBlockItem(ModBlocks.BLUE_BERRY_BUSH, new Item.Properties().food(Foods.SWEET_BERRIES)), 0.3F);
+    public static final Item ONION = registerCrop("onion", new ItemNameBlockItem(ModBlocks.ONION, new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.4F).build())), 0.65F);
     public static final Item MILK_BOWL = registerItem("milk_bowl", new MilkBowlItem(new Item.Properties()));
     public static final Item MILK_BOTTLE = registerItem("milk_bottle", new MilkBottleItem(new Item.Properties()));
     public static final Item SPLASH_MILK_BOTTLE = registerItem("splash_milk_bottle", new SplashMilkBottleItem(new Item.Properties()));

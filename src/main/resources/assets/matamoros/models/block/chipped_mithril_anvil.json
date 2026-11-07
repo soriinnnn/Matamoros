@@ -1,6 +1,6 @@
 {
   "parent": "matamoros:block/template_mithril_anvil",
   "textures": {
-    "top": "matamoros:block/anvils/mithril/top_damaged_1"
+    "top": "matamoros:block/anvil/mithril/top_damaged_1"
   }
 }
