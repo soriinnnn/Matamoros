@@ -14,14 +14,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CropBlock;
-import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -35,6 +29,8 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class RiceBlock extends CropBlock implements SimpleWaterloggedBlock {
+    private static final int GROWTH_CHANCE = 4;
+
     public static final MapCodec<RiceBlock> CODEC = simpleCodec(RiceBlock::new);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
@@ -68,12 +64,7 @@ public class RiceBlock extends CropBlock implements SimpleWaterloggedBlock {
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPE_BY_AGE[this.getAge(state)];
     }
-
-    @Override @NotNull
-    public BlockState getStateForAge(int age) {
-        return this.defaultBlockState().setValue(this.getAgeProperty(), age).setValue(WATERLOGGED, true);
-    }
-
+    
     @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
         return state.is(ModTags.Blocks.RICE_PLANTABLE_ON);
@@ -81,21 +72,12 @@ public class RiceBlock extends CropBlock implements SimpleWaterloggedBlock {
 
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        if (!this.mayPlaceOn(level.getBlockState(pos.below()), level, pos.below())) {
-            return false;
-        }
-        FluidState fluid = level.getFluidState(pos);
-        boolean hasWater = state.hasProperty(WATERLOGGED) && state.getValue(WATERLOGGED) || fluid.is(FluidTags.WATER) && fluid.isSource();
-        boolean shallowWater = !level.getFluidState(pos.above()).is(FluidTags.WATER);
-        return hasWater && shallowWater;
+        return state.getValue(WATERLOGGED) && !level.getFluidState(pos.above()).is(FluidTags.WATER) && this.mayPlaceOn(level.getBlockState(pos.below()), level, pos.below());
     }
 
     @Nullable @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
-        boolean isWater = fluidState.is(FluidTags.WATER) && fluidState.isSource();
-        boolean shallowWater = !context.getLevel().getFluidState(context.getClickedPos().above()).is(FluidTags.WATER);
-        return (isWater && shallowWater) ? this.defaultBlockState().setValue(WATERLOGGED, true) : null;
+        return isShallowWaterSource(context.getLevel(), context.getClickedPos()) ? this.defaultBlockState().setValue(WATERLOGGED, true) : null;
     }
 
     @Override @NotNull
@@ -103,21 +85,29 @@ public class RiceBlock extends CropBlock implements SimpleWaterloggedBlock {
         if (state.getValue(WATERLOGGED)) {
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
-        if (!state.canSurvive(level, pos)) {
-            level.destroyBlock(pos, true);
-            return state.getValue(WATERLOGGED) ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState();
-        }
-        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+        level.scheduleTick(pos, this, 1);
+        return state;
     }
 
     @Override @NotNull
     public ItemStack pickupBlock(@Nullable Player player, LevelAccessor level, BlockPos pos, BlockState state) {
-        if (state.getValue(WATERLOGGED)) {
-            level.destroyBlock(pos, true, player);
-            level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-            return new ItemStack(Items.WATER_BUCKET);
+        if (!state.getValue(WATERLOGGED)) {
+            return ItemStack.EMPTY;
         }
-        return ItemStack.EMPTY;
+        level.setBlock(pos, state.setValue(WATERLOGGED, false), Block.UPDATE_ALL);
+        level.scheduleTick(pos, this, 1);
+        return new ItemStack(Items.WATER_BUCKET);
+    }
+
+    @Override
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
+        return state.getValue(WATERLOGGED) && !this.isMaxAge(state);
+    }
+
+    @Override
+    public void growCrops(Level level, BlockPos pos, BlockState state) {
+        int age = Math.min(this.getMaxAge(), this.getAge(state) + this.getBonemealAgeIncrease(level));
+        level.setBlock(pos, state.setValue(this.getAgeProperty(), age), Block.UPDATE_CLIENTS);
     }
 
     @Override @NotNull
@@ -126,25 +116,30 @@ public class RiceBlock extends CropBlock implements SimpleWaterloggedBlock {
     }
 
     @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (!state.canSurvive(level, pos)) {
+            level.destroyBlock(pos, true);
+        }
+    }
+
+    @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (!state.getValue(WATERLOGGED) || !this.canSurvive(state, level, pos)) {
+        if (!state.canSurvive(level, pos)) {
             level.destroyBlock(pos, true);
             return;
         }
-        if (CropBlightHandler.handleBlightTick(level, pos, state, random)) {
+        if (CropBlightHandler.handleBlightTick(level, pos, state, random) || !CropGrowthHandler.shouldUnderwaterCropGrow(level, pos, random)) {
             return;
         }
-        if (!CropGrowthHandler.shouldUnderwaterCropGrow(level, pos, random)) {
+        if (level.getRawBrightness(pos, 0) < 9) {
             return;
         }
-        if (level.getRawBrightness(pos, 0) >= 9) {
-            int currentAge = this.getAge(state);
-            if (currentAge < this.getMaxAge()) {
-                float speed = 7.0F;
-                if (random.nextInt((int) (25.0F / speed) + 1) == 0) {
-                    level.setBlock(pos, this.getStateForAge(currentAge + 1), Block.UPDATE_CLIENTS);
-                }
-            }
+        int currentAge = this.getAge(state);
+        if (currentAge >= this.getMaxAge()) {
+            return;
+        }
+        if (random.nextInt(GROWTH_CHANCE) == 0) {
+            level.setBlock(pos, state.setValue(this.getAgeProperty(), currentAge + 1), Block.UPDATE_CLIENTS);
         }
     }
 
@@ -152,5 +147,10 @@ public class RiceBlock extends CropBlock implements SimpleWaterloggedBlock {
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         builder.add(WATERLOGGED);
+    }
+
+    private static boolean isShallowWaterSource(LevelReader level, BlockPos pos) {
+        FluidState fluid = level.getFluidState(pos);
+        return fluid.is(FluidTags.WATER) && fluid.isSource() && !level.getFluidState(pos.above()).is(FluidTags.WATER);
     }
 }

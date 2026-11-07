@@ -37,18 +37,12 @@ public abstract class CropBlockMixin extends Block {
 
     @Inject(method = "isRandomlyTicking", at = @At("HEAD"), cancellable = true)
     private void matamoros$isRandomlyTicking(BlockState state, CallbackInfoReturnable<Boolean> cir) {
-        if (CropBlightHandler.isBlighted(state)) {
-            cir.setReturnValue(true);
-        }
+        cir.setReturnValue(true);
     }
 
     @Inject(method = "randomTick", at = @At("HEAD"), cancellable = true)
     private void matamoros$onRandomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
-        if (CropBlightHandler.handleBlightTick(level, pos, state, random)) {
-            ci.cancel();
-            return;
-        }
-        if (!CropGrowthHandler.shouldCropGrow(level, pos, random)) {
+        if (CropBlightHandler.handleBlightTick(level, pos, state, random) || !CropGrowthHandler.shouldCropGrow(level, pos, random)) {
             ci.cancel();
         }
     }

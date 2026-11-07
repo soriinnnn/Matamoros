@@ -24,6 +24,7 @@ import com.moros.animal.health.AnimalHealthHandler;
 import com.moros.core.world.loot.ModLootHandler;
 import com.moros.agriculture.crop.CropHarvestHandler;
 import com.moros.core.world.worldgen.ModWorldGen;
+import com.moros.core.trade.ModTradeHandler;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
@@ -56,6 +57,7 @@ public class Matamoros implements ModInitializer {
 		MilkDispenserBehaviors.initialize();
 		AnvilInteractionHandler.initialize();
 		CropHarvestHandler.initialize();
+		ModTradeHandler.initialize();
 		ModCreativeTabs.initialize();
 		VanillaCreativeTabs.initialize();
 		ModWorldGen.initialize();
