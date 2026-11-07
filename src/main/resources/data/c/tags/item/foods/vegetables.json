@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "matamoros:onion"
+    "matamoros:onion",
+    "matamoros:tomato"
   ]
 }

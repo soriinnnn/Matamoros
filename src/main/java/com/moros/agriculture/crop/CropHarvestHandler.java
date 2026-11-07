@@ -1,5 +1,7 @@
 package com.moros.agriculture.crop;
 
+import com.moros.core.tag.ModTags;
+
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -46,10 +48,24 @@ public final class CropHarvestHandler {
         if (level.isClientSide()) {
             return InteractionResult.SUCCESS;
         }
-        
-        if (subtractCropSeed(player, level, cropBlock, state, pos, held) || subtractInventorySeed(player, level, cropBlock, state, pos)) {
+
+        ServerLevel server = (ServerLevel) level;
+        List<ItemStack> drops = Block.getDrops(state, server, pos, null, player, held);
+
+        boolean canReplant = false;
+        if (state.is(ModTags.Blocks.PERENNIAL_CROPS)) {
+            Item seed = cropBlock.getCloneItemStack(level, pos, state).getItem();
+            drops.removeIf(stack -> stack.is(seed));
+            canReplant = true;
+        } 
+        else if (subtractCropSeed(drops, server, cropBlock, state, pos) || subtractInventorySeed(player, level, cropBlock, state, pos)) {
+            canReplant = true;
+        }
+
+        dropResources(drops, server, pos);
+        if (canReplant) {
             replantCrop(player, level, cropBlock, pos);
-        }  
+        }
         else {
             destroyCrop(player, level, pos);
         }
@@ -59,30 +75,30 @@ public final class CropHarvestHandler {
 
         return InteractionResult.SUCCESS;
     }
-    
-    private static boolean subtractCropSeed(Player player, Level level, CropBlock crop, BlockState state, BlockPos pos, ItemStack held) {
-        ServerLevel serverLevel = (ServerLevel) level;
-        List<ItemStack> drops = Block.getDrops(state, serverLevel, pos, null, player, held);
-        Item seed = crop.getCloneItemStack(level, pos, state).getItem();
 
-        boolean subtracted = false;
-        for (ItemStack drop : drops) {
-            if (!subtracted && drop.is(seed)) {
-                drop.shrink(1);
-                subtracted = true;
-            }
-            if (!drop.isEmpty()) {
-                Block.popResource(serverLevel, pos, drop);
+    private static void dropResources(List<ItemStack> resources, ServerLevel level, BlockPos pos) {
+        for (ItemStack resource : resources) {
+            if (!resource.isEmpty()) {
+                Block.popResource(level, pos, resource);
             }
         }
-        return subtracted;
+    }
+    
+    private static boolean subtractCropSeed(List<ItemStack> resources, Level level, CropBlock crop, BlockState state, BlockPos pos) {
+        Item seed = crop.getCloneItemStack(level, pos, state).getItem();
+        for (ItemStack resource : resources) {
+            if (resource.is(seed)) {
+                resource.shrink(1);
+                return true;
+            }
+        }
+        return false;
     }
     
     private static boolean subtractInventorySeed(Player player, Level level, CropBlock crop, BlockState state, BlockPos pos) {
         if (player.isCreative()) {
             return true;
         }
-
         Item seed = crop.getCloneItemStack(level, pos, state).getItem();
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack stack = player.getInventory().getItem(i);

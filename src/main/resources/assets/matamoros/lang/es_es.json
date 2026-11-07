@@ -214,5 +214,8 @@
   "block.matamoros.blue_berry_bush": "Arbusto de bayas azules",
   "item.matamoros.blue_berry": "Bayas azules",
   "block.matamoros.onion": "Cebolla",
-  "item.matamoros.onion": "Cebolla"
+  "item.matamoros.onion": "Cebolla",
+  "block.matamoros.tomato": "Tomate",
+  "item.matamoros.tomato": "Tomate",
+  "item.matamoros.tomato_seeds": "Semillas de tomate"
 }

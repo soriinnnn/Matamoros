@@ -65,6 +65,8 @@ public final class ModItems {
     public static final Item MANURE = registerItem("manure", new ManureItem(new Item.Properties()));
     public static final Item BLUE_BERRY = registerCrop("blue_berry", new ItemNameBlockItem(ModBlocks.BLUE_BERRY_BUSH, new Item.Properties().food(Foods.SWEET_BERRIES)), 0.3F);
     public static final Item ONION = registerCrop("onion", new ItemNameBlockItem(ModBlocks.ONION, new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.4F).build())), 0.65F);
+    public static final Item TOMATO_SEEDS = registerCrop("tomato_seeds", new ItemNameBlockItem(ModBlocks.TOMATO, new Item.Properties()), 0.3F);
+    public static final Item TOMATO = registerCrop("tomato", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).build())), 0.65F);
     public static final Item MILK_BOWL = registerItem("milk_bowl", new MilkBowlItem(new Item.Properties()));
     public static final Item MILK_BOTTLE = registerItem("milk_bottle", new MilkBottleItem(new Item.Properties()));
     public static final Item SPLASH_MILK_BOTTLE = registerItem("splash_milk_bottle", new SplashMilkBottleItem(new Item.Properties()));

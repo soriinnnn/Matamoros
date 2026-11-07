@@ -46,6 +46,7 @@ public final class ModTags {
         public static final TagKey<Block> ADAMANTIUM_ANVILS = tag("adamantium_anvils");
         public static final TagKey<Block> FURNACES = tag("furnaces");
         public static final TagKey<Block> CRAFTING_TABLES = tag("crafting_tables");
+        public static final TagKey<Block> PERENNIAL_CROPS = tag("perennial_crops");
 
         private static TagKey<Block> tag(String path) {
             return TagKey.create(Registries.BLOCK, Matamoros.id(path));

@@ -214,5 +214,8 @@
   "block.matamoros.blue_berry_bush": "Blue Berry Bush",
   "item.matamoros.blue_berry": "Blue Berries",
   "block.matamoros.onion": "Onion",
-  "item.matamoros.onion": "Onion"
+  "item.matamoros.onion": "Onion",
+  "block.matamoros.tomato": "Tomato",
+  "item.matamoros.tomato": "Tomato",
+  "item.matamoros.tomato_seeds": "Tomato Seeds"
 }

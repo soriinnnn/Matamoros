@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "matamoros:block/tomato_blighted/tomato_blighted_stage3"
+  }
+}
