@@ -217,5 +217,9 @@
   "item.matamoros.onion": "Onion",
   "block.matamoros.tomato": "Tomato",
   "item.matamoros.tomato": "Tomato",
-  "item.matamoros.tomato_seeds": "Tomato Seeds"
+  "item.matamoros.tomato_seeds": "Tomato Seeds",
+  "block.matamoros.cabbage": "Cabbage",
+  "item.matamoros.cabbage": "Cabbage",
+  "item.matamoros.cabbage_seeds": "Cabbage Seeds",
+  "item.matamoros.cabbage_leaf": "Cabbage Leaf"
 }

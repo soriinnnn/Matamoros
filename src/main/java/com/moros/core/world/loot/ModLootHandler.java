@@ -45,6 +45,16 @@ public class ModLootHandler {
                 .when(LootItemRandomChanceCondition.randomChance(0.25F))
                 .add(LootItem.lootTableItem(ModItems.TOMATO)
                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))));
+            tableBuilder.withPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .when(LootItemRandomChanceCondition.randomChance(0.25F))
+                .add(LootItem.lootTableItem(ModItems.CABBAGE_SEEDS)
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))));
+            tableBuilder.withPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .when(LootItemRandomChanceCondition.randomChance(0.25F))
+                .add(LootItem.lootTableItem(ModItems.CABBAGE)
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))));
         } 
         else if (BuiltInLootTables.VILLAGE_DESERT_HOUSE.equals(key) || BuiltInLootTables.VILLAGE_SAVANNA_HOUSE.equals(key)) {
             tableBuilder.withPool(LootPool.lootPool()
@@ -74,6 +84,11 @@ public class ModLootHandler {
                 .when(LootItemRandomChanceCondition.randomChance(0.25F))
                 .add(LootItem.lootTableItem(ModItems.TOMATO_SEEDS)
                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 4.0F)))));
+            tableBuilder.withPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .when(LootItemRandomChanceCondition.randomChance(0.25F))
+                .add(LootItem.lootTableItem(ModItems.CABBAGE_SEEDS)
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 4.0F)))));
         } 
         else if (BuiltInLootTables.SIMPLE_DUNGEON.equals(key)) {
             tableBuilder.withPool(LootPool.lootPool()
@@ -85,6 +100,11 @@ public class ModLootHandler {
                 .setRolls(ConstantValue.exactly(1.0F))
                 .when(LootItemRandomChanceCondition.randomChance(0.25F))
                 .add(LootItem.lootTableItem(ModItems.TOMATO_SEEDS)
+                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 4.0F)))));
+            tableBuilder.withPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F))
+                .when(LootItemRandomChanceCondition.randomChance(0.25F))
+                .add(LootItem.lootTableItem(ModItems.CABBAGE_SEEDS)
                 .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 4.0F)))));
         }
     }

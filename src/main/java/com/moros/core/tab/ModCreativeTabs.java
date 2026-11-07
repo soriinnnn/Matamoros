@@ -68,6 +68,9 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.ONION);
                 output.accept(ModItems.TOMATO);
                 output.accept(ModItems.TOMATO_SEEDS);
+                output.accept(ModItems.CABBAGE);
+                output.accept(ModItems.CABBAGE_LEAF);
+                output.accept(ModItems.CABBAGE_SEEDS);
                 output.accept(ModItems.MILK_BOWL);
                 output.accept(ModItems.MILK_BOTTLE);
                 output.accept(ModItems.SPLASH_MILK_BOTTLE);

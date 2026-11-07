@@ -2,6 +2,7 @@ package com.moros.core.block;
 
 import com.moros.Matamoros;
 import com.moros.agriculture.block.BlueBerryBushBlock;
+import com.moros.agriculture.block.CabbageBlock;
 import com.moros.agriculture.block.OnionBlock;
 import com.moros.agriculture.block.TomatoBlock;
 import com.moros.anvil.block.AdamantiumAnvilBlock;
@@ -68,6 +69,7 @@ public final class ModBlocks {
     public static final Block BLUE_BERRY_BUSH = registerBlockWithoutItem("blue_berry_bush", new BlueBerryBushBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH)));
     public static final Block ONION = registerBlockWithoutItem("onion", new OnionBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CARROTS)));
     public static final Block TOMATO = registerBlockWithoutItem("tomato", new TomatoBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CARROTS)));
+    public static final Block CABBAGE = registerBlockWithoutItem("cabbage", new CabbageBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CARROTS)));
     
     public static void initialize() {
         MilkCauldronInteractions.initialize();

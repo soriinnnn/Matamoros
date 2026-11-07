@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "matamoros:block/cabbage_blighted/cabbage_blighted_stage5"
+  }
+}

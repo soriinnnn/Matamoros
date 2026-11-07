@@ -217,5 +217,9 @@
   "item.matamoros.onion": "Cebolla",
   "block.matamoros.tomato": "Tomate",
   "item.matamoros.tomato": "Tomate",
-  "item.matamoros.tomato_seeds": "Semillas de tomate"
+  "item.matamoros.tomato_seeds": "Semillas de tomate",
+  "block.matamoros.cabbage": "Col",
+  "item.matamoros.cabbage": "Col",
+  "item.matamoros.cabbage_seeds": "Semillas de col",
+  "item.matamoros.cabbage_leaf": "Hoja de col"
 }

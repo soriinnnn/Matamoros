@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "matamoros:tomato_seeds"
+    "matamoros:tomato_seeds",
+    "matamoros:cabbage_seeds"
   ]
 }
