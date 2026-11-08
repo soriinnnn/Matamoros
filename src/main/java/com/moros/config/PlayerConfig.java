@@ -9,4 +9,5 @@ public class PlayerConfig {
     public int naturalRegenIntervalTicks = 960;
     public float naturalRegenExhaustionCost = 6.0F;
     public float naturalRegenHealAmount = 1.0F;
+    public float minFoodToSprint = 2.0F;
 }

@@ -13,7 +13,7 @@ public final class PlayerAttributeHandler {
     private PlayerAttributeHandler() {}
 
     public static float getMaxHealth(Player player) {
-        if (player == null || player.isCreative() || player.isSpectator()) {
+        if (player == null) {
             return MAX_HEALTH;
         }
         PlayerConfig config = ModConfig.get().player;
@@ -25,7 +25,7 @@ public final class PlayerAttributeHandler {
     }
 
     public static int getMaxFoodLevel(Player player) {
-        if (player == null || player.isCreative() || player.isSpectator()) {
+        if (player == null) {
             return MAX_FOOD;
         }
         PlayerConfig config = ModConfig.get().player;

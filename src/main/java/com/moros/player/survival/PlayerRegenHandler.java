@@ -1,5 +1,6 @@
 package com.moros.player.survival;
 
+import com.moros.Matamoros;
 import com.moros.config.ModConfig;
 import com.moros.equipment.trait.MithrilTraits;
 import net.minecraft.world.Difficulty;
@@ -16,7 +17,7 @@ public final class PlayerRegenHandler {
         if (player.level().getDifficulty() == Difficulty.PEACEFUL || !player.level().getGameRules().getBoolean(GameRules.RULE_NATURAL_REGENERATION)) {
             return 0;
         }
-        if (!player.isHurt() || player.getFoodData().getFoodLevel() <= 0) {
+        if (!player.isHurt() || player.getFoodData().getFoodLevel() <= ModConfig.get().player.minFoodToSprint) {
             return 0;
         }
         int interval = ModConfig.get().player.naturalRegenIntervalTicks;

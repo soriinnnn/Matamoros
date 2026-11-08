@@ -5,6 +5,7 @@
 	"client": [
 		"gui.GuiMixin",
 		"interaction.MultiPlayerGameModeMixin",
+		"player.LocalPlayerMixin",
 		"recipebook.RecipeBookComponentMixin",
 		"recipebook.RecipeToastMixin",
 		"renderer.ChickenRendererMixin",

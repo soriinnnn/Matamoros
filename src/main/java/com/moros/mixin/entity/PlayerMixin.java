@@ -8,8 +8,11 @@ import com.moros.mining.requirement.ToolRequirementHandler;
 import com.moros.mining.speed.MiningSpeedHandler;
 import com.moros.player.attribute.FoodDataOwnerAccess;
 import com.moros.player.attribute.PlayerAttributeHandler;
+import com.moros.player.survival.PlayerRegenAccess;
 import com.moros.player.survival.PlayerRegenHandler;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -23,12 +26,34 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Player.class)
-public abstract class PlayerMixin {
+public abstract class PlayerMixin implements PlayerRegenAccess {
     @Unique
     private int matamoros$lastExperienceLevel = -1;
 
     @Unique
     private int matamoros$naturalRegenTimer = 0;
+
+    @Override
+    public int matamoros$getNaturalRegenTimer() {
+        return this.matamoros$naturalRegenTimer;
+    }
+
+    @Override
+    public void matamoros$setNaturalRegenTimer(int timer) {
+        this.matamoros$naturalRegenTimer = timer;
+    }
+
+    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
+    private void matamoros$addAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
+        tag.putInt("matamoros:natural_regen_timer", this.matamoros$naturalRegenTimer);
+    }
+
+    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+    private void matamoros$readAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
+        if (tag.contains("matamoros:natural_regen_timer", Tag.TAG_INT)) {
+            this.matamoros$naturalRegenTimer = tag.getInt("matamoros:natural_regen_timer");
+        }
+    }
 
     @Inject(method = "<init>", at = @At("RETURN"))
     private void matamoros$initPlayer(Level level, BlockPos pos, float yRot, GameProfile gameProfile, CallbackInfo ci) {
