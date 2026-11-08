@@ -59,6 +59,14 @@ public class FoodDataMixin implements FoodDataOwnerAccess {
         return false;
     }
 
+    @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;getHealth()F"))
+    private float matamoros$alwaysStarve(Player instance, Operation<Float> original) {
+        if (instance.level().getDifficulty() == Difficulty.PEACEFUL) {
+            return original.call(instance);
+        }
+        return 20.0F;
+    }
+
     @ModifyConstant(method = "add", constant = @Constant(intValue = 20))
     private int matamoros$add(int constant) {
         if (this.matamoros$player != null) {

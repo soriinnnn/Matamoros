@@ -1,6 +1,7 @@
 package com.moros.mixin.entity;
 
 import com.mojang.authlib.GameProfile;
+import com.moros.config.ModConfig;
 import com.moros.equipment.combat.ExperienceDamageHandler;
 import com.moros.equipment.durability.ArmorDecayHandler;
 import com.moros.equipment.reach.PlayerReachHandler;
@@ -106,5 +107,10 @@ public abstract class PlayerMixin implements PlayerRegenAccess {
     @ModifyVariable(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;getWeaponItem()Lnet/minecraft/world/item/ItemStack;"), ordinal = 0)
     private float matamoros$attack(float damage) {
         return ExperienceDamageHandler.applyDamageBonus((Player) (Object) this, damage);
+    }
+
+    @ModifyVariable(method = "causeFoodExhaustion", at = @At("HEAD"), argsOnly = true)
+    private float matamoros$causeFoodExhaustion(float exhaustion) {
+        return exhaustion * ModConfig.get().player.exhaustionMultiplier;
     }
 }

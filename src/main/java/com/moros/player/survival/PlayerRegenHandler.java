@@ -1,6 +1,5 @@
 package com.moros.player.survival;
 
-import com.moros.Matamoros;
 import com.moros.config.ModConfig;
 import com.moros.equipment.trait.MithrilTraits;
 import net.minecraft.world.Difficulty;
@@ -27,7 +26,7 @@ public final class PlayerRegenHandler {
         int updatedTimer = currentTimer + 1;
         if (updatedTimer >= interval) {
             player.heal(ModConfig.get().player.naturalRegenHealAmount);
-            player.causeFoodExhaustion(ModConfig.get().player.naturalRegenExhaustionCost);
+            player.getFoodData().addExhaustion(ModConfig.get().player.naturalRegenExhaustionCost);
             return 0;
         }
         return updatedTimer;
