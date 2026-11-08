@@ -1,6 +1,8 @@
 package com.moros.client.mixin.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.moros.player.attribute.PlayerAttributeHandler;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
@@ -11,16 +13,29 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Gui.class)
 public class GuiMixin {
     @Shadow @Final
+    private Minecraft minecraft;
+
+    @Shadow @Final
     private static ResourceLocation ARMOR_EMPTY_SPRITE;
 
     @Shadow @Final
     private static ResourceLocation ARMOR_FULL_SPRITE;
+
+    @ModifyConstant(method = "renderFood", constant = @Constant(intValue = 10))
+    private int matamoros$renderFood(int constant) {
+        if (this.minecraft.player != null) {
+            return (PlayerAttributeHandler.getMaxFoodLevel(this.minecraft.player) + 1) / 2;
+        }
+        return constant;
+    }
 
     @Inject(method = "renderArmor", at = @At("HEAD"), cancellable = true)
     private static void matamoros$renderArmor(GuiGraphics guiGraphics, Player player, int y, int heartRows, int rowHeight, int x, CallbackInfo ci) {

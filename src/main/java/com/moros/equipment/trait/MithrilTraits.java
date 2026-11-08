@@ -19,10 +19,6 @@ public final class MithrilTraits {
         return player.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.MITHRIL_CHESTPLATE);
     }
 
-    public static boolean canAccelerateRegen(Player player, int foodLevel) {
-        return foodLevel >= 18 && isWearingMithrilChestplate(player);
-    }
-
     public static void appendArmorHoverText(ItemStack stack, Holder<ArmorMaterial> material, ArmorItem.Type type, List<Component> tooltipComponents) {
         if (!material.equals(ModArmorMaterials.MITHRIL)) {
             return;

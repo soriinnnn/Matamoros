@@ -26,6 +26,7 @@ public final class ModConfig {
     public EnchantingConfig enchanting = new EnchantingConfig();
     public CraftingConfig crafting = new CraftingConfig();
     public AgricultureConfig agriculture = new AgricultureConfig();
+    public PlayerConfig player = new PlayerConfig();
 
     public static ModConfig get() {
         return INSTANCE;
@@ -42,6 +43,7 @@ public final class ModConfig {
         INSTANCE.enchanting = loadConfig(CONFIG_DIR.resolve("enchanting.json"), EnchantingConfig.class, EnchantingConfig::new);
         INSTANCE.crafting = loadConfig(CONFIG_DIR.resolve("crafting.json"), CraftingConfig.class, CraftingConfig::new);
         INSTANCE.agriculture = loadConfig(CONFIG_DIR.resolve("agriculture.json"), AgricultureConfig.class, AgricultureConfig::new);
+        INSTANCE.player = loadConfig(CONFIG_DIR.resolve("player.json"), PlayerConfig.class, PlayerConfig::new);
     }
 
     public static void save() {
@@ -55,6 +57,7 @@ public final class ModConfig {
         saveConfig(CONFIG_DIR.resolve("enchanting.json"), INSTANCE.enchanting);
         saveConfig(CONFIG_DIR.resolve("crafting.json"), INSTANCE.crafting);
         saveConfig(CONFIG_DIR.resolve("agriculture.json"), INSTANCE.agriculture);
+        saveConfig(CONFIG_DIR.resolve("player.json"), INSTANCE.player);
     }
 
     private static <T> T loadConfig(Path path, Class<T> clazz, Supplier<T> defaultSupplier) {
