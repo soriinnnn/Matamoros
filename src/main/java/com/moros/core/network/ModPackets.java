@@ -5,6 +5,7 @@ import com.moros.crafting.time.CraftingProgressAccess;
 import com.moros.equipment.quality.ExperienceHelper;
 import com.moros.equipment.quality.ItemQuality;
 import com.moros.mixin.inventory.ResultSlotAccessor;
+import com.moros.player.survival.PlayerJoinPenaltyHandler;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.PlayPayloadHandler;
@@ -21,9 +22,11 @@ public final class ModPackets {
     public static void initialize() {
         PayloadTypeRegistry.playC2S().register(CycleQualityPayload.TYPE, CycleQualityPayload.STREAM_CODEC);
         PayloadTypeRegistry.playC2S().register(ToggleCraftingPayload.TYPE, ToggleCraftingPayload.STREAM_CODEC);
+        PayloadTypeRegistry.playC2S().register(PlayerReadyPayload.TYPE, PlayerReadyPayload.STREAM_CODEC);
         PayloadTypeRegistry.playS2C().register(IllnessSyncPayload.TYPE, IllnessSyncPayload.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(CycleQualityPayload.TYPE, cycleQualityHandler);
         ServerPlayNetworking.registerGlobalReceiver(ToggleCraftingPayload.TYPE, toggleCraftingHandler);
+        ServerPlayNetworking.registerGlobalReceiver(PlayerReadyPayload.TYPE, playerReadyHandler);
         Matamoros.LOGGER.info("Registered network packets");
     }
 
@@ -78,5 +81,9 @@ public final class ModPackets {
                 access.matamoros$startCrafting();
             }
         });
+    };
+
+    private static final PlayPayloadHandler<PlayerReadyPayload> playerReadyHandler = (payload, context) -> {
+        context.server().execute(() -> PlayerJoinPenaltyHandler.playerReady(context.player()));
     };
 }

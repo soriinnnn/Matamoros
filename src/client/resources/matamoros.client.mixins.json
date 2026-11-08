@@ -19,7 +19,8 @@
 		"screen.AnvilScreenMixin",
 		"screen.BeaconScreenMixin",
 		"screen.CraftingScreenMixin",
-		"screen.InventoryScreenMixin"
+		"screen.InventoryScreenMixin",
+		"screen.ReceivingLevelScreenMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

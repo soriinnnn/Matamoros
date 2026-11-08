@@ -7,6 +7,8 @@
 
     "matamoros:ancient_metal_nugget",
     "matamoros:ancient_metal_ingot",
-    "matamoros:ancient_metal_block"
+    "matamoros:ancient_metal_block",
+    
+    "minecraft:obsidian"
   ]
 }
