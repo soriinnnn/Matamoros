@@ -6,9 +6,9 @@ import com.mojang.datafixers.util.Either;
 import com.moros.config.ModConfig;
 import com.moros.crafting.time.CraftingProgressAccess;
 import com.moros.equipment.effect.ArmorResistanceHandler;
-import com.moros.player.attribute.FoodDataOwnerAccess;
 import com.moros.player.attribute.PlayerAttributeHandler;
 import com.moros.player.survival.PlayerEnvironmentHandler;
+import com.moros.player.survival.PlayerFirstJoinAccess;
 import com.moros.player.survival.PlayerRegenAccess;
 import com.moros.player.survival.PlayerSleepHandler;
 import net.minecraft.core.BlockPos;
@@ -58,13 +58,11 @@ public abstract class ServerPlayerMixin {
 
     @Inject(method = "restoreFrom", at = @At("TAIL"))
     private void matamoros$restoreFrom(ServerPlayer oldPlayer, boolean keepEverything, CallbackInfo ci) {
-        ServerPlayer player = (ServerPlayer) (Object) this;
-        if (player.getFoodData() instanceof FoodDataOwnerAccess access) {
-            access.matamoros$setPlayer(player);
-        }
-        PlayerAttributeHandler.updateMaxHealth(player);
         if (keepEverything && oldPlayer instanceof PlayerRegenAccess oldAccess && this instanceof PlayerRegenAccess newAccess) {
             newAccess.matamoros$setNaturalRegenTimer(oldAccess.matamoros$getNaturalRegenTimer());
+        }
+        if (oldPlayer instanceof PlayerFirstJoinAccess oldAccess && this instanceof PlayerFirstJoinAccess newAccess) {
+            newAccess.matamoros$setJoinedBefore(oldAccess.matamoros$hasJoinedBefore());
         }
     }
 

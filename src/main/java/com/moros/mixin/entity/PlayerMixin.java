@@ -1,22 +1,19 @@
 package com.moros.mixin.entity;
 
-import com.mojang.authlib.GameProfile;
 import com.moros.config.ModConfig;
 import com.moros.equipment.combat.ExperienceDamageHandler;
 import com.moros.equipment.durability.ArmorDecayHandler;
 import com.moros.equipment.reach.PlayerReachHandler;
 import com.moros.mining.requirement.ToolRequirementHandler;
 import com.moros.mining.speed.MiningSpeedHandler;
-import com.moros.player.attribute.FoodDataOwnerAccess;
 import com.moros.player.attribute.PlayerAttributeHandler;
+import com.moros.player.survival.PlayerFirstJoinAccess;
 import com.moros.player.survival.PlayerRegenAccess;
 import com.moros.player.survival.PlayerRegenHandler;
-import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -27,12 +24,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Player.class)
-public abstract class PlayerMixin implements PlayerRegenAccess {
+public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinAccess {
     @Unique
     private int matamoros$lastExperienceLevel = -1;
 
     @Unique
     private int matamoros$naturalRegenTimer = 0;
+
+    @Unique
+    private boolean matamoros$hasJoinedBefore = false;
 
     @Override
     public int matamoros$getNaturalRegenTimer() {
@@ -44,9 +44,20 @@ public abstract class PlayerMixin implements PlayerRegenAccess {
         this.matamoros$naturalRegenTimer = timer;
     }
 
+    @Override
+    public boolean matamoros$hasJoinedBefore() {
+        return this.matamoros$hasJoinedBefore;
+    }
+
+    @Override
+    public void matamoros$setJoinedBefore(boolean joined) {
+        this.matamoros$hasJoinedBefore = joined;
+    }
+
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void matamoros$addAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
         tag.putInt("matamoros:natural_regen_timer", this.matamoros$naturalRegenTimer);
+        tag.putBoolean("matamoros:has_joined_before", this.matamoros$hasJoinedBefore);
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
@@ -54,15 +65,9 @@ public abstract class PlayerMixin implements PlayerRegenAccess {
         if (tag.contains("matamoros:natural_regen_timer", Tag.TAG_INT)) {
             this.matamoros$naturalRegenTimer = tag.getInt("matamoros:natural_regen_timer");
         }
-    }
-
-    @Inject(method = "<init>", at = @At("RETURN"))
-    private void matamoros$initPlayer(Level level, BlockPos pos, float yRot, GameProfile gameProfile, CallbackInfo ci) {
-        Player player = (Player) (Object) this;
-        if (player.getFoodData() instanceof FoodDataOwnerAccess access) {
-            access.matamoros$setPlayer(player);
+        if (tag.contains("matamoros:has_joined_before", Tag.TAG_BYTE)) {
+            this.matamoros$hasJoinedBefore = tag.getBoolean("matamoros:has_joined_before");
         }
-        PlayerAttributeHandler.updateMaxHealth(player);
     }
 
     @Inject(method = "tick", at = @At("HEAD"))
@@ -71,6 +76,7 @@ public abstract class PlayerMixin implements PlayerRegenAccess {
         if (player.experienceLevel != this.matamoros$lastExperienceLevel) {
             this.matamoros$lastExperienceLevel = player.experienceLevel;
             PlayerAttributeHandler.updateMaxHealth(player);
+            PlayerAttributeHandler.updateMaxFood(player);
         }
         this.matamoros$naturalRegenTimer = PlayerRegenHandler.tick(player, this.matamoros$naturalRegenTimer);
     }

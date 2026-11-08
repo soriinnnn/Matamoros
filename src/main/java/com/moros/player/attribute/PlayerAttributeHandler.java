@@ -53,4 +53,14 @@ public final class PlayerAttributeHandler {
             player.setHealth(targetMax);
         }
     }
+
+    public static void updateMaxFood(Player player) {
+        if (player == null) {
+            return;
+        }
+        int maxFood = getMaxFoodLevel(player);
+        if (player.getFoodData() instanceof FoodDataOwnerAccess access) {
+            access.matamoros$setMaxFood(maxFood);
+        }
+    }
 }

@@ -3,7 +3,7 @@ package com.moros.mixin.entity;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.moros.player.attribute.FoodDataOwnerAccess;
-import com.moros.player.attribute.PlayerAttributeHandler;
+import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
@@ -12,41 +12,34 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(FoodData.class)
-public class FoodDataMixin implements FoodDataOwnerAccess {
+public abstract class FoodDataMixin implements FoodDataOwnerAccess {
     @Shadow
     private int foodLevel;
 
     @Shadow
     private float saturationLevel;
 
+    @Shadow
+    public abstract void setFoodLevel(int i);
+
     @Unique
-    private Player matamoros$player;
+    private int matamoros$maxFood = 20;
 
     @Override
-    public void matamoros$setPlayer(Player player) {
-        this.matamoros$player = player;
+    public int matamoros$getMaxFood() {
+        return this.matamoros$maxFood;
     }
 
     @Override
-    public Player matamoros$getPlayer() {
-        return this.matamoros$player;
-    }
-
-    @Inject(method = "tick", at = @At("HEAD"))
-    private void matamoros$tick(Player player, CallbackInfo ci) {
-        int maxFood = PlayerAttributeHandler.getMaxFoodLevel(player);
+    public void matamoros$setMaxFood(int maxFood) {
+        this.matamoros$maxFood = maxFood;
         if (this.foodLevel > maxFood) {
-            this.foodLevel = maxFood;
-        }
-        if (this.saturationLevel > this.foodLevel) {
-            this.saturationLevel = this.foodLevel;
+            this.setFoodLevel(maxFood);
         }
     }
 
@@ -66,18 +59,28 @@ public class FoodDataMixin implements FoodDataOwnerAccess {
         return 20.0F;
     }
 
-    @ModifyConstant(method = "add", constant = @Constant(intValue = 20))
-    private int matamoros$add(int constant) {
-        if (this.matamoros$player != null) {
-            return PlayerAttributeHandler.getMaxFoodLevel(this.matamoros$player);
-        }
-        return constant;
-    }
-
     @Inject(method = "needsFood", at = @At("HEAD"), cancellable = true)
     private void matamoros$needsFood(CallbackInfoReturnable<Boolean> cir) {
-        if (this.matamoros$player != null) {
-            cir.setReturnValue(this.foodLevel < PlayerAttributeHandler.getMaxFoodLevel(this.matamoros$player));
-        }
+        cir.setReturnValue(this.foodLevel < this.matamoros$maxFood);
+    }
+
+    @Inject(method = "add", at = @At("HEAD"), cancellable = true)
+    private void matamoros$add(int food, float saturation, CallbackInfo ci) {
+        this.foodLevel = Mth.clamp(food + this.foodLevel, 0, this.matamoros$maxFood);
+        this.saturationLevel = Mth.clamp(saturation + this.saturationLevel, 0.0F, this.matamoros$maxFood);
+        ci.cancel();
+    }
+
+    @Inject(method = "setFoodLevel", at = @At("HEAD"), cancellable = true)
+    private void matamoros$setFoodLevel(int foodLevel, CallbackInfo ci) {
+        this.foodLevel = Math.min(foodLevel, this.matamoros$maxFood);
+        this.saturationLevel = Math.min(this.saturationLevel, this.matamoros$maxFood);
+        ci.cancel();
+    }
+
+    @Inject(method = "setSaturation", at = @At("HEAD"), cancellable = true)
+    private void matamoros$setSaturation(float saturation, CallbackInfo ci) {
+        this.saturationLevel = Math.clamp(saturation, 0.0F, this.matamoros$maxFood);
+        ci.cancel();
     }
 }
