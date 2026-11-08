@@ -2,27 +2,36 @@ package com.moros.mixin.entity;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.datafixers.util.Either;
 import com.moros.config.ModConfig;
 import com.moros.crafting.time.CraftingProgressAccess;
 import com.moros.equipment.effect.ArmorResistanceHandler;
 import com.moros.player.attribute.FoodDataOwnerAccess;
 import com.moros.player.attribute.PlayerAttributeHandler;
 import com.moros.player.survival.PlayerRegenAccess;
+import com.moros.player.survival.PlayerSleepHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Unit;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BedBlock;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ServerPlayer.class)
 public abstract class ServerPlayerMixin {
+    @Unique
+    private long matamoros$sleepStartDayTime = -1;
+
     @Inject(method = "onEffectRemoved", at = @At("RETURN"))
     private void matamoros$onEffectRemoved(MobEffectInstance effect, CallbackInfo ci) {
         if (effect.is(MobEffects.DAMAGE_RESISTANCE)) {
@@ -50,11 +59,36 @@ public abstract class ServerPlayerMixin {
         }
     }
 
+    @Inject(method = "startSleepInBed", at = @At("RETURN"))
+    private void matamoros$startSleepInBed(BlockPos pos, CallbackInfoReturnable<Either<Player.BedSleepingProblem, Unit>> cir) {
+        if (cir.getReturnValue() != null && cir.getReturnValue().right().isPresent()) {
+            this.matamoros$sleepStartDayTime = ((ServerPlayer) (Object) this).serverLevel().getDayTime();
+        }
+    }
+
+    @Inject(method = "stopSleepInBed", at = @At("HEAD"))
+    private void matamoros$stopSleepInBed(boolean wakeImmediately, boolean updateSleepingPlayers, CallbackInfo ci) {
+        if (this.matamoros$sleepStartDayTime >= 0) {
+            long timeSlept = ((ServerPlayer) (Object) this).serverLevel().getDayTime() - this.matamoros$sleepStartDayTime;
+            PlayerSleepHandler.handleWakeUp((ServerPlayer) (Object) this, timeSlept);
+            this.matamoros$sleepStartDayTime = -1;
+        }
+    }
+
     @WrapOperation(method = "startSleepInBed", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;setRespawnPosition(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/core/BlockPos;FZZ)V"))
     private void matamoros$wrapSetSpawnPoint(ServerPlayer player, ResourceKey<Level> dimension, BlockPos pos, float angle, boolean forced, boolean sendMessage, Operation<Void> original) {
-        if (ModConfig.get().player.whiteBedsDoNotSetSpawn && player.level().getBlockState(pos).getBlock() instanceof BedBlock bed && bed.getColor() == DyeColor.WHITE) {
+        if (ModConfig.get().player.sleep.whiteBedsDoNotSetSpawn && player.level().getBlockState(pos).getBlock() instanceof BedBlock bed && bed.getColor() == DyeColor.WHITE) {
             return;
         }
         original.call(player, dimension, pos, angle, forced, sendMessage);
+    }
+    
+    @WrapOperation(method = "startSleepInBed", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;isDay()Z"))
+    private boolean matamoros$restrictSleepTime(Level level, Operation<Boolean> original) {
+        if (original.call(level)) {
+            return true;
+        }
+        long timeOfDay = level.getDayTime() % 24000L;
+        return timeOfDay < ModConfig.get().player.sleep.minSleepTime || timeOfDay > ModConfig.get().player.sleep.maxSleepTime;
     }
 }

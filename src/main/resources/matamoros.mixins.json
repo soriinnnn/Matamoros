@@ -82,7 +82,8 @@
 		"recipe.SimpleCookingSerializerMixin",
 		"recipe.SmithingTransformRecipeMixin",
 		"recipe.SmithingTrimRecipeMixin",
-		"world.LootTableMixin"
+		"world.LootTableMixin",
+		"world.ServerLevelMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

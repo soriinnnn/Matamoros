@@ -16,7 +16,7 @@ public final class PlayerAttributeHandler {
         if (player == null) {
             return MAX_HEALTH;
         }
-        PlayerConfig config = ModConfig.get().player;
+        PlayerConfig.Scaling config = ModConfig.get().player.scaling;
         if (player.experienceLevel >= config.maxScalingLevel) {
             return MAX_HEALTH;
         }
@@ -28,7 +28,7 @@ public final class PlayerAttributeHandler {
         if (player == null) {
             return MAX_FOOD;
         }
-        PlayerConfig config = ModConfig.get().player;
+        PlayerConfig.Scaling config = ModConfig.get().player.scaling;
         if (player.experienceLevel >= config.maxScalingLevel) {
             return MAX_FOOD;
         }

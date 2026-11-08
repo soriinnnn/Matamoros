@@ -8,5 +8,6 @@
   "block.minecraft.enchanting_table": "Diamond Enchanting Table",
   "block.minecraft.crafting_table": "Iron Crafting Table",
   "block.minecraft.sweet_berry_bush": "Red Berry Bush",
-  "item.minecraft.sweet_berries": "Red Berries"
+  "item.minecraft.sweet_berries": "Red Berries",
+  "block.minecraft.bed.no_sleep": "It is still too early to sleep"
 }

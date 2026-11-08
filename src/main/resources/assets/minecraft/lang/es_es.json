@@ -8,5 +8,6 @@
   "block.minecraft.enchanting_table": "Mesa de encantamientos de diamante",
   "block.minecraft.crafting_table": "Mesa de crafteo de hierro",
   "block.minecraft.sweet_berry_bush": "Arbusto de bayas rojas",
-  "item.minecraft.sweet_berries": "Bayas rojas"
+  "item.minecraft.sweet_berries": "Bayas rojas",
+  "block.minecraft.bed.no_sleep": "Aún es demasiado pronto para dormir"
 }

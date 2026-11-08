@@ -111,6 +111,6 @@ public abstract class PlayerMixin implements PlayerRegenAccess {
 
     @ModifyVariable(method = "causeFoodExhaustion", at = @At("HEAD"), argsOnly = true)
     private float matamoros$causeFoodExhaustion(float exhaustion) {
-        return exhaustion * ModConfig.get().player.exhaustionMultiplier;
+        return exhaustion * ModConfig.get().player.hunger.exhaustionMultiplier;
     }
 }

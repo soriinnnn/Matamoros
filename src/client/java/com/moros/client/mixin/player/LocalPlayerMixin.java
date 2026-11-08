@@ -10,6 +10,6 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 public abstract class LocalPlayerMixin {
     @ModifyConstant(method = "hasEnoughFoodToStartSprinting", constant = @Constant(floatValue = 6.0F))
     private float matamoros$hasEnoughFoodToStartSprinting(float constant) {
-        return ModConfig.get().player.minFoodToSprint;
+        return ModConfig.get().player.hunger.minFoodToSprint;
     }
 }

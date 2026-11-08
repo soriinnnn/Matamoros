@@ -16,17 +16,17 @@ public final class PlayerRegenHandler {
         if (player.level().getDifficulty() == Difficulty.PEACEFUL || !player.level().getGameRules().getBoolean(GameRules.RULE_NATURAL_REGENERATION)) {
             return 0;
         }
-        if (!player.isHurt() || player.getFoodData().getFoodLevel() <= ModConfig.get().player.minFoodToSprint) {
+        if (!player.isHurt() || player.getFoodData().getFoodLevel() <= ModConfig.get().player.hunger.minFoodToSprint) {
             return 0;
         }
-        int interval = ModConfig.get().player.naturalRegenIntervalTicks;
+        int interval = ModConfig.get().player.regen.intervalTicks;
         if (MithrilTraits.isWearingMithrilChestplate(player)) {
             interval = Math.round(interval * ModConfig.get().traits.mithril.regenIntervalMultiplier);
         }
         int updatedTimer = currentTimer + 1;
         if (updatedTimer >= interval) {
-            player.heal(ModConfig.get().player.naturalRegenHealAmount);
-            player.getFoodData().addExhaustion(ModConfig.get().player.naturalRegenExhaustionCost);
+            player.heal(ModConfig.get().player.regen.healAmount);
+            player.getFoodData().addExhaustion(ModConfig.get().player.regen.exhaustionCost);
             return 0;
         }
         return updatedTimer;

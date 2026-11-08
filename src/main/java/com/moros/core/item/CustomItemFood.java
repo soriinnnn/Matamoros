@@ -88,7 +88,7 @@ public final class CustomItemFood {
         setFood(context, ModItems.KELP_ROLL, 12, 0.8F);
         setFood(context, ModItems.KELP_ROLL_SLICE, 4, 0.8F);
 
-        setFood(context, ModItems.FRUIT_SALAD, 6, 0.6F, new MobEffectInstance(MobEffects.REGENERATION, 100, 0), 1.0F);
+        setFood(context, ModItems.FRUIT_SALAD, 6, 0.6F, new MobEffectInstance(MobEffects.REGENERATION, 200, 0), 1.0F);
         setFood(context, ModItems.MIXED_SALAD, 6, 0.6F);
         setFood(context, ModItems.NETHER_SALAD, 5, 0.6F, new MobEffectInstance(MobEffects.CONFUSION, 300, 0), 1.0F);
 
@@ -106,13 +106,13 @@ public final class CustomItemFood {
         setFood(context, ModItems.SWEET_BERRY_COOKIE, 2, 0.2F);
         setFood(context, ModItems.BLUE_BERRY_COOKIE, 2, 0.2F);
         setFood(context, ModItems.GLOW_BERRY_COOKIE, 2, 0.2F);
-        setFood(context, Items.PUMPKIN_PIE, 6, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0), 1.0F);
-        setFood(context, ModItems.APPLE_PIE, 6, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0), 1.0F);
-        setFood(context, ModItems.CHOCOLATE_PIE, 6, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0), 1.0F);
-        setFood(context, ModItems.SWEET_BERRY_CHEESECAKE, 6, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0), 1.0F);
-        setFood(context, ModItems.BLUE_BERRY_CHEESECAKE, 6, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0), 1.0F);
-        setFood(context, ModItems.GLOW_BERRY_CHEESECAKE, 6, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0), 1.0F);
-        setFood(context, ModItems.MELON_POPSICLE, 6, 0.6F, new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 400, 0), 1.0F);
+        setFood(context, Items.PUMPKIN_PIE, 6, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0F);
+        setFood(context, ModItems.APPLE_PIE, 6, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0F);
+        setFood(context, ModItems.CHOCOLATE_PIE, 6, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0F);
+        setFood(context, ModItems.SWEET_BERRY_CHEESECAKE, 6, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0F);
+        setFood(context, ModItems.BLUE_BERRY_CHEESECAKE, 6, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0F);
+        setFood(context, ModItems.GLOW_BERRY_CHEESECAKE, 6, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0F);
+        setFood(context, ModItems.MELON_POPSICLE, 6, 0.6F, new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 500, 0), 1.0F);
         
         setFood(context, Items.POISONOUS_POTATO, 2, 0.4F);
         setFood(context, Items.ROTTEN_FLESH, 4, 0.1F);
