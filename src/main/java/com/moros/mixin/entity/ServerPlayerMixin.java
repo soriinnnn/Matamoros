@@ -8,6 +8,7 @@ import com.moros.crafting.time.CraftingProgressAccess;
 import com.moros.equipment.effect.ArmorResistanceHandler;
 import com.moros.player.attribute.FoodDataOwnerAccess;
 import com.moros.player.attribute.PlayerAttributeHandler;
+import com.moros.player.survival.PlayerEnvironmentHandler;
 import com.moros.player.survival.PlayerRegenAccess;
 import com.moros.player.survival.PlayerSleepHandler;
 import net.minecraft.core.BlockPos;
@@ -37,6 +38,9 @@ public abstract class ServerPlayerMixin {
         if (effect.is(MobEffects.DAMAGE_RESISTANCE)) {
             ArmorResistanceHandler.updateResistance((ServerPlayer) (Object) this);
         }
+        if (effect.is(MobEffects.DIG_SLOWDOWN)) {
+            PlayerEnvironmentHandler.updateRainExposure((ServerPlayer) (Object) this);
+        }
     }
 
     @Inject(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/AbstractContainerMenu;broadcastChanges()V"))
@@ -45,6 +49,11 @@ public abstract class ServerPlayerMixin {
         if (player.containerMenu instanceof CraftingProgressAccess access && access.matamoros$isCrafting()) {
             access.matamoros$tickCrafting();
         }
+    }
+
+    @Inject(method = "tick", at = @At("TAIL"))
+    private void matamoros$tickEnvironment(CallbackInfo ci) {
+        PlayerEnvironmentHandler.tick((ServerPlayer) (Object) this);
     }
 
     @Inject(method = "restoreFrom", at = @At("TAIL"))

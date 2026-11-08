@@ -5,6 +5,7 @@ public class PlayerConfig {
     public Hunger hunger = new Hunger();
     public Regen regen = new Regen();
     public Sleep sleep = new Sleep();
+    public Environment environment = new Environment();
 
     public static class Scaling {
         public float baseMaxHealthAndFood = 6.0F;
@@ -33,5 +34,10 @@ public class PlayerConfig {
         public int maxSleepTime = 22000;
         public int fullSleepTicks = 7000;
         public int partialSleepTicks = 4000;
+    }
+
+    public static class Environment {
+        public boolean rainMiningFatigue = true;
+        public float rainExhaustionDrain = 0.005F;
     }
 }

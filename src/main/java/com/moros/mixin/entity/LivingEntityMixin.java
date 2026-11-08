@@ -4,6 +4,7 @@ import com.moros.milk.effect.EffectOrderAccess;
 import com.moros.animal.health.AnimalHealthHandler;
 import com.moros.equipment.durability.ArmorDecayHandler;
 import com.moros.equipment.effect.ArmorResistanceHandler;
+import com.moros.player.survival.PlayerEnvironmentHandler;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Map;
@@ -14,10 +15,10 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -108,6 +109,9 @@ public abstract class LivingEntityMixin implements EffectOrderAccess {
     @Inject(method = "removeAllEffects", at = @At("RETURN"))
     private void matamoros$onRemoveAllEffects(CallbackInfoReturnable<Boolean> cir) {
         ArmorResistanceHandler.updateResistance((LivingEntity) (Object) this);
+        if ((Object) this instanceof ServerPlayer player) {
+            PlayerEnvironmentHandler.updateRainExposure(player);
+        }
     }
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))

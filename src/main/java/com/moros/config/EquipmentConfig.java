@@ -23,6 +23,5 @@ public class EquipmentConfig {
 
     public static class Resistance {
         public int threshold = 10;
-        public boolean showIcon = false;
     }
 }

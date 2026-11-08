@@ -18,7 +18,7 @@ public final class PlayerSleepHandler {
         } 
         else if (timeSlept >= ModConfig.get().player.sleep.partialSleepTicks) {
             player.causeFoodExhaustion(5.0F);
-            player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 0));
+            player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
         } 
         else if (timeSlept > 0) {
             player.causeFoodExhaustion(1.0F);
