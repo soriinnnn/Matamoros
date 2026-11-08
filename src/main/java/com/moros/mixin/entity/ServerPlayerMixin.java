@@ -1,13 +1,21 @@
 package com.moros.mixin.entity;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.moros.config.ModConfig;
 import com.moros.crafting.time.CraftingProgressAccess;
 import com.moros.equipment.effect.ArmorResistanceHandler;
 import com.moros.player.attribute.FoodDataOwnerAccess;
 import com.moros.player.attribute.PlayerAttributeHandler;
 import com.moros.player.survival.PlayerRegenAccess;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BedBlock;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -40,5 +48,13 @@ public abstract class ServerPlayerMixin {
         if (keepEverything && oldPlayer instanceof PlayerRegenAccess oldAccess && this instanceof PlayerRegenAccess newAccess) {
             newAccess.matamoros$setNaturalRegenTimer(oldAccess.matamoros$getNaturalRegenTimer());
         }
+    }
+
+    @WrapOperation(method = "startSleepInBed", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;setRespawnPosition(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/core/BlockPos;FZZ)V"))
+    private void matamoros$wrapSetSpawnPoint(ServerPlayer player, ResourceKey<Level> dimension, BlockPos pos, float angle, boolean forced, boolean sendMessage, Operation<Void> original) {
+        if (ModConfig.get().player.whiteBedsDoNotSetSpawn && player.level().getBlockState(pos).getBlock() instanceof BedBlock bed && bed.getColor() == DyeColor.WHITE) {
+            return;
+        }
+        original.call(player, dimension, pos, angle, forced, sendMessage);
     }
 }

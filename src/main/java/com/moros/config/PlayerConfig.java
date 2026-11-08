@@ -10,4 +10,5 @@ public class PlayerConfig {
     public float naturalRegenHealAmount = 1.0F;
     public float minFoodToSprint = 2.0F;
     public float exhaustionMultiplier = 3.0F;
+    public boolean whiteBedsDoNotSetSpawn = false;
 }
