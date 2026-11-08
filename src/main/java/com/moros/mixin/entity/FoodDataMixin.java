@@ -2,7 +2,6 @@ package com.moros.mixin.entity;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.moros.config.ModConfig;
 import com.moros.player.attribute.FoodDataOwnerAccess;
 import com.moros.player.attribute.PlayerAttributeHandler;
 import net.minecraft.world.Difficulty;
@@ -77,8 +76,8 @@ public class FoodDataMixin implements FoodDataOwnerAccess {
 
     @Inject(method = "needsFood", at = @At("HEAD"), cancellable = true)
     private void matamoros$needsFood(CallbackInfoReturnable<Boolean> cir) {
-        if (ModConfig.get().player.allowEatingWhenFull) {
-            cir.setReturnValue(true);
+        if (this.matamoros$player != null) {
+            cir.setReturnValue(this.foodLevel < PlayerAttributeHandler.getMaxFoodLevel(this.matamoros$player));
         }
     }
 }

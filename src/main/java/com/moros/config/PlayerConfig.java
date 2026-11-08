@@ -5,7 +5,6 @@ public class PlayerConfig {
     public float pointsPerTier = 2.0F;
     public int levelsPerTier = 5;
     public int maxScalingLevel = 35;
-    public boolean allowEatingWhenFull = true;
     public int naturalRegenIntervalTicks = 960;
     public float naturalRegenExhaustionCost = 6.0F;
     public float naturalRegenHealAmount = 1.0F;
