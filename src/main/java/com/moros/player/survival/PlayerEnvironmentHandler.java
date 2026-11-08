@@ -18,27 +18,23 @@ public final class PlayerEnvironmentHandler {
             removeEffect(player, MobEffects.DIG_SLOWDOWN);
             return;
         }
-        if (player.tickCount % 20 != 0) {
-            return;
-        }
-        updateRainExposure(player);
-        if (player.serverLevel().isRainingAt(player.blockPosition()) && ModConfig.get().player.environment.rainExhaustionDrain > 0.0F) {
+        if (updateRainExposure(player)) {
             player.causeFoodExhaustion(ModConfig.get().player.environment.rainExhaustionDrain);
         }
     }
 
-    public static void updateRainExposure(ServerPlayer player) {
+    public static boolean updateRainExposure(ServerPlayer player) {
         if (player == null || player.isCreative() || player.isSpectator()) {
-            return;
+            return false;
         }
-        boolean isRaining = player.serverLevel().isRainingAt(player.blockPosition());
-        if (!isRaining) {
+        if (!player.serverLevel().isRainingAt(player.blockPosition())) {
             removeEffect(player, MobEffects.DIG_SLOWDOWN);
-            return;
+            return false;
         }
         if (ModConfig.get().player.environment.rainMiningFatigue) {
             addEffect(player, MobEffects.DIG_SLOWDOWN);
         }
+        return true;
     }
     
     private static void addEffect(ServerPlayer player, Holder<MobEffect> effect) {

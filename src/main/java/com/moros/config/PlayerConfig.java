@@ -38,6 +38,6 @@ public class PlayerConfig {
 
     public static class Environment {
         public boolean rainMiningFatigue = true;
-        public float rainExhaustionDrain = 0.005F;
+        public float rainExhaustionDrain = 0.0005F;
     }
 }
