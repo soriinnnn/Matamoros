@@ -27,6 +27,7 @@ import com.moros.agriculture.crop.CropHarvestHandler;
 import com.moros.core.world.worldgen.ModWorldGen;
 import com.moros.core.trade.ModTradeHandler;
 import com.moros.player.survival.PlayerJoinHandler;
+import com.moros.player.survival.PlayerJoinPenaltyHandler;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
@@ -66,6 +67,7 @@ public class Matamoros implements ModInitializer {
 		ModWorldGen.initialize();
 		ModLootHandler.initialize();
 		PlayerJoinHandler.initialize();
+		PlayerJoinPenaltyHandler.initialize();
 		LOGGER.info("{} initialized successfully!", MOD_ID);
 	}
 

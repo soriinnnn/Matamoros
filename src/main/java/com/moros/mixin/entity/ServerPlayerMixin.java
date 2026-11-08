@@ -6,11 +6,7 @@ import com.mojang.datafixers.util.Either;
 import com.moros.config.ModConfig;
 import com.moros.crafting.time.CraftingProgressAccess;
 import com.moros.equipment.effect.ArmorResistanceHandler;
-import com.moros.player.attribute.PlayerAttributeHandler;
-import com.moros.player.survival.PlayerEnvironmentHandler;
-import com.moros.player.survival.PlayerFirstJoinAccess;
-import com.moros.player.survival.PlayerRegenAccess;
-import com.moros.player.survival.PlayerSleepHandler;
+import com.moros.player.survival.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
@@ -52,8 +48,10 @@ public abstract class ServerPlayerMixin {
     }
 
     @Inject(method = "tick", at = @At("TAIL"))
-    private void matamoros$tickEnvironment(CallbackInfo ci) {
-        PlayerEnvironmentHandler.tick((ServerPlayer) (Object) this);
+    private void matamoros$tick(CallbackInfo ci) {
+        ServerPlayer player = (ServerPlayer) (Object) this;
+        PlayerEnvironmentHandler.tick(player);
+        PlayerSaturationHandler.tick(player);
     }
 
     @Inject(method = "restoreFrom", at = @At("TAIL"))
@@ -63,6 +61,7 @@ public abstract class ServerPlayerMixin {
         }
         if (oldPlayer instanceof PlayerFirstJoinAccess oldAccess && this instanceof PlayerFirstJoinAccess newAccess) {
             newAccess.matamoros$setJoinedBefore(oldAccess.matamoros$hasJoinedBefore());
+            newAccess.matamoros$setSaturationTargetPlayTime(oldAccess.matamoros$getSaturationTargetPlayTime());
         }
     }
 

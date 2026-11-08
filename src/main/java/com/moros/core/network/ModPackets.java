@@ -5,7 +5,7 @@ import com.moros.crafting.time.CraftingProgressAccess;
 import com.moros.equipment.quality.ExperienceHelper;
 import com.moros.equipment.quality.ItemQuality;
 import com.moros.mixin.inventory.ResultSlotAccessor;
-import com.moros.player.survival.PlayerJoinHandler;
+import com.moros.player.survival.PlayerJoinPenaltyHandler;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.PlayPayloadHandler;
@@ -86,7 +86,7 @@ public final class ModPackets {
     private static final PlayPayloadHandler<PlayerReadyPayload> playerReadyHandler = (payload, context) -> {
         context.server().execute(() -> {
             ServerPlayer player = context.player();
-            PlayerJoinHandler.playerReady(player);
+            PlayerJoinPenaltyHandler.playerReady(player);
         });
     };
 }

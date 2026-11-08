@@ -34,6 +34,9 @@ public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinA
     @Unique
     private boolean matamoros$hasJoinedBefore = false;
 
+    @Unique
+    private int matamoros$saturationTargetPlayTime = -1;
+
     @Override
     public int matamoros$getNaturalRegenTimer() {
         return this.matamoros$naturalRegenTimer;
@@ -54,10 +57,21 @@ public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinA
         this.matamoros$hasJoinedBefore = joined;
     }
 
+    @Override
+    public int matamoros$getSaturationTargetPlayTime() {
+        return this.matamoros$saturationTargetPlayTime;
+    }
+
+    @Override
+    public void matamoros$setSaturationTargetPlayTime(int playTime) {
+        this.matamoros$saturationTargetPlayTime = playTime;
+    }
+
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void matamoros$addAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
         tag.putInt("matamoros:natural_regen_timer", this.matamoros$naturalRegenTimer);
         tag.putBoolean("matamoros:has_joined_before", this.matamoros$hasJoinedBefore);
+        tag.putInt("matamoros:saturation_target_play_time", this.matamoros$saturationTargetPlayTime);
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
@@ -67,6 +81,9 @@ public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinA
         }
         if (tag.contains("matamoros:has_joined_before", Tag.TAG_BYTE)) {
             this.matamoros$hasJoinedBefore = tag.getBoolean("matamoros:has_joined_before");
+        }
+        if (tag.contains("matamoros:saturation_target_play_time", Tag.TAG_INT)) {
+            this.matamoros$saturationTargetPlayTime = tag.getInt("matamoros:saturation_target_play_time");
         }
     }
 
