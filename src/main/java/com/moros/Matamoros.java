@@ -28,7 +28,7 @@ import com.moros.core.world.worldgen.ModWorldGen;
 import com.moros.core.trade.ModTradeHandler;
 import com.moros.player.survival.PlayerJoinHandler;
 import com.moros.player.survival.PlayerJoinPenaltyHandler;
-import com.moros.player.survival.PlayerDeathScoreboardHandler;
+import com.moros.player.death.PlayerDeathScoreboardHandler;
 import com.moros.core.command.DeathsCommand;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;

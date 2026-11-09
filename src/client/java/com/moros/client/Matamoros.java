@@ -11,6 +11,7 @@ import com.moros.core.item.ModItems;
 import com.moros.core.menu.ModMenus;
 import com.moros.core.network.IllnessSyncPayload;
 import com.moros.core.network.GlobalDeathSoundPayload;
+import com.moros.client.death.DeathSoundPlayer;
 import com.moros.core.particle.ModParticles;
 import com.moros.equipment.quality.ItemQuality;
 import net.fabricmc.api.ClientModInitializer;
@@ -28,8 +29,6 @@ import net.minecraft.client.particle.SplashParticle;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.component.DyedItemColor;
 
@@ -105,9 +104,7 @@ public class Matamoros implements ClientModInitializer {
         });
         ClientPlayNetworking.registerGlobalReceiver(GlobalDeathSoundPayload.TYPE, (payload, context) -> {
             context.client().execute(() -> {
-                var soundManager = context.client().getSoundManager();
-                soundManager.play(SimpleSoundInstance.forUI(SoundEvents.ENDER_DRAGON_GROWL, 0.65F, 1.0F));
-                soundManager.play(SimpleSoundInstance.forUI(SoundEvents.ENDER_DRAGON_GROWL, 0.85F, 0.8F));
+                DeathSoundPlayer.play(payload.soundType(), context.client().getSoundManager());
             });
         });
     }

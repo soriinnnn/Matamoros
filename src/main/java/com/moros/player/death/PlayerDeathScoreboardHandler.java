@@ -1,4 +1,4 @@
-package com.moros.player.survival;
+package com.moros.player.death;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.network.chat.Component;

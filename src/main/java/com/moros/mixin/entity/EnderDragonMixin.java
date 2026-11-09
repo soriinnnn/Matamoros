@@ -27,6 +27,12 @@ public abstract class EnderDragonMixin {
         }
         
         int deaths = WorldDeathData.get(serverLevel).getDeaths();
+        updateArmor(dragon, deaths);
+        updateMaxHealth(dragon, deaths);
+    }
+    
+    @Unique
+    private void updateArmor(EnderDragon dragon, int deaths) {
         AttributeInstance armor = dragon.getAttribute(Attributes.ARMOR);
         if (armor == null) {
             return;
@@ -35,23 +41,32 @@ public abstract class EnderDragonMixin {
         if (armor.getBaseValue() != targetArmor) {
             armor.setBaseValue(targetArmor);
         }
-        
+    }
+    
+    @Unique
+    private void updateMaxHealth(EnderDragon dragon, int deaths) {
         AttributeInstance maxHealth = dragon.getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth == null) {
             return;
         }
-        int extraDeaths = Math.max(0, deaths - ModConfig.get().player.death.dragonHealthStartDeaths);
-        float targetMaxHealth = Math.min(ENTITY_MAX_HEALTH, BASE_MAX_HEALTH + (extraDeaths * ModConfig.get().player.death.dragonHealthPerDeath));
-        if (maxHealth.getBaseValue() == targetMaxHealth) {
+        
+        int extraDeaths = Math.max(0, deaths - ModConfig.get().player.death.dragonHealthScalingStartDeaths);
+        double targetMaxHealth = Math.min(ENTITY_MAX_HEALTH, BASE_MAX_HEALTH + extraDeaths * ModConfig.get().player.death.dragonExtraHealthPerDeath);
+        double currentMaxHealth = maxHealth.getBaseValue();
+        if (currentMaxHealth == targetMaxHealth) {
             return;
         }
-        float oldMaxHealth = (float) maxHealth.getBaseValue();
         maxHealth.setBaseValue(targetMaxHealth);
-        if (dragon.getHealth() >= oldMaxHealth) {
-            dragon.setHealth(targetMaxHealth);
+        
+        float health = dragon.getHealth();
+        if (health >= currentMaxHealth) {
+            dragon.setHealth((float) targetMaxHealth);
         }
-        else if (targetMaxHealth > oldMaxHealth) {
-            dragon.setHealth(dragon.getHealth() + (targetMaxHealth - oldMaxHealth));
+        else if (targetMaxHealth > currentMaxHealth) {
+            dragon.setHealth(health + (float) (targetMaxHealth - currentMaxHealth));
+        }
+        else if (health > targetMaxHealth) {
+            dragon.setHealth((float) targetMaxHealth);
         }
     }
 }

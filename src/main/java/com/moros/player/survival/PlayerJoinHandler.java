@@ -1,5 +1,6 @@
 package com.moros.player.survival;
 
+import com.moros.player.death.PlayerDeathScoreboardHandler;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.server.level.ServerPlayer;
 

@@ -6,6 +6,8 @@ import com.mojang.datafixers.util.Either;
 import com.moros.config.ModConfig;
 import com.moros.crafting.time.CraftingProgressAccess;
 import com.moros.equipment.effect.ArmorResistanceHandler;
+import com.moros.player.death.PlayerDeathAccess;
+import com.moros.player.death.PlayerDeathHandler;
 import com.moros.player.survival.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
