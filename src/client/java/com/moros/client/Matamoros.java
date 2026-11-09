@@ -10,7 +10,7 @@ import com.moros.core.entity.ModEntities;
 import com.moros.core.item.ModItems;
 import com.moros.core.menu.ModMenus;
 import com.moros.core.network.IllnessSyncPayload;
-import com.moros.core.network.DragonDeathSoundPayload;
+import com.moros.core.network.GlobalDeathSoundPayload;
 import com.moros.core.particle.ModParticles;
 import com.moros.equipment.quality.ItemQuality;
 import net.fabricmc.api.ClientModInitializer;
@@ -103,9 +103,11 @@ public class Matamoros implements ClientModInitializer {
                 }
             });
         });
-        ClientPlayNetworking.registerGlobalReceiver(DragonDeathSoundPayload.TYPE, (payload, context) -> {
+        ClientPlayNetworking.registerGlobalReceiver(GlobalDeathSoundPayload.TYPE, (payload, context) -> {
             context.client().execute(() -> {
-                context.client().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.ENDER_DRAGON_GROWL, 1.0F, 1.0F));
+                var soundManager = context.client().getSoundManager();
+                soundManager.play(SimpleSoundInstance.forUI(SoundEvents.ENDER_DRAGON_GROWL, 0.65F, 1.0F));
+                soundManager.play(SimpleSoundInstance.forUI(SoundEvents.ENDER_DRAGON_GROWL, 0.85F, 0.8F));
             });
         });
     }
