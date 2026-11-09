@@ -43,8 +43,8 @@ public class PlayerConfig {
     }
 
     public static class Death {
-        public int dragonMaxArmor = 50;
-        public int dragonArmorPerDeath = 1;
+        public float dragonMaxArmor = 40.0F;
+        public float dragonArmorPerDeath = 0.8F;
         public int dragonHealthScalingStartDeaths = 50;
         public float dragonExtraHealthPerDeath = 2.0F;
         public int endermanAggroThresholdDeaths = 30;

@@ -37,7 +37,7 @@ public abstract class EnderDragonMixin {
         if (armor == null) {
             return;
         }
-        int targetArmor = Math.min(ModConfig.get().player.death.dragonMaxArmor, deaths * ModConfig.get().player.death.dragonArmorPerDeath);
+        double targetArmor = Math.min((double) ModConfig.get().player.death.dragonMaxArmor, (double) (deaths * ModConfig.get().player.death.dragonArmorPerDeath));
         if (armor.getBaseValue() != targetArmor) {
             armor.setBaseValue(targetArmor);
         }
