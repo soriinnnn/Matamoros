@@ -4,6 +4,7 @@ import com.moros.milk.effect.EffectOrderAccess;
 import com.moros.animal.health.AnimalHealthHandler;
 import com.moros.equipment.durability.ArmorDecayHandler;
 import com.moros.equipment.effect.ArmorResistanceHandler;
+import com.moros.player.nutrition.PlayerNutritionHandler;
 import com.moros.player.survival.PlayerEnvironmentHandler;
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -23,8 +24,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -160,5 +163,13 @@ public abstract class LivingEntityMixin implements EffectOrderAccess {
             }
         }
         return null;
+    }
+
+    @Inject(method = "eat(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/food/FoodProperties;)Lnet/minecraft/world/item/ItemStack;", at = @At("HEAD"))
+    private void matamoros$onEat(Level level, ItemStack itemStack, FoodProperties foodProperties, CallbackInfoReturnable<ItemStack> cir) {
+        if (!((Object) this instanceof ServerPlayer player) || !level.isClientSide()) {
+            return;
+        }
+        PlayerNutritionHandler.onEat(player, itemStack);
     }
 }

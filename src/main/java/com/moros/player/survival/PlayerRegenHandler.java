@@ -1,6 +1,7 @@
 package com.moros.player.survival;
 
 import com.moros.config.ModConfig;
+import com.moros.core.effect.ModEffects;
 import com.moros.equipment.trait.MithrilTraits;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.player.Player;
@@ -20,6 +21,9 @@ public final class PlayerRegenHandler {
             return 0;
         }
         int interval = ModConfig.get().player.regen.intervalTicks;
+        if (player.hasEffect(ModEffects.MALNUTRITION)) {
+            interval = Math.round(interval * ModConfig.get().player.nutrition.malnutrition.regenIntervalFactor);
+        }
         if (MithrilTraits.isWearingMithrilChestplate(player)) {
             interval = Math.round(interval * ModConfig.get().traits.mithril.regenIntervalMultiplier);
         }

@@ -11,6 +11,7 @@ import com.moros.mining.speed.MiningSpeedHandler;
 import com.moros.player.attribute.PlayerAttributeHandler;
 import com.moros.player.death.PlayerDeathAccess;
 import com.moros.player.death.PlayerDeathHandler;
+import com.moros.player.nutrition.PlayerNutritionAccess;
 import com.moros.player.survival.PlayerFirstJoinAccess;
 import com.moros.player.survival.PlayerRegenAccess;
 import com.moros.player.survival.PlayerRegenHandler;
@@ -30,7 +31,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Player.class)
-public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinAccess, PlayerDeathAccess {
+public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinAccess, PlayerDeathAccess, PlayerNutritionAccess {
     @Unique
     private int matamoros$lastExperienceLevel = -1;
 
@@ -45,6 +46,12 @@ public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinA
 
     @Unique
     private int matamoros$saturationTargetPlayTime = -1;
+
+    @Unique
+    private int matamoros$phytonutrients = 24000;
+
+    @Unique
+    private int matamoros$sugar = 0;
 
     @Override
     public int matamoros$getNaturalRegenTimer() {
@@ -86,12 +93,34 @@ public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinA
         this.matamoros$saturationTargetPlayTime = playTime;
     }
 
+    @Override
+    public int matamoros$getPhytonutrients() {
+        return this.matamoros$phytonutrients;
+    }
+
+    @Override
+    public void matamoros$setPhytonutrients(int phytonutrients) {
+        this.matamoros$phytonutrients = phytonutrients;
+    }
+
+    @Override
+    public int matamoros$getSugar() {
+        return this.matamoros$sugar;
+    }
+
+    @Override
+    public void matamoros$setSugar(int sugar) {
+        this.matamoros$sugar = sugar;
+    }
+
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void matamoros$addAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
         tag.putInt("matamoros:natural_regen_timer", this.matamoros$naturalRegenTimer);
         tag.putBoolean("matamoros:has_joined_before", this.matamoros$hasJoinedBefore);
         tag.putBoolean("matamoros:has_died_before", this.matamoros$hasDiedBefore);
         tag.putInt("matamoros:saturation_target_play_time", this.matamoros$saturationTargetPlayTime);
+        tag.putInt("matamoros:phytonutrients", this.matamoros$phytonutrients);
+        tag.putInt("matamoros:sugar", this.matamoros$sugar);
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
@@ -107,6 +136,12 @@ public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinA
         }
         if (tag.contains("matamoros:saturation_target_play_time", Tag.TAG_INT)) {
             this.matamoros$saturationTargetPlayTime = tag.getInt("matamoros:saturation_target_play_time");
+        }
+        if (tag.contains("matamoros:phytonutrients", Tag.TAG_INT)) {
+            this.matamoros$phytonutrients = tag.getInt("matamoros:phytonutrients");
+        }
+        if (tag.contains("matamoros:sugar", Tag.TAG_INT)) {
+            this.matamoros$sugar = tag.getInt("matamoros:sugar");
         }
     }
 

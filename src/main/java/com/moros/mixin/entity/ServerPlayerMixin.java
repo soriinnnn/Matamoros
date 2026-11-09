@@ -8,6 +8,8 @@ import com.moros.crafting.time.CraftingProgressAccess;
 import com.moros.equipment.effect.ArmorResistanceHandler;
 import com.moros.player.death.PlayerDeathAccess;
 import com.moros.player.death.PlayerDeathHandler;
+import com.moros.player.nutrition.PlayerNutritionAccess;
+import com.moros.player.nutrition.PlayerNutritionHandler;
 import com.moros.player.survival.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
@@ -55,6 +57,7 @@ public abstract class ServerPlayerMixin {
         ServerPlayer player = (ServerPlayer) (Object) this;
         PlayerEnvironmentHandler.tick(player);
         PlayerSaturationHandler.tick(player);
+        PlayerNutritionHandler.tick(player);
     }
 
     @Inject(method = "die", at = @At("HEAD"))
@@ -64,16 +67,7 @@ public abstract class ServerPlayerMixin {
 
     @Inject(method = "restoreFrom", at = @At("TAIL"))
     private void matamoros$restoreFrom(ServerPlayer oldPlayer, boolean keepEverything, CallbackInfo ci) {
-        if (keepEverything && oldPlayer instanceof PlayerRegenAccess oldAccess && this instanceof PlayerRegenAccess newAccess) {
-            newAccess.matamoros$setNaturalRegenTimer(oldAccess.matamoros$getNaturalRegenTimer());
-        }
-        if (oldPlayer instanceof PlayerFirstJoinAccess oldAccess && this instanceof PlayerFirstJoinAccess newAccess) {
-            newAccess.matamoros$setJoinedBefore(oldAccess.matamoros$hasJoinedBefore());
-            newAccess.matamoros$setSaturationTargetPlayTime(oldAccess.matamoros$getSaturationTargetPlayTime());
-        }
-        if (oldPlayer instanceof PlayerDeathAccess oldAccess && this instanceof PlayerDeathAccess newAccess) {
-            newAccess.matamoros$setDiedBefore(oldAccess.matamoros$hasDiedBefore());
-        }
+        matamoros$restoreCustomAttributes(oldPlayer, keepEverything);
         PlayerDeathHandler.handleDeath((ServerPlayer) (Object) this, oldPlayer, keepEverything);
     }
 
@@ -108,5 +102,25 @@ public abstract class ServerPlayerMixin {
         }
         long timeOfDay = level.getDayTime() % 24000L;
         return timeOfDay < ModConfig.get().player.sleep.minSleepTime || timeOfDay > ModConfig.get().player.sleep.maxSleepTime;
+    }
+    
+    @Unique
+    private void matamoros$restoreCustomAttributes(ServerPlayer oldPlayer, boolean keepEverything) {
+        if (keepEverything) {
+            if (oldPlayer instanceof PlayerRegenAccess oldAccess && this instanceof PlayerRegenAccess newAccess) {
+                newAccess.matamoros$setNaturalRegenTimer(oldAccess.matamoros$getNaturalRegenTimer());
+            }
+            if (oldPlayer instanceof PlayerNutritionAccess oldAccess && this instanceof PlayerNutritionAccess newAccess) {
+                newAccess.matamoros$setPhytonutrients(oldAccess.matamoros$getPhytonutrients());
+                newAccess.matamoros$setSugar(oldAccess.matamoros$getSugar());
+            }
+        }
+        if (oldPlayer instanceof PlayerDeathAccess oldAccess && this instanceof PlayerDeathAccess newAccess) {
+            newAccess.matamoros$setDiedBefore(oldAccess.matamoros$hasDiedBefore());
+        }
+        if (oldPlayer instanceof PlayerFirstJoinAccess oldAccess && this instanceof PlayerFirstJoinAccess newAccess) {
+            newAccess.matamoros$setJoinedBefore(oldAccess.matamoros$hasJoinedBefore());
+            newAccess.matamoros$setSaturationTargetPlayTime(oldAccess.matamoros$getSaturationTargetPlayTime());
+        }
     }
 }
