@@ -13,6 +13,7 @@ import com.moros.core.entity.ModEntities;
 import com.moros.core.item.CustomItemAttributes;
 import com.moros.core.item.CustomItemDurability;
 import com.moros.core.item.CustomItemFood;
+import com.moros.core.item.CustomItemStackSize;
 import com.moros.core.item.ModItems;
 import com.moros.core.menu.ModMenus;
 import com.moros.equipment.material.ModArmorMaterials;
@@ -56,6 +57,7 @@ public class Matamoros implements ModInitializer {
 		CustomItemDurability.initialize();
 		CustomItemAttributes.initialize();
 		CustomItemFood.initialize();
+		CustomItemStackSize.initialize();
 		AnimalAttributeHandler.initialize();
 		AnimalHealthHandler.initialize();
 		ModBrewingRecipes.initialize();
