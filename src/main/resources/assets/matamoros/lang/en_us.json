@@ -254,5 +254,8 @@
   "item.matamoros.sweet_berry_cookie": "Red Berry Cookie",
   "item.matamoros.blue_berry_cookie": "Blue Berry Cookie",
   "item.matamoros.glow_berry_cookie": "Glow Berry Cookie",
-  "item.matamoros.melon_popsicle": "Melon Popsicle"
+  "item.matamoros.melon_popsicle": "Melon Popsicle",
+  "commands.matamoros.deaths.single": "This world has claimed 1 life",
+  "commands.matamoros.deaths.multiple": "This world has claimed %s lives",
+  "scoreboard.matamoros.deaths": "Deaths"
 }

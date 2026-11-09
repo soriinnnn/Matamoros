@@ -4,6 +4,7 @@
 	"compatibilityLevel": "JAVA_21",
 	"client": [
 		"gui.GuiMixin",
+		"gui.PlayerTabOverlayMixin",
 		"interaction.MultiPlayerGameModeMixin",
 		"player.LocalPlayerMixin",
 		"recipebook.RecipeBookComponentMixin",

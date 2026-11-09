@@ -6,6 +6,7 @@ public class PlayerConfig {
     public Regen regen = new Regen();
     public Sleep sleep = new Sleep();
     public Environment environment = new Environment();
+    public Death death = new Death();
 
     public static class Scaling {
         public float baseMaxHealthAndFood = 6.0F;
@@ -39,5 +40,10 @@ public class PlayerConfig {
     public static class Environment {
         public boolean rainMiningFatigue = true;
         public float rainExhaustionDrain = 0.0005F;
+    }
+
+    public static class Death {
+        public int dragonMaxArmor = 40;
+        public int dragonArmorPerDeath = 1;
     }
 }

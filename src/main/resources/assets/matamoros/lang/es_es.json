@@ -254,5 +254,8 @@
   "item.matamoros.sweet_berry_cookie": "Galleta de bayas rojas",
   "item.matamoros.blue_berry_cookie": "Galleta de bayas azules",
   "item.matamoros.glow_berry_cookie": "Galleta de bayas luminosas",
-  "item.matamoros.melon_popsicle": "Helado de sandía"
+  "item.matamoros.melon_popsicle": "Helado de sandía",
+  "commands.matamoros.deaths.single": "Este mundo se ha cobrado 1 vida",
+  "commands.matamoros.deaths.multiple": "Este mundo se ha cobrado %s vidas",
+  "scoreboard.matamoros.deaths": "Muertes"
 }

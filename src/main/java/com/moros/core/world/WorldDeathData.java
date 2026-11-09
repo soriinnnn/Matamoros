@@ -40,8 +40,4 @@ public class WorldDeathData extends SavedData {
         this.deaths++;
         this.setDirty();
     }
-
-    public int getDragonArmor() {
-        return Math.min(40, this.deaths);
-    }
 }

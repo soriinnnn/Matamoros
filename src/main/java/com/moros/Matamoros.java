@@ -28,6 +28,8 @@ import com.moros.core.world.worldgen.ModWorldGen;
 import com.moros.core.trade.ModTradeHandler;
 import com.moros.player.survival.PlayerJoinHandler;
 import com.moros.player.survival.PlayerJoinPenaltyHandler;
+import com.moros.player.survival.PlayerDeathScoreboardHandler;
+import com.moros.core.command.DeathsCommand;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
@@ -68,6 +70,8 @@ public class Matamoros implements ModInitializer {
 		ModLootHandler.initialize();
 		PlayerJoinHandler.initialize();
 		PlayerJoinPenaltyHandler.initialize();
+		PlayerDeathScoreboardHandler.initialize();
+		DeathsCommand.initialize();
 		LOGGER.info("{} initialized successfully!", MOD_ID);
 	}
 
