@@ -260,5 +260,10 @@
   "commands.matamoros.deaths.player.single": "%s ha muerto 1 vez",
   "commands.matamoros.deaths.player.multiple": "%s ha muerto %s veces",
   "commands.matamoros.deaths.test": "Probando sonido de muerte: %s",
-  "scoreboard.matamoros.deaths": "Muertes"
+  "scoreboard.matamoros.deaths": "Muertes",
+  "message.matamoros.compass.coords": "%s %s %s | %s",
+  "direction.matamoros.north": "Norte",
+  "direction.matamoros.south": "Sur",
+  "direction.matamoros.east": "Este",
+  "direction.matamoros.west": "Oeste"
 }

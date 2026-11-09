@@ -16,6 +16,7 @@ import com.moros.core.item.CustomItemFood;
 import com.moros.core.item.CustomItemStackSize;
 import com.moros.core.item.ModItems;
 import com.moros.core.menu.ModMenus;
+import com.moros.equipment.item.CompassInteractionHandler;
 import com.moros.equipment.material.ModArmorMaterials;
 import com.moros.equipment.material.ModMaterialTiers;
 import com.moros.core.particle.ModParticles;
@@ -64,6 +65,7 @@ public class Matamoros implements ModInitializer {
 		ModRecipes.initialize();
 		MilkDispenserBehaviors.initialize();
 		AnvilInteractionHandler.initialize();
+		CompassInteractionHandler.initialize();
 		CropHarvestHandler.initialize();
 		ModTradeHandler.initialize();
 		ModCreativeTabs.initialize();
