@@ -259,5 +259,6 @@
   "commands.matamoros.deaths.multiple": "Este mundo se ha cobrado %s vidas",
   "commands.matamoros.deaths.player.single": "%s ha muerto 1 vez",
   "commands.matamoros.deaths.player.multiple": "%s ha muerto %s veces",
+  "commands.matamoros.deaths.test": "Probando sonido de muerte: %s",
   "scoreboard.matamoros.deaths": "Muertes"
 }
