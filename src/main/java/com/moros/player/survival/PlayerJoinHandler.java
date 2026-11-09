@@ -16,12 +16,10 @@ public final class PlayerJoinHandler {
 
     private static void join(ServerPlayer player) {
         PlayerJoinPenaltyHandler.addPlayer(player);
-
         if (!(player instanceof PlayerFirstJoinAccess access) || hasJoinedBefore(player)) {
             return;
         }
         access.matamoros$setJoinedBefore(true);
-        
         PlayerSaturationHandler.applyFirstJoinSaturation(player);
     }
 }

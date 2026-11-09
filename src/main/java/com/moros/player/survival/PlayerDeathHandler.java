@@ -1,0 +1,61 @@
+package com.moros.player.survival;
+
+import com.moros.core.world.WorldDeathData;
+import net.minecraft.server.level.ServerPlayer;
+
+public final class PlayerDeathHandler {
+    private PlayerDeathHandler() {}
+
+    public static boolean isFirstDeath(ServerPlayer player) {
+        return (player instanceof PlayerDeathAccess access && !access.matamoros$hasDiedBefore());
+    }
+
+    public static boolean shouldKeepInventory(ServerPlayer player) {
+        if (isFirstDeath(player)) {
+            return true;
+        }
+        return player.experienceLevel >= 5;
+    }
+
+    public static void onPlayerDeath(ServerPlayer player) {
+        if (isFirstDeath(player)) {
+            return;
+        }
+        WorldDeathData.get(player.serverLevel()).incrementDeaths();
+    }
+
+    public static void handleDeath(ServerPlayer newPlayer, ServerPlayer oldPlayer, boolean keepEverything) {
+        if (keepEverything) {
+            return;
+        }
+        if (isFirstDeath(oldPlayer)) {
+            handleFirstDeath(newPlayer, oldPlayer);
+            return;
+        }
+        if (!shouldKeepInventory(oldPlayer)) {
+            return;
+        }
+        handleDeath(newPlayer, oldPlayer);
+    }
+    
+    private static void handleFirstDeath(ServerPlayer newPlayer, ServerPlayer oldPlayer) {
+        if (newPlayer instanceof PlayerDeathAccess newAccess) {
+            newAccess.matamoros$setDiedBefore(true);
+        }
+        newPlayer.getInventory().replaceWith(oldPlayer.getInventory());
+        newPlayer.experienceLevel = oldPlayer.experienceLevel;
+        newPlayer.totalExperience = oldPlayer.totalExperience;
+        newPlayer.experienceProgress = oldPlayer.experienceProgress;
+    }
+    
+    private static void handleDeath(ServerPlayer newPlayer, ServerPlayer oldPlayer) {
+        newPlayer.getInventory().replaceWith(oldPlayer.getInventory());
+        if (oldPlayer.experienceLevel <= 35) {
+            newPlayer.setExperienceLevels(0);
+            newPlayer.experienceProgress = 0.0F;
+            return;
+        }
+        newPlayer.setExperienceLevels(oldPlayer.experienceLevel - 5);
+        newPlayer.experienceProgress = oldPlayer.experienceProgress;
+    }
+}

@@ -67,20 +67,20 @@ public abstract class FoodDataMixin implements FoodDataOwnerAccess {
     @Inject(method = "add", at = @At("HEAD"), cancellable = true)
     private void matamoros$add(int food, float saturation, CallbackInfo ci) {
         this.foodLevel = Mth.clamp(food + this.foodLevel, 0, this.matamoros$maxFood);
-        this.saturationLevel = Mth.clamp(saturation + this.saturationLevel, 0.0F, this.matamoros$maxFood);
+        this.saturationLevel = Mth.clamp(saturation + this.saturationLevel, 0.0F, this.foodLevel);
         ci.cancel();
     }
 
     @Inject(method = "setFoodLevel", at = @At("HEAD"), cancellable = true)
     private void matamoros$setFoodLevel(int foodLevel, CallbackInfo ci) {
         this.foodLevel = Math.min(foodLevel, this.matamoros$maxFood);
-        this.saturationLevel = Math.min(this.saturationLevel, this.matamoros$maxFood);
+        this.saturationLevel = Math.min(this.saturationLevel, this.foodLevel);
         ci.cancel();
     }
 
     @Inject(method = "setSaturation", at = @At("HEAD"), cancellable = true)
     private void matamoros$setSaturation(float saturation, CallbackInfo ci) {
-        this.saturationLevel = Math.clamp(saturation, 0.0F, this.matamoros$maxFood);
+        this.saturationLevel = Math.clamp(saturation, 0.0F, this.foodLevel);
         ci.cancel();
     }
 }

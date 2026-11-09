@@ -3,6 +3,7 @@
 	"package": "com.moros.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
+		"attribute.RangedAttributeMixin",
 		"block.AbstractFurnaceBlockEntityMixin",
 		"block.AnvilBlockLandingMixin",
 		"block.AnvilBlockLifecycleMixin",
@@ -43,6 +44,7 @@
 		"entity.animal.StriderMixin",
 		"entity.animal.WaterAnimalMixin",
 		"entity.animal.WolfMixin",
+		"entity.EnderDragonMixin",
 		"entity.FallingBlockEntityMixin",
 		"entity.FoodDataMixin",
 		"entity.LivingEntityMixin",

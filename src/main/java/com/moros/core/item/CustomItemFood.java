@@ -26,16 +26,16 @@ public final class CustomItemFood {
     }
 
     private static void setItemsFood(DefaultItemComponentEvents.ModifyContext context) {
-        setFood(context, Items.GLOW_BERRIES, 1, 0.1F);
-        setFood(context, Items.SWEET_BERRIES, 1, 0.1F);
-        setFood(context, ModItems.BLUE_BERRY, 1, 0.1F);
+        setFood(context, Items.GLOW_BERRIES, 1, 0.2F);
+        setFood(context, Items.SWEET_BERRIES, 1, 0.2F);
+        setFood(context, ModItems.BLUE_BERRY, 1, 0.2F);
         
         setFood(context, Items.HONEY_BOTTLE, 4, 0.2F);
-        setFood(context, ModItems.MILK_BOWL, 1, 0.1F);
-        setFood(context, ModItems.MILK_BOTTLE, 1, 0.1F);
+        setFood(context, ModItems.MILK_BOWL, 1, 0.2F);
+        setFood(context, ModItems.MILK_BOTTLE, 1, 0.2F);
         
-        setFood(context, Items.MELON_SLICE, 2, 0.2F);
-        setFood(context, ModItems.PUMPKIN_SLICE, 3, 0.2F);
+        setFood(context, Items.MELON_SLICE, 2, 0.4F);
+        setFood(context, ModItems.PUMPKIN_SLICE, 3, 0.4F);
         setFood(context, Items.APPLE, 3, 0.4F);
         setFood(context, Items.CHORUS_FRUIT, 3, 0.4F);
 
@@ -48,7 +48,7 @@ public final class CustomItemFood {
         setFood(context, Items.BEETROOT, 2, 0.4F);
         setFood(context, ModItems.ONION, 2, 0.4F);
         setFood(context, ModItems.TOMATO, 2, 0.4F);
-        setFood(context, ModItems.CABBAGE, 2, 0.4F);
+        setFood(context, ModItems.CABBAGE, 2, 0.5F);
         setFood(context, ModItems.CABBAGE_LEAF, 1, 0.1F);
 
         setFood(context, Items.DRIED_KELP, 1, 0.2F);
@@ -74,10 +74,10 @@ public final class CustomItemFood {
         setFood(context, Items.COOKED_COD, 4, 0.8F);
         setFood(context, Items.COOKED_SALMON, 4, 0.8F);
 
-        setFood(context, Items.BREAD, 4, 0.6F);
+        setFood(context, Items.BREAD, 3, 0.8F);
         setFood(context, ModItems.BARBECUE_STICK, 8, 0.8F);
-        setFood(context, ModItems.FRIED_EGG, 4, 0.4F);
-        setFood(context, ModItems.EGG_SANDWICH, 8, 0.8F);
+        setFood(context, ModItems.FRIED_EGG, 4, 0.5F);
+        setFood(context, ModItems.EGG_SANDWICH, 10, 0.8F);
         setFood(context, ModItems.CHICKEN_SANDWICH, 10, 0.8F);
         setFood(context, ModItems.HAMBURGER, 11, 0.8F);
         setFood(context, ModItems.BACON_SANDWICH, 10, 0.8F);
@@ -89,29 +89,29 @@ public final class CustomItemFood {
         setFood(context, ModItems.KELP_ROLL_SLICE, 4, 0.8F);
 
         setFood(context, ModItems.FRUIT_SALAD, 6, 0.6F, new MobEffectInstance(MobEffects.REGENERATION, 200, 0), 1.0F);
-        setFood(context, ModItems.MIXED_SALAD, 6, 0.6F);
+        setFood(context, ModItems.MIXED_SALAD, 7, 0.6F);
         setFood(context, ModItems.NETHER_SALAD, 5, 0.6F, new MobEffectInstance(MobEffects.CONFUSION, 300, 0), 1.0F);
 
-        setFood(context, ModItems.CHICKEN_SOUP, 12, 1.0F);
-        setFood(context, ModItems.VEGETABLE_SOUP, 12, 1.0F);
-        setFood(context, ModItems.FISH_STEW, 12, 1.0F);
-        setFood(context, ModItems.PUMPKIN_SOUP, 12, 1.0F);
-        setFood(context, Items.RABBIT_STEW, 12, 1.0F);
+        setFood(context, ModItems.CHICKEN_SOUP, 14, 1.0F);
+        setFood(context, ModItems.VEGETABLE_SOUP, 14, 1.0F);
+        setFood(context, ModItems.FISH_STEW, 14, 1.0F);
+        setFood(context, ModItems.PUMPKIN_SOUP, 14, 1.0F);
+        setFood(context, Items.RABBIT_STEW, 14, 1.0F);
         setFood(context, Items.BEETROOT_SOUP, 6, 0.6F);
         setFood(context, Items.MUSHROOM_STEW, 6, 0.6F);
         setFood(context, Items.SUSPICIOUS_STEW, 6, 0.6F);
 
-        setFood(context, Items.COOKIE, 2, 0.2F);
-        setFood(context, ModItems.HONEY_COOKIE, 2, 0.2F);
-        setFood(context, ModItems.SWEET_BERRY_COOKIE, 2, 0.2F);
-        setFood(context, ModItems.BLUE_BERRY_COOKIE, 2, 0.2F);
-        setFood(context, ModItems.GLOW_BERRY_COOKIE, 2, 0.2F);
-        setFood(context, Items.PUMPKIN_PIE, 6, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0F);
-        setFood(context, ModItems.APPLE_PIE, 6, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0F);
-        setFood(context, ModItems.CHOCOLATE_PIE, 6, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0F);
-        setFood(context, ModItems.SWEET_BERRY_CHEESECAKE, 6, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0F);
-        setFood(context, ModItems.BLUE_BERRY_CHEESECAKE, 6, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0F);
-        setFood(context, ModItems.GLOW_BERRY_CHEESECAKE, 6, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0F);
+        setFood(context, Items.COOKIE, 2, 0.5F);
+        setFood(context, ModItems.HONEY_COOKIE, 2, 0.5F);
+        setFood(context, ModItems.SWEET_BERRY_COOKIE, 2, 0.5F);
+        setFood(context, ModItems.BLUE_BERRY_COOKIE, 2, 0.5F);
+        setFood(context, ModItems.GLOW_BERRY_COOKIE, 2, 0.5F);
+        setFood(context, Items.PUMPKIN_PIE, 7, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0F);
+        setFood(context, ModItems.APPLE_PIE, 7, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0F);
+        setFood(context, ModItems.CHOCOLATE_PIE, 7, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0F);
+        setFood(context, ModItems.SWEET_BERRY_CHEESECAKE, 7, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0F);
+        setFood(context, ModItems.BLUE_BERRY_CHEESECAKE, 7, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0F);
+        setFood(context, ModItems.GLOW_BERRY_CHEESECAKE, 7, 0.6F, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0F);
         setFood(context, ModItems.MELON_POPSICLE, 6, 0.6F, new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 500, 0), 1.0F);
         
         setFood(context, Items.POISONOUS_POTATO, 2, 0.4F);

@@ -1,5 +1,7 @@
 package com.moros.mixin.entity;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.moros.config.ModConfig;
 import com.moros.equipment.combat.ExperienceDamageHandler;
 import com.moros.equipment.durability.ArmorDecayHandler;
@@ -7,13 +9,17 @@ import com.moros.equipment.reach.PlayerReachHandler;
 import com.moros.mining.requirement.ToolRequirementHandler;
 import com.moros.mining.speed.MiningSpeedHandler;
 import com.moros.player.attribute.PlayerAttributeHandler;
+import com.moros.player.survival.PlayerDeathAccess;
+import com.moros.player.survival.PlayerDeathHandler;
 import com.moros.player.survival.PlayerFirstJoinAccess;
 import com.moros.player.survival.PlayerRegenAccess;
 import com.moros.player.survival.PlayerRegenHandler;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -24,7 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Player.class)
-public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinAccess {
+public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinAccess, PlayerDeathAccess {
     @Unique
     private int matamoros$lastExperienceLevel = -1;
 
@@ -33,6 +39,9 @@ public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinA
 
     @Unique
     private boolean matamoros$hasJoinedBefore = false;
+
+    @Unique
+    private boolean matamoros$hasDiedBefore = false;
 
     @Unique
     private int matamoros$saturationTargetPlayTime = -1;
@@ -58,6 +67,16 @@ public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinA
     }
 
     @Override
+    public boolean matamoros$hasDiedBefore() {
+        return this.matamoros$hasDiedBefore;
+    }
+
+    @Override
+    public void matamoros$setDiedBefore(boolean died) {
+        this.matamoros$hasDiedBefore = died;
+    }
+
+    @Override
     public int matamoros$getSaturationTargetPlayTime() {
         return this.matamoros$saturationTargetPlayTime;
     }
@@ -71,6 +90,7 @@ public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinA
     private void matamoros$addAdditionalSaveData(CompoundTag tag, CallbackInfo ci) {
         tag.putInt("matamoros:natural_regen_timer", this.matamoros$naturalRegenTimer);
         tag.putBoolean("matamoros:has_joined_before", this.matamoros$hasJoinedBefore);
+        tag.putBoolean("matamoros:has_died_before", this.matamoros$hasDiedBefore);
         tag.putInt("matamoros:saturation_target_play_time", this.matamoros$saturationTargetPlayTime);
     }
 
@@ -81,6 +101,9 @@ public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinA
         }
         if (tag.contains("matamoros:has_joined_before", Tag.TAG_BYTE)) {
             this.matamoros$hasJoinedBefore = tag.getBoolean("matamoros:has_joined_before");
+        }
+        if (tag.contains("matamoros:has_died_before", Tag.TAG_BYTE)) {
+            this.matamoros$hasDiedBefore = tag.getBoolean("matamoros:has_died_before");
         }
         if (tag.contains("matamoros:saturation_target_play_time", Tag.TAG_INT)) {
             this.matamoros$saturationTargetPlayTime = tag.getInt("matamoros:saturation_target_play_time");
@@ -135,5 +158,20 @@ public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinA
     @ModifyVariable(method = "causeFoodExhaustion", at = @At("HEAD"), argsOnly = true)
     private float matamoros$causeFoodExhaustion(float exhaustion) {
         return exhaustion * ModConfig.get().player.hunger.exhaustionMultiplier;
+    }
+
+    @WrapOperation(method = "dropEquipment", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/GameRules;getBoolean(Lnet/minecraft/world/level/GameRules$Key;)Z"))
+    private boolean matamoros$dropEquipment(GameRules rules, GameRules.Key<GameRules.BooleanValue> key, Operation<Boolean> original) {
+        if ((Object) this instanceof ServerPlayer player && PlayerDeathHandler.shouldKeepInventory(player)) {
+            return true;
+        }
+        return original.call(rules, key);
+    }
+
+    @Inject(method = "getBaseExperienceReward", at = @At("HEAD"), cancellable = true)
+    private void matamoros$getBaseExperienceReward(CallbackInfoReturnable<Integer> cir) {
+        if ((Object) this instanceof ServerPlayer player && PlayerDeathHandler.shouldKeepInventory(player)) {
+            cir.setReturnValue(0);
+        }
     }
 }

@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Unit;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
@@ -54,6 +55,11 @@ public abstract class ServerPlayerMixin {
         PlayerSaturationHandler.tick(player);
     }
 
+    @Inject(method = "die", at = @At("HEAD"))
+    private void matamoros$die(DamageSource damageSource, CallbackInfo ci) {
+        PlayerDeathHandler.onPlayerDeath((ServerPlayer) (Object) this);
+    }
+
     @Inject(method = "restoreFrom", at = @At("TAIL"))
     private void matamoros$restoreFrom(ServerPlayer oldPlayer, boolean keepEverything, CallbackInfo ci) {
         if (keepEverything && oldPlayer instanceof PlayerRegenAccess oldAccess && this instanceof PlayerRegenAccess newAccess) {
@@ -63,6 +69,10 @@ public abstract class ServerPlayerMixin {
             newAccess.matamoros$setJoinedBefore(oldAccess.matamoros$hasJoinedBefore());
             newAccess.matamoros$setSaturationTargetPlayTime(oldAccess.matamoros$getSaturationTargetPlayTime());
         }
+        if (oldPlayer instanceof PlayerDeathAccess oldAccess && this instanceof PlayerDeathAccess newAccess) {
+            newAccess.matamoros$setDiedBefore(oldAccess.matamoros$hasDiedBefore());
+        }
+        PlayerDeathHandler.handleDeath((ServerPlayer) (Object) this, oldPlayer, keepEverything);
     }
 
     @Inject(method = "startSleepInBed", at = @At("RETURN"))
