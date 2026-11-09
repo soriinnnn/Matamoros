@@ -96,6 +96,16 @@ public final class ModTags {
         public static final TagKey<Item> CRAFT_TIER_3 = tag("craft_tier_3");
         public static final TagKey<Item> CRAFT_TIER_4 = tag("craft_tier_4");
         public static final TagKey<Item> CRAFT_TIER_5 = tag("craft_tier_5");
+        public static final TagKey<Item> FOODS_HIGH_QUALITY = tag("foods/high_quality");
+        public static final TagKey<Item> FOODS_BAD_QUALITY = tag("foods/bad_quality");
+        public static final TagKey<Item> FOODS_HIGH_SUGAR = tag("foods/high_sugar");
+        public static final TagKey<Item> FOODS_HARMFUL = tag("foods/harmful");
+        public static final TagKey<Item> FOODS_NEUTRAL = tag("foods/neutral");
+        public static final TagKey<Item> FOODS_SWEETS = tag("foods/sweets");
+        public static final TagKey<Item> FOODS_SALADS = tag("foods/salads");
+        public static final TagKey<Item> FOODS_MEALS = tag("foods/meals");
+        public static final TagKey<Item> FOODS_PHYTONUTRIENTS = tag("foods/phytonutrients");
+        public static final TagKey<Item> FOODS_SUGAR = tag("foods/sugar");
 
         private static TagKey<Item> tag(String path) {
             return TagKey.create(Registries.ITEM, Matamoros.id(path));

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#c:foods/soups",
+    "#matamoros:foods/meals",
+    "matamoros:mixed_salad"
+  ]
+}

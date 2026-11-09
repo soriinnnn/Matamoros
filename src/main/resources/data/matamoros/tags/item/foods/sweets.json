@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:honey_bottle",
+    "matamoros:melon_popsicle",
+    "minecraft:cookie",
+    "matamoros:honey_cookie",
+    "matamoros:sweet_berry_cookie",
+    "matamoros:blue_berry_cookie",
+    "matamoros:glow_berry_cookie",
+    "minecraft:cake",
+    "minecraft:pumpkin_pie", 
+    "matamoros:apple_pie",
+    "matamoros:chocolate_pie",
+    "matamoros:sweet_berry_cheesecake",
+    "matamoros:blue_berry_cheesecake",
+    "matamoros:glow_berry_cheesecake"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "matamoros:hamburger",
+    "matamoros:bacon_sandwich",
+    "matamoros:chicken_sandwich",
+    "matamoros:mutton_wrap",
+    "matamoros:egg_sandwich",
+    "matamoros:barbecue_stick",
+    "matamoros:cooked_rice",
+    "matamoros:fried_rice",
+    "matamoros:kelp_roll",
+    "matamoros:kelp_roll_slice",
+    "matamoros:tropical_fish_roll"
+  ]
+}

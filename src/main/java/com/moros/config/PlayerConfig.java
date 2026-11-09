@@ -7,6 +7,7 @@ public class PlayerConfig {
     public Sleep sleep = new Sleep();
     public Environment environment = new Environment();
     public Death death = new Death();
+    public Nutrition nutrition = new Nutrition();
 
     public static class Scaling {
         public float baseMaxHealthAndFood = 6.0F;
@@ -51,5 +52,47 @@ public class PlayerConfig {
         public int minLevelToKeepInventory = 5;
         public int xpLevelLossThreshold = 35;
         public int xpLevelLossAmount = 5;
+    }
+
+    public static class Nutrition {
+        public Phytonutrients phytonutrients = new Phytonutrients();
+        public Quality quality = new Quality();
+        public Malnutrition malnutrition = new Malnutrition();
+        public Sugar sugar = new Sugar();
+
+        public static class Phytonutrients {
+            public int max = 192000;
+            public int firstDayTicks = 24000;
+            public int defaultTicks = 6000;
+            public int berryTicks = 3000;
+            public int fruitTicks = 6000;
+            public int vegetableTicks = 12000;
+            public int mealTicks = 12000;
+            public int saladTicks = 24000;
+            public int soupTicks = 36000;
+            public int harmfulPenaltyTicks = 48000;
+        }
+
+        public static class Quality {
+            public float lowMultiplier = 0.5F;
+            public float highMultiplier = 2.0F;
+        }
+
+        public static class Malnutrition {
+            public int threshold = 100;
+            public float baseExhaustion = 0.0003F;
+            public float sprintExhaustion = 0.001F;
+            public float regenIntervalFactor = 4.0F;
+        }
+
+        public static class Sugar {
+            public int max = 96000;
+            public int defaultTicks = 2400;
+            public int berrySugarTicks = 600;
+            public int fruitSugarTicks = 1200;
+            public int sweetTicks = 4800;
+            public float highMultiplier = 2.5F;
+            public int[] diabetesStageThresholds = {48000, 60000, 72000, 90000};
+        }
     }
 }

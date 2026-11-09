@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "#c:foods/vegetables",
+    "#c:foods/fruits",
+    "#c:foods/berries",
+    "#c:foods/soups",
+    "matamoros:mixed_salad",
+    "matamoros:nether_salad",
+    "matamoros:hamburger",
+    "matamoros:bacon_sandwich",
+    "matamoros:chicken_sandwich",
+    "matamoros:mutton_wrap",
+    "matamoros:barbecue_stick",
+    "matamoros:fried_rice",
+    "matamoros:kelp_roll",
+    "matamoros:kelp_roll_slice"
+  ]
+}

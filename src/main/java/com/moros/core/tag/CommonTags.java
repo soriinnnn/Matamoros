@@ -40,6 +40,11 @@ public final class CommonTags {
         public static final TagKey<Item> HOES = tag("hoes");
         public static final TagKey<Item> DAGGERS = tag("daggers");
         public static final TagKey<Item> HAMMERS = tag("hammers");
+        public static final TagKey<Item> FOODS = tag("foods");
+        public static final TagKey<Item> FOODS_BERRIES = tag("foods/berries");
+        public static final TagKey<Item> FOODS_FRUITS = tag("foods/fruits");
+        public static final TagKey<Item> FOODS_VEGETABLES = tag("foods/vegetables");
+        public static final TagKey<Item> FOODS_SOUPS = tag("foods/soups");
 
         private static TagKey<Item> tag(String path) {
             return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", path));
