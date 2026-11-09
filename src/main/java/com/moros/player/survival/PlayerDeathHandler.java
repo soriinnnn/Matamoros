@@ -1,6 +1,8 @@
 package com.moros.player.survival;
 
+import com.moros.core.network.DragonDeathSoundPayload;
 import com.moros.core.world.WorldDeathData;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.level.ServerPlayer;
 
 public final class PlayerDeathHandler {
@@ -22,6 +24,14 @@ public final class PlayerDeathHandler {
             return;
         }
         WorldDeathData.get(player.serverLevel()).incrementDeaths();
+        playDragonGrowlToAll(player);
+    }
+
+    private static void playDragonGrowlToAll(ServerPlayer player) {
+        DragonDeathSoundPayload payload = new DragonDeathSoundPayload();
+        for (ServerPlayer target : player.server.getPlayerList().getPlayers()) {
+            ServerPlayNetworking.send(target, payload);
+        }
     }
 
     public static void handleDeath(ServerPlayer newPlayer, ServerPlayer oldPlayer, boolean keepEverything) {

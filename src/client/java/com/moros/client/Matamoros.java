@@ -10,6 +10,7 @@ import com.moros.core.entity.ModEntities;
 import com.moros.core.item.ModItems;
 import com.moros.core.menu.ModMenus;
 import com.moros.core.network.IllnessSyncPayload;
+import com.moros.core.network.DragonDeathSoundPayload;
 import com.moros.core.particle.ModParticles;
 import com.moros.equipment.quality.ItemQuality;
 import net.fabricmc.api.ClientModInitializer;
@@ -27,6 +28,8 @@ import net.minecraft.client.particle.SplashParticle;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.component.DyedItemColor;
 
@@ -98,6 +101,11 @@ public class Matamoros implements ClientModInitializer {
                 if (entity instanceof AnimalHealthAccess access) {
                     access.matamoros$setIll(payload.isIll());
                 }
+            });
+        });
+        ClientPlayNetworking.registerGlobalReceiver(DragonDeathSoundPayload.TYPE, (payload, context) -> {
+            context.client().execute(() -> {
+                context.client().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.ENDER_DRAGON_GROWL, 1.0F, 1.0F));
             });
         });
     }
