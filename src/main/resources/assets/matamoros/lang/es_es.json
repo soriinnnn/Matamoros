@@ -257,5 +257,7 @@
   "item.matamoros.melon_popsicle": "Helado de sandía",
   "commands.matamoros.deaths.single": "Este mundo se ha cobrado 1 vida",
   "commands.matamoros.deaths.multiple": "Este mundo se ha cobrado %s vidas",
+  "commands.matamoros.deaths.player.single": "%s ha muerto 1 vez",
+  "commands.matamoros.deaths.player.multiple": "%s ha muerto %s veces",
   "scoreboard.matamoros.deaths": "Muertes"
 }

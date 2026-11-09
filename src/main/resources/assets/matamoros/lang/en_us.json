@@ -257,5 +257,7 @@
   "item.matamoros.melon_popsicle": "Melon Popsicle",
   "commands.matamoros.deaths.single": "This world has claimed 1 life",
   "commands.matamoros.deaths.multiple": "This world has claimed %s lives",
+  "commands.matamoros.deaths.player.single": "%s has died 1 time",
+  "commands.matamoros.deaths.player.multiple": "%s has died %s times",
   "scoreboard.matamoros.deaths": "Deaths"
 }
