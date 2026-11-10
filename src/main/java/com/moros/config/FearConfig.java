@@ -25,31 +25,31 @@ public class FearConfig {
     public static class Camel {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 6.0F;
-        public float fleeSpeedModifier = 2.4F;
+        public float fleeSpeedModifier = 2.2F;
     }
 
     public static class Cat {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 10.0F;
-        public float fleeSpeedModifier = 2.0F;
+        public float fleeSpeedModifier = 1.8F;
     }
 
     public static class Chicken {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 10.0F;
-        public float fleeSpeedModifier = 1.8F;
+        public float fleeSpeedModifier = 1.6F;
     }
 
     public static class Cow {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 6.0F;
-        public float fleeSpeedModifier = 2.0F;
+        public float fleeSpeedModifier = 1.8F;
     }
 
     public static class Goat {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 6.0F;
-        public float fleeSpeedModifier = 2.2F;
+        public float fleeSpeedModifier = 2.0F;
         public boolean counterAttack = true;
         public float counterAttackChance = 0.5F;
         public int counterAttackDurationTicks = 60;
@@ -58,13 +58,13 @@ public class FearConfig {
     public static class Horse {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 10.0F;
-        public float fleeSpeedModifier = 2.0F;
+        public float fleeSpeedModifier = 1.6F;
     }
 
     public static class Ocelot {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 10.0F;
-        public float fleeSpeedModifier = 2.0F;
+        public float fleeSpeedModifier = 1.8F;
     }
 
     public static class Pig {
@@ -82,12 +82,12 @@ public class FearConfig {
     public static class Sheep {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 6.0F;
-        public float fleeSpeedModifier = 2.0F;
+        public float fleeSpeedModifier = 1.8F;
     }
 
     public static class Wolf {
         public float detectionDistance = 12.0F;
         public float sneakDetectionDistance = 6.0F;
-        public float speedModifier = 1.8F;
+        public float speedModifier = 1.6F;
     }
 }
