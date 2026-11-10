@@ -11,7 +11,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
 
 public final class PlayerNutritionHandler {
-    public static final int DEFAULT_PHYTONUTRIENT_TICKS = 24000;
+    public static final int DEFAULT_PHYTONUTRIENT_TICKS = 72000;
     public static final int DEFAULT_SUGAR_TICKS = 0;
     public static final int INVALID_DIABETES_STAGE = -1;
 
@@ -55,7 +55,7 @@ public final class PlayerNutritionHandler {
     private static void addPhytonutrient(ServerPlayer player, ItemStack stack) {
         PlayerNutritionAccess access = (PlayerNutritionAccess) player;
         int ticks = FoodNutritionResolver.getPhytonutrientTicks(stack);
-        if (ticks <= 0) {
+        if (ticks == 0) {
             return;
         }
         int currentTicks = access.matamoros$getPhytonutrients();
@@ -65,7 +65,7 @@ public final class PlayerNutritionHandler {
     private static void addSugar(ServerPlayer player, ItemStack stack) {
         PlayerNutritionAccess access = (PlayerNutritionAccess) player;
         int ticks = FoodNutritionResolver.getSugarTicks(stack);
-        if (ticks <= 0) {
+        if (ticks == 0) {
             return;
         }
         int currentTicks = access.matamoros$getSugar();

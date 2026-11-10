@@ -7,8 +7,8 @@ public class AgricultureConfig {
     public float boneMealFailureChance = 0.9F;
     public float fertilizedSpeedMultiplier = 2.0F;
     public float cropGrowthSlowdownFactor = 4.0F;
-    public float saplingGrowthSlowdownFactor = 4.0F;
-    public float stemGrowthSlowdownFactor = 2.0F;
-    public float sugarCaneGrowthSlowdownFactor = 2.0F;
-    public float berryBushGrowthSlowdownFactor = 2.0F;
+    public int saplingGrowthSlowdownFactor = 4;
+    public int stemGrowthSlowdownFactor = 2;
+    public int sugarCaneGrowthSlowdownFactor = 2;
+    public int berryBushGrowthSlowdownFactor = 2;
 }

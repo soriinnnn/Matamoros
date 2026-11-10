@@ -35,24 +35,21 @@ public final class CropGrowthHandler {
         if (!canGrowUnderSky(level, pos, random)) {
             return false;
         }
-        int chance = Math.max(1, Math.round(ModConfig.get().agriculture.saplingGrowthSlowdownFactor));
-        return random.nextInt(chance) == 0;
+        return random.nextInt(ModConfig.get().agriculture.saplingGrowthSlowdownFactor) == 0;
     }
 
     public static boolean shouldSugarCaneGrow(ServerLevel level, BlockPos pos, RandomSource random) {
         if (!canGrowUnderSky(level, pos, random)) {
             return false;
         }
-        int chance = Math.max(1, Math.round(ModConfig.get().agriculture.sugarCaneGrowthSlowdownFactor));
-        return random.nextInt(chance) == 0;
+        return random.nextInt(ModConfig.get().agriculture.sugarCaneGrowthSlowdownFactor) == 0;
     }
 
     public static boolean shouldBerryBushGrow(ServerLevel level, BlockPos pos, RandomSource random) {
         if (!canGrowUnderSky(level, pos, random)) {
             return false;
         }
-        int chance = Math.max(1, Math.round(ModConfig.get().agriculture.berryBushGrowthSlowdownFactor));
-        return random.nextInt(chance) == 0;
+        return random.nextInt(ModConfig.get().agriculture.berryBushGrowthSlowdownFactor) == 0;
     }
 
     public static boolean shouldUnderwaterCropGrow(ServerLevel level, BlockPos pos, RandomSource random) {
