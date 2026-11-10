@@ -279,7 +279,7 @@
   "direction.matamoros.east": "East",
   "direction.matamoros.west": "West",
   "effect.matamoros.malnutrition": "Malnutrition",
-  "effect.matamoros.insulin_resistance": "Insulin Resistance",
+  "effect.matamoros.diabetes": "Diabetes",
   "tag.item.matamoros.foods.phytonutrients": "Phytonutrient Foods",
   "tag.item.matamoros.foods.sugar": "Sugary Foods"
 }

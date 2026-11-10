@@ -12,6 +12,7 @@ import com.moros.player.attribute.PlayerAttributeHandler;
 import com.moros.player.death.PlayerDeathAccess;
 import com.moros.player.death.PlayerDeathHandler;
 import com.moros.player.nutrition.PlayerNutritionAccess;
+import com.moros.player.nutrition.PlayerNutritionHandler;
 import com.moros.player.survival.PlayerFirstJoinAccess;
 import com.moros.player.survival.PlayerRegenAccess;
 import com.moros.player.survival.PlayerRegenHandler;
@@ -48,10 +49,10 @@ public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinA
     private int matamoros$saturationTargetPlayTime = -1;
 
     @Unique
-    private int matamoros$phytonutrients = 24000;
+    private int matamoros$phytonutrients = PlayerNutritionHandler.DEFAULT_PHYTONUTRIENT_TICKS;
 
     @Unique
-    private int matamoros$sugar = 0;
+    private int matamoros$sugar = PlayerNutritionHandler.DEFAULT_SUGAR_TICKS;
 
     @Override
     public int matamoros$getNaturalRegenTimer() {
@@ -208,5 +209,10 @@ public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinA
         if ((Object) this instanceof ServerPlayer player && PlayerDeathHandler.shouldKeepInventory(player)) {
             cir.setReturnValue(0);
         }
+    }
+
+    @Inject(method = "canEat", at = @At("HEAD"), cancellable = true)
+    private void matamoros$canEat(boolean canAlwaysEat, CallbackInfoReturnable<Boolean> cir) {
+        cir.setReturnValue(true);
     }
 }

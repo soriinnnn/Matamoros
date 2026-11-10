@@ -3,6 +3,7 @@ package com.moros.core.tag;
 import com.moros.Matamoros;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -132,6 +133,16 @@ public final class ModTags {
 
         private static TagKey<EntityType<?>> tag(String path) {
             return TagKey.create(Registries.ENTITY_TYPE, Matamoros.id(path));
+        }
+    }
+
+    public static final class Effects {
+        private Effects() {}
+
+        public static final TagKey<MobEffect> ALWAYS_VISIBLE_EFFECTS = tag("always_visible_effects");
+
+        private static TagKey<MobEffect> tag(String path) {
+            return TagKey.create(Registries.MOB_EFFECT, Matamoros.id(path));
         }
     }
 }

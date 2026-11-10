@@ -62,15 +62,14 @@ public class PlayerConfig {
 
         public static class Phytonutrients {
             public int max = 192000;
-            public int firstDayTicks = 24000;
             public int defaultTicks = 6000;
-            public int berryTicks = 3000;
-            public int fruitTicks = 6000;
-            public int vegetableTicks = 12000;
-            public int mealTicks = 12000;
-            public int saladTicks = 24000;
-            public int soupTicks = 36000;
-            public int harmfulPenaltyTicks = 48000;
+            public int berryTicks = 600;
+            public int fruitTicks = 1200;
+            public int vegetableTicks = 2400;
+            public int mealTicks = 6000;
+            public int saladTicks = 9000;
+            public int soupTicks = 12000;
+            public int harmfulPenaltyTicks = 6000;
         }
 
         public static class Quality {
@@ -79,20 +78,20 @@ public class PlayerConfig {
         }
 
         public static class Malnutrition {
-            public int threshold = 100;
-            public float baseExhaustion = 0.0003F;
-            public float sprintExhaustion = 0.001F;
+            public int threshold = 6000;
+            public float baseExhaustion = 0.001F;
+            public float sprintExhaustion = 0.002F;
             public float regenIntervalFactor = 4.0F;
         }
 
         public static class Sugar {
             public int max = 96000;
-            public int defaultTicks = 2400;
-            public int berrySugarTicks = 600;
-            public int fruitSugarTicks = 1200;
-            public int sweetTicks = 4800;
-            public float highMultiplier = 2.5F;
-            public int[] diabetesStageThresholds = {48000, 60000, 72000, 90000};
+            public int defaultTicks = 1200;
+            public int berrySugarTicks = 300;
+            public int fruitSugarTicks = 600;
+            public int sweetTicks = 1200;
+            public float highMultiplier = 4.0F;
+            public int[] diabetesStageThresholds = {48000, 60000, 72000, 84000};
         }
     }
 }

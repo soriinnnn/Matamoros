@@ -167,7 +167,7 @@ public abstract class LivingEntityMixin implements EffectOrderAccess {
 
     @Inject(method = "eat(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/food/FoodProperties;)Lnet/minecraft/world/item/ItemStack;", at = @At("HEAD"))
     private void matamoros$onEat(Level level, ItemStack itemStack, FoodProperties foodProperties, CallbackInfoReturnable<ItemStack> cir) {
-        if (!((Object) this instanceof ServerPlayer player) || !level.isClientSide()) {
+        if (!((Object) this instanceof ServerPlayer player) || level.isClientSide()) {
             return;
         }
         PlayerNutritionHandler.onEat(player, itemStack);
