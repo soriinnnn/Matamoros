@@ -82,7 +82,7 @@ public final class PlayerNutritionHandler {
         addEffect(player, MobEffects.POISON, 100, 0);
         addEffect(player, MobEffects.CONFUSION, 600, 0);
         if (stage >= 2) {
-            addEffect(player, MobEffects.WEAKNESS, 600, stage);
+            addEffect(player, MobEffects.WEAKNESS, 600, 0);
         }
         if (stage >= 3) {
             addEffect(player, MobEffects.BLINDNESS, 1200, 0);
