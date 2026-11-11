@@ -1,7 +1,7 @@
 package com.moros.mixin.entity;
 
 import com.moros.config.ModConfig;
-import com.moros.core.world.WorldDeathData;
+import com.moros.player.death.WorldDeathData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -37,7 +37,7 @@ public abstract class EnderDragonMixin {
         if (armor == null) {
             return;
         }
-        double targetArmor = Math.min((double) ModConfig.get().player.death.dragonMaxArmor, (double) (deaths * ModConfig.get().player.death.dragonArmorPerDeath));
+        double targetArmor = Math.min(ModConfig.get().player.death.dragonMaxArmor, (double) (deaths * ModConfig.get().player.death.dragonArmorPerDeath));
         if (armor.getBaseValue() != targetArmor) {
             armor.setBaseValue(targetArmor);
         }

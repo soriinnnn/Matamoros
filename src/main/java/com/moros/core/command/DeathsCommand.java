@@ -1,6 +1,6 @@
 package com.moros.core.command;
 
-import com.moros.core.world.WorldDeathData;
+import com.moros.player.death.WorldDeathData;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
