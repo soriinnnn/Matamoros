@@ -25,6 +25,7 @@
 		"entity.ai.GoatAiMixin",
 		"entity.ai.HurtByTargetGoalMixin",
 		"entity.ai.LeapAtTargetGoalMixin",
+		"entity.ai.NearestAttackableTargetGoalMixin",
 		"entity.ai.PathNavigationAccessor",
 		"entity.animal.AbstractChestedHorseMixin",
 		"entity.animal.AbstractHorseMixin",

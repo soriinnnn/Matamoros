@@ -283,5 +283,19 @@
   "tag.item.matamoros.foods.phytonutrients": "Comidas con fitonutrientes",
   "tag.item.matamoros.foods.sugar": "Comidas con azúcar",
   "message.matamoros.sleep.blood_moon": "La luna de sangre te impide descansar",
-  "message.matamoros.sleep.full_moon": "La luna llena te provoca insomnio"
+  "message.matamoros.sleep.full_moon": "La luna llena te provoca insomnio",
+  "message.matamoros.clock.info": "%s | Día %s | %s",
+  "message.matamoros.clock.unknown": "--:-- | Desconocido | Desconocido",
+  "moon_phase.matamoros.full_moon": "Luna llena",
+  "moon_phase.matamoros.waning_gibbous": "Luna gibosa menguante",
+  "moon_phase.matamoros.last_quarter": "Cuarto menguante",
+  "moon_phase.matamoros.waning_crescent": "Luna menguante",
+  "moon_phase.matamoros.new_moon": "Luna nueva",
+  "moon_phase.matamoros.waxing_crescent": "Luna creciente",
+  "moon_phase.matamoros.first_quarter": "Cuarto creciente",
+  "moon_phase.matamoros.waxing_gibbous": "Luna gibosa creciente",
+  "moon_phase.matamoros.blood_moon": "Luna de sangre",
+  "moon_phase.matamoros.blue_moon": "Luna azul",
+  "moon_phase.matamoros.harvest_moon": "Luna de cosecha",
+  "moon_phase.matamoros.halo_moon": "Luna con halo"
 }

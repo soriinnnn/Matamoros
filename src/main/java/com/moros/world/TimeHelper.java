@@ -24,6 +24,10 @@ public final class TimeHelper {
         return dayTime / TICKS_PER_DAY;
     }
     
+    public static long getCalendarDay(long dayTime) {
+        return (dayTime + 6000L) / TICKS_PER_DAY;
+    }
+    
     public static long getTimeOfDay(long dayTime) {
         return Math.floorMod(dayTime, TICKS_PER_DAY);
     }
@@ -84,6 +88,16 @@ public final class TimeHelper {
         float skyAngle = (float) (dayFraction * 2.0D + eased) / 3.0F;
         float brightness = Mth.cos(skyAngle * Mth.TWO_PI) * 2.0F + 0.5F;
         return 1.0F - Mth.clamp(brightness, 0.0F, 1.0F);
+    }
+
+    public static int ticksToMinutes(long dayTime) {
+        long timeOfDay = getTimeOfDay(dayTime);
+        return (int) ((timeOfDay % 1000L) * 60L / 1000L);
+    }
+
+    public static int ticksToHours(long dayTime) {
+        long timeOfDay = getTimeOfDay(dayTime);
+        return (int) ((timeOfDay / 1000L + 6L) % 24L);
     }
 
     public static int secondsToTicks(int seconds) {
