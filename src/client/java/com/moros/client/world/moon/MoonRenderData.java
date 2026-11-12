@@ -51,8 +51,8 @@ public record MoonRenderData(
                 BLOOD_MOON_TEXTURE,
                 ModConfig.get().moon.blood.moonScale,
                 0.35F,
-                new Vec3(0.11, 0.012, 0.012),
-                new Vec3(0.12, 0.015, 0.015)
+                new Vec3(0.075, 0.010, 0.010),
+                new Vec3(0.085, 0.012, 0.012)
         ));
         map.put(MoonPhaseType.BLUE_MOON, new MoonRenderData(
                 BLUE_MOON_TEXTURE,

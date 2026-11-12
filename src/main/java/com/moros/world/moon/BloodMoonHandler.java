@@ -52,7 +52,7 @@ public final class BloodMoonHandler {
         if (TimeHelper.isDay(level.getDayTime())) {
             handleDay(level);
         }
-        else {
+        else if (TimeHelper.isNight(level.getDayTime())) {
             handleNight(level);
         }
     }
@@ -69,7 +69,7 @@ public final class BloodMoonHandler {
 
     private static void handleNight(ServerLevel level) {
         if (level.isRaining() || level.isThundering()) {
-            int remaining = (int) TimeHelper.getTicksUntilDay(level.getDayTime());
+            int remaining = (int) TimeHelper.getRemainingNightTicks(level.getDayTime());
             level.setWeatherParameters(remaining, 0, false, false);
         }
         spawnMonsterWave(level);

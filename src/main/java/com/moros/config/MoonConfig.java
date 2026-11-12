@@ -9,23 +9,23 @@ public class MoonConfig {
     
     public static class Halo {
         public long dayInterval = 128L;
-        public float moonScale = 8.0F;
+        public float moonScale = 4.0F;
     }
 
     public static class Harvest {
         public long dayOffset = 8L;
         public long dayInterval = 32L;
-        public float moonScale = 8.0F;
+        public float moonScale = 4.0F;
     }
 
     public static class Blue {
         public long dayInterval = 128L;
-        public float moonScale = 8.0F;
+        public float moonScale = 4.0F;
     }
 
     public static class Blood {
         public long dayInterval = 32L;
-        public float moonScale = 8.0F;
+        public float moonScale = 4.0F;
         public boolean forceDayThunderstorm = true;
         public boolean buffHostileMobs = true;
         public float hostileMobFollowRange = 128.0F;
