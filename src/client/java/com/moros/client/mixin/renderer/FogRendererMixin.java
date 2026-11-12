@@ -3,7 +3,6 @@ package com.moros.client.mixin.renderer;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.moros.client.world.moon.MoonRenderData;
 import com.moros.client.world.moon.MoonRendererHelper;
-import com.moros.config.ModConfig;
 import com.moros.world.TimeHelper;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -26,8 +25,8 @@ public abstract class FogRendererMixin {
     private static float fogBlue;
 
     @Inject(method = "setupColor", at = @At("TAIL"))
-    private static void matamoros$setupColor$applyBloodMoonFog(Camera camera, float partialTicks, ClientLevel level, int renderDistanceChunks, float bossColorModifier, CallbackInfo ci) {
-        if (!ModConfig.get().moon.blood.redFog || level.dimension() != Level.OVERWORLD) {
+    private static void matamoros$setupColor$applyMoonFog(Camera camera, float partialTicks, ClientLevel level, int renderDistanceChunks, float bossColorModifier, CallbackInfo ci) {
+        if (level.dimension() != Level.OVERWORLD) {
             return;
         }
         MoonRenderData data = MoonRendererHelper.getMoonData(level);

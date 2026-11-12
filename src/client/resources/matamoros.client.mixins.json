@@ -10,6 +10,7 @@
 		"recipebook.RecipeBookComponentMixin",
 		"recipebook.RecipeToastMixin",
 		"renderer.ChickenRendererMixin",
+		"renderer.ClientLevelMixin",
 		"renderer.CowRendererMixin",
 		"renderer.FogRendererMixin",
 		"renderer.GoatRendererMixin",

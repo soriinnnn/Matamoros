@@ -79,10 +79,11 @@ public final class TimeHelper {
     }
 
     public static float getNightFactor(long dayTime, float partialTicks) {
-        float time = getTimeOfDay(dayTime) + partialTicks;
-        float fadeIn = Mth.clamp((time - DUSK_START_TICK) / (DUSK_END_TICK - DUSK_START_TICK), 0.0F, 1.0F);
-        float fadeOut = Mth.clamp((DAWN_END_TICK - time) / (DAWN_END_TICK - DAWN_START_TICK), 0.0F, 1.0F);
-        return Math.min(fadeIn, fadeOut);
+        double dayFraction = Mth.frac((dayTime + (double) partialTicks) / TICKS_PER_DAY - 0.25D);
+        double eased = 0.5D - Math.cos(dayFraction * Math.PI) / 2.0D;
+        float skyAngle = (float) (dayFraction * 2.0D + eased) / 3.0F;
+        float brightness = Mth.cos(skyAngle * Mth.TWO_PI) * 2.0F + 0.5F;
+        return 1.0F - Mth.clamp(brightness, 0.0F, 1.0F);
     }
 
     public static int secondsToTicks(int seconds) {
