@@ -1,6 +1,9 @@
 package com.moros.agriculture.crop;
 
 import com.moros.config.ModConfig;
+import com.moros.world.moon.MoonEventHandler;
+import com.moros.world.moon.MoonPhaseType;
+import com.moros.world.moon.MoonSavedData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -31,7 +34,7 @@ public final class CropBlightHandler {
 
     public static boolean handleBlightTick(ServerLevel level, BlockPos pos, BlockState state, RandomSource random) {
         if (!isBlighted(state)) {
-            return false;
+            return tryBlightCrop(level, pos, state, random);
         }
         int witherChance = ModConfig.get().agriculture.blightWitherChance;
         if (witherChance > 0 && random.nextInt(witherChance) == 0) {
@@ -49,6 +52,21 @@ public final class CropBlightHandler {
                 stack.shrink(1);
                 level.levelEvent(LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, pos, 0);
             }
+            return true;
+        }
+        return false;
+    }
+    
+    private static boolean tryBlightCrop(ServerLevel level, BlockPos pos, BlockState state, RandomSource random) {
+        if (level.dimension() != Level.OVERWORLD || !MoonEventHandler.isNight(level)) {
+            return false;
+        }
+        if (MoonSavedData.get(level).getCurrentPhase() != MoonPhaseType.BLOOD_MOON) {
+            return false;
+        }
+        int blightChance = ModConfig.get().agriculture.bloodMoonBlightChance;
+        if (blightChance > 0 && random.nextInt(blightChance) == 0) {
+            blight(level, pos, state);
             return true;
         }
         return false;

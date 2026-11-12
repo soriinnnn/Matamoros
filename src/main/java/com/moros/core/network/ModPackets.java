@@ -25,6 +25,7 @@ public final class ModPackets {
         PayloadTypeRegistry.playC2S().register(PlayerReadyPayload.TYPE, PlayerReadyPayload.STREAM_CODEC);
         PayloadTypeRegistry.playS2C().register(IllnessSyncPayload.TYPE, IllnessSyncPayload.STREAM_CODEC);
         PayloadTypeRegistry.playS2C().register(GlobalDeathSoundPayload.TYPE, GlobalDeathSoundPayload.STREAM_CODEC);
+        PayloadTypeRegistry.playS2C().register(SyncMoonPhasePayload.TYPE, SyncMoonPhasePayload.STREAM_CODEC);
         ServerPlayNetworking.registerGlobalReceiver(CycleQualityPayload.TYPE, cycleQualityHandler);
         ServerPlayNetworking.registerGlobalReceiver(ToggleCraftingPayload.TYPE, toggleCraftingHandler);
         ServerPlayNetworking.registerGlobalReceiver(PlayerReadyPayload.TYPE, playerReadyHandler);

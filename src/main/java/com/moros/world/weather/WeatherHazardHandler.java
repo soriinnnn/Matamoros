@@ -14,7 +14,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
 public final class WeatherHazardHandler {
-    private static final int STRIKE_INTERVAL = 80;
+    private static final int STRIKE_TICK_INTERVAL = 80;
     private static final int STRIKE_CHANCE = 3;
     private static final int STRIKE_RADIUS = 20;
     private static final int LIGHTNING_ROD_SEARCH_RADIUS = 48;
@@ -29,7 +29,7 @@ public final class WeatherHazardHandler {
         if (level.dimension() != Level.OVERWORLD || !level.isThundering()) {
             return;
         }
-        if (level.getGameTime() % STRIKE_INTERVAL != 0) {
+        if (level.getGameTime() % STRIKE_TICK_INTERVAL != 0) {
             return;
         }
         for (ServerPlayer player : level.players()) {

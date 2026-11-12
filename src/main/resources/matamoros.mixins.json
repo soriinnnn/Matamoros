@@ -14,6 +14,7 @@
 		"block.CropBlockMixin",
 		"block.EnchantingTableBlockMixin",
 		"block.FarmBlockMixin",
+		"block.GrassBlockMixin",
 		"block.SaplingBlockMixin",
 		"block.StemBlockMixin",
 		"block.SugarCaneBlockMixin",

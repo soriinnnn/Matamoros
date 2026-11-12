@@ -11,7 +11,9 @@ import com.moros.core.item.ModItems;
 import com.moros.core.menu.ModMenus;
 import com.moros.core.network.IllnessSyncPayload;
 import com.moros.core.network.GlobalDeathSoundPayload;
+import com.moros.core.network.SyncMoonPhasePayload;
 import com.moros.client.death.DeathSoundPlayer;
+import com.moros.client.world.moon.MoonRendererHelper;
 import com.moros.core.particle.ModParticles;
 import com.moros.equipment.quality.ItemQuality;
 import net.fabricmc.api.ClientModInitializer;
@@ -105,6 +107,11 @@ public class Matamoros implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(GlobalDeathSoundPayload.TYPE, (payload, context) -> {
             context.client().execute(() -> {
                 DeathSoundPlayer.play(payload.soundType(), context.client().getSoundManager());
+            });
+        });
+        ClientPlayNetworking.registerGlobalReceiver(SyncMoonPhasePayload.TYPE, (payload, context) -> {
+            context.client().execute(() -> {
+                MoonRendererHelper.setMoonPhase(payload.phase());
             });
         });
     }

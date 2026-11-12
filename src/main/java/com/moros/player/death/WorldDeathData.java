@@ -1,4 +1,4 @@
-package com.moros.core.world;
+package com.moros.player.death;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;

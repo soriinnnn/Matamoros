@@ -11,8 +11,12 @@ import com.moros.player.death.PlayerDeathHandler;
 import com.moros.player.nutrition.PlayerNutritionAccess;
 import com.moros.player.nutrition.PlayerNutritionHandler;
 import com.moros.player.survival.*;
+import com.moros.world.moon.MoonPhaseType;
+import com.moros.world.moon.MoonSavedData;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Unit;
 import net.minecraft.world.damagesource.DamageSource;
@@ -69,6 +73,24 @@ public abstract class ServerPlayerMixin {
     private void matamoros$restoreFrom(ServerPlayer oldPlayer, boolean keepEverything, CallbackInfo ci) {
         matamoros$restoreCustomAttributes(oldPlayer, keepEverything);
         PlayerDeathHandler.handleDeath((ServerPlayer) (Object) this, oldPlayer, keepEverything);
+    }
+
+    @Inject(method = "startSleepInBed", at = @At("HEAD"), cancellable = true)
+    private void matamoros$startSleepInBed$moonPhaseRefusal(BlockPos pos, CallbackInfoReturnable<Either<Player.BedSleepingProblem, Unit>> cir) {
+        ServerPlayer player = (ServerPlayer) (Object) this;
+        ServerLevel level = player.serverLevel();
+        if (level.dimension() != Level.OVERWORLD) {
+            return;
+        }
+        MoonPhaseType phase = MoonSavedData.get(level).getCurrentPhase();
+        if (phase == MoonPhaseType.BLOOD_MOON) {
+            player.displayClientMessage(Component.translatable("message.matamoros.sleep.blood_moon"), true);
+            cir.setReturnValue(Either.left(Player.BedSleepingProblem.OTHER_PROBLEM));
+        }
+        else if (phase == MoonPhaseType.FULL_MOON) {
+            player.displayClientMessage(Component.translatable("message.matamoros.sleep.full_moon"), true);
+            cir.setReturnValue(Either.left(Player.BedSleepingProblem.OTHER_PROBLEM));
+        }
     }
 
     @Inject(method = "startSleepInBed", at = @At("RETURN"))

@@ -33,6 +33,8 @@ import com.moros.player.survival.PlayerJoinHandler;
 import com.moros.player.survival.PlayerJoinPenaltyHandler;
 import com.moros.player.death.PlayerDeathScoreboardHandler;
 import com.moros.core.command.DeathsCommand;
+import com.moros.world.moon.MoonEventHandler;
+import com.moros.world.weather.WeatherHazardHandler;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
@@ -78,6 +80,8 @@ public class Matamoros implements ModInitializer {
 		PlayerJoinPenaltyHandler.initialize();
 		PlayerDeathScoreboardHandler.initialize();
 		DeathsCommand.initialize();
+		MoonEventHandler.initialize();
+		WeatherHazardHandler.initialize();
 		LOGGER.info("{} initialized successfully!", MOD_ID);
 	}
 

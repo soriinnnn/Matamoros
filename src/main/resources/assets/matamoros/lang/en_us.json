@@ -281,5 +281,7 @@
   "effect.matamoros.malnutrition": "Malnutrition",
   "effect.matamoros.diabetes": "Diabetes",
   "tag.item.matamoros.foods.phytonutrients": "Phytonutrient Foods",
-  "tag.item.matamoros.foods.sugar": "Sugary Foods"
+  "tag.item.matamoros.foods.sugar": "Sugary Foods",
+  "message.matamoros.sleep.blood_moon": "The blood moon prevents you from resting",
+  "message.matamoros.sleep.full_moon": "The full moon gives you insomnia"
 }

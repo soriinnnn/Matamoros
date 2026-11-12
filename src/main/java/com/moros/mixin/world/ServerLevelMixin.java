@@ -3,12 +3,21 @@ package com.moros.mixin.world;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.moros.config.ModConfig;
+import com.moros.config.WeatherConfig;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.valueproviders.IntProvider;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(ServerLevel.class)
 public abstract class ServerLevelMixin {
+    @Shadow
+    @Final
+    private static IntProvider THUNDER_DELAY;
+
     @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;setDayTime(J)V"))
     private void matamoros$wrapSleepWakeTime(ServerLevel level, long dayTime, Operation<Void> original) {
         if (ModConfig.get().player.sleep.wakeUpTime <= 0 || ModConfig.get().player.sleep.wakeUpTime >= 24000) {
@@ -25,5 +34,23 @@ public abstract class ServerLevelMixin {
             return;
         }
         original.call(level);
+    }
+
+    @WrapOperation(method = "advanceWeatherCycle", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/valueproviders/IntProvider;sample(Lnet/minecraft/util/RandomSource;)I"))
+    private int matamoros$wrapWeatherDuration(IntProvider provider, RandomSource random, Operation<Integer> original) {
+        WeatherConfig config = ModConfig.get().weather;
+        if (provider == ServerLevel.RAIN_DELAY) {
+            return random.nextIntBetweenInclusive(config.minClearTime, config.maxClearTime);
+        }
+        if (provider == ServerLevel.RAIN_DURATION) {
+            return random.nextIntBetweenInclusive(config.minRainTime, config.maxRainTime);
+        }
+        if (provider == THUNDER_DELAY) {
+            return random.nextIntBetweenInclusive(config.minClearThunderTime, config.maxClearThunderTime);
+        }
+        if (provider == ServerLevel.THUNDER_DURATION) {
+            return random.nextIntBetweenInclusive(config.minThunderTime, config.maxThunderTime);
+        }
+        return original.call(provider, random);
     }
 }

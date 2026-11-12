@@ -27,6 +27,8 @@ public final class ModConfig {
     public CraftingConfig crafting = new CraftingConfig();
     public AgricultureConfig agriculture = new AgricultureConfig();
     public PlayerConfig player = new PlayerConfig();
+    public MoonConfig moon = new MoonConfig();
+    public WeatherConfig weather = new WeatherConfig();
 
     public static ModConfig get() {
         return INSTANCE;
@@ -44,6 +46,8 @@ public final class ModConfig {
         INSTANCE.crafting = loadConfig(CONFIG_DIR.resolve("crafting.json"), CraftingConfig.class, CraftingConfig::new);
         INSTANCE.agriculture = loadConfig(CONFIG_DIR.resolve("agriculture.json"), AgricultureConfig.class, AgricultureConfig::new);
         INSTANCE.player = loadConfig(CONFIG_DIR.resolve("player.json"), PlayerConfig.class, PlayerConfig::new);
+        INSTANCE.moon = loadConfig(CONFIG_DIR.resolve("moon.json"), MoonConfig.class, MoonConfig::new);
+        INSTANCE.weather = loadConfig(CONFIG_DIR.resolve("weather.json"), WeatherConfig.class, WeatherConfig::new);
     }
 
     public static void save() {
@@ -58,6 +62,8 @@ public final class ModConfig {
         saveConfig(CONFIG_DIR.resolve("crafting.json"), INSTANCE.crafting);
         saveConfig(CONFIG_DIR.resolve("agriculture.json"), INSTANCE.agriculture);
         saveConfig(CONFIG_DIR.resolve("player.json"), INSTANCE.player);
+        saveConfig(CONFIG_DIR.resolve("moon.json"), INSTANCE.moon);
+        saveConfig(CONFIG_DIR.resolve("weather.json"), INSTANCE.weather);
     }
 
     private static <T> T loadConfig(Path path, Class<T> clazz, Supplier<T> defaultSupplier) {
