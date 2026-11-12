@@ -1,7 +1,7 @@
 package com.moros.mixin.block;
 
 import com.moros.config.ModConfig;
-import com.moros.world.moon.MoonEventHandler;
+import com.moros.world.TimeHelper;
 import com.moros.world.moon.MoonPhaseType;
 import com.moros.world.moon.MoonSavedData;
 import net.minecraft.core.BlockPos;
@@ -28,10 +28,11 @@ public abstract class GrassBlockMixin extends Block {
         if (!(level instanceof ServerLevel serverLevel) || !(entity instanceof Animal animal)) {
             return;
         }
-        if (level.dimension() != Level.OVERWORLD || !MoonEventHandler.isNight(serverLevel)) {
+        
+        if (level.dimension() != Level.OVERWORLD) {
             return;
         }
-        if (MoonSavedData.get(serverLevel).getCurrentPhase() != MoonPhaseType.BLOOD_MOON) {
+        if (MoonSavedData.get(serverLevel).getCurrentPhase() != MoonPhaseType.BLOOD_MOON || !TimeHelper.isNight(level.getDayTime())) {
             return;
         }
         if (animal.getRandom().nextInt(ModConfig.get().moon.blood.witherRoseChance) != 0) {
@@ -45,7 +46,6 @@ public abstract class GrassBlockMixin extends Block {
         if (!serverLevel.canSeeSky(abovePos)) {
             return;
         }
-        
         serverLevel.setBlock(abovePos, Blocks.WITHER_ROSE.defaultBlockState(), Block.UPDATE_ALL);
     }
 }

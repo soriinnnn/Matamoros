@@ -29,14 +29,13 @@ public class MoonConfig {
         public boolean forceDayThunderstorm = true;
         public boolean buffHostileMobs = true;
         public float hostileMobFollowRange = 128.0F;
-        public int witherRoseChance = 256;
+        public int witherRoseChance = 2048;
         public int maxNearbyMonsters = 32;
         public boolean redFog = true;
     }
 
     public static class Lighting {
-        public float newMoonLightMultiplier = 0.05F;
-        public float fullMoonLightMultiplier = 1.2F;
-        public float fullMoonLightBonus = 0.035F;
+        public float newMoonAmbientLight = 0.005F;
+        public float fullMoonAmbientLight = 0.11F;
     }
 }

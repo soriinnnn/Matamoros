@@ -16,6 +16,6 @@ public abstract class LightTextureMixin {
         if (level.dimension() != Level.OVERWORLD) {
             return original.call(level, partialTicks);
         }
-        return MoonRendererHelper.getAdjustedSkyLight(level, original.call(level, partialTicks));
+        return MoonRendererHelper.getAdjustedSkyLight(level, original.call(level, partialTicks), partialTicks);
     }
 }

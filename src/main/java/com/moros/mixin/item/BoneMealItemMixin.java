@@ -19,7 +19,7 @@ public abstract class BoneMealItemMixin {
         BlockState state = level.getBlockState(pos);
         if (CropBlightHandler.isBlighted(state)) {
             if (!level.isClientSide()) {
-                CropBlightHandler.cure(level, pos, state);
+                CropBlightHandler.cureCrop(level, pos, state);
                 stack.shrink(1);
             }
             cir.setReturnValue(true);

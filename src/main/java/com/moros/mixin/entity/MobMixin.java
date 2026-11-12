@@ -4,16 +4,21 @@ import com.moros.equipment.durability.ArmorDecayHandler;
 import com.moros.equipment.durability.DurabilityGenerator;
 import com.moros.equipment.item.filter.ModItemFilter;
 import com.moros.equipment.quality.QualityGenerator;
+import com.moros.world.moon.MoonEventHandler;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ServerLevelAccessor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Mob.class)
 public abstract class MobMixin {
@@ -38,5 +43,10 @@ public abstract class MobMixin {
     @Redirect(method = "dropCustomDeathLoot", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;setDamageValue(I)V"))
     private void matamoros$dropCustomDeathLoot(ItemStack stack, int vanillaRandomDamage) {
         stack.setDamageValue(Math.min(stack.getDamageValue(), stack.getMaxDamage() - 1));
+    }
+
+    @Inject(method = "finalizeSpawn", at = @At("TAIL"))
+    private void matamoros$finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, SpawnGroupData spawnGroupData, CallbackInfoReturnable<SpawnGroupData> cir) {
+        MoonEventHandler.onSpawn((Mob) (Object) this, level.getLevel());
     }
 }

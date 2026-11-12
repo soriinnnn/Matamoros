@@ -1,7 +1,7 @@
 package com.moros.agriculture.crop;
 
 import com.moros.config.ModConfig;
-import com.moros.world.moon.MoonEventHandler;
+import com.moros.world.TimeHelper;
 import com.moros.world.moon.MoonPhaseType;
 import com.moros.world.moon.MoonSavedData;
 import net.minecraft.core.BlockPos;
@@ -21,12 +21,12 @@ public final class CropBlightHandler {
         return state.hasProperty(CropStateProperties.BLIGHTED) && state.getValue(CropStateProperties.BLIGHTED);
     }
 
-    public static void cure(Level level, BlockPos pos, BlockState state) {
+    public static void cureCrop(Level level, BlockPos pos, BlockState state) {
         level.setBlock(pos, state.setValue(CropStateProperties.BLIGHTED, false), Block.UPDATE_ALL);
         level.levelEvent(LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, pos, 0);
     }
 
-    public static void blight(Level level, BlockPos pos, BlockState state) {
+    public static void blightCrop(Level level, BlockPos pos, BlockState state) {
         if (state.hasProperty(CropStateProperties.BLIGHTED) && !state.getValue(CropStateProperties.BLIGHTED)) {
             level.setBlock(pos, state.setValue(CropStateProperties.BLIGHTED, true), Block.UPDATE_ALL);
         }
@@ -58,15 +58,15 @@ public final class CropBlightHandler {
     }
     
     private static boolean tryBlightCrop(ServerLevel level, BlockPos pos, BlockState state, RandomSource random) {
-        if (level.dimension() != Level.OVERWORLD || !MoonEventHandler.isNight(level)) {
+        if (level.dimension() != Level.OVERWORLD) {
             return false;
         }
-        if (MoonSavedData.get(level).getCurrentPhase() != MoonPhaseType.BLOOD_MOON) {
+        if (MoonSavedData.get(level).getCurrentPhase() != MoonPhaseType.BLOOD_MOON || !TimeHelper.isNight(level.getDayTime())) {
             return false;
         }
         int blightChance = ModConfig.get().agriculture.bloodMoonBlightChance;
         if (blightChance > 0 && random.nextInt(blightChance) == 0) {
-            blight(level, pos, state);
+            blightCrop(level, pos, state);
             return true;
         }
         return false;

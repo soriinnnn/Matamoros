@@ -1,6 +1,7 @@
 package com.moros.world.moon;
 
 import com.moros.core.network.SyncMoonPhasePayload;
+import com.moros.world.TimeHelper;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -12,7 +13,7 @@ import org.jetbrains.annotations.NotNull;
 public class MoonSavedData extends SavedData {
     private static final String DATA_NAME = "matamoros_moon";
 
-    private MoonPhaseType currentPhase = MoonPhaseType.NORMAL;
+    private MoonPhaseType currentPhase = MoonPhaseType.FULL_MOON;
     private long lastCheckedDay = -1L;
     private boolean forced = false;
 
@@ -33,7 +34,7 @@ public class MoonSavedData extends SavedData {
             data.currentPhase = MoonPhaseType.valueOf(phaseName);
         } 
         catch (IllegalArgumentException e) {
-            data.currentPhase = MoonPhaseType.NORMAL;
+            data.currentPhase = MoonPhaseType.FULL_MOON;
         }
         data.lastCheckedDay = tag.getLong("LastCheckedDay");
         data.forced = tag.getBoolean("Forced");
@@ -53,7 +54,7 @@ public class MoonSavedData extends SavedData {
     }
 
     public void update(ServerLevel level) {
-        long currentDay = level.getDayTime() / MoonCycleCalculator.TICKS_PER_DAY;
+        long currentDay = TimeHelper.getDay(level.getDayTime());
         if (currentDay == this.lastCheckedDay && !this.forced) {
             return;
         }
@@ -80,7 +81,7 @@ public class MoonSavedData extends SavedData {
 
     public void clearForced(ServerLevel level) {
         this.currentPhase = MoonCycleCalculator.calculate(level.getDayTime());
-        this.lastCheckedDay = level.getDayTime() / MoonCycleCalculator.TICKS_PER_DAY;
+        this.lastCheckedDay = TimeHelper.getDay(level.getDayTime());
         this.forced = false;
         setDirty();
         syncToAll(level);

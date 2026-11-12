@@ -2,26 +2,27 @@ package com.moros.world.moon;
 
 import com.moros.config.ModConfig;
 import com.moros.config.MoonConfig;
+import com.moros.world.TimeHelper;
 
 public final class MoonCycleCalculator {
-    public static final long TICKS_PER_DAY = 24000L;
-    
     private static final int MOON_CYCLE_DAYS = 8;
-    private static final int NEW_MOON_OFFSET = MOON_CYCLE_DAYS / 2;
         
     private MoonCycleCalculator() {}
 
     public static MoonPhaseType calculate(long dayTime) {
-        long day = dayTime / TICKS_PER_DAY;
-        long dayInCycle = day % MOON_CYCLE_DAYS;
-        
-        if (dayInCycle == 0) {
-            return calculateFullMoonVariant(day);
-        }
-        if (dayInCycle == NEW_MOON_OFFSET) {
-            return MoonPhaseType.NEW_MOON;
-        }
-        return MoonPhaseType.NORMAL;
+        long day = TimeHelper.getDay(dayTime);
+        int dayCycle = (int) (day % MOON_CYCLE_DAYS);
+        return switch (dayCycle) {
+            case 0 -> calculateFullMoonVariant(day);
+            case 1 -> MoonPhaseType.WANING_GIBBOUS;
+            case 2 -> MoonPhaseType.LAST_QUARTER;
+            case 3 -> MoonPhaseType.WANING_CRESCENT;
+            case 4 -> MoonPhaseType.NEW_MOON;
+            case 5 -> MoonPhaseType.WAXING_CRESCENT;
+            case 6 -> MoonPhaseType.FIRST_QUARTER;
+            case 7 -> MoonPhaseType.WAXING_GIBBOUS;
+            default -> MoonPhaseType.FULL_MOON;
+        };
     }
     
     private static MoonPhaseType calculateFullMoonVariant(long day) {
