@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:nether_cave",
+  "config": {
+    "probability": 0.15,
+    "y": {
+      "type": "minecraft:uniform",
+      "min_inclusive": {
+        "absolute": 160
+      },
+      "max_inclusive": {
+        "absolute": 330
+      }
+    },
+    "yScale": 0.5,
+    "lava_level": {
+      "absolute": 144
+    },
+    "replaceable": "#minecraft:base_stone_overworld",
+    "horizontal_radius_multiplier": 1.0,
+    "vertical_radius_multiplier": 1.0,
+    "floor_level": -0.7
+  }
+}

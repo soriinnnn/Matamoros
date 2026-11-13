@@ -29,6 +29,7 @@ public final class ModConfig {
     public PlayerConfig player = new PlayerConfig();
     public MoonConfig moon = new MoonConfig();
     public WeatherConfig weather = new WeatherConfig();
+    public WorldConfig world = new WorldConfig();
 
     public static ModConfig get() {
         return INSTANCE;
@@ -48,6 +49,7 @@ public final class ModConfig {
         INSTANCE.player = loadConfig(CONFIG_DIR.resolve("player.json"), PlayerConfig.class, PlayerConfig::new);
         INSTANCE.moon = loadConfig(CONFIG_DIR.resolve("moon.json"), MoonConfig.class, MoonConfig::new);
         INSTANCE.weather = loadConfig(CONFIG_DIR.resolve("weather.json"), WeatherConfig.class, WeatherConfig::new);
+        INSTANCE.world = loadConfig(CONFIG_DIR.resolve("world.json"), WorldConfig.class, WorldConfig::new);
     }
 
     public static void save() {
@@ -64,6 +66,7 @@ public final class ModConfig {
         saveConfig(CONFIG_DIR.resolve("player.json"), INSTANCE.player);
         saveConfig(CONFIG_DIR.resolve("moon.json"), INSTANCE.moon);
         saveConfig(CONFIG_DIR.resolve("weather.json"), INSTANCE.weather);
+        saveConfig(CONFIG_DIR.resolve("world.json"), INSTANCE.world);
     }
 
     private static <T> T loadConfig(Path path, Class<T> clazz, Supplier<T> defaultSupplier) {

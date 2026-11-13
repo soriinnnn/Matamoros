@@ -1,0 +1,159 @@
+{
+  "has_precipitation": false,
+  "temperature": 1.6,
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 3344392,
+    "water_color": 4159204,
+    "water_fog_color": 329011,
+    "sky_color": 7254527,
+    "ambient_sound": "minecraft:ambient.basalt_deltas.loop",
+    "mood_sound": {
+      "sound": "minecraft:ambient.basalt_deltas.mood",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "additions_sound": {
+      "sound": "minecraft:ambient.basalt_deltas.additions",
+      "tick_chance": 0.0111
+    },
+    "music": {
+      "sound": "minecraft:music.nether.basalt_deltas",
+      "min_delay": 12000,
+      "max_delay": 24000,
+      "replace_current_music": false
+    }
+  },
+  "creature_spawn_probability": 0.0,
+  "spawners": {
+    "ambient": [
+      {
+        "type": "minecraft:bat",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "type": "minecraft:zombie",
+        "weight": 60,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "minecraft:skeleton",
+        "weight": 45,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "minecraft:creeper",
+        "weight": 45,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "minecraft:spider",
+        "weight": 20,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "minecraft:cave_spider",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "minecraft:witch",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "minecraft:enderman",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "underground_water_creature": [
+      {
+        "type": "minecraft:glow_squid",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "matamoros:underworld_cave"
+    ]
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "matamoros:delta"
+    ],
+    [],
+    [
+      "matamoros:bedrock_layer_60",
+      "matamoros:bedrock_layer_0",
+      "matamoros:bedrock_layer_m50",
+      "matamoros:ore_underworld_copper_0to384",
+      "matamoros:ore_underworld_copper_m64to384",
+      "matamoros:ore_underworld_silver_0to384",
+      "matamoros:ore_underworld_silver_m64to384",
+      "matamoros:ore_underworld_gold_0to384",
+      "matamoros:ore_underworld_gold_m64to384",
+      "matamoros:ore_underworld_iron_0to384",
+      "matamoros:ore_underworld_iron_m64to384",
+      "matamoros:ore_underworld_mithril_m64to384",
+      "matamoros:ore_underworld_mithril_m64to0",
+      "matamoros:ore_underworld_mithril_200to384",
+      "matamoros:ore_underworld_adamantium_m64to0",
+      "matamoros:ore_underworld_adamantium_m64to384",
+      "matamoros:ore_underworld_lapis_0to384",
+      "matamoros:ore_underworld_lapis_m64to384",
+      "matamoros:ore_underworld_redstone_0to384",
+      "matamoros:ore_underworld_redstone_m64to384",
+      "matamoros:ore_underworld_diamond_m64to384",
+      "matamoros:ore_underworld_diamond_m64to0",
+      "matamoros:ore_underworld_diamond_200to384",
+      "matamoros:ore_underworld_emerald_m64to384",
+      "matamoros:ore_underworld_emerald_m64to0",
+      "matamoros:ore_underworld_emerald_200to384"
+    ],
+    [
+      "matamoros:large_dripstone",
+      "matamoros:pointed_dripstone",
+      "matamoros:glow_lichen",
+      "matamoros:spore_blossom",
+      "matamoros:cave_vines",
+      "matamoros:patch_soul_fire"
+    ],
+    [
+      "matamoros:spring_lava",
+      "matamoros:spring_water"
+    ],
+    [
+      "matamoros:twisting_vines",
+      "matamoros:weeping_vines",
+      "minecraft:brown_mushroom_normal",
+      "minecraft:red_mushroom_normal"
+    ],
+    []
+  ]
+}

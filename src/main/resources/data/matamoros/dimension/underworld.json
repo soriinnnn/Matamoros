@@ -1,0 +1,11 @@
+{
+  "type": "matamoros:underworld",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "matamoros:underworld",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "matamoros:underworld"
+    }
+  }
+}
