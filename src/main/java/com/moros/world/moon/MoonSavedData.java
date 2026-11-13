@@ -44,7 +44,7 @@ public class MoonSavedData extends SavedData {
     @Override @NotNull
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider provider) {
         tag.putString("Phase", this.currentPhase.name());
-        tag.putLong("LastDay", this.lastCheckedDay);
+        tag.putLong("LastCheckedDay", this.lastCheckedDay);
         tag.putBoolean("Forced", this.forced);
         return tag;
     }
