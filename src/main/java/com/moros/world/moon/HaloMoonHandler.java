@@ -4,13 +4,17 @@ import com.moros.config.ModConfig;
 import com.moros.world.TimeHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.random.WeightedRandomList;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class HaloMoonHandler {
     private static final int SURFACE_Y_TOLERANCE = 2;
+    public static final WeightedRandomList<MobSpawnSettings.SpawnerData> SLIME_SPAWNS = WeightedRandomList.create(new MobSpawnSettings.SpawnerData(EntityType.SLIME, 100, 1, 4));
 
     private HaloMoonHandler() {}
 

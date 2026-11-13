@@ -6,7 +6,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.random.WeightedRandomList;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.NaturalSpawner;
 import net.minecraft.world.level.StructureManager;
@@ -27,7 +26,7 @@ public abstract class NaturalSpawnerMixin {
             return;
         }
         if (HaloMoonHandler.shouldReplaceWithSlimes(level, mobCategory, pos)) {
-            cir.setReturnValue(WeightedRandomList.create(new MobSpawnSettings.SpawnerData(EntityType.SLIME, 100, 1, 4)));
+            cir.setReturnValue(HaloMoonHandler.SLIME_SPAWNS);
         }
     }
 }

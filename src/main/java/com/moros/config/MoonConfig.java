@@ -12,7 +12,7 @@ public class MoonConfig {
     public static class Halo {
         public long dayInterval = 128L;
         public float moonScale = 8.0F;
-        public int randomTickBonus = 3;
+        public int randomTickBonus = 9;
         public boolean replaceMonstersWithSlimes = true;
     }
 
@@ -20,13 +20,13 @@ public class MoonConfig {
         public long dayOffset = 8L;
         public long dayInterval = 32L;
         public float moonScale = 4.0F;
-        public int randomTickBonus = 1;
+        public int randomTickBonus = 6;
     }
 
     public static class Blue {
         public long dayInterval = 128L;
         public float moonScale = 4.0F;
-        public int randomTickBonus = 2;
+        public int randomTickBonus = 3;
     }
 
     public static class Blood {

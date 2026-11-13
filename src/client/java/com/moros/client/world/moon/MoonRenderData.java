@@ -64,8 +64,8 @@ public record MoonRenderData(
             HARVEST_MOON_TEXTURE, 
             ModConfig.get().moon.harvest.moonScale, 
             1.0F, 
-            null, 
-            null
+            new Vec3(0.030, 0.021, 0.010), 
+            new Vec3(0.072, 0.052, 0.022)
         ));
         map.put(MoonPhaseType.HALO_MOON, new MoonRenderData(
             HALO_MOON_TEXTURE, 
