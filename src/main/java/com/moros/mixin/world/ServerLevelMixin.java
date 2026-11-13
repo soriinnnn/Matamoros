@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.moros.config.ModConfig;
 import com.moros.config.WeatherConfig;
+import com.moros.world.TimeHelper;
 import com.moros.world.moon.MoonPhaseType;
 import com.moros.world.moon.MoonSavedData;
 import net.minecraft.server.level.ServerLevel;
@@ -70,6 +71,9 @@ public abstract class ServerLevelMixin {
         }
         if (phase == MoonPhaseType.HALO_MOON) {
             return randomTickSpeed + ModConfig.get().moon.halo.randomTickBonus;
+        }
+        if (phase == MoonPhaseType.BLUE_MOON && TimeHelper.getDay(level.getDayTime()) > 0) {
+            return randomTickSpeed + ModConfig.get().moon.blue.randomTickBonus;
         }
         return randomTickSpeed;
     }

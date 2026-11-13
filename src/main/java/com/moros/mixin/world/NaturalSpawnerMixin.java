@@ -1,5 +1,6 @@
 package com.moros.mixin.world;
 
+import com.moros.world.moon.BlueMoonHandler;
 import com.moros.world.moon.HaloMoonHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -20,10 +21,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(NaturalSpawner.class)
 public abstract class NaturalSpawnerMixin {
     @Inject(method = "mobsAt", at = @At("HEAD"), cancellable = true)
-    private static void matamoros$mobsAt$replaceWithSlimes(ServerLevel level, StructureManager structureManager, ChunkGenerator chunkGenerator, MobCategory mobCategory, BlockPos pos, Holder<Biome> biome, CallbackInfoReturnable<WeightedRandomList<MobSpawnSettings.SpawnerData>> cir) {
-        if (!HaloMoonHandler.shouldReplaceWithSlimes(level, mobCategory, pos)) {
+    private static void matamoros$mobsAt$moonPhaseControl(ServerLevel level, StructureManager structureManager, ChunkGenerator chunkGenerator, MobCategory mobCategory, BlockPos pos, Holder<Biome> biome, CallbackInfoReturnable<WeightedRandomList<MobSpawnSettings.SpawnerData>> cir) {
+        if (BlueMoonHandler.shouldSuppressMonsters(level, mobCategory)) {
+            cir.setReturnValue(WeightedRandomList.create());
             return;
         }
-        cir.setReturnValue(WeightedRandomList.create(new MobSpawnSettings.SpawnerData(EntityType.SLIME, 100, 1, 4)));
+        if (HaloMoonHandler.shouldReplaceWithSlimes(level, mobCategory, pos)) {
+            cir.setReturnValue(WeightedRandomList.create(new MobSpawnSettings.SpawnerData(EntityType.SLIME, 100, 1, 4)));
+        }
     }
 }

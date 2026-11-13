@@ -25,6 +25,7 @@ public final class MoonEventHandler {
         }
         MoonSavedData.get(level).update(level);
         BloodMoonHandler.onTick(level);
+        BlueMoonHandler.onTick(level);
     }
 
     public static void onSpawn(Mob mob, ServerLevel level) {

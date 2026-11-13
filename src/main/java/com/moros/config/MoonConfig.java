@@ -26,6 +26,7 @@ public class MoonConfig {
     public static class Blue {
         public long dayInterval = 128L;
         public float moonScale = 4.0F;
+        public int randomTickBonus = 2;
     }
 
     public static class Blood {

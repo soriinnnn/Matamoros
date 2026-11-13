@@ -24,7 +24,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 
 public final class BloodMoonHandler {
-    private static final int BLOOD_MOON_TICK_INTERVAL = 100;
+    private static final int MONSTER_WAVE_INTERVAL = 100;
     private static final int MONSTER_SPAWN_PER_WAVE = 2;
     private static final int MONSTER_MAX_SPAWN_BLOCK_LIGHT = 5;
     private static final float MONSTER_MIN_SPAWN_DISTANCE = 32.0F;
@@ -34,7 +34,7 @@ public final class BloodMoonHandler {
     private static final float MONSTER_DENSITY_CHECK_RADIUS_Z = 80.0F;
     private static final EntityType<?>[] SPAWNABLE_MONSTERS = new EntityType<?>[] {EntityType.ZOMBIE, EntityType.SKELETON, EntityType.SPIDER};
     
-    private static final Timer TICK_TIMER = new Timer(BLOOD_MOON_TICK_INTERVAL);
+    private static final Timer SPAWN_TIMER = new Timer(MONSTER_WAVE_INTERVAL);
     
     private BloodMoonHandler() {}
     
@@ -46,9 +46,6 @@ public final class BloodMoonHandler {
     }
 
     public static void onTick(ServerLevel level) {
-        if (!TICK_TIMER.updateTimer()) {
-            return;
-        }
         if (MoonSavedData.get(level).getCurrentPhase() != MoonPhaseType.BLOOD_MOON) {
             return;
         }
@@ -79,6 +76,9 @@ public final class BloodMoonHandler {
     }
 
     private static void spawnMonsterWave(ServerLevel level) {
+        if (!SPAWN_TIMER.updateTimer()) {
+            return;
+        }
         for (ServerPlayer player : level.players()) {
             if (!player.isAlive() || player.isSpectator() || player.isCreative()) {
                 continue;
