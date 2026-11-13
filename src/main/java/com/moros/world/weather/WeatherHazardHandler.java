@@ -1,6 +1,9 @@
 package com.moros.world.weather;
 
 import java.util.Optional;
+
+import com.moros.config.ModConfig;
+import com.moros.core.util.Timer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -14,10 +17,12 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 
 public final class WeatherHazardHandler {
-    private static final int STRIKE_TICK_INTERVAL = 80;
+    private static final int STRIKE_TICK_INTERVAL = 100;
     private static final int STRIKE_CHANCE = 3;
     private static final int STRIKE_RADIUS = 20;
     private static final int LIGHTNING_ROD_SEARCH_RADIUS = 48;
+    
+    private static final Timer TICK_TIMER = new Timer(STRIKE_TICK_INTERVAL);
 
     private WeatherHazardHandler() {}
 
@@ -29,7 +34,7 @@ public final class WeatherHazardHandler {
         if (level.dimension() != Level.OVERWORLD || !level.isThundering()) {
             return;
         }
-        if (level.getGameTime() % STRIKE_TICK_INTERVAL != 0) {
+        if (!TICK_TIMER.updateTimer()) {
             return;
         }
         for (ServerPlayer player : level.players()) {
@@ -59,6 +64,9 @@ public final class WeatherHazardHandler {
         if (rod.isPresent()) {
             target = Vec3.atBottomCenterOf(rod.get());
         } 
+        else if (level.random.nextFloat() < ModConfig.get().weather.playerDirectStrikeChance) {
+            target = player.position();
+        }
         else {
             int dx = level.random.nextIntBetweenInclusive(-STRIKE_RADIUS, STRIKE_RADIUS);
             int dz = level.random.nextIntBetweenInclusive(-STRIKE_RADIUS, STRIKE_RADIUS);

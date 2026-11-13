@@ -1,6 +1,7 @@
 package com.moros.world.moon;
 
 import com.moros.config.ModConfig;
+import com.moros.core.util.Timer;
 import com.moros.world.TimeHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -33,6 +34,8 @@ public final class BloodMoonHandler {
     private static final float MONSTER_DENSITY_CHECK_RADIUS_Z = 80.0F;
     private static final EntityType<?>[] SPAWNABLE_MONSTERS = new EntityType<?>[] {EntityType.ZOMBIE, EntityType.SKELETON, EntityType.SPIDER};
     
+    private static final Timer TICK_TIMER = new Timer(BLOOD_MOON_TICK_INTERVAL);
+    
     private BloodMoonHandler() {}
     
     public static void onSpawn(Monster monster, ServerLevel level) {
@@ -43,7 +46,7 @@ public final class BloodMoonHandler {
     }
 
     public static void onTick(ServerLevel level) {
-        if (level.getGameTime() % BLOOD_MOON_TICK_INTERVAL != 0) {
+        if (!TICK_TIMER.updateTimer()) {
             return;
         }
         if (MoonSavedData.get(level).getCurrentPhase() != MoonPhaseType.BLOOD_MOON) {
