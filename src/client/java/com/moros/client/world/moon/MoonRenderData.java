@@ -47,88 +47,88 @@ public record MoonRenderData(
     private static Map<MoonPhaseType, MoonRenderData> createMap() {
         Map<MoonPhaseType, MoonRenderData> map = new EnumMap<>(MoonPhaseType.class);
         map.put(MoonPhaseType.BLOOD_MOON, new MoonRenderData(
-                BLOOD_MOON_TEXTURE,
-                ModConfig.get().moon.blood.moonScale,
-                0.75F,
-                new Vec3(0.075, 0.010, 0.010),
-                new Vec3(0.130, 0.015, 0.015)
+            BLOOD_MOON_TEXTURE,
+            ModConfig.get().moon.blood.moonScale, 
+            0.75F, 
+            new Vec3(0.075, 0.010, 0.010), 
+            new Vec3(0.130, 0.015, 0.015)
         ));
         map.put(MoonPhaseType.BLUE_MOON, new MoonRenderData(
-                BLUE_MOON_TEXTURE,
-                ModConfig.get().moon.blue.moonScale,
-                1.0F,
-                new Vec3(0.004, 0.007, 0.018),
-                new Vec3(0.015, 0.025, 0.130)
+            BLUE_MOON_TEXTURE, 
+            ModConfig.get().moon.blue.moonScale, 
+            1.0F, 
+            new Vec3(0.004, 0.007, 0.018), 
+            new Vec3(0.015, 0.025, 0.130)
         ));
         map.put(MoonPhaseType.HARVEST_MOON, new MoonRenderData(
-                HARVEST_MOON_TEXTURE,
-                ModConfig.get().moon.harvest.moonScale,
-                1.0F,
-                null,
-                null
+            HARVEST_MOON_TEXTURE, 
+            ModConfig.get().moon.harvest.moonScale, 
+            1.0F, 
+            null, 
+            null
         ));
         map.put(MoonPhaseType.HALO_MOON, new MoonRenderData(
-                HALO_MOON_TEXTURE,
-                ModConfig.get().moon.halo.moonScale,
-                1.10F,
-                null,
-                null
+            HALO_MOON_TEXTURE, 
+            ModConfig.get().moon.halo.moonScale, 
+            1.10F, 
+            null, 
+            null
         ));
         map.put(MoonPhaseType.FULL_MOON, new MoonRenderData(
-                DEFAULT_MOON_TEXTURE,
-                1.0F,
-                0.9F,
-                null,
-                null
+            DEFAULT_MOON_TEXTURE, 
+            1.0F, 
+            0.9F, 
+            null, 
+            null
         ));
         map.put(MoonPhaseType.WANING_GIBBOUS, new MoonRenderData(
-                DEFAULT_MOON_TEXTURE,
-                1.0F,
-                0.8F,
-                null,
-                null
+            DEFAULT_MOON_TEXTURE, 
+            1.0F, 
+            0.8F, 
+            null, 
+            null
         ));
         map.put(MoonPhaseType.WAXING_GIBBOUS, new MoonRenderData(
-                DEFAULT_MOON_TEXTURE,
-                1.0F,
-                0.8F,
-                null,
-                null
+            DEFAULT_MOON_TEXTURE, 
+            1.0F, 
+            0.8F, 
+            null, 
+            null
         ));
         map.put(MoonPhaseType.LAST_QUARTER, new MoonRenderData(
-                DEFAULT_MOON_TEXTURE,
-                1.0F,
-                0.7F,
-                null,
-                null
+            DEFAULT_MOON_TEXTURE, 
+            1.0F, 
+            0.7F, 
+            null, 
+            null
         ));
         map.put(MoonPhaseType.FIRST_QUARTER, new MoonRenderData(
-                DEFAULT_MOON_TEXTURE,
-                1.0F,
-                0.7F,
-                null,
-                null
+            DEFAULT_MOON_TEXTURE, 
+            1.0F, 
+            0.7F, 
+            null, 
+            null
         ));
         map.put(MoonPhaseType.WANING_CRESCENT, new MoonRenderData(
-                DEFAULT_MOON_TEXTURE,
-                1.0F,
-                0.6F,
-                null,
-                null
+            DEFAULT_MOON_TEXTURE, 
+            1.0F, 
+            0.6F, 
+            null, 
+            null
         ));
         map.put(MoonPhaseType.WAXING_CRESCENT, new MoonRenderData(
-                DEFAULT_MOON_TEXTURE,
-                1.0F,
-                0.6F,
-                null,
-                null
+            DEFAULT_MOON_TEXTURE, 
+            1.0F, 
+            0.6F, 
+            null, 
+            null
         ));
         map.put(MoonPhaseType.NEW_MOON, new MoonRenderData(
-                DEFAULT_MOON_TEXTURE,
-                1.0F,
-                0.5F,
-                null,
-                null
+            DEFAULT_MOON_TEXTURE, 
+            1.0F, 
+            0.5F, 
+            null, 
+            null
         ));
         return Collections.unmodifiableMap(map);
     }

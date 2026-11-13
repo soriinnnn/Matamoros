@@ -27,19 +27,21 @@ public final class MoonEventHandler {
         BloodMoonHandler.onTick(level);
     }
 
-    private static void onJoin(ServerPlayer player) {
-        MoonSavedData.get(player.serverLevel()).syncToPlayer(player);
-    }
-    
     public static void onSpawn(Mob mob, ServerLevel level) {
         if (level.dimension() != Level.OVERWORLD) {
             return;
         }
         if (mob instanceof Monster monster) {
             BloodMoonHandler.onSpawn(monster, level);
+            FullMoonHandler.onSpawn(monster, level);
+            NewMoonHandler.onSpawn(monster, level);
         }
     }
 
+    private static void onJoin(ServerPlayer player) {
+        MoonSavedData.get(player.serverLevel()).syncToPlayer(player);
+    }
+    
     private static void onWorldChange(ServerPlayer player, ServerLevel destination) {
         if (destination.dimension() == Level.OVERWORLD) {
             MoonSavedData.get(destination).syncToPlayer(player);

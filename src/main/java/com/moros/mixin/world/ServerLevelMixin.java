@@ -4,13 +4,17 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.moros.config.ModConfig;
 import com.moros.config.WeatherConfig;
+import com.moros.world.moon.MoonPhaseType;
+import com.moros.world.moon.MoonSavedData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(ServerLevel.class)
 public abstract class ServerLevelMixin {
@@ -52,5 +56,21 @@ public abstract class ServerLevelMixin {
             return random.nextIntBetweenInclusive(config.minThunderTime, config.maxThunderTime);
         }
         return original.call(provider, random);
+    }
+
+    @ModifyVariable(method = "tickChunk", at = @At("HEAD"), argsOnly = true, ordinal = 0)
+    private int matamoros$modifyRandomTickSpeed(int randomTickSpeed) {
+        ServerLevel level = (ServerLevel) (Object) this;
+        if (level.dimension() != Level.OVERWORLD || randomTickSpeed <= 0) {
+            return randomTickSpeed;
+        }
+        MoonPhaseType phase = MoonSavedData.get(level).getCurrentPhase();
+        if (phase == MoonPhaseType.HARVEST_MOON) {
+            return randomTickSpeed + ModConfig.get().moon.harvest.randomTickBonus;
+        }
+        if (phase == MoonPhaseType.HALO_MOON) {
+            return randomTickSpeed + ModConfig.get().moon.halo.randomTickBonus;
+        }
+        return randomTickSpeed;
     }
 }

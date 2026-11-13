@@ -51,6 +51,7 @@
 		"entity.LivingEntityMixin",
 		"entity.MobAccessor",
 		"entity.MobMixin",
+		"entity.monster.SlimeMixin",
 		"entity.PlayerAccessor",
 		"entity.PlayerMixin",
 		"entity.ServerPlayerAccessor",
@@ -87,6 +88,7 @@
 		"recipe.SmithingTransformRecipeMixin",
 		"recipe.SmithingTrimRecipeMixin",
 		"world.LootTableMixin",
+		"world.NaturalSpawnerMixin",
 		"world.ServerLevelMixin"
 	],
 	"injectors": {
