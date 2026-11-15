@@ -87,8 +87,12 @@
 		"recipe.SimpleCookingSerializerMixin",
 		"recipe.SmithingTransformRecipeMixin",
 		"recipe.SmithingTrimRecipeMixin",
+		"world.BaseFireBlockMixin",
 		"world.LootTableMixin",
 		"world.NaturalSpawnerMixin",
+		"world.NetherPortalBlockMixin",
+		"world.PortalForcerMixin",
+		"world.PortalShapeMixin",
 		"world.ServerLevelMixin"
 	],
 	"injectors": {

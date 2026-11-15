@@ -6,8 +6,8 @@ public class WorldConfig {
     public Spawners spawners = new Spawners();
 
     public static class Portals {
-        public int bottomYMargin = 5;
-        public int surfacePenaltyDurationTicks = 200;
+        public int overworldMaxY = -60;
+        public int underworldMaxY = -60;
     }
 
     public static class Structures {

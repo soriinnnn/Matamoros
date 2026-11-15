@@ -1,0 +1,54 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "OR": [
+          { "axis": "x", "origin": "nether" },
+          { "axis": "x", "destination": "nether" }
+        ]
+      },
+      "apply": { "model": "matamoros:block/nether_portal_red_ns" }
+    },
+    {
+      "when": {
+        "OR": [
+          { "axis": "z", "origin": "nether" },
+          { "axis": "z", "destination": "nether" }
+        ]
+      },
+      "apply": { "model": "matamoros:block/nether_portal_red_ew" }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "origin": "overworld|underworld",
+        "destination": "spawn"
+      },
+      "apply": { "model": "matamoros:block/spawn_portal_ns" }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "origin": "overworld|underworld",
+        "destination": "spawn"
+      },
+      "apply": { "model": "matamoros:block/spawn_portal_ew" }
+    },
+    {
+      "when": {
+        "axis": "x",
+        "origin": "overworld|underworld",
+        "destination": "overworld|underworld"
+      },
+      "apply": { "model": "minecraft:block/nether_portal_ns" }
+    },
+    {
+      "when": {
+        "axis": "z",
+        "origin": "overworld|underworld",
+        "destination": "overworld|underworld"
+      },
+      "apply": { "model": "minecraft:block/nether_portal_ew" }
+    }
+  ]
+}
