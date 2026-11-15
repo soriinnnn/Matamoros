@@ -10,7 +10,7 @@
           "biome": "matamoros:underworld_lush",
           "parameters": {
             "temperature": [-1.0, 1.0],
-            "humidity": [0.1, 1.0],
+            "humidity": [0.0, 1.0],
             "continentalness": [-1.0, 1.0],
             "erosion": [-1.0, 1.0],
             "depth": [-1.0, 1.0],
@@ -22,7 +22,7 @@
           "biome": "matamoros:underworld",
           "parameters": {
             "temperature": [-1.0, 1.0],
-            "humidity": [-1.0, 0.1],
+            "humidity": [-1.0, 0.0],
             "continentalness": [-1.0, 1.0],
             "erosion": [-1.0, 1.0],
             "depth": [-1.0, 1.0],

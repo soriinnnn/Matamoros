@@ -90,7 +90,9 @@
   },
   "features": [
     [],
-    [],
+    [
+      "matamoros:lake_lava_underground"
+    ],
     [],
     [],
     [
