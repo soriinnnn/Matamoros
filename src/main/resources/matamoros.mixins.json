@@ -93,7 +93,8 @@
 		"world.NetherPortalBlockMixin",
 		"world.PortalForcerMixin",
 		"world.PortalShapeMixin",
-		"world.ServerLevelMixin"
+		"world.ServerLevelMixin",
+		"world.WorldDimensionsMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
