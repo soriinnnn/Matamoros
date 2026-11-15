@@ -1,0 +1,164 @@
+{
+  "has_precipitation": false,
+  "temperature": 0.8,
+  "downfall": 0.4,
+  "effects": {
+    "fog_color": 0,
+    "water_color": 4159204,
+    "water_fog_color": 329011,
+    "sky_color": 0,
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    },
+    "music": {
+      "sound": "minecraft:music.overworld.deep_dark",
+      "min_delay": 12000,
+      "max_delay": 24000,
+      "replace_current_music": false
+    }
+  },
+  "creature_spawn_probability": 0.0,
+  "spawners": {
+    "ambient": [
+      {
+        "type": "minecraft:bat",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "type": "minecraft:zombie",
+        "weight": 60,
+        "minCount": 1,
+        "maxCount": 3
+      },
+      {
+        "type": "minecraft:skeleton",
+        "weight": 45,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "minecraft:creeper",
+        "weight": 45,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "minecraft:spider",
+        "weight": 20,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "minecraft:cave_spider",
+        "weight": 40,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "minecraft:witch",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "minecraft:enderman",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "underground_water_creature": [
+      {
+        "type": "minecraft:glow_squid",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "matamoros:underworld_cave"
+    ]
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "matamoros:bedrock_layer_60",
+      "matamoros:bedrock_layer_0",
+      "matamoros:bedrock_layer_m50",
+      "matamoros:ore_underworld_tuff",
+      "matamoros:ore_underworld_coal",
+      "matamoros:ore_underworld_coal_l2",
+      "matamoros:ore_underworld_copper",
+      "matamoros:ore_underworld_copper_l2",
+      "matamoros:ore_underworld_silver",
+      "matamoros:ore_underworld_silver_l2",
+      "matamoros:ore_underworld_iron",
+      "matamoros:ore_underworld_iron_l2",
+      "matamoros:ore_underworld_iron_l3",
+      "matamoros:ore_underworld_iron_deep",
+      "matamoros:ore_underworld_gold",
+      "matamoros:ore_underworld_gold_l2",
+      "matamoros:ore_underworld_gold_l3",
+      "matamoros:ore_underworld_gold_deep",
+      "matamoros:ore_underworld_lapis",
+      "matamoros:ore_underworld_lapis_l2",
+      "matamoros:ore_underworld_lapis_l3",
+      "matamoros:ore_underworld_lapis_deep",
+      "matamoros:ore_underworld_redstone",
+      "matamoros:ore_underworld_redstone_l2",
+      "matamoros:ore_underworld_redstone_l3",
+      "matamoros:ore_underworld_redstone_deep",
+      "matamoros:ore_underworld_emerald",
+      "matamoros:ore_underworld_emerald_l2",
+      "matamoros:ore_underworld_emerald_l3",
+      "matamoros:ore_underworld_emerald_deep",
+      "matamoros:ore_underworld_mithril_upper",
+      "matamoros:ore_underworld_mithril_l3",
+      "matamoros:ore_underworld_mithril_deep",
+      "matamoros:ore_underworld_diamond_upper",
+      "matamoros:ore_underworld_diamond_l3",
+      "matamoros:ore_underworld_diamond",
+      "matamoros:ore_underworld_adamantium_mid",
+      "matamoros:ore_underworld_adamantium_deep",
+      "matamoros:lava_pocket_deep",
+      "matamoros:lava_pocket_large",
+      "matamoros:lava_pocket_huge",
+      "matamoros:ore_underworld_netherrack"
+    ],
+    [
+      "matamoros:pointed_dripstone",
+      "matamoros:glow_lichen",
+      "matamoros:spore_blossom",
+      "matamoros:cave_vines"
+    ],
+    [
+      "matamoros:spring_lava",
+      "matamoros:spring_water"
+    ],
+    [
+      "minecraft:brown_mushroom_normal",
+      "minecraft:red_mushroom_normal"
+    ],
+    []
+  ]
+}

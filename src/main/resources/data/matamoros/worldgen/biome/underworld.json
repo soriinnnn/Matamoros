@@ -3,23 +3,18 @@
   "temperature": 1.6,
   "downfall": 0.0,
   "effects": {
-    "fog_color": 3344392,
+    "fog_color": 0,
     "water_color": 4159204,
     "water_fog_color": 329011,
-    "sky_color": 7254527,
-    "ambient_sound": "minecraft:ambient.basalt_deltas.loop",
+    "sky_color": 0,
     "mood_sound": {
-      "sound": "minecraft:ambient.basalt_deltas.mood",
+      "sound": "minecraft:ambient.cave",
       "tick_delay": 6000,
       "block_search_extent": 8,
       "offset": 2.0
     },
-    "additions_sound": {
-      "sound": "minecraft:ambient.basalt_deltas.additions",
-      "tick_chance": 0.0111
-    },
     "music": {
-      "sound": "minecraft:music.nether.basalt_deltas",
+      "sound": "minecraft:music.overworld.deep_dark",
       "min_delay": 12000,
       "max_delay": 24000,
       "replace_current_music": false
@@ -64,12 +59,6 @@
         "maxCount": 1
       },
       {
-        "type": "minecraft:cave_spider",
-        "weight": 5,
-        "minCount": 1,
-        "maxCount": 1
-      },
-      {
         "type": "minecraft:witch",
         "weight": 5,
         "minCount": 1,
@@ -105,52 +94,61 @@
     [],
     [],
     [
-      "matamoros:delta"
     ],
     [],
     [
       "matamoros:bedrock_layer_60",
       "matamoros:bedrock_layer_0",
       "matamoros:bedrock_layer_m50",
-      "matamoros:ore_underworld_copper_0to384",
-      "matamoros:ore_underworld_copper_m64to384",
-      "matamoros:ore_underworld_silver_0to384",
-      "matamoros:ore_underworld_silver_m64to384",
-      "matamoros:ore_underworld_gold_0to384",
-      "matamoros:ore_underworld_gold_m64to384",
-      "matamoros:ore_underworld_iron_0to384",
-      "matamoros:ore_underworld_iron_m64to384",
-      "matamoros:ore_underworld_mithril_m64to384",
-      "matamoros:ore_underworld_mithril_m64to0",
-      "matamoros:ore_underworld_mithril_200to384",
-      "matamoros:ore_underworld_adamantium_m64to0",
-      "matamoros:ore_underworld_adamantium_m64to384",
-      "matamoros:ore_underworld_lapis_0to384",
-      "matamoros:ore_underworld_lapis_m64to384",
-      "matamoros:ore_underworld_redstone_0to384",
-      "matamoros:ore_underworld_redstone_m64to384",
-      "matamoros:ore_underworld_diamond_m64to384",
-      "matamoros:ore_underworld_diamond_m64to0",
-      "matamoros:ore_underworld_diamond_200to384",
-      "matamoros:ore_underworld_emerald_m64to384",
-      "matamoros:ore_underworld_emerald_m64to0",
-      "matamoros:ore_underworld_emerald_200to384"
+      "matamoros:ore_underworld_tuff",
+      "matamoros:ore_underworld_coal",
+      "matamoros:ore_underworld_coal_l2",
+      "matamoros:ore_underworld_copper",
+      "matamoros:ore_underworld_copper_l2",
+      "matamoros:ore_underworld_silver",
+      "matamoros:ore_underworld_silver_l2",
+      "matamoros:ore_underworld_iron",
+      "matamoros:ore_underworld_iron_l2",
+      "matamoros:ore_underworld_iron_l3",
+      "matamoros:ore_underworld_iron_deep",
+      "matamoros:ore_underworld_gold",
+      "matamoros:ore_underworld_gold_l2",
+      "matamoros:ore_underworld_gold_l3",
+      "matamoros:ore_underworld_gold_deep",
+      "matamoros:ore_underworld_lapis",
+      "matamoros:ore_underworld_lapis_l2",
+      "matamoros:ore_underworld_lapis_l3",
+      "matamoros:ore_underworld_lapis_deep",
+      "matamoros:ore_underworld_redstone",
+      "matamoros:ore_underworld_redstone_l2",
+      "matamoros:ore_underworld_redstone_l3",
+      "matamoros:ore_underworld_redstone_deep",
+      "matamoros:ore_underworld_emerald",
+      "matamoros:ore_underworld_emerald_l2",
+      "matamoros:ore_underworld_emerald_l3",
+      "matamoros:ore_underworld_emerald_deep",
+      "matamoros:ore_underworld_mithril_upper",
+      "matamoros:ore_underworld_mithril_l3",
+      "matamoros:ore_underworld_mithril_deep",
+      "matamoros:ore_underworld_diamond_upper",
+      "matamoros:ore_underworld_diamond_l3",
+      "matamoros:ore_underworld_diamond",
+      "matamoros:ore_underworld_adamantium_mid",
+      "matamoros:ore_underworld_adamantium_deep",
+      "matamoros:lava_pocket_deep",
+      "matamoros:lava_pocket_large",
+      "matamoros:lava_pocket_huge",
+      "matamoros:ore_underworld_netherrack"
     ],
     [
       "matamoros:large_dripstone",
-      "matamoros:pointed_dripstone",
-      "matamoros:glow_lichen",
-      "matamoros:spore_blossom",
-      "matamoros:cave_vines",
-      "matamoros:patch_soul_fire"
+      "matamoros:pointed_dripstone"
     ],
     [
       "matamoros:spring_lava",
       "matamoros:spring_water"
     ],
     [
-      "matamoros:twisting_vines",
-      "matamoros:weeping_vines",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal"
     ],

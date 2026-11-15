@@ -5,15 +5,15 @@
     "y": {
       "type": "minecraft:uniform",
       "min_inclusive": {
-        "absolute": 160
+        "absolute": 65
       },
       "max_inclusive": {
-        "absolute": 330
+        "absolute": 185
       }
     },
     "yScale": 0.5,
     "lava_level": {
-      "absolute": 144
+      "absolute": 62
     },
     "replaceable": "#minecraft:base_stone_overworld",
     "horizontal_radius_multiplier": 1.0,
