@@ -4,6 +4,8 @@ import com.moros.Matamoros;
 import com.moros.milk.projectile.MilkAreaEffectCloud;
 import com.moros.milk.projectile.MilkArrow;
 import com.moros.milk.projectile.ThrownMilkBottle;
+import com.moros.monster.undead.Ghoul;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
@@ -40,7 +42,16 @@ public final class ModEntities {
             .build()
     );
 
+    public static final EntityType<Ghoul> GHOUL = register(
+        "ghoul",
+        EntityType.Builder.of(Ghoul::new, MobCategory.MONSTER)
+            .sized(0.75F, 1.95F)
+            .clientTrackingRange(8)
+            .build()
+    );
+
     public static void initialize() {
+        FabricDefaultAttributeRegistry.register(GHOUL, Ghoul.createAttributes());
         Matamoros.LOGGER.info("Registered entities");
     }
 

@@ -298,5 +298,7 @@
   "moon_phase.matamoros.blood_moon": "Blood Moon",
   "moon_phase.matamoros.blue_moon": "Blue Moon",
   "moon_phase.matamoros.harvest_moon": "Harvest Moon",
-  "moon_phase.matamoros.halo_moon": "Halo Moon"
+  "moon_phase.matamoros.halo_moon": "Halo Moon",
+  "entity.matamoros.ghoul": "Ghoul",
+  "item.matamoros.ghoul_spawn_egg": "Ghoul Spawn Egg"
 }

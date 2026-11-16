@@ -71,6 +71,9 @@ public final class VanillaCreativeTabs {
             entries.addAfter(ModBlocks.DEEPSLATE_FURNACE, ModBlocks.NETHERRACK_FURNACE);
             entries.addAfter(Items.ENCHANTING_TABLE, ModBlocks.EMERALD_ENCHANTING_TABLE);
         });
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> {
+            entries.addAfter(Items.ZOMBIE_SPAWN_EGG, ModItems.GHOUL_SPAWN_EGG);
+        });
         Matamoros.LOGGER.info("Registered vanilla creative tab entries");
     }
 }

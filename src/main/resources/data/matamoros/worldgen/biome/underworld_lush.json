@@ -46,6 +46,12 @@
         "maxCount": 3
       },
       {
+        "type": "matamoros:ghoul",
+        "weight": 40,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
         "type": "minecraft:skeleton",
         "weight": 45,
         "minCount": 1,
@@ -166,7 +172,8 @@
     ],
     [
       "matamoros:underworld_brown_mushroom",
-      "matamoros:underworld_red_mushroom"
+      "matamoros:underworld_red_mushroom",
+      "matamoros:underworld_lush_huge_mushroom"
     ],
     []
   ]

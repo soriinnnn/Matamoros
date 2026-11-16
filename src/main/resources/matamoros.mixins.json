@@ -58,6 +58,7 @@
 		"entity.ServerPlayerMixin",
 		"entity.projectile.EyeOfEnderMixin",
 		"entity.projectile.LlamaSpitMixin",
+		"entity.projectile.ThrownEnderpearlMixin",
 		"entity.villager.AbstractVillagerMixin",
 		"entity.villager.HarvestFarmlandMixin",
 		"entity.villager.MerchantOfferMixin",

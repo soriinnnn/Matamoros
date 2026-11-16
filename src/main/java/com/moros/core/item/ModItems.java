@@ -2,6 +2,7 @@ package com.moros.core.item;
 
 import com.moros.Matamoros;
 import com.moros.core.block.ModBlocks;
+import com.moros.core.entity.ModEntities;
 import com.moros.equipment.item.DaggerItem;
 import com.moros.equipment.item.HammerItem;
 import com.moros.milk.item.LingeringMilkBottleItem;
@@ -38,6 +39,7 @@ import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.Tiers;
@@ -173,6 +175,8 @@ public final class ModItems {
     public static final Item MITHRIL_HORSE_ARMOR = registerHorseArmor("mithril_horse_armor", ModArmorMaterials.MITHRIL, false);
     public static final Item NETHERITE_HORSE_ARMOR = registerHorseArmor("netherite_horse_armor", ModArmorMaterials.NETHERITE, true);
     public static final Item WOLF_ARMOR = registerWolfArmor("wolf_armor", ArmorMaterials.ARMADILLO);
+
+    public static final Item GHOUL_SPAWN_EGG = registerItem("ghoul_spawn_egg", new SpawnEggItem(ModEntities.GHOUL, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
 
     public static void initialize() {
         Matamoros.LOGGER.info("Registered items");

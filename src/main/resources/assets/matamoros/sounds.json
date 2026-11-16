@@ -1,0 +1,19 @@
+{
+  "entity.ghoul.ambient": {
+    "sounds": [
+      "matamoros:mob/ghoul/say1",
+      "matamoros:mob/ghoul/say2"
+    ]
+  },
+  "entity.ghoul.hurt": {
+    "sounds": [
+      "matamoros:mob/ghoul/hurt1",
+      "matamoros:mob/ghoul/hurt2"
+    ]
+  },
+  "entity.ghoul.death": {
+    "sounds": [
+      "matamoros:mob/ghoul/death"
+    ]
+  }
+}
