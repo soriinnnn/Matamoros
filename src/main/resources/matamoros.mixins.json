@@ -98,6 +98,7 @@
 		"world.PortalForcerMixin",
 		"world.PortalShapeMixin",
 		"world.ServerLevelMixin",
+		"world.StructureTemplateMixin",
 		"world.WorldDimensionsMixin"
 	],
 	"injectors": {

@@ -5,6 +5,7 @@ public class WorldConfig {
     public Structures structures = new Structures();
     public Spawners spawners = new Spawners();
     public Underworld underworld = new Underworld();
+    public Villages villages = new Villages();
 
     public static class Portals {
         public int overworldMaxY = -60;
@@ -31,5 +32,10 @@ public class WorldConfig {
     public static class Underworld {
         public boolean overrideMonsterFollowRange = true;
         public double monsterFollowRange = 48.0D;
+    }
+
+    public static class Villages {
+        public boolean disableStructureVillagers = true;
+        public boolean disableVillageGolems = true;
     }
 }
