@@ -14,6 +14,7 @@ import com.moros.core.network.GlobalDeathSoundPayload;
 import com.moros.core.network.SyncMoonPhasePayload;
 import com.moros.client.death.DeathSoundPlayer;
 import com.moros.client.world.moon.MoonRendererHelper;
+import com.moros.client.world.portal.ClientPortalOverlayState;
 import com.moros.core.particle.ModParticles;
 import com.moros.equipment.quality.ItemQuality;
 import net.fabricmc.api.ClientModInitializer;
@@ -45,6 +46,7 @@ public class Matamoros implements ClientModInitializer {
         registerScreens();
         registerParticles();
         registerPacketReceivers();
+        ClientPortalOverlayState.onInitialize();
         com.moros.Matamoros.LOGGER.info("Initialized client");
     }
 

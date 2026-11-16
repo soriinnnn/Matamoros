@@ -1,14 +1,20 @@
 package com.moros.client.mixin.gui;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.moros.client.world.portal.ClientPortalOverlayState;
 import com.moros.player.attribute.PlayerAttributeHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.block.BlockModelShaper;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -28,6 +34,11 @@ public class GuiMixin {
 
     @Shadow @Final
     private static ResourceLocation ARMOR_FULL_SPRITE;
+
+    @WrapOperation(method = "renderPortalOverlay", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/BlockModelShaper;getParticleIcon(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;"))
+    private TextureAtlasSprite matamoros$renderPortalOverlay$useActualPortalTexture(BlockModelShaper instance, BlockState defaultPortalState, Operation<TextureAtlasSprite> original) {
+        return original.call(instance, ClientPortalOverlayState.resolve(defaultPortalState));
+    }
 
     @ModifyConstant(method = "renderFood", constant = @Constant(intValue = 10))
     private int matamoros$renderFood(int constant) {
