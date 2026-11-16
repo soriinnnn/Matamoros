@@ -46,6 +46,7 @@ public abstract class EnchantingTableBlockMixin {
         }
         if (level.isClientSide()) {
             cir.setReturnValue(InteractionResult.SUCCESS);
+            return;
         }
         player.displayClientMessage(Component.translatable("actionbar.matamoros.enchanting.experience", player.totalExperience).withStyle(ChatFormatting.GREEN), true);
         level.playSound(null, pos, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.5F, 1.2F);

@@ -4,15 +4,14 @@ import com.moros.core.world.ModDimensions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.portal.DimensionTransition;
-import net.minecraft.world.phys.Vec3;
 
 public final class VerticalPortalHandler {
     private static final ThreadLocal<PortalDestination> EXPECTED_DESTINATION_PORTAL = new ThreadLocal<>();
@@ -79,13 +78,18 @@ public final class VerticalPortalHandler {
     }
 
     private static DimensionTransition createSpawnDimensionTransition(ServerLevel overworld, Entity entity) {
-        if (!(entity instanceof Player player)) {
+        if (!(entity instanceof ServerPlayer serverPlayer)) {
             return null;
         }
-        player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 200, 0, false, false, true));
-        player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0, false, false, true));
-        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 3, false, false, true));
-        BlockPos spawnPos = overworld.getSharedSpawnPos();
-        return new DimensionTransition(overworld, Vec3.atBottomCenterOf(spawnPos), player.getDeltaMovement(), player.getYRot(), player.getXRot(), DimensionTransition.DO_NOTHING);
+        serverPlayer.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 200, 0, false, false, true));
+        serverPlayer.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0, false, false, true));
+        serverPlayer.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 3, false, false, true));
+        if (serverPlayer.getRespawnDimension() == Level.OVERWORLD) {
+            DimensionTransition transition = serverPlayer.findRespawnPositionAndUseSpawnBlock(true, DimensionTransition.DO_NOTHING);
+            if (!transition.missingRespawnBlock()) {
+                return transition;
+            }
+        }
+        return new DimensionTransition(overworld, serverPlayer, DimensionTransition.DO_NOTHING);
     }
 }
