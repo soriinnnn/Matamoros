@@ -284,6 +284,7 @@
   "tag.item.matamoros.foods.sugar": "Comidas con azúcar",
   "message.matamoros.sleep.blood_moon": "La luna de sangre te impide descansar",
   "message.matamoros.sleep.full_moon": "La luna llena te provoca insomnio",
+  "message.matamoros.sleep.underworld": "Los susurros de la oscuridad no te dejan dormir",
   "message.matamoros.clock.info": "%s | Día %s | %s",
   "message.matamoros.clock.unknown": "--:-- | Desconocido | Desconocido",
   "moon_phase.matamoros.full_moon": "Luna llena",

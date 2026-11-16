@@ -284,6 +284,7 @@
   "tag.item.matamoros.foods.sugar": "Sugary Foods",
   "message.matamoros.sleep.blood_moon": "The blood moon prevents you from resting",
   "message.matamoros.sleep.full_moon": "The full moon gives you insomnia",
+  "message.matamoros.sleep.underworld": "The whispers in the dark will not let you sleep",
   "message.matamoros.clock.info": "%s | Day %s | %s",
   "message.matamoros.clock.unknown": "--:-- | Unknown | Unknown",
   "moon_phase.matamoros.full_moon": "Full Moon",

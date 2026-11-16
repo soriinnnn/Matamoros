@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.datafixers.util.Either;
 import com.moros.config.ModConfig;
+import com.moros.core.world.ModDimensions;
 import com.moros.crafting.time.CraftingProgressAccess;
 import com.moros.equipment.effect.ArmorResistanceHandler;
 import com.moros.player.death.PlayerDeathAccess;
@@ -124,6 +125,15 @@ public abstract class ServerPlayerMixin {
         }
         long timeOfDay = level.getDayTime() % 24000L;
         return timeOfDay < ModConfig.get().player.sleep.minSleepTime || timeOfDay > ModConfig.get().player.sleep.maxSleepTime;
+    }
+
+    @Inject(method = "startSleepInBed", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;isDay()Z"), cancellable = true)
+    private void matamoros$startSleepInBed$underworldRefusal(BlockPos pos, CallbackInfoReturnable<Either<Player.BedSleepingProblem, Unit>> cir) {
+        ServerPlayer player = (ServerPlayer) (Object) this;
+        if (player.level().dimension() == ModDimensions.UNDERWORLD_LEVEL) {
+            player.displayClientMessage(Component.translatable("message.matamoros.sleep.underworld"), true);
+            cir.setReturnValue(Either.left(Player.BedSleepingProblem.OTHER_PROBLEM));
+        }
     }
     
     @Unique
