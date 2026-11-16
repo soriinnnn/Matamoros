@@ -160,8 +160,9 @@
       "matamoros:spring_water"
     ],
     [
-      "minecraft:brown_mushroom_normal",
-      "minecraft:red_mushroom_normal"
+      "matamoros:underworld_brown_mushroom",
+      "matamoros:underworld_red_mushroom",
+      "matamoros:underworld_huge_mushroom"
     ],
     []
   ]

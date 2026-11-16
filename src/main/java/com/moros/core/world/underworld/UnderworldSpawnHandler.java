@@ -1,7 +1,6 @@
 package com.moros.core.world.underworld;
 
 import com.moros.config.ModConfig;
-import com.moros.config.WorldConfig;
 import com.moros.core.world.ModDimensions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Mob;

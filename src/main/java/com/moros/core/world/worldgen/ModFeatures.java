@@ -8,6 +8,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 
 public final class ModFeatures {
     public static final Feature<NoneFeatureConfiguration> UNDERWORLD_DUNGEON = register("underworld_dungeon", new UnderworldDungeonFeature(NoneFeatureConfiguration.CODEC));
+    public static final Feature<NoneFeatureConfiguration> UNDERWORLD_MUSHROOM_PATCH = register("underworld_mushroom_patch", new UnderworldMushroomPatchFeature(NoneFeatureConfiguration.CODEC));
 
     private ModFeatures() {}
 
