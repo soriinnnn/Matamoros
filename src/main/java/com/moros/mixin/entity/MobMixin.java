@@ -4,7 +4,9 @@ import com.moros.equipment.durability.ArmorDecayHandler;
 import com.moros.equipment.durability.DurabilityGenerator;
 import com.moros.equipment.item.filter.ModItemFilter;
 import com.moros.equipment.quality.QualityGenerator;
+import com.moros.core.world.underworld.UnderworldSpawnHandler;
 import com.moros.world.moon.MoonEventHandler;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -47,6 +49,9 @@ public abstract class MobMixin {
 
     @Inject(method = "finalizeSpawn", at = @At("TAIL"))
     private void matamoros$finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, SpawnGroupData spawnGroupData, CallbackInfoReturnable<SpawnGroupData> cir) {
-        MoonEventHandler.onSpawn((Mob) (Object) this, level.getLevel());
+        Mob mob = (Mob) (Object) this;
+        ServerLevel serverLevel = level.getLevel();
+        MoonEventHandler.onSpawn(mob, serverLevel);
+        UnderworldSpawnHandler.onSpawn(mob, serverLevel);
     }
 }

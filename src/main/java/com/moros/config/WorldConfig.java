@@ -4,6 +4,7 @@ public class WorldConfig {
     public Portals portals = new Portals();
     public Structures structures = new Structures();
     public Spawners spawners = new Spawners();
+    public Underworld underworld = new Underworld();
 
     public static class Portals {
         public int overworldMaxY = -60;
@@ -25,5 +26,10 @@ public class WorldConfig {
     public static class Spawners {
         public boolean limitSpawnerSpawns = true;
         public int maxSpawnCount = 20;
+    }
+
+    public static class Underworld {
+        public boolean overrideMonsterFollowRange = true;
+        public double monsterFollowRange = 48.0D;
     }
 }
