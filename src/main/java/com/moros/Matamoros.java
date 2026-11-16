@@ -33,6 +33,7 @@ import com.moros.core.world.worldgen.ModWorldGen;
 import com.moros.core.trade.ModTradeHandler;
 import com.moros.player.survival.PlayerJoinHandler;
 import com.moros.player.survival.PlayerJoinPenaltyHandler;
+import com.moros.player.death.PlayerDeathHandler;
 import com.moros.player.death.PlayerDeathScoreboardHandler;
 import com.moros.core.command.DeathsCommand;
 import com.moros.world.moon.MoonEventHandler;
@@ -82,6 +83,7 @@ public class Matamoros implements ModInitializer {
 		ModLootHandler.initialize();
 		PlayerJoinHandler.initialize();
 		PlayerJoinPenaltyHandler.initialize();
+		PlayerDeathHandler.initialize();
 		PlayerDeathScoreboardHandler.initialize();
 		DeathsCommand.initialize();
 		MoonEventHandler.initialize();

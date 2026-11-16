@@ -52,6 +52,8 @@ public class PlayerConfig {
         public int minLevelToKeepInventory = 5;
         public int xpLevelLossThreshold = 35;
         public int xpLevelLossAmount = 5;
+        public boolean respawnBuffEnabled = true;
+        public int respawnBuffDurationTicks = 1200;
     }
 
     public static class Nutrition {
