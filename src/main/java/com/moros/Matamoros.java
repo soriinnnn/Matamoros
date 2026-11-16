@@ -28,6 +28,7 @@ import com.moros.animal.attribute.AnimalAttributeHandler;
 import com.moros.animal.health.AnimalHealthHandler;
 import com.moros.core.world.loot.ModLootHandler;
 import com.moros.agriculture.crop.CropHarvestHandler;
+import com.moros.core.world.worldgen.ModFeatures;
 import com.moros.core.world.worldgen.ModWorldGen;
 import com.moros.core.trade.ModTradeHandler;
 import com.moros.player.survival.PlayerJoinHandler;
@@ -76,6 +77,7 @@ public class Matamoros implements ModInitializer {
 		ModTradeHandler.initialize();
 		ModCreativeTabs.initialize();
 		VanillaCreativeTabs.initialize();
+		ModFeatures.initialize();
 		ModWorldGen.initialize();
 		ModLootHandler.initialize();
 		PlayerJoinHandler.initialize();

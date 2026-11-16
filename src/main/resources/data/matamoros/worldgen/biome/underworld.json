@@ -99,7 +99,9 @@
       "matamoros:lake_lava_underground"
     ],
     [],
-    [],
+    [
+      "matamoros:underworld_dungeon"
+    ],
     [
     ],
     [],

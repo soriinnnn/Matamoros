@@ -14,6 +14,7 @@ public class WorldConfig {
         public boolean restrictStrongholds = true;
         public boolean restrictVillages = true;
         public boolean preventEnderEyeShatter = true;
+        public boolean generateUnderworldDungeons = true;
         public int strongholdRingDistance = 16;
         public int strongholdRingSpread = 1;
         public int strongholdRingCount = 128;
@@ -23,6 +24,6 @@ public class WorldConfig {
 
     public static class Spawners {
         public boolean limitSpawnerSpawns = true;
-        public int maxSpawnCount = 10;
+        public int maxSpawnCount = 20;
     }
 }
