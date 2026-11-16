@@ -7,27 +7,12 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:saddle",
-          "weight": 20
-        },
-        {
-          "type": "minecraft:item",
-          "name": "matamoros:onion",
-          "weight": 20,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 4
-              }
-            }
-          ]
+          "weight": 12
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:golden_apple",
-          "weight": 15
+          "weight": 10
         },
         {
           "type": "minecraft:item",
@@ -42,37 +27,37 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:music_disc_13",
-          "weight": 15
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:music_disc_cat",
-          "weight": 15
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:name_tag",
-          "weight": 20
-        },
-        {
-          "type": "minecraft:item",
-          "name": "matamoros:copper_horse_armor",
-          "weight": 20
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:golden_horse_armor",
           "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_horse_armor",
+          "name": "minecraft:music_disc_cat",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:name_tag",
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "matamoros:copper_horse_armor",
           "weight": 15
         },
         {
           "type": "minecraft:item",
+          "name": "minecraft:golden_horse_armor",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_horse_armor",
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
           "name": "matamoros:mithril_horse_armor",
-          "weight": 5
+          "weight": 4
         },
         {
           "type": "minecraft:item",
@@ -99,7 +84,7 @@
             }
           ],
           "name": "minecraft:book",
-          "weight": 10
+          "weight": 12
         }
       ],
       "rolls": {
@@ -118,14 +103,14 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4,
+                "max": 3,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:iron_ingot",
-          "weight": 10
+          "weight": 12
         },
         {
           "type": "minecraft:item",
@@ -134,19 +119,115 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4,
+                "max": 2,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:gold_ingot",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 6,
+                "min": 2
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:coal",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 5,
+                "min": 2
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:redstone",
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bucket",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "matamoros:diamond_shard",
           "weight": 5
         },
         {
           "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:oak_log",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 6,
+                "min": 2
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:oak_planks",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 2,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
           "name": "minecraft:bread",
-          "weight": 20
+          "weight": 12
         },
         {
           "type": "minecraft:item",
@@ -162,11 +243,6 @@
             }
           ],
           "name": "minecraft:wheat",
-          "weight": 20
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:bucket",
           "weight": 10
         },
         {
@@ -176,46 +252,14 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4,
+                "max": 3,
                 "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:redstone",
-          "weight": 15
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4,
-                "min": 1
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:coal",
-          "weight": 15
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4,
-                "min": 2
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:melon_seeds",
-          "weight": 10
+          "weight": 4
         },
         {
           "type": "minecraft:item",
@@ -224,94 +268,14 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4,
-                "min": 2
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:pumpkin_seeds",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4,
-                "min": 2
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "minecraft:beetroot_seeds",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4,
-                "min": 2
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "matamoros:tomato_seeds",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4,
-                "min": 2
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "matamoros:cabbage_seeds",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4,
-                "min": 2
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "matamoros:rice",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4,
+                "max": 3,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "matamoros:blue_berry",
-          "weight": 10
+          "name": "minecraft:pumpkin_seeds",
+          "weight": 4
         },
         {
           "type": "minecraft:item",
@@ -320,14 +284,94 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4,
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:beetroot_seeds",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "matamoros:tomato_seeds",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "matamoros:cabbage_seeds",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "matamoros:rice",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "matamoros:onion",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "matamoros:tomato",
-          "weight": 10
+          "weight": 4
         },
         {
           "type": "minecraft:item",
@@ -336,20 +380,36 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 4,
+                "max": 3,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "matamoros:cabbage",
-          "weight": 10
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 3,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "matamoros:blue_berry",
+          "weight": 4
         }
       ],
       "rolls": {
         "type": "minecraft:uniform",
         "max": 4,
-        "min": 1
+        "min": 2
       }
     },
     {
@@ -362,14 +422,14 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8,
+                "max": 5,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
           "name": "minecraft:bone",
-          "weight": 10
+          "weight": 12
         },
         {
           "type": "minecraft:item",
@@ -378,7 +438,7 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8,
+                "max": 4,
                 "min": 1
               },
               "function": "minecraft:set_count"
@@ -394,13 +454,13 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8,
+                "max": 6,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "matamoros:ancient_metal_nugget",
+          "name": "minecraft:rotten_flesh",
           "weight": 10
         },
         {
@@ -410,14 +470,35 @@
               "add": false,
               "count": {
                 "type": "minecraft:uniform",
-                "max": 8,
+                "max": 5,
                 "min": 1
               },
               "function": "minecraft:set_count"
             }
           ],
-          "name": "matamoros:ancient_metal_ingot",
+          "name": "minecraft:string",
           "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "add": false,
+              "count": {
+                "type": "minecraft:uniform",
+                "max": 4,
+                "min": 1
+              },
+              "function": "minecraft:set_count"
+            }
+          ],
+          "name": "matamoros:ancient_metal_nugget",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "matamoros:ancient_metal_ingot",
+          "weight": 2
         }
       ],
       "rolls": 3
