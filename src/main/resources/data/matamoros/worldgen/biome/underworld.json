@@ -70,6 +70,12 @@
         "maxCount": 1
       },
       {
+        "type": "matamoros:longdead",
+        "weight": 20,
+        "minCount": 2,
+        "maxCount": 3
+      },
+      {
         "type": "minecraft:skeleton",
         "weight": 45,
         "minCount": 1,

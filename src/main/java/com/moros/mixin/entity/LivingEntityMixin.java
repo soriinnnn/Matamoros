@@ -1,5 +1,6 @@
 package com.moros.mixin.entity;
 
+import com.moros.core.effect.EffectRemovalAccess;
 import com.moros.milk.effect.EffectOrderAccess;
 import com.moros.animal.health.AnimalHealthHandler;
 import com.moros.equipment.durability.ArmorDecayHandler;
@@ -9,6 +10,8 @@ import com.moros.player.survival.PlayerEnvironmentHandler;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Map;
+
+import com.moros.player.survival.PlayerSaturationHandler;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -20,6 +23,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -38,12 +42,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LivingEntity.class)
-public abstract class LivingEntityMixin implements EffectOrderAccess {
+public abstract class LivingEntityMixin implements EffectOrderAccess, EffectRemovalAccess {
     @Unique
     private final Deque<Holder<MobEffect>> matamoros$effectOrder = new ArrayDeque<>();
+    @Unique
+    private boolean matamoros$removingAllEffects;
 
     @Shadow
     private void detectEquipmentUpdates() {}
+
+    @Override
+    public boolean matamoros$isRemovingAllEffects() {
+        return this.matamoros$removingAllEffects;
+    }
 
     @Inject(method = "handleEquipmentChanges", at = @At("TAIL"))
     private void matamoros$handleEquipmentChanges(Map<EquipmentSlot, ItemStack> changes, CallbackInfo ci) {
@@ -90,7 +101,7 @@ public abstract class LivingEntityMixin implements EffectOrderAccess {
 
     @Inject(method = "onEffectAdded", at = @At("TAIL"))
     private void matamoros$onEffectAdded(MobEffectInstance effect, Entity entity, CallbackInfo ci) {
-        if (effect.isInfiniteDuration()) {
+        if (matamoros$isMilkIgnored(effect)) {
             return;
         }
         this.matamoros$effectOrder.addLast(effect.getEffect());
@@ -99,9 +110,10 @@ public abstract class LivingEntityMixin implements EffectOrderAccess {
     @Inject(method = "onEffectUpdated", at = @At("TAIL"))
     private void matamoros$onEffectUpdated(MobEffectInstance effect, boolean bl, Entity entity, CallbackInfo ci) {
         this.matamoros$effectOrder.remove(effect.getEffect());
-        if (!effect.isInfiniteDuration()) {
-            this.matamoros$effectOrder.addLast(effect.getEffect());
+        if (matamoros$isMilkIgnored(effect)) {
+            return;
         }
+        this.matamoros$effectOrder.addLast(effect.getEffect());
     }
 
     @Inject(method = "onEffectRemoved", at = @At("TAIL"))
@@ -109,8 +121,14 @@ public abstract class LivingEntityMixin implements EffectOrderAccess {
         this.matamoros$effectOrder.remove(effect.getEffect());
     }
 
+    @Inject(method = "removeAllEffects", at = @At("HEAD"))
+    private void matamoros$removeAllEffects$head(CallbackInfoReturnable<Boolean> cir) {
+        this.matamoros$removingAllEffects = true;
+    }
+
     @Inject(method = "removeAllEffects", at = @At("RETURN"))
-    private void matamoros$onRemoveAllEffects(CallbackInfoReturnable<Boolean> cir) {
+    private void matamoros$removeAllEffects$return(CallbackInfoReturnable<Boolean> cir) {
+        this.matamoros$removingAllEffects = false;
         ArmorResistanceHandler.updateResistance((LivingEntity) (Object) this);
         if ((Object) this instanceof ServerPlayer player) {
             PlayerEnvironmentHandler.updateRainExposure(player);
@@ -158,9 +176,10 @@ public abstract class LivingEntityMixin implements EffectOrderAccess {
             this.matamoros$effectOrder.pollLast();
         }
         for (MobEffectInstance instance : entity.getActiveEffects()) {
-            if (!instance.isInfiniteDuration()) {
-                return instance.getEffect();
+            if (matamoros$isMilkIgnored(instance)) {
+                continue;
             }
+            return instance.getEffect();
         }
         return null;
     }
@@ -171,5 +190,13 @@ public abstract class LivingEntityMixin implements EffectOrderAccess {
             return;
         }
         PlayerNutritionHandler.onEat(player, itemStack);
+    }
+    
+    @Unique
+    private boolean matamoros$isMilkIgnored(MobEffectInstance instance) {
+        if (instance.isInfiniteDuration()) {
+            return true;
+        }
+        return (Object) this instanceof ServerPlayer player && instance.is(MobEffects.SATURATION) && PlayerSaturationHandler.isInitialSaturationActive(player);
     }
 }

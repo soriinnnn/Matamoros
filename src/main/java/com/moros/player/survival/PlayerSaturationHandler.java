@@ -34,4 +34,16 @@ public final class PlayerSaturationHandler {
         int current = player.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME));
         access.matamoros$setSaturationTargetPlayTime(current + SATURATION_DURATION_TICKS);
     }
+
+    public static boolean isInitialSaturationActive(ServerPlayer player) {
+        if (!(player instanceof PlayerFirstJoinAccess access)) {
+            return false;
+        }
+        int target = access.matamoros$getSaturationTargetPlayTime();
+        if (target <= 0) {
+            return false;
+        }
+        int current = player.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME));
+        return current < target;
+    }
 }

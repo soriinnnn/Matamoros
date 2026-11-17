@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.datafixers.util.Either;
 import com.moros.config.ModConfig;
+import com.moros.core.effect.EffectRemovalAccess;
 import com.moros.core.world.ModDimensions;
 import com.moros.crafting.time.CraftingProgressAccess;
 import com.moros.equipment.effect.ArmorResistanceHandler;
@@ -41,6 +42,9 @@ public abstract class ServerPlayerMixin {
 
     @Inject(method = "onEffectRemoved", at = @At("RETURN"))
     private void matamoros$onEffectRemoved(MobEffectInstance effect, CallbackInfo ci) {
+        if ((Object) this instanceof EffectRemovalAccess access && access.matamoros$isRemovingAllEffects()) {
+            return;
+        }
         if (effect.is(MobEffects.DAMAGE_RESISTANCE)) {
             ArmorResistanceHandler.updateResistance((ServerPlayer) (Object) this);
         }

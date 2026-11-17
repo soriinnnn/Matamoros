@@ -308,5 +308,7 @@
   "entity.matamoros.revenant": "Revenant",
   "item.matamoros.revenant_spawn_egg": "Revenant Spawn Egg",
   "entity.matamoros.invisible_stalker": "Invisible Stalker",
-  "item.matamoros.invisible_stalker_spawn_egg": "Invisible Stalker Spawn Egg"
+  "item.matamoros.invisible_stalker_spawn_egg": "Invisible Stalker Spawn Egg",
+  "entity.matamoros.longdead": "Longdead",
+  "item.matamoros.longdead_spawn_egg": "Longdead Spawn Egg"
 }

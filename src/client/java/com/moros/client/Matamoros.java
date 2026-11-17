@@ -5,6 +5,7 @@ import com.moros.client.renderer.MilkArrowRenderer;
 import com.moros.client.renderer.block.TieredEnchantingTableBlockEntityRenderer;
 import com.moros.client.renderer.entity.GhoulRenderer;
 import com.moros.client.renderer.entity.InvisibleStalkerRenderer;
+import com.moros.client.renderer.entity.LongdeadRenderer;
 import com.moros.client.renderer.entity.RevenantRenderer;
 import com.moros.client.renderer.entity.ShadowRenderer;
 import com.moros.client.renderer.entity.WightRenderer;
@@ -88,6 +89,7 @@ public class Matamoros implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.WIGHT, WightRenderer::new);
         EntityRendererRegistry.register(ModEntities.REVENANT, RevenantRenderer::new);
         EntityRendererRegistry.register(ModEntities.INVISIBLE_STALKER, InvisibleStalkerRenderer::new);
+        EntityRendererRegistry.register(ModEntities.LONGDEAD, LongdeadRenderer::new);
     }
 
     private static void registerBlockEntityRenderers() {
