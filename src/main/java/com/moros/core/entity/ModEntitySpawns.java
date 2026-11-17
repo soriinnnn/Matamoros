@@ -2,6 +2,7 @@ package com.moros.core.entity;
 
 import com.moros.Matamoros;
 import com.moros.monster.arthropod.WoodSpider;
+import com.moros.monster.slime.BlackSlime;
 import com.moros.monster.undead.Ghoul;
 import com.moros.monster.undead.InvisibleStalker;
 import com.moros.monster.undead.Revenant;
@@ -29,6 +30,7 @@ public final class ModEntitySpawns {
         SpawnPlacements.register(ModEntities.LONGDEAD, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
         SpawnPlacements.register(ModEntities.BONE_LORD, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules);
         SpawnPlacements.register(ModEntities.WOOD_SPIDER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, WoodSpider::checkWoodSpiderSpawnRules);
+        SpawnPlacements.register(ModEntities.BLACK_SLIME, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BlackSlime::checkBlackSlimeSpawnRules);
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld().and(BiomeSelectors.spawnsOneOf(EntityType.ZOMBIE)), MobCategory.MONSTER, ModEntities.GHOUL, 50, 1, 1);
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld().and(BiomeSelectors.spawnsOneOf(EntityType.ZOMBIE)), MobCategory.MONSTER, ModEntities.SHADOW, 40, 1, 1);
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld().and(BiomeSelectors.spawnsOneOf(EntityType.ZOMBIE)), MobCategory.MONSTER, ModEntities.WIGHT, 40, 1, 1);

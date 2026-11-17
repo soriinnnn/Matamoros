@@ -13,6 +13,7 @@ public final class VanillaCreativeTabs {
     public static void initialize() {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
             entries.addAfter(Items.IRON_NUGGET, ModItems.COPPER_NUGGET);
+            entries.addAfter(Items.SLIME_BALL, ModItems.BLACK_SLIME_BALL);
             entries.addAfter(Items.BONE_MEAL, ModItems.MANURE);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
@@ -80,6 +81,7 @@ public final class VanillaCreativeTabs {
             entries.addAfter(ModItems.INVISIBLE_STALKER_SPAWN_EGG, ModItems.LONGDEAD_SPAWN_EGG);
             entries.addAfter(ModItems.LONGDEAD_SPAWN_EGG, ModItems.BONE_LORD_SPAWN_EGG);
             entries.addAfter(ModItems.BONE_LORD_SPAWN_EGG, ModItems.WOOD_SPIDER_SPAWN_EGG);
+            entries.addAfter(ModItems.WOOD_SPIDER_SPAWN_EGG, ModItems.BLACK_SLIME_SPAWN_EGG);
         });
         Matamoros.LOGGER.info("Registered vanilla creative tab entries");
     }

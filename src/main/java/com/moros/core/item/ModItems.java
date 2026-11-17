@@ -67,6 +67,7 @@ public final class ModItems {
     public static final Item EMERALD_SHARD = registerItem("emerald_shard", new Item(new Item.Properties()));
     public static final Item GLASS_FRAGMENT = registerItem("glass_fragment", new Item(new Item.Properties()));
     public static final Item LEATHER_CORD = registerItem("leather_cord", new Item(new Item.Properties()));
+    public static final Item BLACK_SLIME_BALL = registerItem("black_slime_ball", new Item(new Item.Properties().stacksTo(16)));
     public static final Item MANURE = registerItem("manure", new ManureItem(new Item.Properties()));
     public static final Item BLUE_BERRY = registerCrop("blue_berry", new ItemNameBlockItem(ModBlocks.BLUE_BERRY_BUSH, new Item.Properties().food(Foods.SWEET_BERRIES)), 0.3F);
     public static final Item ONION = registerCrop("onion", new ItemNameBlockItem(ModBlocks.ONION, new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.4F).build())), 0.65F);
@@ -184,6 +185,7 @@ public final class ModItems {
     public static final Item LONGDEAD_SPAWN_EGG = registerItem("longdead_spawn_egg", new SpawnEggItem(ModEntities.LONGDEAD, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
     public static final Item BONE_LORD_SPAWN_EGG = registerItem("bone_lord_spawn_egg", new SpawnEggItem(ModEntities.BONE_LORD, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
     public static final Item WOOD_SPIDER_SPAWN_EGG = registerItem("wood_spider_spawn_egg", new SpawnEggItem(ModEntities.WOOD_SPIDER, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
+    public static final Item BLACK_SLIME_SPAWN_EGG = registerItem("black_slime_spawn_egg", new SpawnEggItem(ModEntities.BLACK_SLIME, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
 
     public static void initialize() {
         Matamoros.LOGGER.info("Registered items");

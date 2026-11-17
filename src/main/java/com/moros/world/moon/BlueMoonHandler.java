@@ -29,7 +29,7 @@ public final class BlueMoonHandler {
         if (!(level instanceof ServerLevel serverLevel) || category != MobCategory.MONSTER) {
             return false;
         }
-        if (serverLevel.dimension() != Level.OVERWORLD || TimeHelper.isDay(serverLevel.getDayTime())) {
+        if (serverLevel.dimension() != Level.OVERWORLD) {
             return false;
         }
         return MoonSavedData.get(serverLevel).getCurrentPhase() == MoonPhaseType.BLUE_MOON;

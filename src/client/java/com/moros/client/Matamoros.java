@@ -3,6 +3,7 @@ package com.moros.client;
 import com.moros.animal.health.AnimalHealthAccess;
 import com.moros.client.renderer.MilkArrowRenderer;
 import com.moros.client.renderer.block.TieredEnchantingTableBlockEntityRenderer;
+import com.moros.client.renderer.entity.BlackSlimeRenderer;
 import com.moros.client.renderer.entity.BoneLordRenderer;
 import com.moros.client.renderer.entity.GhoulRenderer;
 import com.moros.client.renderer.entity.InvisibleStalkerRenderer;
@@ -101,6 +102,7 @@ public class Matamoros implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.LONGDEAD, LongdeadRenderer::new);
         EntityRendererRegistry.register(ModEntities.BONE_LORD, BoneLordRenderer::new);
         EntityRendererRegistry.register(ModEntities.WOOD_SPIDER, WoodSpiderRenderer::new);
+        EntityRendererRegistry.register(ModEntities.BLACK_SLIME, BlackSlimeRenderer::new);
     }
 
     private static void registerBlockEntityRenderers() {

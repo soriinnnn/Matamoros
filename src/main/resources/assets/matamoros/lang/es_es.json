@@ -282,6 +282,7 @@
   "effect.matamoros.diabetes": "Diabetes",
   "tag.item.matamoros.foods.phytonutrients": "Comidas con fitonutrientes",
   "tag.item.matamoros.foods.sugar": "Comidas con azúcar",
+  "tag.item.matamoros.corrosion_immune": "Inmune a corrosión",
   "message.matamoros.sleep.blood_moon": "La luna de sangre te impide descansar",
   "message.matamoros.sleep.full_moon": "La luna llena te provoca insomnio",
   "message.matamoros.sleep.underworld": "Los susurros de la oscuridad no te dejan dormir",
@@ -314,5 +315,8 @@
   "entity.matamoros.bone_lord": "Señor de los huesos",
   "item.matamoros.bone_lord_spawn_egg": "Huevo generador de señor de los huesos",
   "entity.matamoros.wood_spider": "Araña de madera",
-  "item.matamoros.wood_spider_spawn_egg": "Huevo generador de araña de madera"
+  "item.matamoros.wood_spider_spawn_egg": "Huevo generador de araña de madera",
+  "entity.matamoros.black_slime": "Slime negro",
+  "item.matamoros.black_slime_spawn_egg": "Huevo generador de slime negro",
+  "item.matamoros.black_slime_ball": "Bola de slime negro"
 }

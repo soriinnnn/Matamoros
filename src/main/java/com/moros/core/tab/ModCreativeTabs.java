@@ -63,6 +63,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.EMERALD_SHARD);
                 output.accept(ModItems.GLASS_FRAGMENT);
                 output.accept(ModItems.LEATHER_CORD);
+                output.accept(ModItems.BLACK_SLIME_BALL);
                 output.accept(ModItems.MANURE);
                 output.accept(ModItems.BLUE_BERRY);
                 output.accept(ModItems.ONION);
@@ -176,6 +177,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.LONGDEAD_SPAWN_EGG);
                 output.accept(ModItems.BONE_LORD_SPAWN_EGG);
                 output.accept(ModItems.WOOD_SPIDER_SPAWN_EGG);
+                output.accept(ModItems.BLACK_SLIME_SPAWN_EGG);
             })
             .build();
 
