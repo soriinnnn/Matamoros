@@ -1,6 +1,7 @@
 package com.moros.core.effect;
 
 import com.moros.Matamoros;
+import com.moros.equipment.effect.CorrosionEffect;
 import com.moros.player.nutrition.effect.DiabetesEffect;
 import com.moros.player.nutrition.effect.MalnutritionEffect;
 import net.minecraft.core.Holder;
@@ -13,6 +14,7 @@ public final class ModEffects {
 
     public static final Holder<MobEffect> MALNUTRITION = register("malnutrition", new MalnutritionEffect());
     public static final Holder<MobEffect> DIABETES = register("diabetes", new DiabetesEffect());
+    public static final Holder<MobEffect> CORROSION = register("corrosion", new CorrosionEffect());
 
     public static void initialize() {
         Matamoros.LOGGER.info("Registered mob effects");

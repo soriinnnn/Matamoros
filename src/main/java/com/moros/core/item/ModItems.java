@@ -67,7 +67,7 @@ public final class ModItems {
     public static final Item EMERALD_SHARD = registerItem("emerald_shard", new Item(new Item.Properties()));
     public static final Item GLASS_FRAGMENT = registerItem("glass_fragment", new Item(new Item.Properties()));
     public static final Item LEATHER_CORD = registerItem("leather_cord", new Item(new Item.Properties()));
-    public static final Item BLACK_SLIME_BALL = registerItem("black_slime_ball", new Item(new Item.Properties().stacksTo(16)));
+    public static final Item BLACK_SLIME_BALL = registerItem("black_slime_ball", new Item(new Item.Properties()));
     public static final Item MANURE = registerItem("manure", new ManureItem(new Item.Properties()));
     public static final Item BLUE_BERRY = registerCrop("blue_berry", new ItemNameBlockItem(ModBlocks.BLUE_BERRY_BUSH, new Item.Properties().food(Foods.SWEET_BERRIES)), 0.3F);
     public static final Item ONION = registerCrop("onion", new ItemNameBlockItem(ModBlocks.ONION, new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.4F).build())), 0.65F);

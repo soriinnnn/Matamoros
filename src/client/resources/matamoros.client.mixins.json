@@ -6,6 +6,7 @@
 		"gui.GuiMixin",
 		"gui.PlayerTabOverlayMixin",
 		"interaction.MultiPlayerGameModeMixin",
+		"item.PotionContentsMixin",
 		"player.LocalPlayerMixin",
 		"recipebook.RecipeBookComponentMixin",
 		"recipebook.RecipeToastMixin",

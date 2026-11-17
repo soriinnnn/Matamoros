@@ -10,6 +10,7 @@ import com.moros.core.ModDataComponents;
 import com.moros.core.block.ModBlockEntities;
 import com.moros.core.block.ModBlocks;
 import com.moros.core.effect.ModEffects;
+import com.moros.core.effect.ModPotions;
 import com.moros.core.entity.ModEntities;
 import com.moros.core.entity.ModEntitySpawns;
 import com.moros.core.sound.ModSounds;
@@ -63,6 +64,7 @@ public class Matamoros implements ModInitializer {
 		ModParticles.initialize();
 		ModSounds.initialize();
 		ModEffects.initialize();
+		ModPotions.initialize();
 		ModEntities.initialize();
 		ModEntitySpawns.initialize();
 		ModItems.initialize();

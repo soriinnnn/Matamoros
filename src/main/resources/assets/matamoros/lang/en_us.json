@@ -318,5 +318,20 @@
   "item.matamoros.wood_spider_spawn_egg": "Wood Spider Spawn Egg",
   "entity.matamoros.black_slime": "Black Slime",
   "item.matamoros.black_slime_spawn_egg": "Black Slime Spawn Egg",
-  "item.matamoros.black_slime_ball": "Black Slime Ball"
+  "item.matamoros.black_slime_ball": "Black Slime Ball",
+  "effect.matamoros.corrosion": "Corrosion",
+  "tooltip.matamoros.corrosion_effect": "Corrodes 1% durability/s",
+  "tooltip.matamoros.corrosion_effect_strong": "Corrodes 2% durability/s",
+  "item.minecraft.potion.effect.corrosion": "Potion of Corrosion",
+  "item.minecraft.splash_potion.effect.corrosion": "Splash Potion of Corrosion",
+  "item.minecraft.lingering_potion.effect.corrosion": "Lingering Potion of Corrosion",
+  "item.minecraft.tipped_arrow.effect.corrosion": "Arrow of Corrosion",
+  "item.minecraft.potion.effect.long_corrosion": "Potion of Corrosion",
+  "item.minecraft.splash_potion.effect.long_corrosion": "Splash Potion of Corrosion",
+  "item.minecraft.lingering_potion.effect.long_corrosion": "Lingering Potion of Corrosion",
+  "item.minecraft.tipped_arrow.effect.long_corrosion": "Arrow of Corrosion",
+  "item.minecraft.potion.effect.strong_corrosion": "Potion of Corrosion II",
+  "item.minecraft.splash_potion.effect.strong_corrosion": "Splash Potion of Corrosion II",
+  "item.minecraft.lingering_potion.effect.strong_corrosion": "Lingering Potion of Corrosion II",
+  "item.minecraft.tipped_arrow.effect.strong_corrosion": "Arrow of Corrosion II"
 }

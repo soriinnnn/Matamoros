@@ -1,7 +1,7 @@
 package com.moros.monster.slime;
 
 import com.moros.core.item.ModItems;
-import com.moros.core.tag.ModTags;
+import com.moros.equipment.effect.CorrosionEffect;
 import com.moros.monster.util.MobDamageHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -36,7 +36,6 @@ import org.jetbrains.annotations.Nullable;
 public class BlackSlime extends Slime {
     private static final int[] XP_REWARD = {10, 25, 50};
     private static final float CORROSION_DAMAGE_RATIO = 0.05F;
-    private static final EquipmentSlot[] ARMOR_SLOTS = new EquipmentSlot[]{EquipmentSlot.FEET, EquipmentSlot.LEGS, EquipmentSlot.CHEST, EquipmentSlot.HEAD};
 
     public BlackSlime(EntityType<? extends Slime> entityType, Level level) {
         super(entityType, level);
@@ -48,10 +47,6 @@ public class BlackSlime extends Slime {
 
     public static boolean checkBlackSlimeSpawnRules(EntityType<BlackSlime> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
         return level.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(level, pos, random) && Mob.checkMobSpawnRules(type, level, spawnType, pos, random);
-    }
-
-    public static boolean isCorrodible(ItemStack stack) {
-        return !stack.isEmpty() && stack.isDamageableItem() && !stack.is(ModTags.Items.CORROSION_IMMUNE);
     }
 
     @Override @Nullable
@@ -125,18 +120,18 @@ public class BlackSlime extends Slime {
 
     @Override
     public boolean canHoldItem(ItemStack stack) {
-        return isCorrodible(stack);
+        return CorrosionEffect.isCorrodible(stack);
     }
 
     @Override
     public boolean wantsToPickUp(ItemStack stack) {
-        return isCorrodible(stack);
+        return CorrosionEffect.isCorrodible(stack);
     }
 
     @Override
     protected void pickUpItem(ItemEntity itemEntity) {
         ItemStack stack = itemEntity.getItem();
-        if (!isCorrodible(stack)) {
+        if (!CorrosionEffect.isCorrodible(stack)) {
             return;
         }
         this.onItemPickup(itemEntity);
@@ -150,24 +145,18 @@ public class BlackSlime extends Slime {
         if (!(entity instanceof LivingEntity livingEntity) || source.getDirectEntity() != entity) {
             return;
         }
-        ItemStack weapon = livingEntity.getMainHandItem();
-        if (isCorrodible(weapon)) {
-            this.corrodeStack(weapon, livingEntity, EquipmentSlot.MAINHAND);
+        if (CorrosionEffect.corrodeStack(livingEntity.getMainHandItem(), livingEntity, EquipmentSlot.MAINHAND, CORROSION_DAMAGE_RATIO)) {
+            this.playCorrosionSound();
         }
     }
 
     private void tryApplyCorrosionArmor(LivingEntity target) {
-        for (EquipmentSlot slot : ARMOR_SLOTS) {
-            ItemStack armor = target.getItemBySlot(slot);
-            if (isCorrodible(armor)) {
-                this.corrodeStack(armor, target, slot);
-            }
+        if (CorrosionEffect.corrodeArmor(target, CORROSION_DAMAGE_RATIO)) {
+            this.playCorrosionSound();
         }
     }
 
-    private void corrodeStack(ItemStack stack, LivingEntity owner, EquipmentSlot slot) {
-        int damage = Math.max(1, (int) (stack.getMaxDamage() * CORROSION_DAMAGE_RATIO));
+    private void playCorrosionSound() {
         this.playSound(SoundEvents.LAVA_EXTINGUISH, 1.0F, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F);
-        stack.hurtAndBreak(damage, owner, slot);
     }
 }

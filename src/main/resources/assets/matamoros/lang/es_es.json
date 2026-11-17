@@ -318,5 +318,20 @@
   "item.matamoros.wood_spider_spawn_egg": "Huevo generador de araña de madera",
   "entity.matamoros.black_slime": "Slime negro",
   "item.matamoros.black_slime_spawn_egg": "Huevo generador de slime negro",
-  "item.matamoros.black_slime_ball": "Bola de slime negro"
+  "item.matamoros.black_slime_ball": "Bola de slime negro",
+  "effect.matamoros.corrosion": "Corrosión",
+  "tooltip.matamoros.corrosion_effect": "Corroe un 1% de durabilidad/s",
+  "tooltip.matamoros.corrosion_effect_strong": "Corroe un 2% de durabilidad/s",
+  "item.minecraft.potion.effect.corrosion": "Poción de corrosión",
+  "item.minecraft.splash_potion.effect.corrosion": "Poción arrojadiza de corrosión",
+  "item.minecraft.lingering_potion.effect.corrosion": "Poción persistente de corrosión",
+  "item.minecraft.tipped_arrow.effect.corrosion": "Flecha de corrosión",
+  "item.minecraft.potion.effect.long_corrosion": "Poción de corrosión prolongada",
+  "item.minecraft.splash_potion.effect.long_corrosion": "Poción arrojadiza de corrosión prolongada",
+  "item.minecraft.lingering_potion.effect.long_corrosion": "Poción persistente de corrosión prolongada",
+  "item.minecraft.tipped_arrow.effect.long_corrosion": "Flecha de corrosión prolongada",
+  "item.minecraft.potion.effect.strong_corrosion": "Poción de corrosión II",
+  "item.minecraft.splash_potion.effect.strong_corrosion": "Poción arrojadiza de corrosión II",
+  "item.minecraft.lingering_potion.effect.strong_corrosion": "Poción persistente de corrosión II",
+  "item.minecraft.tipped_arrow.effect.strong_corrosion": "Flecha de corrosión II"
 }
