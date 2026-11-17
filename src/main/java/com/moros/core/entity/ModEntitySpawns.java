@@ -2,6 +2,7 @@ package com.moros.core.entity;
 
 import com.moros.Matamoros;
 import com.moros.monster.undead.Ghoul;
+import com.moros.monster.undead.InvisibleStalker;
 import com.moros.monster.undead.Revenant;
 import com.moros.monster.undead.Shadow;
 import com.moros.monster.undead.Wight;
@@ -21,10 +22,12 @@ public final class ModEntitySpawns {
         SpawnPlacements.register(ModEntities.SHADOW, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Shadow::checkShadowSpawnRules);
         SpawnPlacements.register(ModEntities.WIGHT, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Wight::checkWightSpawnRules);
         SpawnPlacements.register(ModEntities.REVENANT, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Revenant::checkRevenantSpawnRules);
+        SpawnPlacements.register(ModEntities.INVISIBLE_STALKER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, InvisibleStalker::checkInvisibleStalkerSpawnRules);
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld().and(BiomeSelectors.spawnsOneOf(EntityType.ZOMBIE)), MobCategory.MONSTER, ModEntities.GHOUL, 50, 1, 1);
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld().and(BiomeSelectors.spawnsOneOf(EntityType.ZOMBIE)), MobCategory.MONSTER, ModEntities.SHADOW, 40, 1, 1);
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld().and(BiomeSelectors.spawnsOneOf(EntityType.ZOMBIE)), MobCategory.MONSTER, ModEntities.WIGHT, 40, 1, 1);
         BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld().and(BiomeSelectors.spawnsOneOf(EntityType.ZOMBIE)), MobCategory.MONSTER, ModEntities.REVENANT, 15, 1, 1);
+        BiomeModifications.addSpawn(BiomeSelectors.foundInOverworld().and(BiomeSelectors.spawnsOneOf(EntityType.ZOMBIE)), MobCategory.MONSTER, ModEntities.INVISIBLE_STALKER, 40, 1, 1);
         Matamoros.LOGGER.info("Registered entity spawns");
     }
 }

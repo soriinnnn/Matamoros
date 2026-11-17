@@ -18,6 +18,9 @@ public final class ModSounds {
     public static final SoundEvent WIGHT_AMBIENT = register("entity.wight.ambient");
     public static final SoundEvent WIGHT_HURT = register("entity.wight.hurt");
     public static final SoundEvent WIGHT_DEATH = register("entity.wight.death");
+    public static final SoundEvent INVISIBLE_STALKER_AMBIENT = register("entity.invisible_stalker.ambient");
+    public static final SoundEvent INVISIBLE_STALKER_HURT = register("entity.invisible_stalker.hurt");
+    public static final SoundEvent INVISIBLE_STALKER_DEATH = register("entity.invisible_stalker.death");
 
     private static SoundEvent register(String name) {
         ResourceLocation id = Matamoros.id(name);

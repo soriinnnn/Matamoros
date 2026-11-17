@@ -306,5 +306,7 @@
   "entity.matamoros.wight": "Aparición",
   "item.matamoros.wight_spawn_egg": "Huevo generador de aparición",
   "entity.matamoros.revenant": "Renacido",
-  "item.matamoros.revenant_spawn_egg": "Huevo generador de renacido"
+  "item.matamoros.revenant_spawn_egg": "Huevo generador de renacido",
+  "entity.matamoros.invisible_stalker": "Acechador invisible",
+  "item.matamoros.invisible_stalker_spawn_egg": "Huevo generador de acechador invisible"
 }

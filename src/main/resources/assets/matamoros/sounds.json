@@ -51,5 +51,23 @@
     "sounds": [
       "matamoros:mob/wight/death"
     ]
+  },
+  "entity.invisible_stalker.ambient": {
+    "sounds": [
+      "matamoros:mob/invisiblestalker/say1",
+      "matamoros:mob/invisiblestalker/say2",
+      "matamoros:mob/invisiblestalker/say3"
+    ]
+  },
+  "entity.invisible_stalker.hurt": {
+    "sounds": [
+      "matamoros:mob/invisiblestalker/hurt1",
+      "matamoros:mob/invisiblestalker/hurt2"
+    ]
+  },
+  "entity.invisible_stalker.death": {
+    "sounds": [
+      "matamoros:mob/invisiblestalker/death"
+    ]
   }
 }

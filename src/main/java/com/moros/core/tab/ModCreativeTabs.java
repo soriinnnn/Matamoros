@@ -172,6 +172,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.SHADOW_SPAWN_EGG);
                 output.accept(ModItems.WIGHT_SPAWN_EGG);
                 output.accept(ModItems.REVENANT_SPAWN_EGG);
+                output.accept(ModItems.INVISIBLE_STALKER_SPAWN_EGG);
             })
             .build();
 
