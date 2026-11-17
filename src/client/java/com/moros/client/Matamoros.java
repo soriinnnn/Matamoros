@@ -10,6 +10,7 @@ import com.moros.client.renderer.entity.LongdeadRenderer;
 import com.moros.client.renderer.entity.RevenantRenderer;
 import com.moros.client.renderer.entity.ShadowRenderer;
 import com.moros.client.renderer.entity.WightRenderer;
+import com.moros.client.renderer.entity.WoodSpiderRenderer;
 import com.moros.client.screen.TieredEnchantmentScreen;
 import com.moros.core.block.ModBlocks;
 import com.moros.core.block.ModBlockEntities;
@@ -99,6 +100,7 @@ public class Matamoros implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.INVISIBLE_STALKER, InvisibleStalkerRenderer::new);
         EntityRendererRegistry.register(ModEntities.LONGDEAD, LongdeadRenderer::new);
         EntityRendererRegistry.register(ModEntities.BONE_LORD, BoneLordRenderer::new);
+        EntityRendererRegistry.register(ModEntities.WOOD_SPIDER, WoodSpiderRenderer::new);
     }
 
     private static void registerBlockEntityRenderers() {

@@ -183,6 +183,7 @@ public final class ModItems {
     public static final Item INVISIBLE_STALKER_SPAWN_EGG = registerItem("invisible_stalker_spawn_egg", new SpawnEggItem(ModEntities.INVISIBLE_STALKER, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
     public static final Item LONGDEAD_SPAWN_EGG = registerItem("longdead_spawn_egg", new SpawnEggItem(ModEntities.LONGDEAD, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
     public static final Item BONE_LORD_SPAWN_EGG = registerItem("bone_lord_spawn_egg", new SpawnEggItem(ModEntities.BONE_LORD, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
+    public static final Item WOOD_SPIDER_SPAWN_EGG = registerItem("wood_spider_spawn_egg", new SpawnEggItem(ModEntities.WOOD_SPIDER, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
 
     public static void initialize() {
         Matamoros.LOGGER.info("Registered items");

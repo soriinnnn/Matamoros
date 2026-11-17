@@ -175,6 +175,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.INVISIBLE_STALKER_SPAWN_EGG);
                 output.accept(ModItems.LONGDEAD_SPAWN_EGG);
                 output.accept(ModItems.BONE_LORD_SPAWN_EGG);
+                output.accept(ModItems.WOOD_SPIDER_SPAWN_EGG);
             })
             .build();
 

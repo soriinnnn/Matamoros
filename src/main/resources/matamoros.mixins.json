@@ -52,6 +52,7 @@
 		"entity.MobAccessor",
 		"entity.MobMixin",
 		"entity.monster.SlimeMixin",
+		"entity.monster.SpiderMixin",
 		"entity.PlayerAccessor",
 		"entity.PlayerMixin",
 		"entity.ServerPlayerAccessor",

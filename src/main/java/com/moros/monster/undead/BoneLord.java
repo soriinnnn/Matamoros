@@ -193,10 +193,6 @@ public class BoneLord extends Longdead {
         }
     }
 
-    private void emitSummonParticles(ServerLevel serverLevel, double x, double y, double z) {
-        
-    }
-
     private List<BlockPos> findSummonPositions(ServerLevel level, BlockPos origin) {
         List<BlockPos> candidates = new ArrayList<>();
         for (Direction direction : Direction.Plane.HORIZONTAL) {

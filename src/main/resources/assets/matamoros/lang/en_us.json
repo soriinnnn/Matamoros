@@ -312,5 +312,7 @@
   "entity.matamoros.longdead": "Longdead",
   "item.matamoros.longdead_spawn_egg": "Longdead Spawn Egg",
   "entity.matamoros.bone_lord": "Bone Lord",
-  "item.matamoros.bone_lord_spawn_egg": "Bone Lord Spawn Egg"
+  "item.matamoros.bone_lord_spawn_egg": "Bone Lord Spawn Egg",
+  "entity.matamoros.wood_spider": "Wood Spider",
+  "item.matamoros.wood_spider_spawn_egg": "Wood Spider Spawn Egg"
 }
