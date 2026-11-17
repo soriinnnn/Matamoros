@@ -6,9 +6,11 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
@@ -39,13 +41,10 @@ import net.minecraft.world.level.ServerLevelAccessor;
 
 public class BoneLord extends Longdead {
     private static final int XP_REWARD = 1000;
-    private static final float VOICE_PITCH_SCALE = 0.7F;
     private static final double MELEE_WEAPON_DISTANCE_SQR = 36.0;
     private static final double RANGED_WEAPON_DISTANCE_SQR = 81.0;
-
     private static final int HAMMER_SLOWNESS_TICKS = 100;
     private static final int HAMMER_SLOWNESS_AMPLIFIER = 2;
-
     private static final int SUMMON_BUFF_DURATION_TICKS = 600;
     private static final int SUMMON_VERTICAL_RANGE = 2;
 
@@ -148,11 +147,6 @@ public class BoneLord extends Longdead {
     }
 
     @Override
-    public float getVoicePitch() {
-        return super.getVoicePitch() * VOICE_PITCH_SCALE;
-    }
-
-    @Override
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putBoolean(SHOULD_SUMMON_ARMY_TAG, this.shouldSummonArmy);
@@ -182,14 +176,26 @@ public class BoneLord extends Longdead {
         if (!(this.level() instanceof ServerLevel serverLevel)) {
             return;
         }
+        boolean summoned = false;
         for (BlockPos pos : this.findSummonPositions(serverLevel, this.blockPosition())) {
             Longdead minion = ModEntities.LONGDEAD.spawn(serverLevel, pos, MobSpawnType.MOB_SUMMONED);
             if (minion != null) {
                 minion.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, SUMMON_BUFF_DURATION_TICKS, 1, false, false));
                 minion.addEffect(new MobEffectInstance(MobEffects.REGENERATION, SUMMON_BUFF_DURATION_TICKS, 1, false, false));
                 minion.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, SUMMON_BUFF_DURATION_TICKS, 1, false, true));
+                this.emitSummonParticles(serverLevel, minion.getX(), minion.getY() + 1.0, minion.getZ());
+                summoned = true;
             }
         }
+        if (summoned) {
+            this.emitSummonParticles(serverLevel, this.getX(), this.getY() + 1.0, this.getZ());
+            serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.EVOKER_PREPARE_SUMMON, this.getSoundSource(), 1.2F, 0.7F);
+        }
+    }
+
+    private void emitSummonParticles(ServerLevel serverLevel, double x, double y, double z) {
+        serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x, y, z, 14, 0.35, 0.6, 0.35, 0.04);
+        serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE, x, y, z, 8, 0.3, 0.5, 0.3, 0.02);
     }
 
     private List<BlockPos> findSummonPositions(ServerLevel level, BlockPos origin) {
