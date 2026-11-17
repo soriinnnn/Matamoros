@@ -1,7 +1,6 @@
 package com.moros.monster.arthropod;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -16,13 +15,11 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.levelgen.Heightmap;
 import org.jetbrains.annotations.Nullable;
 
 public class WoodSpider extends Spider {
-    private static final int LOG_SEARCH_RADIUS = 3;
-    private static final int LOG_SEARCH_HEIGHT = 2;
     private static final int POISON_DURATION_TICKS = 100;
     private static final int XP_REWARD = 10;
 
@@ -36,17 +33,8 @@ public class WoodSpider extends Spider {
             .add(Attributes.ATTACK_DAMAGE, 1.0);
     }
 
-    public static boolean isNearLogs(LevelReader level, BlockPos pos) {
-        for (BlockPos checkPos : BlockPos.betweenClosed(pos.offset(-LOG_SEARCH_RADIUS, 0, -LOG_SEARCH_RADIUS), pos.offset(LOG_SEARCH_RADIUS, LOG_SEARCH_HEIGHT, LOG_SEARCH_RADIUS))) {
-            if (level.getBlockState(checkPos).is(BlockTags.LOGS)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     public static boolean checkWoodSpiderSpawnRules(EntityType<WoodSpider> type, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        if (!isNearLogs(level, pos)) {
+        if (pos.getY() < level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ())) {
             return false;
         }
         return Monster.checkMonsterSpawnRules(type, level, spawnType, pos, random);
