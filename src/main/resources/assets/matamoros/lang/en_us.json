@@ -310,5 +310,7 @@
   "entity.matamoros.invisible_stalker": "Invisible Stalker",
   "item.matamoros.invisible_stalker_spawn_egg": "Invisible Stalker Spawn Egg",
   "entity.matamoros.longdead": "Longdead",
-  "item.matamoros.longdead_spawn_egg": "Longdead Spawn Egg"
+  "item.matamoros.longdead_spawn_egg": "Longdead Spawn Egg",
+  "entity.matamoros.bone_lord": "Bone Lord",
+  "item.matamoros.bone_lord_spawn_egg": "Bone Lord Spawn Egg"
 }

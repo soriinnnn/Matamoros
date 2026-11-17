@@ -78,6 +78,7 @@ public final class VanillaCreativeTabs {
             entries.addAfter(ModItems.WIGHT_SPAWN_EGG, ModItems.REVENANT_SPAWN_EGG);
             entries.addAfter(ModItems.REVENANT_SPAWN_EGG, ModItems.INVISIBLE_STALKER_SPAWN_EGG);
             entries.addAfter(ModItems.INVISIBLE_STALKER_SPAWN_EGG, ModItems.LONGDEAD_SPAWN_EGG);
+            entries.addAfter(ModItems.LONGDEAD_SPAWN_EGG, ModItems.BONE_LORD_SPAWN_EGG);
         });
         Matamoros.LOGGER.info("Registered vanilla creative tab entries");
     }

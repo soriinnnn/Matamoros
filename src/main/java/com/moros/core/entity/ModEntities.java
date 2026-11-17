@@ -4,6 +4,7 @@ import com.moros.Matamoros;
 import com.moros.milk.projectile.MilkAreaEffectCloud;
 import com.moros.milk.projectile.MilkArrow;
 import com.moros.milk.projectile.ThrownMilkBottle;
+import com.moros.monster.undead.BoneLord;
 import com.moros.monster.undead.Ghoul;
 import com.moros.monster.undead.InvisibleStalker;
 import com.moros.monster.undead.Longdead;
@@ -95,6 +96,14 @@ public final class ModEntities {
             .build()
     );
 
+    public static final EntityType<BoneLord> BONE_LORD = register(
+        "bone_lord",
+        EntityType.Builder.of(BoneLord::new, MobCategory.MONSTER)
+            .sized(0.75F, 1.95F)
+            .clientTrackingRange(8)
+            .build()
+    );
+
     public static void initialize() {
         FabricDefaultAttributeRegistry.register(GHOUL, Ghoul.createAttributes());
         FabricDefaultAttributeRegistry.register(SHADOW, Shadow.createAttributes());
@@ -102,6 +111,7 @@ public final class ModEntities {
         FabricDefaultAttributeRegistry.register(REVENANT, Revenant.createAttributes());
         FabricDefaultAttributeRegistry.register(INVISIBLE_STALKER, InvisibleStalker.createAttributes());
         FabricDefaultAttributeRegistry.register(LONGDEAD, Longdead.createAttributes());
+        FabricDefaultAttributeRegistry.register(BONE_LORD, BoneLord.createAttributes());
         Matamoros.LOGGER.info("Registered entities");
     }
 

@@ -3,6 +3,7 @@ package com.moros.core.world.worldgen;
 import com.mojang.serialization.Codec;
 import com.moros.Matamoros;
 import com.moros.config.ModConfig;
+import com.moros.core.entity.ModEntities;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -11,7 +12,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.RandomizableContainer;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
@@ -158,7 +158,7 @@ public class UnderworldDungeonFeature extends Feature<NoneFeatureConfiguration> 
     private void placeSpawner(WorldGenLevel level, RandomSource random, BlockPos origin, Predicate<BlockState> replaceable) {
         this.safeSetBlock(level, origin, Blocks.SPAWNER.defaultBlockState(), replaceable);
         if (level.getBlockEntity(origin) instanceof SpawnerBlockEntity spawnerBlockEntity) {
-            spawnerBlockEntity.setEntityId(EntityType.SKELETON, random);
+            spawnerBlockEntity.setEntityId(ModEntities.LONGDEAD, random);
         }
     }
 }
