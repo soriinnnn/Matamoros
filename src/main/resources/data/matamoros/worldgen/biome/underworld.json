@@ -7,19 +7,14 @@
     "water_color": 4159204,
     "water_fog_color": 329011,
     "sky_color": 0,
-    "ambient_sound": "minecraft:ambient.basalt_deltas.loop",
     "mood_sound": {
-      "sound": "minecraft:ambient.basalt_deltas.mood",
+      "sound": "minecraft:ambient.cave",
       "tick_delay": 6000,
       "block_search_extent": 8,
       "offset": 2.0
     },
-    "additions_sound": {
-      "sound": "minecraft:ambient.basalt_deltas.additions",
-      "tick_chance": 0.0111
-    },
     "music": {
-      "sound": "minecraft:music.nether.basalt_deltas",
+      "sound": "minecraft:music.overworld.deep_dark",
       "min_delay": 12000,
       "max_delay": 24000,
       "replace_current_music": false

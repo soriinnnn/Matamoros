@@ -183,19 +183,18 @@ public class BoneLord extends Longdead {
                 minion.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, SUMMON_BUFF_DURATION_TICKS, 1, false, false));
                 minion.addEffect(new MobEffectInstance(MobEffects.REGENERATION, SUMMON_BUFF_DURATION_TICKS, 1, false, false));
                 minion.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, SUMMON_BUFF_DURATION_TICKS, 1, false, true));
-                this.emitSummonParticles(serverLevel, minion.getX(), minion.getY() + 1.0, minion.getZ());
+                serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, minion.getX(), minion.getY(), minion.getZ(), 14, 0.35, 0.6, 0.35, 0.04);
                 summoned = true;
             }
         }
         if (summoned) {
-            this.emitSummonParticles(serverLevel, this.getX(), this.getY() + 1.0, this.getZ());
+            serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, this.getX(), this.getY(), this.getZ(), 14, 0.35, 0.6, 0.35, 0.04);
             serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.EVOKER_PREPARE_SUMMON, this.getSoundSource(), 1.2F, 0.7F);
         }
     }
 
     private void emitSummonParticles(ServerLevel serverLevel, double x, double y, double z) {
-        serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x, y, z, 14, 0.35, 0.6, 0.35, 0.04);
-        serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE, x, y, z, 8, 0.3, 0.5, 0.3, 0.02);
+        
     }
 
     private List<BlockPos> findSummonPositions(ServerLevel level, BlockPos origin) {

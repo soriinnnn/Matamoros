@@ -20,6 +20,7 @@ import com.moros.core.network.IllnessSyncPayload;
 import com.moros.core.network.GlobalDeathSoundPayload;
 import com.moros.core.network.SyncMoonPhasePayload;
 import com.moros.client.death.DeathSoundPlayer;
+import com.moros.client.world.UnderworldDimensionEffects;
 import com.moros.client.world.moon.MoonRendererHelper;
 import com.moros.client.world.portal.ClientPortalOverlayState;
 import com.moros.core.particle.ModParticles;
@@ -30,6 +31,7 @@ import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.DimensionRenderingRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.RenderType;
@@ -53,8 +55,13 @@ public class Matamoros implements ClientModInitializer {
         registerScreens();
         registerParticles();
         registerPacketReceivers();
+        registerDimensionEffects();
         ClientPortalOverlayState.onInitialize();
         com.moros.Matamoros.LOGGER.info("Initialized client");
+    }
+    
+    private static void registerDimensionEffects() {
+        DimensionRenderingRegistry.registerDimensionEffects(com.moros.Matamoros.id("underworld"), new UnderworldDimensionEffects());
     }
 
     private static void registerRenderLayers() {
