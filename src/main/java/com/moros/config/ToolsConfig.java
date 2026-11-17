@@ -7,9 +7,9 @@ public class ToolsConfig {
     public static class Combat {
         public float globalDamageMultiplier = 1.0F;
         public float baseDamageMultiplier = 1.0F;
-        public float earlyDamageBonusPerLevel = 0.05F;
+        public float earlyDamageBonusPerLevel = 0.025F;
         public int earlyDamageBonusMaxLevel = 10;
-        public float lateDamageBonusPerLevel = 0.0125F;
+        public float lateDamageBonusPerLevel = 0.01875F;
         public int maxExperienceLevelForBonus = 50;
         public float daggerAnimalMultiplier = 1.5F;
         public float hammerSkeletonMultiplier = 1.5F;

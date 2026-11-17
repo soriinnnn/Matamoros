@@ -1,6 +1,8 @@
 package com.moros.equipment.combat;
 
 import com.moros.config.ModConfig;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 
 public final class ExperienceDamageHandler {
@@ -24,6 +26,11 @@ public final class ExperienceDamageHandler {
         if (damage <= 0.0F) {
             return damage;
         }
-        return damage * calculateMultiplier(player.experienceLevel) * ModConfig.get().tools.combat.globalDamageMultiplier;
+        AttributeInstance attribute = player.getAttribute(Attributes.ATTACK_DAMAGE);
+        if (attribute == null) {
+            return damage;
+        }
+        float bonus = (float) (attribute.getBaseValue() * (calculateMultiplier(player.experienceLevel) - 1.0F));
+        return Math.max(0.0F, damage + bonus) * ModConfig.get().tools.combat.globalDamageMultiplier;
     }
 }
