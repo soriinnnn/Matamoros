@@ -34,5 +34,22 @@
       "matamoros:mob/shadow/death1",
       "matamoros:mob/shadow/death2"
     ]
+  },
+  "entity.wight.ambient": {
+    "sounds": [
+      "matamoros:mob/wight/say1",
+      "matamoros:mob/wight/say2"
+    ]
+  },
+  "entity.wight.hurt": {
+    "sounds": [
+      "matamoros:mob/wight/hurt1",
+      "matamoros:mob/wight/hurt2"
+    ]
+  },
+  "entity.wight.death": {
+    "sounds": [
+      "matamoros:mob/wight/death"
+    ]
   }
 }

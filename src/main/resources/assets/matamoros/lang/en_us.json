@@ -302,5 +302,9 @@
   "entity.matamoros.ghoul": "Ghoul",
   "item.matamoros.ghoul_spawn_egg": "Ghoul Spawn Egg",
   "entity.matamoros.shadow": "Shadow",
-  "item.matamoros.shadow_spawn_egg": "Shadow Spawn Egg"
+  "item.matamoros.shadow_spawn_egg": "Shadow Spawn Egg",
+  "entity.matamoros.wight": "Wight",
+  "item.matamoros.wight_spawn_egg": "Wight Spawn Egg",
+  "entity.matamoros.revenant": "Revenant",
+  "item.matamoros.revenant_spawn_egg": "Revenant Spawn Egg"
 }

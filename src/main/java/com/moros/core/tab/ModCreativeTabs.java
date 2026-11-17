@@ -170,6 +170,8 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.WOLF_ARMOR);
                 output.accept(ModItems.GHOUL_SPAWN_EGG);
                 output.accept(ModItems.SHADOW_SPAWN_EGG);
+                output.accept(ModItems.WIGHT_SPAWN_EGG);
+                output.accept(ModItems.REVENANT_SPAWN_EGG);
             })
             .build();
 

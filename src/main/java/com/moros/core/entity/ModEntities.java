@@ -5,7 +5,9 @@ import com.moros.milk.projectile.MilkAreaEffectCloud;
 import com.moros.milk.projectile.MilkArrow;
 import com.moros.milk.projectile.ThrownMilkBottle;
 import com.moros.monster.undead.Ghoul;
+import com.moros.monster.undead.Revenant;
 import com.moros.monster.undead.Shadow;
+import com.moros.monster.undead.Wight;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -59,9 +61,27 @@ public final class ModEntities {
             .build()
     );
 
+    public static final EntityType<Wight> WIGHT = register(
+        "wight",
+        EntityType.Builder.of(Wight::new, MobCategory.MONSTER)
+            .sized(0.75F, 1.95F)
+            .clientTrackingRange(8)
+            .build()
+    );
+
+    public static final EntityType<Revenant> REVENANT = register(
+        "revenant",
+        EntityType.Builder.of(Revenant::new, MobCategory.MONSTER)
+            .sized(0.75F, 1.95F)
+            .clientTrackingRange(8)
+            .build()
+    );
+
     public static void initialize() {
         FabricDefaultAttributeRegistry.register(GHOUL, Ghoul.createAttributes());
         FabricDefaultAttributeRegistry.register(SHADOW, Shadow.createAttributes());
+        FabricDefaultAttributeRegistry.register(WIGHT, Wight.createAttributes());
+        FabricDefaultAttributeRegistry.register(REVENANT, Revenant.createAttributes());
         Matamoros.LOGGER.info("Registered entities");
     }
 

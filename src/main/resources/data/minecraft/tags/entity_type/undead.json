@@ -5,6 +5,8 @@
     "minecraft:wither",
     "minecraft:phantom",
     "matamoros:ghoul",
-    "matamoros:shadow"
+    "matamoros:shadow",
+    "matamoros:wight",
+    "matamoros:revenant"
   ]
 }
