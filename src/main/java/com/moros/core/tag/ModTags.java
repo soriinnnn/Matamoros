@@ -3,6 +3,7 @@ package com.moros.core.tag;
 import com.moros.Matamoros;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
@@ -49,6 +50,7 @@ public final class ModTags {
         public static final TagKey<Block> CRAFTING_TABLES = tag("crafting_tables");
         public static final TagKey<Block> PERENNIAL_CROPS = tag("perennial_crops");
         public static final TagKey<Block> RICE_PLANTABLE_ON = tag("rice_plantable_on");
+        public static final TagKey<Block> TORCHES = tag("torches");
 
         private static TagKey<Block> tag(String path) {
             return TagKey.create(Registries.BLOCK, Matamoros.id(path));
@@ -143,6 +145,16 @@ public final class ModTags {
 
         private static TagKey<MobEffect> tag(String path) {
             return TagKey.create(Registries.MOB_EFFECT, Matamoros.id(path));
+        }
+    }
+
+    public static final class DamageTypes {
+        private DamageTypes() {}
+
+        public static final TagKey<DamageType> BLOCKED_UNLESS_ENCHANTED = tag("blocked_unless_enchanted");
+
+        private static TagKey<DamageType> tag(String path) {
+            return TagKey.create(Registries.DAMAGE_TYPE, Matamoros.id(path));
         }
     }
 }

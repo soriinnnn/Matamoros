@@ -73,6 +73,7 @@ public final class VanillaCreativeTabs {
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> {
             entries.addAfter(Items.ZOMBIE_SPAWN_EGG, ModItems.GHOUL_SPAWN_EGG);
+            entries.addAfter(ModItems.GHOUL_SPAWN_EGG, ModItems.SHADOW_SPAWN_EGG);
         });
         Matamoros.LOGGER.info("Registered vanilla creative tab entries");
     }

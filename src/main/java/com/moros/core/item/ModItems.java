@@ -177,6 +177,7 @@ public final class ModItems {
     public static final Item WOLF_ARMOR = registerWolfArmor("wolf_armor", ArmorMaterials.ARMADILLO);
 
     public static final Item GHOUL_SPAWN_EGG = registerItem("ghoul_spawn_egg", new SpawnEggItem(ModEntities.GHOUL, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
+    public static final Item SHADOW_SPAWN_EGG = registerItem("shadow_spawn_egg", new SpawnEggItem(ModEntities.SHADOW, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
 
     public static void initialize() {
         Matamoros.LOGGER.info("Registered items");

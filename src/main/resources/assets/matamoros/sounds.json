@@ -15,5 +15,24 @@
     "sounds": [
       "matamoros:mob/ghoul/death"
     ]
+  },
+  "entity.shadow.ambient": {
+    "sounds": [
+      "matamoros:mob/shadow/say1",
+      "matamoros:mob/shadow/say2",
+      "matamoros:mob/shadow/say3"
+    ]
+  },
+  "entity.shadow.hurt": {
+    "sounds": [
+      "matamoros:mob/shadow/hurt1",
+      "matamoros:mob/shadow/hurt2"
+    ]
+  },
+  "entity.shadow.death": {
+    "sounds": [
+      "matamoros:mob/shadow/death1",
+      "matamoros:mob/shadow/death2"
+    ]
   }
 }

@@ -4,6 +4,7 @@ import com.moros.animal.health.AnimalHealthAccess;
 import com.moros.client.renderer.MilkArrowRenderer;
 import com.moros.client.renderer.block.TieredEnchantingTableBlockEntityRenderer;
 import com.moros.client.renderer.entity.GhoulRenderer;
+import com.moros.client.renderer.entity.ShadowRenderer;
 import com.moros.client.screen.TieredEnchantmentScreen;
 import com.moros.core.block.ModBlocks;
 import com.moros.core.block.ModBlockEntities;
@@ -80,6 +81,7 @@ public class Matamoros implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.MILK_AREA_EFFECT_CLOUD, NoopRenderer::new);
         EntityRendererRegistry.register(ModEntities.MILK_ARROW, MilkArrowRenderer::new);
         EntityRendererRegistry.register(ModEntities.GHOUL, GhoulRenderer::new);
+        EntityRendererRegistry.register(ModEntities.SHADOW, ShadowRenderer::new);
     }
 
     private static void registerBlockEntityRenderers() {

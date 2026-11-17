@@ -4,6 +4,7 @@
     "#minecraft:zombies",
     "minecraft:wither",
     "minecraft:phantom",
-    "matamoros:ghoul"
+    "matamoros:ghoul",
+    "matamoros:shadow"
   ]
 }

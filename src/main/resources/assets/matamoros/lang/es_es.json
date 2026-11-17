@@ -300,5 +300,7 @@
   "moon_phase.matamoros.harvest_moon": "Luna de cosecha",
   "moon_phase.matamoros.halo_moon": "Luna con halo",
   "entity.matamoros.ghoul": "Necrófago",
-  "item.matamoros.ghoul_spawn_egg": "Huevo generador de necrófago"
+  "item.matamoros.ghoul_spawn_egg": "Huevo generador de necrófago",
+  "entity.matamoros.shadow": "Sombra",
+  "item.matamoros.shadow_spawn_egg": "Huevo generador de sombra"
 }

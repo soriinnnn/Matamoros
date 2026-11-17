@@ -169,6 +169,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.NETHERITE_HORSE_ARMOR);
                 output.accept(ModItems.WOLF_ARMOR);
                 output.accept(ModItems.GHOUL_SPAWN_EGG);
+                output.accept(ModItems.SHADOW_SPAWN_EGG);
             })
             .build();
 
