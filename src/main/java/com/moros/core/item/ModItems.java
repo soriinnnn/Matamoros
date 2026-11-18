@@ -186,6 +186,10 @@ public final class ModItems {
     public static final Item BONE_LORD_SPAWN_EGG = registerItem("bone_lord_spawn_egg", new SpawnEggItem(ModEntities.BONE_LORD, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
     public static final Item WOOD_SPIDER_SPAWN_EGG = registerItem("wood_spider_spawn_egg", new SpawnEggItem(ModEntities.WOOD_SPIDER, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
     public static final Item BLACK_SLIME_SPAWN_EGG = registerItem("black_slime_spawn_egg", new SpawnEggItem(ModEntities.BLACK_SLIME, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
+    public static final Item STONE_ELEMENTAL_SPAWN_EGG = registerItem("stone_elemental_spawn_egg", new SpawnEggItem(ModEntities.STONE_ELEMENTAL, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
+    public static final Item OBSIDIAN_ELEMENTAL_SPAWN_EGG = registerItem("obsidian_elemental_spawn_egg", new SpawnEggItem(ModEntities.OBSIDIAN_ELEMENTAL, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
+    public static final Item NETHERRACK_ELEMENTAL_SPAWN_EGG = registerItem("netherrack_elemental_spawn_egg", new SpawnEggItem(ModEntities.NETHERRACK_ELEMENTAL, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
+    public static final Item END_ROCK_ELEMENTAL_SPAWN_EGG = registerItem("end_rock_elemental_spawn_egg", new SpawnEggItem(ModEntities.END_ROCK_ELEMENTAL, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
 
     public static void initialize() {
         Matamoros.LOGGER.info("Registered items");

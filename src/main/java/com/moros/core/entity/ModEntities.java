@@ -5,6 +5,11 @@ import com.moros.milk.projectile.MilkAreaEffectCloud;
 import com.moros.milk.projectile.MilkArrow;
 import com.moros.milk.projectile.ThrownMilkBottle;
 import com.moros.monster.arthropod.WoodSpider;
+import com.moros.monster.elemental.AbstractEarthElemental;
+import com.moros.monster.elemental.EndRockElemental;
+import com.moros.monster.elemental.NetherrackElemental;
+import com.moros.monster.elemental.ObsidianElemental;
+import com.moros.monster.elemental.StoneElemental;
 import com.moros.monster.slime.BlackSlime;
 import com.moros.monster.undead.BoneLord;
 import com.moros.monster.undead.Ghoul;
@@ -122,6 +127,38 @@ public final class ModEntities {
             .build()
     );
 
+    public static final EntityType<StoneElemental> STONE_ELEMENTAL = register(
+        "stone_elemental",
+        EntityType.Builder.of(StoneElemental::new, MobCategory.MONSTER)
+            .sized(0.75F, 1.95F)
+            .clientTrackingRange(8)
+            .build()
+    );
+
+    public static final EntityType<ObsidianElemental> OBSIDIAN_ELEMENTAL = register(
+        "obsidian_elemental",
+        EntityType.Builder.of(ObsidianElemental::new, MobCategory.MONSTER)
+            .sized(0.75F, 1.95F)
+            .clientTrackingRange(8)
+            .build()
+    );
+
+    public static final EntityType<NetherrackElemental> NETHERRACK_ELEMENTAL = register(
+        "netherrack_elemental",
+        EntityType.Builder.of(NetherrackElemental::new, MobCategory.MONSTER)
+            .sized(0.75F, 1.95F)
+            .clientTrackingRange(8)
+            .build()
+    );
+
+    public static final EntityType<EndRockElemental> END_ROCK_ELEMENTAL = register(
+        "end_rock_elemental",
+        EntityType.Builder.of(EndRockElemental::new, MobCategory.MONSTER)
+            .sized(0.75F, 1.95F)
+            .clientTrackingRange(8)
+            .build()
+    );
+
     public static void initialize() {
         FabricDefaultAttributeRegistry.register(GHOUL, Ghoul.createAttributes());
         FabricDefaultAttributeRegistry.register(SHADOW, Shadow.createAttributes());
@@ -132,6 +169,10 @@ public final class ModEntities {
         FabricDefaultAttributeRegistry.register(BONE_LORD, BoneLord.createAttributes());
         FabricDefaultAttributeRegistry.register(WOOD_SPIDER, WoodSpider.createAttributes());
         FabricDefaultAttributeRegistry.register(BLACK_SLIME, BlackSlime.createAttributes());
+        FabricDefaultAttributeRegistry.register(STONE_ELEMENTAL, AbstractEarthElemental.createAttributes());
+        FabricDefaultAttributeRegistry.register(OBSIDIAN_ELEMENTAL, AbstractEarthElemental.createAttributes());
+        FabricDefaultAttributeRegistry.register(NETHERRACK_ELEMENTAL, AbstractEarthElemental.createAttributes());
+        FabricDefaultAttributeRegistry.register(END_ROCK_ELEMENTAL, AbstractEarthElemental.createAttributes());
         Matamoros.LOGGER.info("Registered entities");
     }
 

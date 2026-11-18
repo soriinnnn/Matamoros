@@ -82,6 +82,10 @@ public final class VanillaCreativeTabs {
             entries.addAfter(ModItems.LONGDEAD_SPAWN_EGG, ModItems.BONE_LORD_SPAWN_EGG);
             entries.addAfter(ModItems.BONE_LORD_SPAWN_EGG, ModItems.WOOD_SPIDER_SPAWN_EGG);
             entries.addAfter(ModItems.WOOD_SPIDER_SPAWN_EGG, ModItems.BLACK_SLIME_SPAWN_EGG);
+            entries.addAfter(ModItems.BLACK_SLIME_SPAWN_EGG, ModItems.STONE_ELEMENTAL_SPAWN_EGG);
+            entries.addAfter(ModItems.STONE_ELEMENTAL_SPAWN_EGG, ModItems.OBSIDIAN_ELEMENTAL_SPAWN_EGG);
+            entries.addAfter(ModItems.OBSIDIAN_ELEMENTAL_SPAWN_EGG, ModItems.NETHERRACK_ELEMENTAL_SPAWN_EGG);
+            entries.addAfter(ModItems.NETHERRACK_ELEMENTAL_SPAWN_EGG, ModItems.END_ROCK_ELEMENTAL_SPAWN_EGG);
         });
         Matamoros.LOGGER.info("Registered vanilla creative tab entries");
     }

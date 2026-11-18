@@ -178,6 +178,10 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.BONE_LORD_SPAWN_EGG);
                 output.accept(ModItems.WOOD_SPIDER_SPAWN_EGG);
                 output.accept(ModItems.BLACK_SLIME_SPAWN_EGG);
+                output.accept(ModItems.STONE_ELEMENTAL_SPAWN_EGG);
+                output.accept(ModItems.OBSIDIAN_ELEMENTAL_SPAWN_EGG);
+                output.accept(ModItems.NETHERRACK_ELEMENTAL_SPAWN_EGG);
+                output.accept(ModItems.END_ROCK_ELEMENTAL_SPAWN_EGG);
             })
             .build();
 

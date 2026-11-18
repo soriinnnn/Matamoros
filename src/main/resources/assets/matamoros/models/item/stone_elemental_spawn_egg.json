@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "matamoros:item/stone_elemental_spawn_egg"
+  }
+}

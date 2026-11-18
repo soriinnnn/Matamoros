@@ -149,6 +149,9 @@ public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinA
     @Inject(method = "tick", at = @At("HEAD"))
     private void matamoros$tick(CallbackInfo ci) {
         Player player = (Player) (Object) this;
+        if (player.level().isClientSide()) {
+            return;
+        }
         if (player.experienceLevel != this.matamoros$lastExperienceLevel) {
             this.matamoros$lastExperienceLevel = player.experienceLevel;
             PlayerAttributeHandler.updateMaxHealth(player);

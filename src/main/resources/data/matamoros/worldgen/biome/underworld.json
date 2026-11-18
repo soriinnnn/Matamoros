@@ -83,6 +83,18 @@
         "maxCount": 3
       },
       {
+        "type": "matamoros:stone_elemental",
+        "weight": 5,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "matamoros:obsidian_elemental",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
         "type": "minecraft:skeleton",
         "weight": 45,
         "minCount": 1,

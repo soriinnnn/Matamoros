@@ -5,6 +5,7 @@ import com.moros.client.renderer.MilkArrowRenderer;
 import com.moros.client.renderer.block.TieredEnchantingTableBlockEntityRenderer;
 import com.moros.client.renderer.entity.BlackSlimeRenderer;
 import com.moros.client.renderer.entity.BoneLordRenderer;
+import com.moros.client.renderer.entity.EarthElementalRenderer;
 import com.moros.client.renderer.entity.GhoulRenderer;
 import com.moros.client.renderer.entity.InvisibleStalkerRenderer;
 import com.moros.client.renderer.entity.LongdeadRenderer;
@@ -103,6 +104,10 @@ public class Matamoros implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.BONE_LORD, BoneLordRenderer::new);
         EntityRendererRegistry.register(ModEntities.WOOD_SPIDER, WoodSpiderRenderer::new);
         EntityRendererRegistry.register(ModEntities.BLACK_SLIME, BlackSlimeRenderer::new);
+        EntityRendererRegistry.register(ModEntities.STONE_ELEMENTAL, context -> new EarthElementalRenderer<>(context, "stone_elemental"));
+        EntityRendererRegistry.register(ModEntities.OBSIDIAN_ELEMENTAL, context -> new EarthElementalRenderer<>(context, "obsidian_elemental"));
+        EntityRendererRegistry.register(ModEntities.NETHERRACK_ELEMENTAL, context -> new EarthElementalRenderer<>(context, "netherrack_elemental"));
+        EntityRendererRegistry.register(ModEntities.END_ROCK_ELEMENTAL, context -> new EarthElementalRenderer<>(context, "end_rock_elemental"));
     }
 
     private static void registerBlockEntityRenderers() {
