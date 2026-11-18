@@ -4,6 +4,7 @@ import com.moros.core.tag.CommonTags;
 import com.moros.mining.requirement.HarvestLevel;
 import com.moros.mining.requirement.ToolRequirementHandler;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.DamageTypeTags;
@@ -12,6 +13,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -33,6 +35,8 @@ import org.jetbrains.annotations.NotNull;
 public abstract class AbstractEarthElemental extends Monster {
     private static final double BASE_KNOCKBACK_RESISTANCE = 0.6;
     private static final double HARD_KNOCKBACK_RESISTANCE = 0.8;
+    private static final double BASE_ARMOR = 12.0;
+    private static final double HARD_ARMOR = 16.0;
 
     private final int xpReward;
     private final HarvestLevel harvestLevel;
@@ -41,9 +45,15 @@ public abstract class AbstractEarthElemental extends Monster {
         super(entityType, level);
         this.xpReward = xpReward;
         this.harvestLevel = harvestLevel;
-        AttributeInstance knockback = this.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
-        if (knockback != null) {
-            knockback.setBaseValue(harvestLevel.getLevel() >= HarvestLevel.IRON.getLevel() ? HARD_KNOCKBACK_RESISTANCE : BASE_KNOCKBACK_RESISTANCE);
+        boolean hard = harvestLevel.getLevel() >= HarvestLevel.IRON.getLevel();
+        this.setAttributeBase(Attributes.KNOCKBACK_RESISTANCE, hard ? HARD_KNOCKBACK_RESISTANCE : BASE_KNOCKBACK_RESISTANCE);
+        this.setAttributeBase(Attributes.ARMOR, hard ? HARD_ARMOR : BASE_ARMOR);
+    }
+
+    private void setAttributeBase(Holder<Attribute> attribute, double value) {
+        AttributeInstance instance = this.getAttribute(attribute);
+        if (instance != null) {
+            instance.setBaseValue(value);
         }
     }
 
@@ -52,7 +62,7 @@ public abstract class AbstractEarthElemental extends Monster {
             .add(Attributes.FOLLOW_RANGE, 35.0)
             .add(Attributes.MOVEMENT_SPEED, 0.25)
             .add(Attributes.ATTACK_DAMAGE, 12.0)
-            .add(Attributes.ARMOR, 4.0)
+            .add(Attributes.ARMOR, BASE_ARMOR)
             .add(Attributes.MAX_HEALTH, 30.0)
             .add(Attributes.KNOCKBACK_RESISTANCE, BASE_KNOCKBACK_RESISTANCE);
     }

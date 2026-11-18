@@ -49,7 +49,7 @@ public final class ModEntitySpawns {
         BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.CRIMSON_FOREST, Biomes.WARPED_FOREST), MobCategory.MONSTER, ModEntities.NETHERRACK_ELEMENTAL, 2, 1, 1);
         BiomeModifications.addSpawn(BiomeSelectors.foundInTheNether(), MobCategory.MONSTER, ModEntities.OBSIDIAN_ELEMENTAL, 2, 1, 1);
         BiomeModifications.addSpawn(BiomeSelectors.foundInTheEnd(), MobCategory.MONSTER, ModEntities.END_ROCK_ELEMENTAL, 10, 1, 1);
-        BiomeModifications.addSpawn(BiomeSelectors.foundInTheEnd(), MobCategory.MONSTER, ModEntities.OBSIDIAN_ELEMENTAL, 2, 1, 1);
+        BiomeModifications.addSpawn(BiomeSelectors.foundInTheEnd(), MobCategory.MONSTER, ModEntities.OBSIDIAN_ELEMENTAL, 1, 1, 1);
         Matamoros.LOGGER.info("Registered entity spawns");
     }
 }

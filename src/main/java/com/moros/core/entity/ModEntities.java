@@ -138,6 +138,7 @@ public final class ModEntities {
     public static final EntityType<ObsidianElemental> OBSIDIAN_ELEMENTAL = register(
         "obsidian_elemental",
         EntityType.Builder.of(ObsidianElemental::new, MobCategory.MONSTER)
+            .fireImmune()
             .sized(0.75F, 1.95F)
             .clientTrackingRange(8)
             .build()
@@ -146,6 +147,7 @@ public final class ModEntities {
     public static final EntityType<NetherrackElemental> NETHERRACK_ELEMENTAL = register(
         "netherrack_elemental",
         EntityType.Builder.of(NetherrackElemental::new, MobCategory.MONSTER)
+            .fireImmune()
             .sized(0.75F, 1.95F)
             .clientTrackingRange(8)
             .build()

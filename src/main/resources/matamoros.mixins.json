@@ -99,6 +99,7 @@
 		"world.PortalForcerMixin",
 		"world.PortalShapeMixin",
 		"world.ServerLevelMixin",
+		"world.SpikeFeatureMixin",
 		"world.StructureTemplateMixin",
 		"world.WorldDimensionsMixin"
 	],
