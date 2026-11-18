@@ -1,5 +1,7 @@
 package com.moros.mixin.entity.animal;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.moros.animal.fear.FearType;
 import com.moros.animal.fear.Fearful;
 import com.moros.animal.health.AnimalHealthAccess;
@@ -22,6 +24,7 @@ import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -191,6 +194,11 @@ public abstract class AnimalMixin implements Tameable, Panickable, Fearful, Milk
         if (TamingHandler.isTamed((Animal) (Object) this)) {
             childAccess.matamoros$setTamed(true);
         }
+    }
+
+    @WrapOperation(method = "finalizeSpawnChildFromBreeding", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/GameRules;getBoolean(Lnet/minecraft/world/level/GameRules$Key;)Z"))
+    private boolean matamoros$finalizeSpawnChildFromBreeding$disableBreedingExperience(GameRules instance, GameRules.Key<GameRules.BooleanValue> key, Operation<Boolean> original) {
+        return false;
     }
 
     @Inject(method = "canFallInLove", at = @At("HEAD"), cancellable = true)

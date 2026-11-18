@@ -9,7 +9,9 @@ import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(EnderDragon.class)
@@ -18,6 +20,20 @@ public abstract class EnderDragonMixin {
     private static final float BASE_MAX_HEALTH = 200.0F;
     @Unique
     private static final float ENTITY_MAX_HEALTH = 1024.0F;
+    @Unique
+    private static final int FIRST_KILL_XP = 10000;
+    @Unique
+    private static final int SUBSEQUENT_KILL_XP = 1000;
+
+    @ModifyConstant(method = "tickDeath", constant = @Constant(intValue = 12000))
+    private int matamoros$tickDeath$firstKillExperience(int constant) {
+        return FIRST_KILL_XP;
+    }
+
+    @ModifyConstant(method = "tickDeath", constant = @Constant(intValue = 500))
+    private int matamoros$tickDeath$subsequentKillExperience(int constant) {
+        return SUBSEQUENT_KILL_XP;
+    }
 
     @Inject(method = "aiStep", at = @At("HEAD"))
     private void matamoros$updateAttributes(CallbackInfo ci) {

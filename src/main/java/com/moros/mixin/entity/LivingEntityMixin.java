@@ -1,10 +1,13 @@
 package com.moros.mixin.entity;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.moros.core.effect.EffectRemovalAccess;
 import com.moros.milk.effect.EffectOrderAccess;
 import com.moros.animal.health.AnimalHealthHandler;
 import com.moros.equipment.durability.ArmorDecayHandler;
 import com.moros.equipment.effect.ArmorResistanceHandler;
+import com.moros.monster.util.MobExperienceHandler;
 import com.moros.player.nutrition.PlayerNutritionHandler;
 import com.moros.player.survival.PlayerEnvironmentHandler;
 import java.util.ArrayDeque;
@@ -182,6 +185,11 @@ public abstract class LivingEntityMixin implements EffectOrderAccess, EffectRemo
             return instance.getEffect();
         }
         return null;
+    }
+
+    @WrapOperation(method = "getExperienceReward", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getBaseExperienceReward()I"))
+    private int matamoros$getExperienceReward(LivingEntity instance, Operation<Integer> original) {
+        return MobExperienceHandler.getExperienceReward(instance, original.call(instance));
     }
 
     @Inject(method = "eat(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/food/FoodProperties;)Lnet/minecraft/world/item/ItemStack;", at = @At("HEAD"))
