@@ -56,10 +56,10 @@ public final class MonsterAttributeHandler {
         registerArmor(EntityType.ENDERMAN, EnderMan.createAttributes(), 6.0);
         registerArmor(EntityType.VINDICATOR, Vindicator.createAttributes(), 6.0);
 
-        registerArmor(EntityType.WITHER_SKELETON, AbstractSkeleton.createAttributes(), 4.0);
-        registerArmor(EntityType.SKELETON, AbstractSkeleton.createAttributes(), 2.0);
-        registerArmor(EntityType.STRAY, AbstractSkeleton.createAttributes(), 2.0);
-        registerArmor(EntityType.BOGGED, Bogged.createAttributes(), 2.0);
+        registerArmor(EntityType.WITHER_SKELETON, AbstractSkeleton.createAttributes(), 8.0);
+        registerArmor(EntityType.SKELETON, AbstractSkeleton.createAttributes().add(Attributes.MAX_HEALTH, 6.0), 2.0);
+        registerArmor(EntityType.STRAY, AbstractSkeleton.createAttributes().add(Attributes.MAX_HEALTH, 6.0), 2.0);
+        registerArmor(EntityType.BOGGED, Bogged.createAttributes().add(Attributes.MAX_HEALTH, 6.0), 2.0);
 
         registerArmor(EntityType.ZOMBIE, Zombie.createAttributes(), 4.0);
         registerArmor(EntityType.HUSK, Zombie.createAttributes(), 4.0);
