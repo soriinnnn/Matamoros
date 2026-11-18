@@ -30,6 +30,7 @@ public class WoodSpider extends Spider {
     public static AttributeSupplier.Builder createAttributes() {
         return Spider.createAttributes()
             .add(Attributes.MAX_HEALTH, 8.0)
+            .add(Attributes.ARMOR, 2.0)
             .add(Attributes.ATTACK_DAMAGE, 1.0);
     }
 

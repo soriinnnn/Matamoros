@@ -1,5 +1,6 @@
 package com.moros.mixin.entity.monster;
 
+import com.moros.monster.util.MonsterAttributeHandler;
 import com.moros.world.moon.HaloMoonHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
@@ -15,10 +16,16 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Slime.class)
 public abstract class SlimeMixin {
+    @Inject(method = "setSize", at = @At("TAIL"))
+    private void matamoros$setSize$applyArmor(int size, boolean resetHealth, CallbackInfo ci) {
+        MonsterAttributeHandler.applySlimeArmor((Slime) (Object) this);
+    }
+
     @Inject(method = "checkSlimeSpawnRules", at = @At("HEAD"), cancellable = true)
     private static void matamoros$checkSlimeSpawnRules$allowSpawn(EntityType<Slime> entityType, LevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random, CallbackInfoReturnable<Boolean> cir) {
         if (!(level instanceof ServerLevelAccessor serverLevelAccessor) || !HaloMoonHandler.shouldReplaceWithSlimes(level, MobCategory.MONSTER, pos)) {

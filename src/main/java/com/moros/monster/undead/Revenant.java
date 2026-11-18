@@ -39,7 +39,7 @@ public class Revenant extends Zombie {
             .add(Attributes.FOLLOW_RANGE, 35.0)
             .add(Attributes.MOVEMENT_SPEED, 0.23F)
             .add(Attributes.ATTACK_DAMAGE, 1.0)
-            .add(Attributes.ARMOR, 0.0)
+            .add(Attributes.ARMOR, 4.0)
             .add(Attributes.MAX_HEALTH, 30.0)
             .add(Attributes.SPAWN_REINFORCEMENTS_CHANCE);
     }

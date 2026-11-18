@@ -2,6 +2,7 @@ package com.moros.monster.elemental;
 
 import com.moros.mining.requirement.HarvestLevel;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.Level;
 
 public class StoneElemental extends AbstractEarthElemental {
@@ -9,5 +10,9 @@ public class StoneElemental extends AbstractEarthElemental {
 
     public StoneElemental(EntityType<? extends AbstractEarthElemental> entityType, Level level) {
         super(entityType, level, HarvestLevel.COPPER, XP_REWARD);
+    }
+
+    public static AttributeSupplier.Builder createAttributes() {
+        return createElementalAttributes(12.0, 4.0, 0.6);
     }
 }

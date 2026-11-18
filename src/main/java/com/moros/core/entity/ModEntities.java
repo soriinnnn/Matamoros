@@ -5,7 +5,6 @@ import com.moros.milk.projectile.MilkAreaEffectCloud;
 import com.moros.milk.projectile.MilkArrow;
 import com.moros.milk.projectile.ThrownMilkBottle;
 import com.moros.monster.arthropod.WoodSpider;
-import com.moros.monster.elemental.AbstractEarthElemental;
 import com.moros.monster.elemental.EndRockElemental;
 import com.moros.monster.elemental.NetherrackElemental;
 import com.moros.monster.elemental.ObsidianElemental;
@@ -171,10 +170,10 @@ public final class ModEntities {
         FabricDefaultAttributeRegistry.register(BONE_LORD, BoneLord.createAttributes());
         FabricDefaultAttributeRegistry.register(WOOD_SPIDER, WoodSpider.createAttributes());
         FabricDefaultAttributeRegistry.register(BLACK_SLIME, BlackSlime.createAttributes());
-        FabricDefaultAttributeRegistry.register(STONE_ELEMENTAL, AbstractEarthElemental.createAttributes());
-        FabricDefaultAttributeRegistry.register(OBSIDIAN_ELEMENTAL, AbstractEarthElemental.createAttributes());
-        FabricDefaultAttributeRegistry.register(NETHERRACK_ELEMENTAL, AbstractEarthElemental.createAttributes());
-        FabricDefaultAttributeRegistry.register(END_ROCK_ELEMENTAL, AbstractEarthElemental.createAttributes());
+        FabricDefaultAttributeRegistry.register(STONE_ELEMENTAL, StoneElemental.createAttributes());
+        FabricDefaultAttributeRegistry.register(OBSIDIAN_ELEMENTAL, ObsidianElemental.createAttributes());
+        FabricDefaultAttributeRegistry.register(NETHERRACK_ELEMENTAL, NetherrackElemental.createAttributes());
+        FabricDefaultAttributeRegistry.register(END_ROCK_ELEMENTAL, EndRockElemental.createAttributes());
         Matamoros.LOGGER.info("Registered entities");
     }
 

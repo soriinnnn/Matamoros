@@ -51,6 +51,8 @@
 		"entity.LivingEntityMixin",
 		"entity.MobAccessor",
 		"entity.MobMixin",
+		"entity.monster.MagmaCubeMixin",
+		"entity.monster.ShulkerMixin",
 		"entity.monster.SlimeMixin",
 		"entity.PlayerAccessor",
 		"entity.PlayerMixin",
