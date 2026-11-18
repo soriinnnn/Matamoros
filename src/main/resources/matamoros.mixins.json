@@ -54,6 +54,7 @@
 		"entity.monster.MagmaCubeMixin",
 		"entity.monster.ShulkerMixin",
 		"entity.monster.SlimeMixin",
+		"entity.monster.ZombieMixin",
 		"entity.PlayerAccessor",
 		"entity.PlayerMixin",
 		"entity.ServerPlayerAccessor",
