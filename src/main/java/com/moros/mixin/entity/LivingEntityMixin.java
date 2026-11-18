@@ -7,6 +7,7 @@ import com.moros.milk.effect.EffectOrderAccess;
 import com.moros.animal.health.AnimalHealthHandler;
 import com.moros.equipment.durability.ArmorDecayHandler;
 import com.moros.equipment.effect.ArmorResistanceHandler;
+import com.moros.monster.util.MobDamageHelper;
 import com.moros.monster.util.MobExperienceHandler;
 import com.moros.player.nutrition.PlayerNutritionHandler;
 import com.moros.player.survival.PlayerEnvironmentHandler;
@@ -185,6 +186,13 @@ public abstract class LivingEntityMixin implements EffectOrderAccess, EffectRemo
             return instance.getEffect();
         }
         return null;
+    }
+
+    @Inject(method = "isInvulnerableTo", at = @At("HEAD"), cancellable = true)
+    private void matamoros$isInvulnerableTo(DamageSource source, CallbackInfoReturnable<Boolean> cir) {
+        if (MobDamageHelper.isInvulnerableTo((LivingEntity) (Object) this, source)) {
+            cir.setReturnValue(true);
+        }
     }
 
     @WrapOperation(method = "getExperienceReward", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getBaseExperienceReward()I"))

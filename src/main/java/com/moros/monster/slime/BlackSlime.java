@@ -14,7 +14,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -87,9 +86,6 @@ public class BlackSlime extends Slime {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (source.is(DamageTypes.ARROW)) {
-            return super.hurt(source, 0.0F);
-        }
         tryApplyCorrosionWeapon(source);
         if (MobDamageHelper.isImmuneToNonEnchantedAttack(source)) {
             return false;
