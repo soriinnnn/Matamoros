@@ -55,6 +55,7 @@
 		"entity.monster.ShulkerMixin",
 		"entity.monster.SlimeMixin",
 		"entity.monster.ZombieMixin",
+		"entity.monster.ZombieVillagerMixin",
 		"entity.PlayerAccessor",
 		"entity.PlayerMixin",
 		"entity.ServerPlayerAccessor",
