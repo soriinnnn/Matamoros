@@ -4,7 +4,6 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.monster.Drowned;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
@@ -18,7 +17,7 @@ public abstract class ZombieMixin {
     @Unique
     private static final int DROWNED_AIR_DRAIN_TICKS = 90;
     @Unique
-    private static final int MIN_AIR_SUPPLY = -20;
+    private static final int MIN_AIR_SUPPLY = -19;
 
     @Inject(method = "doHurtTarget", at = @At("RETURN"))
     private void matamoros$doHurtTarget$drainAir(Entity target, CallbackInfoReturnable<Boolean> cir) {

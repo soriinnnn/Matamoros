@@ -150,12 +150,16 @@ public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinA
     private void matamoros$tick(CallbackInfo ci) {
         Player player = (Player) (Object) this;
         if (player.level().isClientSide()) {
+            if (player.experienceLevel != this.matamoros$lastExperienceLevel) {
+                this.matamoros$lastExperienceLevel = player.experienceLevel;
+                PlayerAttributeHandler.updateMaxFood(player);
+            }
             return;
         }
         if (player.experienceLevel != this.matamoros$lastExperienceLevel) {
             this.matamoros$lastExperienceLevel = player.experienceLevel;
-            PlayerAttributeHandler.updateMaxHealth(player);
             PlayerAttributeHandler.updateMaxFood(player);
+            PlayerAttributeHandler.updateMaxHealth(player);
         }
         this.matamoros$naturalRegenTimer = PlayerRegenHandler.tick(player, this.matamoros$naturalRegenTimer);
     }
