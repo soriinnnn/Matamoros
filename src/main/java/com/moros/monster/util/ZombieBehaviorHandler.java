@@ -1,10 +1,9 @@
 package com.moros.monster.util;
 
-import com.moros.core.entity.ModEntities;
+import com.moros.core.tag.ModTags;
 import com.moros.monster.goal.BreakBlockGoal;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Zombie;
 
 public final class ZombieBehaviorHandler {
@@ -19,12 +18,7 @@ public final class ZombieBehaviorHandler {
     }
 
     public static boolean isEnhancedZombie(Zombie zombie) {
-        EntityType<?> type = zombie.getType();
-        return type == EntityType.ZOMBIE
-                || type == EntityType.HUSK
-                || type == EntityType.ZOMBIE_VILLAGER
-                || type == ModEntities.REVENANT
-                || type == ModEntities.GHOUL;
+        return zombie.getType().is(ModTags.EntityTypes.ENHANCED_ZOMBIES);
     }
 
     private static void onTick(long currentTick) {

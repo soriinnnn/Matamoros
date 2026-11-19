@@ -135,6 +135,7 @@ public final class ModTags {
         public static final TagKey<EntityType<?>> PRODUCES_MANURE = tag("produces_manure");
         public static final TagKey<EntityType<?>> REQUIRES_WELFARE = tag("requires_welfare");
         public static final TagKey<EntityType<?>> PREDATORS = tag("predators");
+        public static final TagKey<EntityType<?>> ENHANCED_ZOMBIES = tag("enhanced_zombies");
 
         private static TagKey<EntityType<?>> tag(String path) {
             return TagKey.create(Registries.ENTITY_TYPE, Matamoros.id(path));

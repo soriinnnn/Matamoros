@@ -106,6 +106,7 @@ public class BreakBlockGoal extends Goal {
 
     @Override
     public void stop() {
+        this.animationTimer.resetTimer();
         this.targetPos = null;
         this.targetState = null;
         this.targetKey = null;
