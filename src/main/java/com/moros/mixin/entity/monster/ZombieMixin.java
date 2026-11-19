@@ -2,6 +2,9 @@ package com.moros.mixin.entity.monster;
 
 import com.moros.monster.goal.BreakBlockGoal;
 import com.moros.monster.goal.SeeThroughTargetGoal;
+import com.moros.monster.goal.TargetAwareLookAtPlayerGoal;
+import com.moros.monster.goal.TargetAwareRandomLookAroundGoal;
+import com.moros.monster.goal.TargetAwareRandomStrollGoal;
 import com.moros.monster.util.ZombieBehaviorHandler;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.component.DataComponents;
@@ -14,7 +17,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MoveThroughVillageGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.ZombieAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
@@ -63,10 +68,13 @@ public abstract class ZombieMixin extends Monster {
         if (!ZombieBehaviorHandler.isEnhancedZombie(zombie)) {
             return;
         }
+        this.goalSelector.removeAllGoals(goal -> goal instanceof RandomLookAroundGoal || goal instanceof LookAtPlayerGoal);
         this.goalSelector.addGoal(1, new BreakBlockGoal(zombie));
         this.goalSelector.addGoal(2, new ZombieAttackGoal(zombie, 1.0, false));
         this.goalSelector.addGoal(6, new MoveThroughVillageGoal(zombie, 1.0, true, 4, zombie::canBreakDoors));
-        this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(zombie, 1.0));
+        this.goalSelector.addGoal(7, new TargetAwareRandomStrollGoal(zombie, 1.0));
+        this.goalSelector.addGoal(8, new TargetAwareLookAtPlayerGoal(zombie, Player.class, 8.0F));
+        this.goalSelector.addGoal(8, new TargetAwareRandomLookAroundGoal(zombie));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(zombie).setAlertOthers(ZombifiedPiglin.class));
         this.targetSelector.addGoal(2, new SeeThroughTargetGoal<>(zombie, Player.class));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(zombie, AbstractVillager.class, false));

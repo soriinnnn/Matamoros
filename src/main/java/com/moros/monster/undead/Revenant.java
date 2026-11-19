@@ -3,6 +3,9 @@ package com.moros.monster.undead;
 import com.moros.core.item.ModItems;
 import com.moros.monster.goal.BreakBlockGoal;
 import com.moros.monster.goal.SeeThroughTargetGoal;
+import com.moros.monster.goal.TargetAwareLookAtPlayerGoal;
+import com.moros.monster.goal.TargetAwareRandomLookAroundGoal;
+import com.moros.monster.goal.TargetAwareRandomStrollGoal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
@@ -58,8 +61,8 @@ public class Revenant extends Zombie {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
-        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(8, new TargetAwareLookAtPlayerGoal(this, Player.class, 8.0F));
+        this.goalSelector.addGoal(8, new TargetAwareRandomLookAroundGoal(this));
         this.addBehaviourGoals();
     }
 
@@ -67,7 +70,7 @@ public class Revenant extends Zombie {
     protected void addBehaviourGoals() {
         this.goalSelector.addGoal(1, new BreakBlockGoal(this));
         this.goalSelector.addGoal(2, new ZombieAttackGoal(this, 1.0, false));
-        this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 1.0));
+        this.goalSelector.addGoal(7, new TargetAwareRandomStrollGoal(this, 1.0));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
         this.targetSelector.addGoal(2, new SeeThroughTargetGoal<>(this, Player.class));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));

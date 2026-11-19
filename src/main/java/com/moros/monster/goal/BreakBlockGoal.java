@@ -6,6 +6,7 @@ import com.moros.monster.util.BlockTarget;
 import com.moros.monster.util.MiningEntry;
 import com.moros.monster.util.StepDirection;
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -28,7 +29,8 @@ public class BreakBlockGoal extends Goal {
     private static final int BLOCK_MINING_PROGRESS_REQUIRED = 800;
     private static final int HAND_MINING_PROGRESS_PER_TICK = 2;
     private static final int TOOL_MINING_PROGRESS_PER_TICK = 4;
-    private static final double MAX_MINING_DISTANCE_SQR = 25.0;
+    private static final double MAX_MINING_DISTANCE_SQR = 25.0D;
+    private static final int PATH_INTERVAL_TICKS = 20;
     private static final int ANIMATION_INTERVAL_TICKS = 20;
     
     private static final int BREAK_STAGES = 10;
@@ -37,6 +39,7 @@ public class BreakBlockGoal extends Goal {
     public static final Map<BlockTarget, MiningEntry> MINING_PROGRESS = new ConcurrentHashMap<>();
 
     private final Mob mob;
+    private final Timer pathTimer;
     private final Timer animationTimer;
     private BlockPos targetPos;
     private BlockState targetState;
@@ -45,6 +48,7 @@ public class BreakBlockGoal extends Goal {
     
     public BreakBlockGoal(Mob mob) {
         this.mob = mob;
+        this.pathTimer = new Timer(PATH_INTERVAL_TICKS);
         this.animationTimer = new Timer(ANIMATION_INTERVAL_TICKS);
         this.lastBreakStage = -1;
     }
@@ -55,11 +59,7 @@ public class BreakBlockGoal extends Goal {
             return false;
         }
         LivingEntity target = this.mob.getTarget();
-        if (target == null || this.mob.isWithinMeleeAttackRange(target)) {
-            return false;
-        }
-        Path path = this.mob.getNavigation().getPath();
-        if (path != null && (!path.isDone() || path.canReach())) { // Provar a veure com surt
+        if (target == null || canAttackTarget(target) || hasValidPath()) {
             return false;
         }
 
@@ -88,7 +88,10 @@ public class BreakBlockGoal extends Goal {
             return false;
         }
         LivingEntity target = this.mob.getTarget();
-        if (target == null || this.mob.isWithinMeleeAttackRange(target)) {
+        if (target == null || canAttackTarget(target) || hasValidPath()) {
+            return false;
+        }
+        if (this.pathTimer.updateTimer() && isTargetReachable(target)) {
             return false;
         }
         BlockState current = this.mob.level().getBlockState(this.targetPos);
@@ -116,8 +119,8 @@ public class BreakBlockGoal extends Goal {
     @Override
     public void tick() {
         Level level = this.mob.level();
-        
-        this.mob.getLookControl().setLookAt(this.targetPos.getCenter());
+
+        this.mob.getLookControl().setLookAt(this.mob.getTarget(), 30.0F, 30.0F);
         if (this.animationTimer.updateTimer()) {
             SoundType sound = this.targetState.getSoundType();
             level.playSound(null, this.targetPos, sound.getHitSound(), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 4.0F, sound.getPitch() * 0.5F);
@@ -139,6 +142,7 @@ public class BreakBlockGoal extends Goal {
 
         if (progress >= BLOCK_MINING_PROGRESS_REQUIRED) {
             level.destroyBlock(this.targetPos, true, this.mob);
+            level.destroyBlockProgress(this.mob.getId(), this.targetPos, -1);
             MINING_PROGRESS.remove(this.targetKey);
         }
     }
@@ -149,6 +153,20 @@ public class BreakBlockGoal extends Goal {
         }
         Difficulty difficulty = level.getDifficulty();
         return difficulty == Difficulty.NORMAL || difficulty == Difficulty.HARD;
+    }
+
+    private boolean canAttackTarget(LivingEntity target) {
+        return this.mob.isWithinMeleeAttackRange(target) && this.mob.getSensing().hasLineOfSight(target);
+    }
+    
+    private boolean hasValidPath() {
+        Path path = this.mob.getNavigation().getPath();
+        return path != null && (!path.isDone() || path.canReach());
+    }
+    
+    private boolean isTargetReachable(LivingEntity target) {
+        Path path = this.mob.getNavigation().createPath(target, 1);
+        return path != null && path.canReach();
     }
 
     private static boolean isBlockBreakable(Level level, BlockPos pos, BlockState state) {

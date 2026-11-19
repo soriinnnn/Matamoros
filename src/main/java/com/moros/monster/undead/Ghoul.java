@@ -3,6 +3,7 @@ package com.moros.monster.undead;
 import com.moros.core.sound.ModSounds;
 import com.moros.monster.goal.BreakBlockGoal;
 import com.moros.monster.goal.SeeThroughTargetGoal;
+import com.moros.monster.goal.TargetAwareRandomStrollGoal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.ItemTags;
@@ -54,7 +55,7 @@ public class Ghoul extends AbstractSilentZombie {
     protected void addBehaviourGoals() {
         this.goalSelector.addGoal(1, new BreakBlockGoal(this));
         this.goalSelector.addGoal(2, new ZombieAttackGoal(this, 1.0, false));
-        this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 1.0));
+        this.goalSelector.addGoal(7, new TargetAwareRandomStrollGoal(this, 1.0));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
         this.targetSelector.addGoal(2, new SeeThroughTargetGoal<>(this, Player.class));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));

@@ -1,5 +1,9 @@
 package com.moros.monster.undead;
 
+import com.moros.monster.goal.TargetAwareLookAtPlayerGoal;
+import com.moros.monster.goal.TargetAwareRandomLookAroundGoal;
+import com.moros.monster.goal.TargetAwareRandomStrollGoal;
+
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
@@ -40,15 +44,15 @@ public abstract class AbstractSilentZombie extends Zombie {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));
-        this.goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(8, new TargetAwareLookAtPlayerGoal(this, Player.class, 8.0F));
+        this.goalSelector.addGoal(8, new TargetAwareRandomLookAroundGoal(this));
         this.addBehaviourGoals();
     }
 
     @Override
     protected void addBehaviourGoals() {
         this.goalSelector.addGoal(2, new ZombieAttackGoal(this, 1.0, false));
-        this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 1.0));
+        this.goalSelector.addGoal(7, new TargetAwareRandomStrollGoal(this, 1.0));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));
