@@ -1,0 +1,19 @@
+{
+  "values": [
+    "#minecraft:dirt",
+    "#minecraft:leaves",
+    "#minecraft:wool",
+    "minecraft:glass",
+    "minecraft:glass_pane",
+    "minecraft:gravel",
+    "minecraft:sand",
+    "minecraft:red_sand",
+    "minecraft:clay",
+    "minecraft:farmland",
+    "minecraft:dirt_path",
+    "minecraft:soul_sand",
+    "minecraft:soul_soil",
+    "minecraft:snow_block",
+    "minecraft:hay_block"
+  ]
+}

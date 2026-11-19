@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#minecraft:mineable/pickaxe",
+    "#minecraft:mineable/axe",
+    "#matamoros:block_harvest_1",
+    "#matamoros:block_harvest_2",
+    "#matamoros:block_harvest_3",
+    "#matamoros:block_harvest_4",
+    "#matamoros:block_harvest_5"
+  ]
+}

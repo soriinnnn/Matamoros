@@ -51,6 +51,8 @@ public final class ModTags {
         public static final TagKey<Block> PERENNIAL_CROPS = tag("perennial_crops");
         public static final TagKey<Block> RICE_PLANTABLE_ON = tag("rice_plantable_on");
         public static final TagKey<Block> TORCHES = tag("torches");
+        public static final TagKey<Block> ZOMBIE_SEE_THROUGH = tag("zombie_see_through");
+        public static final TagKey<Block> MOB_UNBREAKABLE_BLOCKS = tag("mob_unbreakable_blocks");
 
         private static TagKey<Block> tag(String path) {
             return TagKey.create(Registries.BLOCK, Matamoros.id(path));

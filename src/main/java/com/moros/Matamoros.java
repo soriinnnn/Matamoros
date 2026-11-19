@@ -30,6 +30,7 @@ import com.moros.core.tab.VanillaCreativeTabs;
 import com.moros.animal.attribute.AnimalAttributeHandler;
 import com.moros.animal.health.AnimalHealthHandler;
 import com.moros.monster.util.MonsterAttributeHandler;
+import com.moros.monster.util.ZombieBehaviorHandler;
 import com.moros.core.world.loot.ModLootHandler;
 import com.moros.agriculture.crop.CropHarvestHandler;
 import com.moros.core.world.worldgen.ModFeatures;
@@ -76,6 +77,7 @@ public class Matamoros implements ModInitializer {
 		AnimalAttributeHandler.initialize();
 		AnimalHealthHandler.initialize();
 		MonsterAttributeHandler.initialize();
+		ZombieBehaviorHandler.initialize();
 		ModBrewingRecipes.initialize();
 		ModRecipes.initialize();
 		MilkDispenserBehaviors.initialize();
