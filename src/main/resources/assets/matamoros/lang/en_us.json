@@ -153,6 +153,7 @@
   "message.matamoros.animal_health.food_lack": "Lack of food",
   "message.matamoros.animal_health.turf_lack": "Lack of pasture",
   "container.repair.cost.points": "Cost: %s XP",
+  "container.matamoros.grindstone.xp": "XP: %s",
   "info.need.advance.anvil": "Higher tier anvil required",
   "info.need.advance.furnace": "Higher tier furnace required",
   "info.need.advance.crafting": "Higher tier table required",

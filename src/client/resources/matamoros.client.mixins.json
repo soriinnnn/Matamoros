@@ -26,6 +26,7 @@
 		"screen.AnvilScreenMixin",
 		"screen.BeaconScreenMixin",
 		"screen.CraftingScreenMixin",
+		"screen.GrindstoneScreenMixin",
 		"screen.InventoryScreenMixin",
 		"screen.ReceivingLevelScreenMixin"
 	],

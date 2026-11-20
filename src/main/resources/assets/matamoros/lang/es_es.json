@@ -153,6 +153,7 @@
   "message.matamoros.animal_health.food_lack": "Falta de alimento",
   "message.matamoros.animal_health.turf_lack": "Falta de pasto",
   "container.repair.cost.points": "Coste: %s XP",
+  "container.matamoros.grindstone.xp": "XP: %s",
   "info.need.advance.anvil": "Requiere un yunque mejor",
   "info.need.advance.furnace": "Requiere un horno mejor",
   "info.need.advance.crafting": "Requiere una mesa mejor",

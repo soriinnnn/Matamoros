@@ -75,6 +75,7 @@
 		"inventory.CraftingMenuAccessor",
 		"inventory.CraftingMenuMixin",
 		"inventory.GrindstoneMenuMixin",
+		"inventory.GrindstoneMenuResultSlotMixin",
 		"inventory.InventoryMenuMixin",
 		"inventory.ResultSlotAccessor",
 		"inventory.ResultSlotMixin",
