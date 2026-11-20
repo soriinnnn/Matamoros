@@ -78,18 +78,23 @@ public final class VerticalPortalHandler {
     }
 
     private static DimensionTransition createSpawnDimensionTransition(ServerLevel overworld, Entity entity) {
-        if (!(entity instanceof ServerPlayer serverPlayer)) {
-            return null;
+        if ((entity instanceof ServerPlayer player)) {
+            return createSpawnDimensionTransition(overworld, player);
         }
-        serverPlayer.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 200, 0, false, false, true));
-        serverPlayer.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0, false, false, true));
-        serverPlayer.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 3, false, false, true));
-        if (serverPlayer.getRespawnDimension() == Level.OVERWORLD) {
-            DimensionTransition transition = serverPlayer.findRespawnPositionAndUseSpawnBlock(true, DimensionTransition.DO_NOTHING);
+        return new DimensionTransition(overworld, entity, DimensionTransition.DO_NOTHING);
+    }
+    
+    private static DimensionTransition createSpawnDimensionTransition(ServerLevel overworld, ServerPlayer player) {
+        player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 200, 0, false, false, true));
+        player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0, false, false, true));
+        player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 3, false, false, true));
+        
+        if (player.getRespawnDimension() == Level.OVERWORLD) {
+            DimensionTransition transition = player.findRespawnPositionAndUseSpawnBlock(true, DimensionTransition.DO_NOTHING);
             if (!transition.missingRespawnBlock()) {
                 return transition;
             }
         }
-        return new DimensionTransition(overworld, serverPlayer, DimensionTransition.DO_NOTHING);
+        return new DimensionTransition(overworld, player, DimensionTransition.DO_NOTHING);
     }
 }
