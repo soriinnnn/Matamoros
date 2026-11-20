@@ -101,6 +101,7 @@ public final class ModItems {
     public static final Item SWEET_BERRY_CHEESECAKE = registerItem("sweet_berry_cheesecake", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0), 1.0F).build())));
     public static final Item BLUE_BERRY_CHEESECAKE = registerItem("blue_berry_cheesecake", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0), 1.0F).build())));
     public static final Item GLOW_BERRY_CHEESECAKE = registerItem("glow_berry_cheesecake", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, 0), 1.0F).build())));
+    public static final Item CHEESE = registerItem("cheese", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.8F).build())));
     public static final Item HONEY_COOKIE = registerFood("honey_cookie", new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build(), 0.85F);
     public static final Item SWEET_BERRY_COOKIE = registerFood("sweet_berry_cookie", new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build(), 0.85F);
     public static final Item BLUE_BERRY_COOKIE = registerFood("blue_berry_cookie", new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build(), 0.85F);

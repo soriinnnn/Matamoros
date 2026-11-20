@@ -43,6 +43,7 @@ public final class VanillaCreativeTabs {
             entries.addAfter(ModItems.CHOCOLATE_PIE, ModItems.SWEET_BERRY_CHEESECAKE);
             entries.addAfter(ModItems.SWEET_BERRY_CHEESECAKE, ModItems.BLUE_BERRY_CHEESECAKE);
             entries.addAfter(ModItems.BLUE_BERRY_CHEESECAKE, ModItems.GLOW_BERRY_CHEESECAKE);
+            entries.addAfter(ModItems.GLOW_BERRY_CHEESECAKE, ModItems.CHEESE);
             entries.addAfter(Items.COOKIE, ModItems.HONEY_COOKIE);
             entries.addAfter(ModItems.HONEY_COOKIE, ModItems.SWEET_BERRY_COOKIE);
             entries.addAfter(ModItems.SWEET_BERRY_COOKIE, ModItems.BLUE_BERRY_COOKIE);

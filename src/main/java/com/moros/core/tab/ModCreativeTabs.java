@@ -99,6 +99,7 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.SWEET_BERRY_CHEESECAKE);
                 output.accept(ModItems.BLUE_BERRY_CHEESECAKE);
                 output.accept(ModItems.GLOW_BERRY_CHEESECAKE);
+                output.accept(ModItems.CHEESE);
                 output.accept(ModItems.HONEY_COOKIE);
                 output.accept(ModItems.SWEET_BERRY_COOKIE);
                 output.accept(ModItems.BLUE_BERRY_COOKIE);
