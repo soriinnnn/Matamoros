@@ -18,9 +18,9 @@ import net.minecraft.world.phys.Vec3;
 
 public final class WeatherHazardHandler {
     private static final int STRIKE_TICK_INTERVAL = 100;
-    private static final int STRIKE_CHANCE = 3;
-    private static final int STRIKE_RADIUS = 20;
-    private static final int LIGHTNING_ROD_SEARCH_RADIUS = 48;
+    private static final int STRIKE_RADIUS = 32;
+    private static final int LIGHTNING_ROD_SEARCH_RADIUS = 96;
+    private static final int UNDERGROUND_DEPTH = 32;
     
     private static final Timer TICK_TIMER = new Timer(STRIKE_TICK_INTERVAL);
 
@@ -41,14 +41,32 @@ public final class WeatherHazardHandler {
             if (player.isSpectator() || player.isCreative()) {
                 continue;
             }
-            if (!level.canSeeSky(player.blockPosition())) {
-                continue;
-            }
-            if (level.random.nextInt(STRIKE_CHANCE) != 0) {
+            int strikeChance = getStrikeChance(level, player);
+            if (strikeChance <= 0 || level.random.nextInt(strikeChance) != 0) {
                 continue;
             }
             strikeLightningNearPlayer(level, player);
         }
+    }
+    
+    private static boolean isOutdoors(ServerLevel level, ServerPlayer player) {
+        return level.canSeeSky(player.blockPosition());
+    }
+
+    private static boolean isUnderground(ServerLevel level, ServerPlayer player) {
+        BlockPos pos = player.blockPosition();
+        int surfaceY = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ());
+        return pos.getY() < surfaceY - UNDERGROUND_DEPTH;
+    }
+    
+    private static int getStrikeChance(ServerLevel level, ServerPlayer player) {
+        if (isOutdoors(level, player)) {
+            return ModConfig.get().weather.outdoorsStrikeChance;
+        }
+        else if (!isUnderground(level, player)) {
+            return ModConfig.get().weather.indoorsStrikeChance;
+        }
+        return 0;
     }
 
     private static void strikeLightningNearPlayer(ServerLevel level, ServerPlayer player) {
@@ -65,7 +83,7 @@ public final class WeatherHazardHandler {
             target = Vec3.atBottomCenterOf(rod.get());
         } 
         else if (level.random.nextFloat() < ModConfig.get().weather.playerDirectStrikeChance) {
-            target = player.position();
+            target = Vec3.atBottomCenterOf(level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, playerPos));
         }
         else {
             int dx = level.random.nextIntBetweenInclusive(-STRIKE_RADIUS, STRIKE_RADIUS);

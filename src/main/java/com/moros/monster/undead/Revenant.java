@@ -2,6 +2,7 @@ package com.moros.monster.undead;
 
 import com.moros.core.item.ModItems;
 import com.moros.monster.goal.BreakBlockGoal;
+import com.moros.monster.goal.LookAtTargetGoal;
 import com.moros.monster.goal.SeeThroughTargetGoal;
 import com.moros.monster.goal.TargetAwareLookAtPlayerGoal;
 import com.moros.monster.goal.TargetAwareRandomLookAroundGoal;
@@ -68,6 +69,7 @@ public class Revenant extends Zombie {
 
     @Override
     protected void addBehaviourGoals() {
+        this.goalSelector.addGoal(1, new LookAtTargetGoal(this));
         this.goalSelector.addGoal(1, new BreakBlockGoal(this));
         this.goalSelector.addGoal(2, new ZombieAttackGoal(this, 1.0, false));
         this.goalSelector.addGoal(7, new TargetAwareRandomStrollGoal(this, 1.0));

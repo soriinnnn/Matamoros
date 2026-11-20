@@ -98,6 +98,7 @@
 		"world.BaseSpawnerMixin",
 		"world.ChunkGeneratorMixin",
 		"world.ChunkGeneratorStructureStateMixin",
+		"world.LevelMixin",
 		"world.LootTableMixin",
 		"world.NaturalSpawnerMixin",
 		"world.NetherPortalBlockMixin",

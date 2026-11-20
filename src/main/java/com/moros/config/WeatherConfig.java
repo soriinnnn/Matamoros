@@ -9,5 +9,7 @@ public final class WeatherConfig {
     public int maxClearThunderTime = 180000;
     public int minThunderTime = 3600;
     public int maxThunderTime = 15600;
-    public float playerDirectStrikeChance = 0.25F;
+    public float playerDirectStrikeChance = 0.35F;
+    public int outdoorsStrikeChance = 4;
+    public int indoorsStrikeChance = 256;
 }

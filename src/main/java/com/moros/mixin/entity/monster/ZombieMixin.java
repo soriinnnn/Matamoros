@@ -1,6 +1,7 @@
 package com.moros.mixin.entity.monster;
 
 import com.moros.monster.goal.BreakBlockGoal;
+import com.moros.monster.goal.LookAtTargetGoal;
 import com.moros.monster.goal.SeeThroughTargetGoal;
 import com.moros.monster.goal.TargetAwareLookAtPlayerGoal;
 import com.moros.monster.goal.TargetAwareRandomLookAroundGoal;
@@ -69,6 +70,7 @@ public abstract class ZombieMixin extends Monster {
             return;
         }
         this.goalSelector.removeAllGoals(goal -> goal instanceof RandomLookAroundGoal || goal instanceof LookAtPlayerGoal);
+        this.goalSelector.addGoal(1, new LookAtTargetGoal(zombie));
         this.goalSelector.addGoal(1, new BreakBlockGoal(zombie));
         this.goalSelector.addGoal(2, new ZombieAttackGoal(zombie, 1.0, false));
         this.goalSelector.addGoal(6, new MoveThroughVillageGoal(zombie, 1.0, true, 4, zombie::canBreakDoors));

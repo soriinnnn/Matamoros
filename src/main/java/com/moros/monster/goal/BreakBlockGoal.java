@@ -6,7 +6,6 @@ import com.moros.monster.util.BlockTarget;
 import com.moros.monster.util.MiningEntry;
 import com.moros.monster.util.StepDirection;
 import java.util.ArrayList;
-import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -26,9 +25,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.Path;
 
 public class BreakBlockGoal extends Goal {
-    private static final int BLOCK_MINING_PROGRESS_REQUIRED = 800;
-    private static final int HAND_MINING_PROGRESS_PER_TICK = 2;
-    private static final int TOOL_MINING_PROGRESS_PER_TICK = 4;
     private static final double MAX_MINING_DISTANCE_SQR = 25.0D;
     private static final int PATH_INTERVAL_TICKS = 20;
     private static final int ANIMATION_INTERVAL_TICKS = 20;
@@ -104,7 +100,7 @@ public class BreakBlockGoal extends Goal {
     @Override
     public void start() {
         this.targetKey = new BlockTarget(this.mob.level().dimension(), this.targetPos);
-        MINING_PROGRESS.putIfAbsent(this.targetKey, new MiningEntry(0, this.mob.level().getGameTime()));
+        MINING_PROGRESS.putIfAbsent(this.targetKey, new MiningEntry(0, MiningEntry.getRequiredProgress(this.mob.level(), this.targetPos, this.targetState), this.mob.level().getGameTime()));
     }
 
     @Override
@@ -119,8 +115,6 @@ public class BreakBlockGoal extends Goal {
     @Override
     public void tick() {
         Level level = this.mob.level();
-
-        this.mob.getLookControl().setLookAt(this.mob.getTarget(), 30.0F, 30.0F);
         if (this.animationTimer.updateTimer()) {
             SoundType sound = this.targetState.getSoundType();
             level.playSound(null, this.targetPos, sound.getHitSound(), SoundSource.BLOCKS, (sound.getVolume() + 1.0F) / 4.0F, sound.getPitch() * 0.5F);
@@ -131,19 +125,16 @@ public class BreakBlockGoal extends Goal {
         if (entry == null) {
             return;
         }
-        int progress = entry.progress() + getMiningProgress(this.mob, this.targetState);
-        MINING_PROGRESS.put(this.targetKey, new MiningEntry(progress, level.getGameTime()));
+        entry.addProgress(MiningEntry.getProgress(this.mob, this.targetState), level.getGameTime(), this.mob.getId());
         
-        int stage = Math.min(MAX_BREAK_STAGE, progress * BREAK_STAGES / BLOCK_MINING_PROGRESS_REQUIRED);
+        int stage = Math.min(MAX_BREAK_STAGE, entry.getProgress() * BREAK_STAGES / entry.getRequiredProgress());
         if (stage != this.lastBreakStage) {
             level.destroyBlockProgress(this.mob.getId(), this.targetPos, stage);
             this.lastBreakStage = stage;
         }
 
-        if (progress >= BLOCK_MINING_PROGRESS_REQUIRED) {
+        if (entry.getProgress() >= entry.getRequiredProgress()) {
             level.destroyBlock(this.targetPos, true, this.mob);
-            level.destroyBlockProgress(this.mob.getId(), this.targetPos, -1);
-            MINING_PROGRESS.remove(this.targetKey);
         }
     }
 
@@ -181,10 +172,6 @@ public class BreakBlockGoal extends Goal {
 
     private static boolean hasCollision(Level level, BlockPos pos) {
         return !level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
-    }
-
-    private static int getMiningProgress(Mob mob, BlockState state) {
-        return mob.getMainHandItem().isCorrectToolForDrops(state) ? TOOL_MINING_PROGRESS_PER_TICK : HAND_MINING_PROGRESS_PER_TICK;
     }
     
     private static StepDirection getHorizontalDirectionToward(Mob mob, LivingEntity target) {
