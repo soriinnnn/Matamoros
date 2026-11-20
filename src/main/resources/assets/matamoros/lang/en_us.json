@@ -283,6 +283,7 @@
   "tag.item.matamoros.foods.phytonutrients": "Phytonutrient Foods",
   "tag.item.matamoros.foods.sugar": "Sugary Foods",
   "tag.item.matamoros.corrosion_immune": "Corrosion Immune",
+  "tag.item.matamoros.can_destroy_end_crystals": "Can Destroy End Crystals",
   "message.matamoros.sleep.blood_moon": "The blood moon prevents you from resting",
   "message.matamoros.sleep.full_moon": "The full moon gives you insomnia",
   "message.matamoros.sleep.underworld": "The whispers in the dark will not let you sleep",

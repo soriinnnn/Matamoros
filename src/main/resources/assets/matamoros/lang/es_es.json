@@ -283,6 +283,7 @@
   "tag.item.matamoros.foods.phytonutrients": "Comidas con fitonutrientes",
   "tag.item.matamoros.foods.sugar": "Comidas con azúcar",
   "tag.item.matamoros.corrosion_immune": "Inmune a corrosión",
+  "tag.item.matamoros.can_destroy_end_crystals": "Puede destruir cristales del End",
   "message.matamoros.sleep.blood_moon": "La luna de sangre te impide descansar",
   "message.matamoros.sleep.full_moon": "La luna llena te provoca insomnio",
   "message.matamoros.sleep.underworld": "Los susurros de la oscuridad no te dejan dormir",

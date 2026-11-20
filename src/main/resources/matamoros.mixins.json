@@ -45,6 +45,7 @@
 		"entity.animal.StriderMixin",
 		"entity.animal.WaterAnimalMixin",
 		"entity.animal.WolfMixin",
+		"entity.EndCrystalMixin",
 		"entity.EnderDragonMixin",
 		"entity.FallingBlockEntityMixin",
 		"entity.FoodDataMixin",
