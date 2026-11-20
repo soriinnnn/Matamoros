@@ -10,4 +10,5 @@ public final class ModEnchantments {
 
     public static final ResourceKey<Enchantment> LUNGE = ResourceKey.create(Registries.ENCHANTMENT, Matamoros.id("lunge"));
     public static final ResourceKey<Enchantment> AGILITY = ResourceKey.create(Registries.ENCHANTMENT, Matamoros.id("agility"));
+    public static final ResourceKey<Enchantment> VITALITY = ResourceKey.create(Registries.ENCHANTMENT, Matamoros.id("vitality"));
 }

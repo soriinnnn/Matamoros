@@ -2,9 +2,18 @@ package com.moros.player.survival;
 
 import com.moros.config.ModConfig;
 import com.moros.core.effect.ModEffects;
+import com.moros.core.enchantment.ModEnchantments;
 import com.moros.equipment.trait.MithrilTraits;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.Difficulty;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.GameRules;
 
 public final class PlayerRegenHandler {
@@ -27,6 +36,9 @@ public final class PlayerRegenHandler {
         if (MithrilTraits.isWearingMithrilChestplate(player)) {
             interval = Math.round(interval * ModConfig.get().traits.mithril.regenIntervalMultiplier);
         }
+        if (getEnchantmentLevel(player.getItemBySlot(EquipmentSlot.CHEST), ModEnchantments.VITALITY) != 0) {
+            interval = Math.round(interval * ModConfig.get().equipment.vitalityRegenIntervalMultiplier);
+        }
         int updatedTimer = currentTimer + 1;
         if (updatedTimer >= interval) {
             player.heal(ModConfig.get().player.regen.healAmount);
@@ -34,5 +46,15 @@ public final class PlayerRegenHandler {
             return 0;
         }
         return updatedTimer;
+    }
+
+    private static int getEnchantmentLevel(ItemStack stack, ResourceKey<Enchantment> enchantmentKey) {
+        ItemEnchantments enchantments = stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
+        for (Object2IntMap.Entry<Holder<Enchantment>> entry : enchantments.entrySet()) {
+            if (entry.getKey().is(enchantmentKey)) {
+                return entry.getIntValue();
+            }
+        }
+        return 0;
     }
 }

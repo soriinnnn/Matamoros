@@ -4,6 +4,7 @@ public class EquipmentConfig {
     public Quality quality = new Quality();
     public Reach reach = new Reach();
     public Resistance resistance = new Resistance();
+    public float vitalityRegenIntervalMultiplier = 0.5F;
 
     public static class Quality {
         public float xpCostMultiplier = 1.25F;
