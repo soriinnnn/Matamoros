@@ -30,6 +30,7 @@ public final class ModConfig {
     public MoonConfig moon = new MoonConfig();
     public WeatherConfig weather = new WeatherConfig();
     public WorldConfig world = new WorldConfig();
+    public GrindstoneConfig grindstone = new GrindstoneConfig();
 
     public static ModConfig get() {
         return INSTANCE;
@@ -50,6 +51,7 @@ public final class ModConfig {
         INSTANCE.moon = loadConfig(CONFIG_DIR.resolve("moon.json"), MoonConfig.class, MoonConfig::new);
         INSTANCE.weather = loadConfig(CONFIG_DIR.resolve("weather.json"), WeatherConfig.class, WeatherConfig::new);
         INSTANCE.world = loadConfig(CONFIG_DIR.resolve("world.json"), WorldConfig.class, WorldConfig::new);
+        INSTANCE.grindstone = loadConfig(CONFIG_DIR.resolve("grindstone.json"), GrindstoneConfig.class, GrindstoneConfig::new);
     }
 
     public static void save() {
@@ -67,6 +69,7 @@ public final class ModConfig {
         saveConfig(CONFIG_DIR.resolve("moon.json"), INSTANCE.moon);
         saveConfig(CONFIG_DIR.resolve("weather.json"), INSTANCE.weather);
         saveConfig(CONFIG_DIR.resolve("world.json"), INSTANCE.world);
+        saveConfig(CONFIG_DIR.resolve("grindstone.json"), INSTANCE.grindstone);
     }
 
     private static <T> T loadConfig(Path path, Class<T> clazz, Supplier<T> defaultSupplier) {

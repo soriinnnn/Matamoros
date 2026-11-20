@@ -1,12 +1,12 @@
 package com.moros.mixin.inventory;
 
+import com.moros.config.ModConfig;
+import com.moros.core.tag.ModTags;
 import com.moros.equipment.item.filter.ModItemFilter;
 import com.moros.world.inventory.GrindstoneMenuExtension;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.Holder;
 import net.minecraft.tags.EnchantmentTags;
-import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -77,31 +77,38 @@ public abstract class GrindstoneMenuMixin extends AbstractContainerMenu implemen
             this.matamoros$xpRewardSlot.set(0);
             return;
         }
-        int totalCost = matamoros$getExperienceFromItem(this.repairSlots.getItem(INPUT_SLOT)) + matamoros$getExperienceFromItem(this.repairSlots.getItem(ADDITIONAL_SLOT));
-        if (totalCost <= 0) {
-            this.matamoros$xpRewardSlot.set(0);
-            return;
-        }
-        this.access.execute((level, pos) -> {
-            if (level.isClientSide()) {
-                return;
-            }
-            int base = Mth.ceil(totalCost / 2.0);
-            this.matamoros$xpRewardSlot.set(base + level.random.nextInt(base));
-        });
+        int totalXp = matamoros$getExperienceFromItem(this.repairSlots.getItem(INPUT_SLOT)) + matamoros$getExperienceFromItem(this.repairSlots.getItem(ADDITIONAL_SLOT));
+        this.matamoros$xpRewardSlot.set(totalXp);
     }
 
     @Unique
     private static int matamoros$getExperienceFromItem(ItemStack itemStack) {
+        if (itemStack.isEmpty()) {
+            return 0;
+        }
         int total = 0;
         ItemEnchantments itemEnchantments = EnchantmentHelper.getEnchantmentsForCrafting(itemStack);
         for (Object2IntMap.Entry<Holder<Enchantment>> entry : itemEnchantments.entrySet()) {
             Holder<Enchantment> holder = entry.getKey();
             int level = entry.getIntValue();
             if (!holder.is(EnchantmentTags.CURSE)) {
-                total += holder.value().getMinCost(level);
+                total += matamoros$getEnchantmentXp(holder, level);
             }
         }
         return total;
+    }
+
+    @Unique
+    private static int matamoros$getEnchantmentXp(Holder<Enchantment> holder, int level) {
+        if (holder.is(ModTags.Enchantments.UNIQUE_ENCHANTMENTS)) {
+            return ModConfig.get().grindstone.disenchant.uniqueEnchantment;
+        }
+        return switch (level) {
+            case 1 -> ModConfig.get().grindstone.disenchant.level1;
+            case 2 -> ModConfig.get().grindstone.disenchant.level2;
+            case 3 -> ModConfig.get().grindstone.disenchant.level3;
+            case 4 -> ModConfig.get().grindstone.disenchant.level4;
+            default -> ModConfig.get().grindstone.disenchant.level5;
+        };
     }
 }
