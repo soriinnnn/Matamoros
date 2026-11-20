@@ -74,6 +74,7 @@
 		"inventory.BrewingStandPotionSlotMixin",
 		"inventory.CraftingMenuAccessor",
 		"inventory.CraftingMenuMixin",
+		"inventory.GrindstoneMenuInputSlotMixin",
 		"inventory.GrindstoneMenuMixin",
 		"inventory.GrindstoneMenuResultSlotMixin",
 		"inventory.InventoryMenuMixin",

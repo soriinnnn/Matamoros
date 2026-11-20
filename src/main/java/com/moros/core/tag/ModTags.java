@@ -113,6 +113,7 @@ public final class ModTags {
         public static final TagKey<Item> FOODS_SUGAR = tag("foods/sugar");
         public static final TagKey<Item> CORROSION_IMMUNE = tag("corrosion_immune");
         public static final TagKey<Item> CAN_DESTROY_END_CRYSTALS = tag("can_destroy_end_crystals");
+        public static final TagKey<Item> DISENCHANTABLE_MATERIALS = tag("disenchantable_materials");
 
         private static TagKey<Item> tag(String path) {
             return TagKey.create(Registries.ITEM, Matamoros.id(path));

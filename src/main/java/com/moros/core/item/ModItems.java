@@ -65,6 +65,7 @@ public final class ModItems {
     public static final Item FLINT_SHARD = registerItem("flint_shard", new Item(new Item.Properties()));
     public static final Item DIAMOND_SHARD = registerItem("diamond_shard", new Item(new Item.Properties()));
     public static final Item EMERALD_SHARD = registerItem("emerald_shard", new Item(new Item.Properties()));
+    public static final Item EXPERIENCE_ORB = registerItem("experience_orb", new Item(new Item.Properties().stacksTo(1)));
     public static final Item LEATHER_CORD = registerItem("leather_cord", new Item(new Item.Properties()));
     public static final Item BLACK_SLIME_BALL = registerItem("black_slime_ball", new Item(new Item.Properties()));
     public static final Item MANURE = registerItem("manure", new ManureItem(new Item.Properties()));

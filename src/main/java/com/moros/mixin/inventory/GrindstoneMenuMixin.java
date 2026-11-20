@@ -1,14 +1,18 @@
 package com.moros.mixin.inventory;
 
 import com.moros.config.ModConfig;
+import com.moros.core.item.ModItems;
 import com.moros.core.tag.ModTags;
 import com.moros.equipment.item.filter.ModItemFilter;
 import com.moros.world.inventory.GrindstoneMenuExtension;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.Holder;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.DataSlot;
@@ -18,6 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.block.LevelEvent;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -30,6 +35,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(GrindstoneMenu.class)
 public abstract class GrindstoneMenuMixin extends AbstractContainerMenu implements GrindstoneMenuExtension {
+    @Unique
+    private static final int RESULT_MENU_SLOT = 2;
     @Unique
     private static final int INPUT_SLOT = 0;
     @Unique
@@ -45,6 +52,9 @@ public abstract class GrindstoneMenuMixin extends AbstractContainerMenu implemen
 
     @Shadow @Final
     private ContainerLevelAccess access;
+
+    @Shadow
+    protected abstract void createResult();
 
     @Unique
     private final DataSlot matamoros$xpRewardSlot = DataSlot.standalone();
@@ -67,6 +77,18 @@ public abstract class GrindstoneMenuMixin extends AbstractContainerMenu implemen
     private void matamoros$computeResult(ItemStack itemStack, ItemStack itemStack2, CallbackInfoReturnable<ItemStack> cir) {
         if (ModItemFilter.isDisabled(itemStack) || ModItemFilter.isDisabled(itemStack2)) {
             cir.setReturnValue(ItemStack.EMPTY);
+            return;
+        }
+        boolean firstIsDisenchantable = itemStack.is(ModTags.Items.DISENCHANTABLE_MATERIALS);
+        boolean secondIsDisenchantable = itemStack2.is(ModTags.Items.DISENCHANTABLE_MATERIALS);
+        if (!firstIsDisenchantable && !secondIsDisenchantable) {
+            return;
+        }
+        if (firstIsDisenchantable && itemStack2.isEmpty() || itemStack.isEmpty() && secondIsDisenchantable) {
+            cir.setReturnValue(new ItemStack(ModItems.EXPERIENCE_ORB));
+        }
+        else {
+            cir.setReturnValue(ItemStack.EMPTY);
         }
     }
 
@@ -77,8 +99,68 @@ public abstract class GrindstoneMenuMixin extends AbstractContainerMenu implemen
             this.matamoros$xpRewardSlot.set(0);
             return;
         }
-        int totalXp = matamoros$getExperienceFromItem(this.repairSlots.getItem(INPUT_SLOT)) + matamoros$getExperienceFromItem(this.repairSlots.getItem(ADDITIONAL_SLOT));
-        this.matamoros$xpRewardSlot.set(totalXp);
+        if (!result.is(ModItems.EXPERIENCE_ORB)) {
+            int reward = matamoros$getExperienceFromItem(this.repairSlots.getItem(INPUT_SLOT)) + matamoros$getExperienceFromItem(this.repairSlots.getItem(ADDITIONAL_SLOT));
+            this.matamoros$xpRewardSlot.set(reward);
+            return;
+        }
+        ItemStack material = !this.repairSlots.getItem(INPUT_SLOT).isEmpty() ? this.repairSlots.getItem(INPUT_SLOT) : this.repairSlots.getItem(ADDITIONAL_SLOT);
+        int reward = ModConfig.get().grindstone.materials.getMaterialXp(material);
+        this.matamoros$xpRewardSlot.set(reward);
+    }
+
+    @Inject(method = "quickMoveStack", at = @At("HEAD"), cancellable = true)
+    private void matamoros$quickMoveStack(Player player, int i, CallbackInfoReturnable<ItemStack> cir) {
+        if (i != RESULT_MENU_SLOT || !this.resultSlots.getItem(RESULT_SLOT).is(ModItems.EXPERIENCE_ORB)) {
+            return;
+        }
+    
+        int materialSlot = !this.repairSlots.getItem(INPUT_SLOT).isEmpty() ? INPUT_SLOT : ADDITIONAL_SLOT;
+        ItemStack material = this.repairSlots.getItem(materialSlot);
+        if (material.isEmpty() || !material.is(ModTags.Items.DISENCHANTABLE_MATERIALS)) {
+            cir.setReturnValue(ItemStack.EMPTY);
+            return;
+        }
+        
+        int count = material.getCount();
+        int materialXp = ModConfig.get().grindstone.materials.getMaterialXp(material);
+        int totalXp = count * materialXp;
+        
+        material.setCount(0);
+        this.repairSlots.setItem(materialSlot, ItemStack.EMPTY);
+        this.resultSlots.setItem(RESULT_SLOT, ItemStack.EMPTY);
+        this.matamoros$xpRewardSlot.set(0);
+        
+        if (!player.level().isClientSide()) {
+            player.giveExperiencePoints(totalXp);
+            this.access.execute((level, pos) -> level.levelEvent(LevelEvent.SOUND_GRINDSTONE_USED, pos, 0));
+        }
+        player.level().playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.5F, 1.0F);
+        this.broadcastChanges();
+        cir.setReturnValue(ItemStack.EMPTY);
+    }
+
+    @Override
+    public void matamoros$onTakeMaterial(Player player, ItemStack resultStack) {
+        int materialSlot = !this.repairSlots.getItem(INPUT_SLOT).isEmpty() ? INPUT_SLOT : ADDITIONAL_SLOT;
+        ItemStack material = this.repairSlots.getItem(materialSlot);
+        if (material.isEmpty() || !material.is(ModTags.Items.DISENCHANTABLE_MATERIALS)) {
+            return;
+        }
+        
+        int materialXp = ModConfig.get().grindstone.materials.getMaterialXp(material);
+        material.shrink(1);
+        if (material.isEmpty()) {
+            this.repairSlots.setItem(materialSlot, ItemStack.EMPTY);
+        }
+        
+        if (!player.level().isClientSide()) {
+            player.giveExperiencePoints(materialXp);
+            this.access.execute((level, pos) -> level.levelEvent(LevelEvent.SOUND_GRINDSTONE_USED, pos, 0));
+        }
+        player.level().playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.5F, 1.0F + (player.getRandom().nextFloat() - player.getRandom().nextFloat()) * 0.4F);
+        resultStack.setCount(0);
+        this.createResult();
     }
 
     @Unique
