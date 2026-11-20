@@ -10,6 +10,7 @@
     "minecraft:wind_burst",
     "minecraft:swift_sneak",
     "minecraft:frost_walker",
-    "minecraft:riptide"
+    "minecraft:riptide",
+    "matamoros:lunge"
   ]
 }

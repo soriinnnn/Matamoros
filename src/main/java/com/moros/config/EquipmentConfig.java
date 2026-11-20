@@ -16,7 +16,8 @@ public class EquipmentConfig {
         public double daggerEntityReachBonus = 0.5D;
         public double toolsEntityReachBonus = 0.75D;
         public double swordEntityReachBonus = 1.0D;
-        public double tridentEntityReachBonus = 1.25D;
+        public double lungeEntityReachBonus = 0.25D;
+        public double tridentEntityReachBonus = 1.75D;
         public double sneakLookingDownEntityReachBonus = 0.5D;
         public double sneakLookingDownBlockReachBonus = 0.5D;
     }
