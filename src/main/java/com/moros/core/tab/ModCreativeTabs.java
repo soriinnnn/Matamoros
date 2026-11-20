@@ -61,7 +61,6 @@ public final class ModCreativeTabs {
                 output.accept(ModItems.FLINT_SHARD);
                 output.accept(ModItems.DIAMOND_SHARD);
                 output.accept(ModItems.EMERALD_SHARD);
-                output.accept(ModItems.GLASS_FRAGMENT);
                 output.accept(ModItems.LEATHER_CORD);
                 output.accept(ModItems.BLACK_SLIME_BALL);
                 output.accept(ModItems.MANURE);
