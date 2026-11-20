@@ -3,9 +3,8 @@ package com.moros.equipment.reach;
 import com.moros.config.EquipmentConfig;
 import com.moros.config.ModConfig;
 import com.moros.core.item.ModItems;
+import com.moros.core.tag.CommonTags;
 import com.moros.core.tag.ModTags;
-import com.moros.equipment.item.DaggerItem;
-import com.moros.equipment.item.HammerItem;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -26,13 +25,13 @@ public final class PlayerReachHandler {
         if (held.is(ItemTags.SWORDS)) {
             reach += config.swordEntityReachBonus;
         } 
-        else if (held.getItem() instanceof DaggerItem) {
+        else if (held.is(CommonTags.Items.DAGGERS)) {
             reach += config.daggerEntityReachBonus;
         } 
         else if (held.is(Items.TRIDENT)) {
             reach += config.tridentEntityReachBonus;
         } 
-        else if (held.is(ItemTags.PICKAXES) || held.is(ItemTags.AXES) || held.is(ItemTags.SHOVELS) || held.is(ItemTags.HOES) || held.getItem() instanceof HammerItem || held.is(Items.MACE) || held.is(ModItems.FLINT_HATCHET)) {
+        else if (held.is(ItemTags.PICKAXES) || held.is(ItemTags.AXES) || held.is(ItemTags.SHOVELS) || held.is(ItemTags.HOES) || held.is(CommonTags.Items.HAMMERS) || held.is(Items.MACE) || held.is(ModItems.FLINT_HATCHET)) {
             reach += config.toolsEntityReachBonus;
         } 
         else if (held.is(ModTags.Items.STICKS)) {

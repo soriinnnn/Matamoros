@@ -6,11 +6,12 @@ import com.moros.core.tag.ModTags;
 import com.moros.equipment.item.filter.ModItemFilter;
 import com.moros.world.inventory.GrindstoneMenuExtension;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.Container;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -22,7 +23,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LevelEvent;
+import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -52,9 +55,6 @@ public abstract class GrindstoneMenuMixin extends AbstractContainerMenu implemen
 
     @Shadow @Final
     private ContainerLevelAccess access;
-
-    @Shadow
-    protected abstract void createResult();
 
     @Unique
     private final DataSlot matamoros$xpRewardSlot = DataSlot.standalone();
@@ -132,10 +132,8 @@ public abstract class GrindstoneMenuMixin extends AbstractContainerMenu implemen
         this.matamoros$xpRewardSlot.set(0);
         
         if (!player.level().isClientSide()) {
-            player.giveExperiencePoints(totalXp);
-            this.access.execute((level, pos) -> level.levelEvent(LevelEvent.SOUND_GRINDSTONE_USED, pos, 0));
+            this.access.execute((level, pos) -> matamoros$useGrindstone(level, pos, totalXp));
         }
-        player.level().playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.5F, 1.0F);
         this.broadcastChanges();
         cir.setReturnValue(ItemStack.EMPTY);
     }
@@ -155,12 +153,10 @@ public abstract class GrindstoneMenuMixin extends AbstractContainerMenu implemen
         }
         
         if (!player.level().isClientSide()) {
-            player.giveExperiencePoints(materialXp);
-            this.access.execute((level, pos) -> level.levelEvent(LevelEvent.SOUND_GRINDSTONE_USED, pos, 0));
+            this.access.execute((level, pos) -> matamoros$useGrindstone(level, pos, materialXp));
         }
-        player.level().playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.5F, 1.0F + (player.getRandom().nextFloat() - player.getRandom().nextFloat()) * 0.4F);
         resultStack.setCount(0);
-        this.createResult();
+        this.repairSlots.setChanged();
     }
 
     @Unique
@@ -192,5 +188,13 @@ public abstract class GrindstoneMenuMixin extends AbstractContainerMenu implemen
             case 4 -> ModConfig.get().grindstone.disenchant.level4;
             default -> ModConfig.get().grindstone.disenchant.level5;
         };
+    }
+    
+    @Unique
+    private static void matamoros$useGrindstone(Level level, BlockPos pos, int xpReward) {
+        if (level instanceof ServerLevel serverLevel) {
+            ExperienceOrb.award(serverLevel, Vec3.atCenterOf(pos), xpReward);
+        }
+        level.levelEvent(LevelEvent.SOUND_GRINDSTONE_USED, pos, 0);
     }
 }
