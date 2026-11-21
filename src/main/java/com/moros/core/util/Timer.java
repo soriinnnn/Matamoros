@@ -18,7 +18,7 @@ public final class Timer {
     }
     
     public void setTimer(int timer) {
-        this.timer = timer;
+        this.timer = Math.max(0, timer);
     }
     
     public boolean updateTimer() {

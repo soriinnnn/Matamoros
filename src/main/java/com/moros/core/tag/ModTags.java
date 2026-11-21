@@ -114,6 +114,7 @@ public final class ModTags {
         public static final TagKey<Item> CORROSION_IMMUNE = tag("corrosion_immune");
         public static final TagKey<Item> CAN_DESTROY_END_CRYSTALS = tag("can_destroy_end_crystals");
         public static final TagKey<Item> DISENCHANTABLE_MATERIALS = tag("disenchantable_materials");
+        public static final TagKey<Item> AUTO_MINING_TOOLS = tag("auto_mining_tools");
 
         private static TagKey<Item> tag(String path) {
             return TagKey.create(Registries.ITEM, Matamoros.id(path));

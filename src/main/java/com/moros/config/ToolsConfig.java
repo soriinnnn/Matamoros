@@ -26,6 +26,7 @@ public class ToolsConfig {
         public float hammerSpeedMultiplier = 0.75F;
         public float incorrectHarvestSpeedMultiplier = 0.25F;
         public HardnessWear wear = new HardnessWear();
+        public AutoMining autoMining = new AutoMining();
     }
 
     public static class HardnessWear {
@@ -37,5 +38,12 @@ public class ToolsConfig {
         public float softThreshold = 1.0F;
         public float standardThreshold = 2.5F;
         public float hardThreshold = 5.0F;
+    }
+
+    public static class AutoMining {
+        public boolean enabled = true;
+        public int activationHoldTicks = 20;
+        public int idleTimeoutTicks = 200;
+        public boolean cancelOnDamage = true;
     }
 }

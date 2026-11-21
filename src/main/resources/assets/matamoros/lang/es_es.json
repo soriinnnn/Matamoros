@@ -290,6 +290,7 @@
   "tag.item.matamoros.corrosion_immune": "Inmune a corrosión",
   "tag.item.matamoros.can_destroy_end_crystals": "Puede destruir cristales del End",
   "tag.item.matamoros.disenchantable_materials": "Materiales desencantables",
+  "tag.item.matamoros.auto_mining_tools": "Herramientas de minería automática",
   "message.matamoros.sleep.blood_moon": "La luna de sangre te impide descansar",
   "message.matamoros.sleep.full_moon": "La luna llena te provoca insomnio",
   "message.matamoros.sleep.underworld": "Los susurros de la oscuridad no te dejan dormir",
@@ -348,5 +349,7 @@
   "item.minecraft.potion.effect.strong_corrosion": "Poción de corrosión II",
   "item.minecraft.splash_potion.effect.strong_corrosion": "Poción arrojadiza de corrosión II",
   "item.minecraft.lingering_potion.effect.strong_corrosion": "Poción persistente de corrosión II",
-  "item.minecraft.tipped_arrow.effect.strong_corrosion": "Flecha de corrosión II"
+  "item.minecraft.tipped_arrow.effect.strong_corrosion": "Flecha de corrosión II",
+  "message.matamoros.auto_mining.enabled": "Minería automática activada",
+  "message.matamoros.auto_mining.disabled": "Minería automática desactivada"
 }

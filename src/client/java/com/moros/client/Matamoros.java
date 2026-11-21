@@ -23,6 +23,7 @@ import com.moros.core.network.IllnessSyncPayload;
 import com.moros.core.network.GlobalDeathSoundPayload;
 import com.moros.core.network.SyncMoonPhasePayload;
 import com.moros.client.death.DeathSoundPlayer;
+import com.moros.client.mining.AutoMiningHandler;
 import com.moros.client.world.UnderworldDimensionEffects;
 import com.moros.client.world.moon.MoonRendererHelper;
 import com.moros.client.world.portal.ClientPortalOverlayState;
@@ -59,7 +60,8 @@ public class Matamoros implements ClientModInitializer {
         registerParticles();
         registerPacketReceivers();
         registerDimensionEffects();
-        ClientPortalOverlayState.onInitialize();
+        ClientPortalOverlayState.initialize();
+        AutoMiningHandler.initialize();
         com.moros.Matamoros.LOGGER.info("Initialized client");
     }
     

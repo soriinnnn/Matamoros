@@ -5,6 +5,7 @@
 	"client": [
 		"gui.GuiMixin",
 		"gui.PlayerTabOverlayMixin",
+		"interaction.MouseHandlerMixin",
 		"interaction.MultiPlayerGameModeMixin",
 		"item.PotionContentsMixin",
 		"player.LocalPlayerMixin",

@@ -38,7 +38,6 @@ public final class FishingHelper {
         int px = centerPos.getX();
         int py = centerPos.getY();
         int pz = centerPos.getZ();
-
         for (int dx = -OPEN_WATER_RADIUS; dx <= OPEN_WATER_RADIUS; dx++) {
             for (int dz = -OPEN_WATER_RADIUS; dz <= OPEN_WATER_RADIUS; dz++) {
                 for (int dy = 0; dy < OPEN_WATER_DEPTH; dy++) {

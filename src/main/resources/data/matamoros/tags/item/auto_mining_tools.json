@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:pickaxes",
+    "#minecraft:shovels",
+    "#minecraft:axes",
+    "#c:pickaxes",
+    "#c:shovels",
+    "#c:axes",
+    "#c:hammers"
+  ]
+}

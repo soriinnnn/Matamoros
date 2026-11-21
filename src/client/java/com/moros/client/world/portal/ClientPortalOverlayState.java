@@ -11,7 +11,7 @@ public final class ClientPortalOverlayState {
 
     private ClientPortalOverlayState() {}
     
-    public static void onInitialize() {
+    public static void initialize() {
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientPortalOverlayState.clear());
     }
 
