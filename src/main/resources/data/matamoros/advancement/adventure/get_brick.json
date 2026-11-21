@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/craft_campfire",
+  "display": {
+    "icon": {
+      "id": "minecraft:brick"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_brick.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_brick.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_brick": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:brick"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_brick"
+    ]
+  ],
+  "rewards": {}
+}

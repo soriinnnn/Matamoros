@@ -1,0 +1,39 @@
+{
+  "parent": "matamoros:adventure/get_flint_craft_table",
+  "display": {
+    "icon": {
+      "id": "minecraft:campfire"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.craft_campfire.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.craft_campfire.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_campfire": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:campfire",
+              "minecraft:soul_campfire"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "craft_campfire"
+    ]
+  ],
+  "rewards": {}
+}

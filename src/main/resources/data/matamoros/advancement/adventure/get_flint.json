@@ -1,0 +1,47 @@
+{
+  "parent": "matamoros:adventure/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:gravel"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_flint.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_flint.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_flint": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:flint"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "get_flint_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:flint_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_flint",
+      "get_flint_shard"
+    ]
+  ],
+  "rewards": {}
+}

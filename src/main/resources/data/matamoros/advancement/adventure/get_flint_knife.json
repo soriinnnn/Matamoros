@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/get_flint",
+  "display": {
+    "icon": {
+      "id": "matamoros:flint_knife"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_flint_knife.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_flint_knife.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_flint_knife": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:flint_knife"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_flint_knife"
+    ]
+  ],
+  "rewards": {}
+}
