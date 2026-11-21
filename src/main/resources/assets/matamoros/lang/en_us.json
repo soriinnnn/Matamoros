@@ -276,7 +276,6 @@
   "commands.matamoros.deaths.multiple": "This world has claimed %s lives",
   "commands.matamoros.deaths.player.single": "%s has died 1 time",
   "commands.matamoros.deaths.player.multiple": "%s has died %s times",
-  "commands.matamoros.deaths.test": "Testing death sound: %s",
   "scoreboard.matamoros.deaths": "Deaths",
   "message.matamoros.compass.coords": "%s %s %s | %s",
   "direction.matamoros.north": "North",
