@@ -1,0 +1,32 @@
+{
+  "parent": "matamoros:adventure/get_iron_pickaxe",
+  "display": {
+    "icon": {
+      "id": "minecraft:flint_and_steel"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.go_to_underworld.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.go_to_underworld.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "go_to_underworld": {
+      "conditions": {
+        "to": "matamoros:underworld"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "requirements": [
+    [
+      "go_to_underworld"
+    ]
+  ],
+  "rewards": {}
+}

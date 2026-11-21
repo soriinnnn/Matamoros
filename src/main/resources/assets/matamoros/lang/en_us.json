@@ -378,5 +378,15 @@
   "advancements.matamoros.adventure.craft_stone_furnace.title": "Red Hot",
   "advancements.matamoros.adventure.craft_stone_furnace.description": "Craft a stone furnace to start smelting ores",
   "advancements.matamoros.adventure.get_full_copper_armor.title": "Cover Me with Copper",
-  "advancements.matamoros.adventure.get_full_copper_armor.description": "Equip a full set of copper armor to withstand the dangers of the night"
+  "advancements.matamoros.adventure.get_full_copper_armor.description": "Equip a full set of copper armor to withstand the dangers of the night",
+  "advancements.matamoros.adventure.get_silver.title": "Silver Bullet",
+  "advancements.matamoros.adventure.get_silver.description": "Find silver nuggets in gravel to make weapons against the undead",
+  "advancements.matamoros.adventure.get_iron_craft_table.title": "Iron Fist",
+  "advancements.matamoros.adventure.get_iron_craft_table.description": "Craft an iron crafting table to unlock advanced recipes",
+  "advancements.matamoros.adventure.get_iron_pickaxe.title": "A Real Pickaxe",
+  "advancements.matamoros.adventure.get_iron_pickaxe.description": "Craft an iron pickaxe capable of mining obsidian and gemstones",
+  "advancements.matamoros.adventure.get_full_iron_armor.title": "Cover Me with Iron",
+  "advancements.matamoros.adventure.get_full_iron_armor.description": "Equip a full set of iron armor to venture into the depths",
+  "advancements.matamoros.adventure.go_to_underworld.title": "Into the Abyss",
+  "advancements.matamoros.adventure.go_to_underworld.description": "Build an obsidian portal at the bottom of the world and descend into the Underworld"
 }

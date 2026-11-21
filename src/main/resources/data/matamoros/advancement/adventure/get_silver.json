@@ -1,0 +1,47 @@
+{
+  "parent": "matamoros:adventure/get_flint",
+  "display": {
+    "icon": {
+      "id": "matamoros:silver_nugget"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_silver.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_silver.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_silver_nugget": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:silver_nugget"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "get_silver_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:silver_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_silver_nugget",
+      "get_silver_ingot"
+    ]
+  ],
+  "rewards": {}
+}

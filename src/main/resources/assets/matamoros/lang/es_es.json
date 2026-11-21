@@ -378,5 +378,15 @@
   "advancements.matamoros.adventure.craft_stone_furnace.title": "Al rojo vivo",
   "advancements.matamoros.adventure.craft_stone_furnace.description": "Fabrica un horno de piedra para empezar a fundir minerales",
   "advancements.matamoros.adventure.get_full_copper_armor.title": "Cúbreme de cobre",
-  "advancements.matamoros.adventure.get_full_copper_armor.description": "Equípate una armadura completa de cobre para resistir los peligros de la noche"
+  "advancements.matamoros.adventure.get_full_copper_armor.description": "Equípate una armadura completa de cobre para resistir los peligros de la noche",
+  "advancements.matamoros.adventure.get_silver.title": "Bala de plata",
+  "advancements.matamoros.adventure.get_silver.description": "Encuentra pepitas de plata en la grava para crear armas contra los no muertos",
+  "advancements.matamoros.adventure.get_iron_craft_table.title": "Mano de hierro",
+  "advancements.matamoros.adventure.get_iron_craft_table.description": "Fabrica una mesa de trabajo de hierro para desbloquear recetas avanzadas",
+  "advancements.matamoros.adventure.get_iron_pickaxe.title": "Un pico de verdad",
+  "advancements.matamoros.adventure.get_iron_pickaxe.description": "Fabrica un pico de hierro capaz de picar obsidiana y piedras preciosas",
+  "advancements.matamoros.adventure.get_full_iron_armor.title": "Cúbreme de hierro",
+  "advancements.matamoros.adventure.get_full_iron_armor.description": "Equípate una armadura completa de hierro para adentrarte en las profundidades",
+  "advancements.matamoros.adventure.go_to_underworld.title": "Hacia el abismo",
+  "advancements.matamoros.adventure.go_to_underworld.description": "Construye un portal de obsidiana en el fondo del mundo y desciende al inframundo"
 }
