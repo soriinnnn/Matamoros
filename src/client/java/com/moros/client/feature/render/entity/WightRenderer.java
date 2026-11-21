@@ -1,0 +1,21 @@
+package com.moros.client.feature.render.entity;
+
+import com.moros.Matamoros;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.ZombieRenderer;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.monster.Zombie;
+import org.jetbrains.annotations.NotNull;
+
+public class WightRenderer extends ZombieRenderer {
+    private static final ResourceLocation TEXTURE = Matamoros.id("textures/entity/wight.png");
+
+    public WightRenderer(EntityRendererProvider.Context context) {
+        super(context);
+    }
+
+    @Override @NotNull
+    public ResourceLocation getTextureLocation(Zombie entity) {
+        return TEXTURE;
+    }
+}

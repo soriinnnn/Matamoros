@@ -1,6 +1,6 @@
 package com.moros.client.mixin.interaction;
 
-import com.moros.client.input.AutoMiningHandler;
+import com.moros.client.feature.AutoMiningHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import org.spongepowered.asm.mixin.Mixin;

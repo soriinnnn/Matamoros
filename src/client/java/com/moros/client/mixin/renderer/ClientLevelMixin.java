@@ -1,6 +1,6 @@
 package com.moros.client.mixin.renderer;
 
-import com.moros.client.world.moon.MoonRendererHelper;
+import com.moros.client.feature.world.moon.MoonRendererHelper;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.DimensionType;

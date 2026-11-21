@@ -1,8 +1,8 @@
 package com.moros.client.mixin.renderer;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.moros.client.world.moon.MoonRenderData;
-import com.moros.client.world.moon.MoonRendererHelper;
+import com.moros.client.feature.world.moon.MoonRenderData;
+import com.moros.client.feature.world.moon.MoonRendererHelper;
 import com.moros.feature.world.TimeHelper;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;

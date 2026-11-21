@@ -1,13 +1,13 @@
 package com.moros.client;
 
-import com.moros.client.input.AutoMiningHandler;
-import com.moros.client.item.ModItemsClient;
-import com.moros.client.network.ModPacketsClient;
-import com.moros.client.particle.ModParticleProviders;
-import com.moros.client.renderer.ModRenderers;
-import com.moros.client.screen.ModScreens;
-import com.moros.client.world.UnderworldDimensionEffects;
-import com.moros.client.world.portal.PortalOverlayState;
+import com.moros.client.feature.AutoMiningHandler;
+import com.moros.client.core.ModItemsClient;
+import com.moros.client.core.ModPacketsClient;
+import com.moros.client.core.ModParticleProviders;
+import com.moros.client.feature.render.ModRenderers;
+import com.moros.client.feature.screen.ModScreens;
+import com.moros.client.feature.world.UnderworldDimensionEffects;
+import com.moros.client.feature.world.portal.PortalOverlayState;
 import net.fabricmc.api.ClientModInitializer;
 
 public class Matamoros implements ClientModInitializer {

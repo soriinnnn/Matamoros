@@ -3,7 +3,7 @@ package com.moros.client.mixin.gui;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.moros.client.world.portal.PortalOverlayState;
+import com.moros.client.feature.world.portal.PortalOverlayState;
 import com.moros.feature.player.attribute.PlayerAttributeHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;

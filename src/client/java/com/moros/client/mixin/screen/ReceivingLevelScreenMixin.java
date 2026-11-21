@@ -2,7 +2,7 @@ package com.moros.client.mixin.screen;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.moros.client.world.portal.PortalOverlayState;
+import com.moros.client.feature.world.portal.PortalOverlayState;
 import com.moros.core.network.PlayerReadyPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.screens.ReceivingLevelScreen;

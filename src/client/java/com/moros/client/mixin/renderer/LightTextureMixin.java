@@ -2,7 +2,7 @@ package com.moros.client.mixin.renderer;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.moros.client.world.moon.MoonRendererHelper;
+import com.moros.client.feature.world.moon.MoonRendererHelper;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.world.level.Level;
