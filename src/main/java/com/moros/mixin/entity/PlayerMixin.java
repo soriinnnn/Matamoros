@@ -218,11 +218,6 @@ public abstract class PlayerMixin implements PlayerRegenAccess, PlayerFirstJoinA
         }
     }
 
-    @Inject(method = "canEat", at = @At("HEAD"), cancellable = true)
-    private void matamoros$canEat(boolean canAlwaysEat, CallbackInfoReturnable<Boolean> cir) {
-        cir.setReturnValue(true);
-    }
-
     @WrapOperation(method = "giveExperiencePoints", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;increaseScore(I)V"))
     private void matamoros$giveExperiencePoints$ignoreNegativeScore(Player player, int points, Operation<Void> original) {
         if (points > 0) {

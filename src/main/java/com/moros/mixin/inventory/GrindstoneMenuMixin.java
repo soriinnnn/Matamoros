@@ -2,16 +2,10 @@ package com.moros.mixin.inventory;
 
 import com.moros.config.ModConfig;
 import com.moros.core.item.ModItems;
-import com.moros.core.tag.ModTags;
+import com.moros.disenchanting.DisenchantingHelper;
 import com.moros.equipment.item.filter.ModItemFilter;
 import com.moros.world.inventory.GrindstoneMenuExtension;
-import it.unimi.dsi.fastutil.objects.Object2IntMap;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.Container;
-import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -20,12 +14,6 @@ import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.GrindstoneMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.LevelEvent;
-import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -79,8 +67,8 @@ public abstract class GrindstoneMenuMixin extends AbstractContainerMenu implemen
             cir.setReturnValue(ItemStack.EMPTY);
             return;
         }
-        boolean firstIsDisenchantable = itemStack.is(ModTags.Items.DISENCHANTABLE_MATERIALS);
-        boolean secondIsDisenchantable = itemStack2.is(ModTags.Items.DISENCHANTABLE_MATERIALS);
+        boolean firstIsDisenchantable = DisenchantingHelper.isDisenchantableMaterial(itemStack);
+        boolean secondIsDisenchantable = DisenchantingHelper.isDisenchantableMaterial(itemStack2);
         if (!firstIsDisenchantable && !secondIsDisenchantable) {
             return;
         }
@@ -93,19 +81,20 @@ public abstract class GrindstoneMenuMixin extends AbstractContainerMenu implemen
     }
 
     @Inject(method = "createResult", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/GrindstoneMenu;broadcastChanges()V"))
-    private void matamoros$updateXpReward(CallbackInfo ci) {
+    private void matamoros$createResult(CallbackInfo ci) {
         ItemStack result = this.resultSlots.getItem(RESULT_SLOT);
         if (result.isEmpty()) {
             this.matamoros$xpRewardSlot.set(0);
             return;
         }
-        if (!result.is(ModItems.EXPERIENCE_ORB)) {
-            int reward = matamoros$getExperienceFromItem(this.repairSlots.getItem(INPUT_SLOT)) + matamoros$getExperienceFromItem(this.repairSlots.getItem(ADDITIONAL_SLOT));
-            this.matamoros$xpRewardSlot.set(reward);
-            return;
+        int reward;
+        if (result.is(ModItems.EXPERIENCE_ORB)) {
+            ItemStack material = !this.repairSlots.getItem(INPUT_SLOT).isEmpty() ? this.repairSlots.getItem(INPUT_SLOT) : this.repairSlots.getItem(ADDITIONAL_SLOT);
+            reward = DisenchantingHelper.getXpRewardFromMaterial(material);
         }
-        ItemStack material = !this.repairSlots.getItem(INPUT_SLOT).isEmpty() ? this.repairSlots.getItem(INPUT_SLOT) : this.repairSlots.getItem(ADDITIONAL_SLOT);
-        int reward = ModConfig.get().grindstone.materials.getMaterialXp(material);
+        else {
+            reward = DisenchantingHelper.getXpRewardFromEnchantment(this.repairSlots.getItem(INPUT_SLOT)) + DisenchantingHelper.getXpRewardFromEnchantment(this.repairSlots.getItem(ADDITIONAL_SLOT));
+        }
         this.matamoros$xpRewardSlot.set(reward);
     }
 
@@ -115,86 +104,43 @@ public abstract class GrindstoneMenuMixin extends AbstractContainerMenu implemen
             return;
         }
     
-        int materialSlot = !this.repairSlots.getItem(INPUT_SLOT).isEmpty() ? INPUT_SLOT : ADDITIONAL_SLOT;
-        ItemStack material = this.repairSlots.getItem(materialSlot);
-        if (material.isEmpty() || !material.is(ModTags.Items.DISENCHANTABLE_MATERIALS)) {
+        int itemSlot = !this.repairSlots.getItem(INPUT_SLOT).isEmpty() ? INPUT_SLOT : ADDITIONAL_SLOT;
+        ItemStack stack = this.repairSlots.getItem(itemSlot);
+        if (stack.isEmpty() || !DisenchantingHelper.isDisenchantableMaterial(stack)) {
             cir.setReturnValue(ItemStack.EMPTY);
             return;
         }
         
-        int count = material.getCount();
-        int materialXp = ModConfig.get().grindstone.materials.getMaterialXp(material);
-        int totalXp = count * materialXp;
-        
-        material.setCount(0);
-        this.repairSlots.setItem(materialSlot, ItemStack.EMPTY);
-        this.resultSlots.setItem(RESULT_SLOT, ItemStack.EMPTY);
+        int totalXp = stack.getCount() * DisenchantingHelper.getXpRewardFromMaterial(stack);
+        stack.setCount(0);
         this.matamoros$xpRewardSlot.set(0);
-        
+        this.repairSlots.setItem(itemSlot, ItemStack.EMPTY);
+        this.resultSlots.setItem(RESULT_SLOT, ItemStack.EMPTY);
         if (!player.level().isClientSide()) {
-            this.access.execute((level, pos) -> matamoros$useGrindstone(level, pos, totalXp));
+            this.access.execute((level, pos) -> DisenchantingHelper.onUseGrindstone(level, pos, totalXp));
         }
+        
         this.broadcastChanges();
         cir.setReturnValue(ItemStack.EMPTY);
     }
 
     @Override
     public void matamoros$onTakeMaterial(Player player, ItemStack resultStack) {
-        int materialSlot = !this.repairSlots.getItem(INPUT_SLOT).isEmpty() ? INPUT_SLOT : ADDITIONAL_SLOT;
-        ItemStack material = this.repairSlots.getItem(materialSlot);
-        if (material.isEmpty() || !material.is(ModTags.Items.DISENCHANTABLE_MATERIALS)) {
+        int itemSlot = !this.repairSlots.getItem(INPUT_SLOT).isEmpty() ? INPUT_SLOT : ADDITIONAL_SLOT;
+        ItemStack stack = this.repairSlots.getItem(itemSlot);
+        if (stack.isEmpty() || !DisenchantingHelper.isDisenchantableMaterial(stack)) {
             return;
         }
+        int reward = DisenchantingHelper.getXpRewardFromMaterial(stack);
         
-        int materialXp = ModConfig.get().grindstone.materials.getMaterialXp(material);
-        material.shrink(1);
-        if (material.isEmpty()) {
-            this.repairSlots.setItem(materialSlot, ItemStack.EMPTY);
+        stack.shrink(1);
+        if (stack.isEmpty()) {
+            this.repairSlots.setItem(itemSlot, ItemStack.EMPTY);
         }
-        
         if (!player.level().isClientSide()) {
-            this.access.execute((level, pos) -> matamoros$useGrindstone(level, pos, materialXp));
+            this.access.execute((level, pos) -> DisenchantingHelper.onUseGrindstone(level, pos, reward));
         }
         resultStack.setCount(0);
         this.repairSlots.setChanged();
-    }
-
-    @Unique
-    private static int matamoros$getExperienceFromItem(ItemStack itemStack) {
-        if (itemStack.isEmpty()) {
-            return 0;
-        }
-        int total = 0;
-        ItemEnchantments itemEnchantments = EnchantmentHelper.getEnchantmentsForCrafting(itemStack);
-        for (Object2IntMap.Entry<Holder<Enchantment>> entry : itemEnchantments.entrySet()) {
-            Holder<Enchantment> holder = entry.getKey();
-            int level = entry.getIntValue();
-            if (!holder.is(EnchantmentTags.CURSE)) {
-                total += matamoros$getEnchantmentXp(holder, level);
-            }
-        }
-        return total;
-    }
-
-    @Unique
-    private static int matamoros$getEnchantmentXp(Holder<Enchantment> holder, int level) {
-        if (holder.is(ModTags.Enchantments.UNIQUE_ENCHANTMENTS)) {
-            return ModConfig.get().grindstone.disenchant.uniqueEnchantment;
-        }
-        return switch (level) {
-            case 1 -> ModConfig.get().grindstone.disenchant.level1;
-            case 2 -> ModConfig.get().grindstone.disenchant.level2;
-            case 3 -> ModConfig.get().grindstone.disenchant.level3;
-            case 4 -> ModConfig.get().grindstone.disenchant.level4;
-            default -> ModConfig.get().grindstone.disenchant.level5;
-        };
-    }
-    
-    @Unique
-    private static void matamoros$useGrindstone(Level level, BlockPos pos, int xpReward) {
-        if (level instanceof ServerLevel serverLevel) {
-            ExperienceOrb.award(serverLevel, Vec3.atCenterOf(pos), xpReward);
-        }
-        level.levelEvent(LevelEvent.SOUND_GRINDSTONE_USED, pos, 0);
     }
 }
