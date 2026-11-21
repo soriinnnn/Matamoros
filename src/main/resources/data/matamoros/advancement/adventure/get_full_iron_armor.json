@@ -1,5 +1,5 @@
 {
-  "parent": "matamoros:adventure/get_full_copper_armor",
+  "parent": "matamoros:adventure/get_iron_craft_table",
   "display": {
     "icon": {
       "id": "minecraft:iron_chestplate"

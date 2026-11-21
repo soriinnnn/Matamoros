@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/get_blaze_rod",
+  "display": {
+    "icon": {
+      "id": "minecraft:brewing_stand"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_brewing_stand.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_brewing_stand.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_brewing_stand": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:brewing_stand"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_brewing_stand"
+    ]
+  ],
+  "rewards": {}
+}

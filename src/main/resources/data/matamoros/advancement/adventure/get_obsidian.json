@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/get_iron_pickaxe",
+  "display": {
+    "icon": {
+      "id": "minecraft:obsidian"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_obsidian.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_obsidian.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_obsidian": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:obsidian"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_obsidian"
+    ]
+  ],
+  "rewards": {}
+}

@@ -1,0 +1,58 @@
+{
+  "parent": "matamoros:adventure/get_iron_craft_table",
+  "display": {
+    "icon": {
+      "id": "minecraft:anvil"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_iron_anvil.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_iron_anvil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "anvil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:anvil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "chipped_anvil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:chipped_anvil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "damaged_anvil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:damaged_anvil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "anvil",
+      "chipped_anvil",
+      "damaged_anvil"
+    ]
+  ],
+  "rewards": {}
+}

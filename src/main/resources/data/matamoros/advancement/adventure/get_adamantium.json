@@ -1,0 +1,47 @@
+{
+  "parent": "matamoros:adventure/get_mithril_pickaxe",
+  "display": {
+    "icon": {
+      "id": "matamoros:adamantium_ingot"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_adamantium.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_adamantium.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_adamantium_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:adamantium_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "get_adamantium_nugget": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:adamantium_nugget"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_adamantium_ingot",
+      "get_adamantium_nugget"
+    ]
+  ],
+  "rewards": {}
+}

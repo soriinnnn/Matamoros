@@ -1,5 +1,5 @@
 {
-  "parent": "matamoros:adventure/craft_stone_furnace",
+  "parent": "matamoros:adventure/get_obsidian",
   "display": {
     "icon": {
       "id": "matamoros:deepslate_furnace"

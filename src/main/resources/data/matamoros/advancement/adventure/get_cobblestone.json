@@ -1,0 +1,47 @@
+{
+  "parent": "matamoros:adventure/get_copper_pickaxe",
+  "display": {
+    "icon": {
+      "id": "minecraft:cobblestone"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_cobblestone.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_cobblestone.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_cobblestone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:cobblestone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "get_stone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:stone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_cobblestone",
+      "get_stone"
+    ]
+  ],
+  "rewards": {}
+}

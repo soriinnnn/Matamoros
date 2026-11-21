@@ -1,0 +1,32 @@
+{
+  "parent": "matamoros:adventure/follow_ender_eye",
+  "display": {
+    "icon": {
+      "id": "minecraft:end_stone"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.enter_the_end.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.enter_the_end.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "entered_end": {
+      "conditions": {
+        "to": "minecraft:the_end"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "requirements": [
+    [
+      "entered_end"
+    ]
+  ],
+  "rewards": {}
+}

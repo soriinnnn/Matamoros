@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/find_fortress",
+  "display": {
+    "icon": {
+      "id": "minecraft:blaze_rod"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_blaze_rod.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_blaze_rod.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_blaze_rod": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:blaze_rod"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_blaze_rod"
+    ]
+  ],
+  "rewards": {}
+}

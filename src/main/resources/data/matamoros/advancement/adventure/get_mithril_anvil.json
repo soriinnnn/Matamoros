@@ -1,0 +1,58 @@
+{
+  "parent": "matamoros:adventure/get_mithril_crafting_table",
+  "display": {
+    "icon": {
+      "id": "matamoros:mithril_anvil"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_mithril_anvil.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_mithril_anvil.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "mithril_anvil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:mithril_anvil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "chipped_mithril_anvil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:chipped_mithril_anvil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "damaged_mithril_anvil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:damaged_mithril_anvil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "mithril_anvil",
+      "chipped_mithril_anvil",
+      "damaged_mithril_anvil"
+    ]
+  ],
+  "rewards": {}
+}

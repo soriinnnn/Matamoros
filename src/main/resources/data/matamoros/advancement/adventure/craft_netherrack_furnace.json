@@ -1,5 +1,5 @@
 {
-  "parent": "matamoros:adventure/craft_deepslate_furnace",
+  "parent": "matamoros:adventure/go_to_nether",
   "display": {
     "icon": {
       "id": "matamoros:netherrack_furnace"

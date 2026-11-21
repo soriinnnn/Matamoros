@@ -1,0 +1,29 @@
+{
+  "parent": "matamoros:adventure/get_brewing_stand",
+  "display": {
+    "icon": {
+      "id": "minecraft:potion"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.brew_potion.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.brew_potion.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "potion": {
+      "trigger": "minecraft:brewed_potion"
+    }
+  },
+  "requirements": [
+    [
+      "potion"
+    ]
+  ],
+  "rewards": {}
+}

@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/get_ancient_metal",
+  "display": {
+    "icon": {
+      "id": "minecraft:crafter"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_crafter.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_crafter.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_crafter": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:crafter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_crafter"
+    ]
+  ],
+  "rewards": {}
+}

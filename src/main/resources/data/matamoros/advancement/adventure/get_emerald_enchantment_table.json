@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/get_emerald",
+  "display": {
+    "icon": {
+      "id": "matamoros:emerald_enchanting_table"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_emerald_enchantment_table.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_emerald_enchantment_table.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_emerald_enchantment_table": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:emerald_enchanting_table"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_emerald_enchantment_table"
+    ]
+  ],
+  "rewards": {}
+}

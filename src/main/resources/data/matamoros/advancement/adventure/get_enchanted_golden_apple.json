@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/get_golden_apple",
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanted_golden_apple"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_enchanted_golden_apple.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_enchanted_golden_apple.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_enchanted_golden_apple": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:enchanted_golden_apple"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_enchanted_golden_apple"
+    ]
+  ],
+  "rewards": {}
+}

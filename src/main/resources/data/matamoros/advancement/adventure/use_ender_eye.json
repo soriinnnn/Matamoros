@@ -1,0 +1,29 @@
+{
+  "parent": "matamoros:adventure/get_blaze_rod",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_eye"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.use_ender_eye.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.use_ender_eye.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "use_ender_eye": {
+      "trigger": "minecraft:used_ender_eye"
+    }
+  },
+  "requirements": [
+    [
+      "use_ender_eye"
+    ]
+  ],
+  "rewards": {}
+}

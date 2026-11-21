@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/get_ancient_debris",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_ingot"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_netherite_ingot.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_netherite_ingot.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_netherite_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:netherite_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_netherite_ingot"
+    ]
+  ],
+  "rewards": {}
+}

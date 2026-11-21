@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/get_adamantium_craft_table",
+  "display": {
+    "icon": {
+      "id": "matamoros:adamantium_anvil"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_adamantium_anvil.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_adamantium_anvil.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "adamantium_anvil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:adamantium_anvil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "adamantium_anvil"
+    ]
+  ],
+  "rewards": {}
+}

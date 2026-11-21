@@ -1,5 +1,5 @@
 {
-  "parent": "matamoros:adventure/get_full_iron_armor",
+  "parent": "matamoros:adventure/get_mithril_crafting_table",
   "display": {
     "icon": {
       "id": "matamoros:mithril_chestplate"
