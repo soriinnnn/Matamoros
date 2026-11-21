@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/craft_stone_furnace",
+  "display": {
+    "icon": {
+      "id": "matamoros:deepslate_furnace"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.craft_deepslate_furnace.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.craft_deepslate_furnace.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_deepslate_furnace": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:deepslate_furnace"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "craft_deepslate_furnace"
+    ]
+  ],
+  "rewards": {}
+}

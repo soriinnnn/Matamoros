@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/get_hatchet",
+  "display": {
+    "icon": {
+      "id": "matamoros:flint_axe"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_flint_axe.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_flint_axe.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_flint_axe": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:flint_axe"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_flint_axe"
+    ]
+  ],
+  "rewards": {}
+}

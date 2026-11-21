@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/craft_deepslate_furnace",
+  "display": {
+    "icon": {
+      "id": "matamoros:netherrack_furnace"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.craft_netherrack_furnace.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.craft_netherrack_furnace.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_netherrack_furnace": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:netherrack_furnace"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "craft_netherrack_furnace"
+    ]
+  ],
+  "rewards": {}
+}

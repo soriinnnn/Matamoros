@@ -1,5 +1,5 @@
 {
-  "parent": "matamoros:adventure/get_copper_pickaxe",
+  "parent": "matamoros:adventure/get_iron",
   "display": {
     "icon": {
       "id": "minecraft:crafting_table"
