@@ -1,6 +1,6 @@
 package com.moros.feature.workstation.furnace.heat;
 
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.tag.ModTags;
 import com.moros.feature.workstation.furnace.tier.FurnaceTier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;

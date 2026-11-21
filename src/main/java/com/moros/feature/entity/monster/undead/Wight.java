@@ -1,6 +1,6 @@
 package com.moros.feature.entity.monster.undead;
 
-import com.moros.foundation.registry.ModSounds;
+import com.moros.core.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;

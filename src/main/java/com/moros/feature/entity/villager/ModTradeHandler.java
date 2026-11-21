@@ -1,6 +1,6 @@
 package com.moros.feature.entity.villager;
 
-import com.moros.foundation.registry.ModItems;
+import com.moros.core.registry.ModItems;
 import net.fabricmc.fabric.api.object.builder.v1.trade.TradeOfferHelper;
 import net.minecraft.world.entity.npc.VillagerTrades;
 

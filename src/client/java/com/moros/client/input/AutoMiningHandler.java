@@ -1,8 +1,8 @@
 package com.moros.client.input;
 
 import com.moros.config.ModConfig;
-import com.moros.foundation.tag.ModTags;
-import com.moros.foundation.util.Timer;
+import com.moros.core.tag.ModTags;
+import com.moros.core.util.Timer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;

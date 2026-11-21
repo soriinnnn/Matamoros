@@ -1,6 +1,6 @@
 package com.moros.feature.workstation.furnace.block.entity;
 
-import com.moros.foundation.registry.ModBlockEntities;
+import com.moros.core.registry.ModBlockEntities;
 import com.moros.feature.workstation.furnace.tier.FurnaceTier;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;

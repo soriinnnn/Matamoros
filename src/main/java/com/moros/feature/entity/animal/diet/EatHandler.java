@@ -1,7 +1,7 @@
 package com.moros.feature.entity.animal.diet;
 
 import com.moros.feature.entity.animal.fear.FearHandler;
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.tag.ModTags;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;

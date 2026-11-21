@@ -1,9 +1,7 @@
 package com.moros.mixin.block;
 
 import com.moros.feature.workstation.anvil.durability.AnvilDurabilityManager;
-import com.moros.config.AnvilConfig;
-import com.moros.config.ModConfig;
-import com.moros.foundation.registry.ModBlocks;
+
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;

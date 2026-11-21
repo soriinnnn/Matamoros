@@ -1,6 +1,6 @@
 package com.moros.feature.entity.monster.undead;
 
-import com.moros.foundation.registry.ModSounds;
+import com.moros.core.registry.ModSounds;
 import com.moros.feature.entity.monster.goal.BreakBlockGoal;
 import com.moros.feature.entity.monster.goal.LookAtTargetGoal;
 import com.moros.feature.entity.monster.goal.SeeThroughTargetGoal;
@@ -16,7 +16,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.ZombieAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;

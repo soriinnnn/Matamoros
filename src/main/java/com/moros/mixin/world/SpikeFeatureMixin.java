@@ -1,6 +1,6 @@
 package com.moros.mixin.world;
 
-import com.moros.foundation.registry.ModEntities;
+import com.moros.core.registry.ModEntities;
 import com.moros.feature.entity.monster.elemental.ObsidianElemental;
 import java.util.ArrayList;
 import java.util.List;

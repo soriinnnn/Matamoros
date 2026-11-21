@@ -1,6 +1,6 @@
 package com.moros.feature.farming.crop.crop;
 
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.tag.ModTags;
 
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;

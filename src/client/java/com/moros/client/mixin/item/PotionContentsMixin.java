@@ -1,6 +1,6 @@
 package com.moros.client.mixin.item;
 
-import com.moros.foundation.registry.ModEffects;
+import com.moros.core.registry.ModEffects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;

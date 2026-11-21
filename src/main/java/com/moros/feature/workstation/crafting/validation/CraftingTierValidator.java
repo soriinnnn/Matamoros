@@ -1,6 +1,6 @@
 package com.moros.feature.workstation.crafting.validation;
 
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.tag.ModTags;
 import com.moros.feature.workstation.crafting.tier.CraftingTier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.inventory.CraftingContainer;

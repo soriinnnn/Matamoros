@@ -2,7 +2,7 @@ package com.moros.feature.player.death;
 
 import com.moros.config.ModConfig;
 import com.moros.config.PlayerConfig;
-import com.moros.foundation.network.GlobalDeathSoundPayload;
+import com.moros.core.network.GlobalDeathSoundPayload;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.level.ServerPlayer;

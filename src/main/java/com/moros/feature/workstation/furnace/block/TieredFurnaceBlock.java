@@ -3,7 +3,7 @@ package com.moros.feature.workstation.furnace.block;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.moros.foundation.registry.ModBlockEntities;
+import com.moros.core.registry.ModBlockEntities;
 import com.moros.feature.workstation.furnace.block.entity.TieredFurnaceBlockEntity;
 import com.moros.feature.workstation.furnace.tier.FurnaceTier;
 import com.moros.feature.workstation.furnace.tier.TieredFurnace;

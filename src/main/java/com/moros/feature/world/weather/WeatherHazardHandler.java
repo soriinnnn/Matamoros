@@ -3,7 +3,7 @@ package com.moros.feature.world.weather;
 import java.util.Optional;
 
 import com.moros.config.ModConfig;
-import com.moros.foundation.util.Timer;
+import com.moros.core.util.Timer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

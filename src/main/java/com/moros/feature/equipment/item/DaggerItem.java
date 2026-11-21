@@ -2,8 +2,8 @@ package com.moros.feature.equipment.item;
 
 import com.moros.config.ModConfig;
 import com.moros.feature.equipment.trait.SilverTraits;
-import com.moros.foundation.util.ModColors;
-import com.moros.foundation.util.ModFormatting;
+import com.moros.core.util.ModColors;
+import com.moros.core.util.ModFormatting;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;

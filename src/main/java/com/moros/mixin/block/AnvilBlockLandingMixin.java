@@ -2,8 +2,6 @@ package com.moros.mixin.block;
 
 import com.moros.feature.workstation.anvil.durability.AnvilDurabilityManager;
 import com.moros.feature.workstation.anvil.durability.AnvilFallingEntityAccess;
-import com.moros.foundation.registry.ModBlocks;
-import com.moros.foundation.tag.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;

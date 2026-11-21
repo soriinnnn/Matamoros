@@ -1,8 +1,8 @@
 package com.moros.feature.farming.milk.projectile;
 
-import com.moros.foundation.registry.ModEntities;
-import com.moros.foundation.registry.ModItems;
-import com.moros.foundation.registry.ModParticles;
+import com.moros.core.registry.ModEntities;
+import com.moros.core.registry.ModItems;
+import com.moros.core.registry.ModParticles;
 import com.moros.feature.farming.milk.effect.MilkEffectHandler;
 import java.util.List;
 import net.minecraft.server.level.ServerLevel;

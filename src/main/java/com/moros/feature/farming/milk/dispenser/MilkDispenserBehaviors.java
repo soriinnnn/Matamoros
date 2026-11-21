@@ -1,6 +1,6 @@
 package com.moros.feature.farming.milk.dispenser;
 
-import com.moros.foundation.registry.ModItems;
+import com.moros.core.registry.ModItems;
 import net.minecraft.world.level.block.DispenserBlock;
 
 public final class MilkDispenserBehaviors {

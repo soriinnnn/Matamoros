@@ -1,6 +1,6 @@
 package com.moros.feature.equipment.effect;
 
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.tag.ModTags;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;

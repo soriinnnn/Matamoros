@@ -1,7 +1,7 @@
 package com.moros.feature.entity.animal.health;
 
 import com.moros.feature.entity.animal.diet.EatHandler;
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.tag.ModTags;
 import com.moros.mixin.entity.ai.PathNavigationAccessor;
 import java.util.ArrayList;
 import java.util.Comparator;

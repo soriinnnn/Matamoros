@@ -1,6 +1,6 @@
 package com.moros.feature.world.loot;
 
-import com.moros.foundation.registry.ModItems;
+import com.moros.core.registry.ModItems;
 import java.util.List;
 import java.util.Map;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;

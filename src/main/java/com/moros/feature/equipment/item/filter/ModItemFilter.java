@@ -1,6 +1,6 @@
 package com.moros.feature.equipment.item.filter;
 
-import com.moros.foundation.registry.ModItems;
+import com.moros.core.registry.ModItems;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;

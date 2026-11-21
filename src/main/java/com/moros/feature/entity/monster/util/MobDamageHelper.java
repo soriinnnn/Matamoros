@@ -1,7 +1,7 @@
 package com.moros.feature.entity.monster.util;
 
-import com.moros.foundation.tag.CommonTags;
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.tag.CommonTags;
+import com.moros.core.tag.ModTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EntityType;

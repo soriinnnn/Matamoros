@@ -1,6 +1,6 @@
 package com.moros.feature.entity.monster.elemental;
 
-import com.moros.foundation.tag.CommonTags;
+import com.moros.core.tag.CommonTags;
 import com.moros.feature.equipment.tool.requirement.HarvestLevel;
 import com.moros.feature.equipment.tool.requirement.ToolRequirementHandler;
 import net.minecraft.core.BlockPos;

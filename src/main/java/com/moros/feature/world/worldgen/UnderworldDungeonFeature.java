@@ -3,7 +3,7 @@ package com.moros.feature.world.worldgen;
 import com.mojang.serialization.Codec;
 import com.moros.Matamoros;
 import com.moros.config.ModConfig;
-import com.moros.foundation.registry.ModEntities;
+import com.moros.core.registry.ModEntities;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

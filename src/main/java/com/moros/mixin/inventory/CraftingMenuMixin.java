@@ -1,6 +1,6 @@
 package com.moros.mixin.inventory;
 
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.tag.ModTags;
 import com.moros.feature.workstation.crafting.tier.CraftingTier;
 import com.moros.feature.workstation.crafting.time.CraftingProgressAccess;
 import com.moros.feature.workstation.crafting.time.CraftingSpeedCalculator;

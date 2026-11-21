@@ -1,7 +1,7 @@
 package com.moros.feature.workstation.anvil.interaction;
 
 import com.moros.feature.workstation.anvil.durability.AnvilDurabilityManager;
-import com.moros.foundation.registry.ModBlocks;
+import com.moros.core.registry.ModBlocks;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

@@ -1,7 +1,7 @@
 package com.moros.feature.equipment.material;
 
 import com.moros.Matamoros;
-import com.moros.foundation.registry.ModItems;
+import com.moros.core.registry.ModItems;
 import java.util.function.Supplier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;

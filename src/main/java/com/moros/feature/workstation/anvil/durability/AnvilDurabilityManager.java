@@ -2,8 +2,8 @@ package com.moros.feature.workstation.anvil.durability;
 
 import com.moros.config.AnvilConfig;
 import com.moros.config.ModConfig;
-import com.moros.foundation.registry.ModBlocks;
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.registry.ModBlocks;
+import com.moros.core.tag.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;

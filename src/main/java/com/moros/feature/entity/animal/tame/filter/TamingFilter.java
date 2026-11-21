@@ -1,6 +1,6 @@
 package com.moros.feature.entity.animal.tame.filter;
 
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.tag.ModTags;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.entity.animal.Animal;

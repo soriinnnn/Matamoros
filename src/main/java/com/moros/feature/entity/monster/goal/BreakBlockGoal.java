@@ -1,7 +1,7 @@
 package com.moros.feature.entity.monster.goal;
 
-import com.moros.foundation.tag.ModTags;
-import com.moros.foundation.util.Timer;
+import com.moros.core.tag.ModTags;
+import com.moros.core.util.Timer;
 import com.moros.feature.entity.monster.util.BlockTarget;
 import com.moros.feature.entity.monster.util.MiningEntry;
 import com.moros.feature.entity.monster.util.StepDirection;

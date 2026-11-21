@@ -1,6 +1,6 @@
 package com.moros.feature.workstation.anvil.tier;
 
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.tag.ModTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 

@@ -2,7 +2,7 @@ package com.moros.feature.workstation.enchanting.block;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import com.moros.foundation.registry.ModBlockEntities;
+import com.moros.core.registry.ModBlockEntities;
 import com.moros.feature.workstation.enchanting.block.entity.TieredEnchantingTableBlockEntity;
 import com.moros.feature.workstation.enchanting.menu.TieredEnchantmentMenu;
 import com.moros.feature.workstation.enchanting.tier.EnchantingTier;

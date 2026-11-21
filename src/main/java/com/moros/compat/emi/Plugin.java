@@ -1,6 +1,6 @@
 package com.moros.compat.emi;
 
-import com.moros.foundation.registry.ModBlocks;
+import com.moros.core.registry.ModBlocks;
 import com.moros.feature.equipment.item.filter.ModItemFilter;
 import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiInitRegistry;

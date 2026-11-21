@@ -1,8 +1,8 @@
 package com.moros.feature.workstation.enchanting.menu;
 
 import com.moros.config.ModConfig;
-import com.moros.foundation.registry.ModBlocks;
-import com.moros.foundation.registry.ModMenus;
+import com.moros.core.registry.ModBlocks;
+import com.moros.core.registry.ModMenus;
 import com.moros.feature.workstation.enchanting.tier.EnchantingTier;
 import com.moros.mixin.entity.PlayerAccessor;
 

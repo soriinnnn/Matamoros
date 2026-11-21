@@ -1,6 +1,6 @@
 package com.moros.feature.entity.monster.util;
 
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.tag.ModTags;
 import com.moros.feature.entity.monster.goal.BreakBlockGoal;
 import java.util.Map;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;

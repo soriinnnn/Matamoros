@@ -1,6 +1,6 @@
 package com.moros.feature.entity.monster.goal;
 
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.tag.ModTags;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;

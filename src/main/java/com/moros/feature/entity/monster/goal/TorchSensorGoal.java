@@ -1,7 +1,7 @@
 package com.moros.feature.entity.monster.goal;
 
 import com.moros.feature.entity.animal.ai.goal.sensor.SensorGoal;
-import com.moros.foundation.util.Timer;
+import com.moros.core.util.Timer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.level.GameRules;

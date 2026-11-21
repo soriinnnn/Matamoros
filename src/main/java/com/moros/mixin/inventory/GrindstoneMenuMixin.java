@@ -1,7 +1,6 @@
 package com.moros.mixin.inventory;
 
-import com.moros.config.ModConfig;
-import com.moros.foundation.registry.ModItems;
+import com.moros.core.registry.ModItems;
 import com.moros.feature.workstation.grindstone.DisenchantingHelper;
 import com.moros.feature.equipment.item.filter.ModItemFilter;
 import com.moros.feature.workstation.grindstone.GrindstoneMenuExtension;

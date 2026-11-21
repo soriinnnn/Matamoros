@@ -1,6 +1,6 @@
 package com.moros.feature.entity.monster.slime;
 
-import com.moros.foundation.registry.ModItems;
+import com.moros.core.registry.ModItems;
 import com.moros.feature.equipment.effect.CorrosionEffect;
 import com.moros.feature.entity.monster.util.MobDamageHelper;
 import net.minecraft.core.BlockPos;

@@ -1,7 +1,7 @@
 package com.moros.feature.workstation.anvil.cost;
 
 import com.moros.config.ModConfig;
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.tag.ModTags;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;

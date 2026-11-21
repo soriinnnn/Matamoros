@@ -1,6 +1,6 @@
 package com.moros.mixin.effect;
 
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.tag.ModTags;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;

@@ -1,6 +1,6 @@
 package com.moros.mixin.recipe;
 
-import com.moros.foundation.registry.ModItems;
+import com.moros.core.registry.ModItems;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.alchemy.PotionBrewing;
 import org.spongepowered.asm.mixin.Mixin;

@@ -1,6 +1,6 @@
 package com.moros.feature.entity.monster.undead;
 
-import com.moros.foundation.registry.ModSounds;
+import com.moros.core.registry.ModSounds;
 import com.moros.feature.entity.monster.goal.BreakTorchGoal;
 import com.moros.feature.entity.monster.goal.MoveToTorchGoal;
 import com.moros.feature.entity.monster.goal.TorchSensorGoal;

@@ -1,7 +1,7 @@
 package com.moros.feature.player.nutrition;
 
 import com.moros.config.ModConfig;
-import com.moros.foundation.registry.ModEffects;
+import com.moros.core.registry.ModEffects;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;

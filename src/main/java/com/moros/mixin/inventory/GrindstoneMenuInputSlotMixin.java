@@ -1,6 +1,5 @@
 package com.moros.mixin.inventory;
 
-import com.moros.foundation.tag.ModTags;
 import com.moros.feature.workstation.grindstone.DisenchantingHelper;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;

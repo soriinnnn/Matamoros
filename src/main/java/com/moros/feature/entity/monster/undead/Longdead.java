@@ -1,6 +1,6 @@
 package com.moros.feature.entity.monster.undead;
 
-import com.moros.foundation.registry.ModItems;
+import com.moros.core.registry.ModItems;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;

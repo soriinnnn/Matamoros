@@ -1,8 +1,8 @@
 package com.moros.feature.entity.animal.health;
 
 import com.moros.config.ModConfig;
-import com.moros.foundation.network.IllnessSyncPayload;
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.network.IllnessSyncPayload;
+import com.moros.core.tag.ModTags;
 import net.fabricmc.fabric.api.networking.v1.EntityTrackingEvents;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;

@@ -1,7 +1,7 @@
 package com.moros.feature.farming.milk.block;
 
-import com.moros.foundation.registry.ModBlocks;
-import com.moros.foundation.registry.ModItems;
+import com.moros.core.registry.ModBlocks;
+import com.moros.core.registry.ModItems;
 import java.util.Map;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.sounds.SoundEvents;

@@ -1,6 +1,6 @@
 package com.moros.feature.world.moon;
 
-import com.moros.foundation.network.SyncMoonPhasePayload;
+import com.moros.core.network.SyncMoonPhasePayload;
 import com.moros.feature.world.TimeHelper;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.HolderLookup;

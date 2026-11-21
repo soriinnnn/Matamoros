@@ -1,6 +1,6 @@
 package com.moros.feature.workstation.enchanting.block.entity;
 
-import com.moros.foundation.registry.ModBlockEntities;
+import com.moros.core.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;

@@ -2,10 +2,10 @@ package com.moros.feature.equipment.reach;
 
 import com.moros.config.EquipmentConfig;
 import com.moros.config.ModConfig;
-import com.moros.foundation.registry.ModEnchantments;
-import com.moros.foundation.registry.ModItems;
-import com.moros.foundation.tag.CommonTags;
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.registry.ModEnchantments;
+import com.moros.core.registry.ModItems;
+import com.moros.core.tag.CommonTags;
+import com.moros.core.tag.ModTags;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;

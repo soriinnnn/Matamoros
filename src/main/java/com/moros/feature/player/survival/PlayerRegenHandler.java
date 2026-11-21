@@ -1,8 +1,8 @@
 package com.moros.feature.player.survival;
 
 import com.moros.config.ModConfig;
-import com.moros.foundation.registry.ModEffects;
-import com.moros.foundation.registry.ModEnchantments;
+import com.moros.core.registry.ModEffects;
+import com.moros.core.registry.ModEnchantments;
 import com.moros.feature.equipment.trait.MithrilTraits;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.Holder;

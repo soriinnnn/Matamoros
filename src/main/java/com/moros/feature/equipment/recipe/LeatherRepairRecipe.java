@@ -1,7 +1,7 @@
 package com.moros.feature.equipment.recipe;
 
-import com.moros.foundation.registry.ModRecipes;
-import com.moros.foundation.registry.ModItems;
+import com.moros.core.registry.ModRecipes;
+import com.moros.core.registry.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;

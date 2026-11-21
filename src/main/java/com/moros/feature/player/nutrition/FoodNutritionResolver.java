@@ -1,8 +1,8 @@
 package com.moros.feature.player.nutrition;
 
 import com.moros.config.ModConfig;
-import com.moros.foundation.tag.CommonTags;
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.tag.CommonTags;
+import com.moros.core.tag.ModTags;
 import net.minecraft.world.item.ItemStack;
 
 public final class FoodNutritionResolver {

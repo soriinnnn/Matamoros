@@ -2,7 +2,7 @@ package com.moros.feature.equipment.tool.requirement;
 
 import com.moros.config.ModConfig;
 import com.moros.config.ToolsConfig;
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.tag.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;

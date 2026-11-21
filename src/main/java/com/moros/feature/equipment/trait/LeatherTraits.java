@@ -1,7 +1,7 @@
 package com.moros.feature.equipment.trait;
 
 import com.moros.config.ModConfig;
-import com.moros.foundation.util.ModColors;
+import com.moros.core.util.ModColors;
 import java.util.List;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;

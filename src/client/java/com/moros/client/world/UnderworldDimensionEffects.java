@@ -1,5 +1,6 @@
 package com.moros.client.world;
 
+import net.fabricmc.fabric.api.client.rendering.v1.DimensionRenderingRegistry;
 import net.minecraft.client.renderer.DimensionSpecialEffects;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
@@ -22,5 +23,9 @@ public class UnderworldDimensionEffects extends DimensionSpecialEffects {
     @Override
     public float @NotNull [] getSunriseColor(float timeOfDay, float tickDelta) {
         return null;
+    }
+
+    public static void initialize() {
+        DimensionRenderingRegistry.registerDimensionEffects(com.moros.Matamoros.id("underworld"), new UnderworldDimensionEffects());
     }
 }

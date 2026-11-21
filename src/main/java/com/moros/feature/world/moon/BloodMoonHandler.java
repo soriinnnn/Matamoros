@@ -1,7 +1,7 @@
 package com.moros.feature.world.moon;
 
 import com.moros.config.ModConfig;
-import com.moros.foundation.util.Timer;
+import com.moros.core.util.Timer;
 import com.moros.feature.world.TimeHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;

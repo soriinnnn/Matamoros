@@ -1,7 +1,7 @@
 package com.moros.feature.workstation.grindstone;
 
 import com.moros.config.ModConfig;
-import com.moros.foundation.tag.ModTags;
+import com.moros.core.tag.ModTags;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;

@@ -1,6 +1,6 @@
 package com.moros.feature.farming.milk.milking;
 
-import com.moros.foundation.registry.ModItems;
+import com.moros.core.registry.ModItems;
 import java.util.Optional;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;

@@ -1,7 +1,7 @@
 package com.moros.client.mixin.screen;
 
-import com.moros.foundation.network.CycleQualityPayload;
-import com.moros.foundation.network.ToggleCraftingPayload;
+import com.moros.core.network.CycleQualityPayload;
+import com.moros.core.network.ToggleCraftingPayload;
 import com.moros.feature.workstation.crafting.time.CraftingProgressAccess;
 import com.moros.feature.equipment.quality.ItemQuality;
 import com.moros.mixin.inventory.ResultSlotAccessor;
@@ -12,7 +12,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.CraftingContainer;
-import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.inventory.ResultSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;

@@ -1,5 +1,5 @@
 package com.moros.feature.equipment.property;
-import com.moros.foundation.registry.ModItems;
+import com.moros.core.registry.ModItems;
 
 import com.moros.Matamoros;
 import com.moros.config.DurabilityConfig;

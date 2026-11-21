@@ -1,6 +1,6 @@
 package com.moros.mixin.inventory;
 
-import com.moros.foundation.registry.ModItems;
+import com.moros.core.registry.ModItems;
 import com.moros.feature.workstation.grindstone.GrindstoneMenuExtension;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.GrindstoneMenu;

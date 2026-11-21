@@ -1,7 +1,7 @@
 package com.moros.feature.farming.crop.block;
 
 import com.mojang.serialization.MapCodec;
-import com.moros.foundation.registry.ModItems;
+import com.moros.core.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ItemLike;

@@ -1,7 +1,7 @@
 package com.moros.feature.farming.milk.projectile;
 
-import com.moros.foundation.registry.ModEntities;
-import com.moros.foundation.registry.ModItems;
+import com.moros.core.registry.ModEntities;
+import com.moros.core.registry.ModItems;
 import com.moros.feature.farming.milk.effect.MilkEffectHandler;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
