@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/find_fortress",
+  "display": {
+    "icon": {
+      "id": "minecraft:wither_skeleton_skull"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_wither_skull.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_wither_skull.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_wither_skull": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:wither_skeleton_skull"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_wither_skull"
+    ]
+  ],
+  "rewards": {}
+}

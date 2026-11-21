@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/kill_dragon",
+  "display": {
+    "icon": {
+      "id": "minecraft:elytra"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_elytra.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_elytra.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_elytra": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:elytra"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_elytra"
+    ]
+  ],
+  "rewards": {}
+}

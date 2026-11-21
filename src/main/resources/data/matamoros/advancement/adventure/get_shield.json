@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/get_copper_craft_table",
+  "display": {
+    "icon": {
+      "id": "minecraft:shield"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_shield.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_shield.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_shield": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:shield"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_shield"
+    ]
+  ],
+  "rewards": {}
+}

@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/kill_wither",
+  "display": {
+    "icon": {
+      "id": "minecraft:beacon"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.craft_beacon.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.craft_beacon.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_beacon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:beacon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "craft_beacon"
+    ]
+  ],
+  "rewards": {}
+}

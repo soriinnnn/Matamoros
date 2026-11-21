@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/get_iron_craft_table",
+  "display": {
+    "icon": {
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_compass.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_compass.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_compass": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:compass"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_compass"
+    ]
+  ],
+  "rewards": {}
+}
