@@ -75,7 +75,7 @@ public final class CustomItemFood {
         setFood(context, Items.COOKED_SALMON, 4, 0.8F);
 
         setFood(context, Items.BREAD, 3, 0.8F);
-        setFood(context, ModItems.CHEESE, 4, 0.8F);
+        setFood(context, ModItems.CHEESE, 4, 0.6F);
         setFood(context, ModItems.BARBECUE_STICK, 8, 0.8F);
         setFood(context, ModItems.FRIED_EGG, 4, 0.5F);
         setFood(context, ModItems.EGG_SANDWICH, 10, 0.8F);

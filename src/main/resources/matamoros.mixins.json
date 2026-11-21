@@ -63,6 +63,7 @@
 		"entity.ServerPlayerAccessor",
 		"entity.ServerPlayerMixin",
 		"entity.projectile.EyeOfEnderMixin",
+		"entity.projectile.FishingHookMixin",
 		"entity.projectile.LlamaSpitMixin",
 		"entity.projectile.ThrownEnderpearlMixin",
 		"entity.villager.AbstractVillagerMixin",
