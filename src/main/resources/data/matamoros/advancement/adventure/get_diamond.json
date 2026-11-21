@@ -1,0 +1,47 @@
+{
+  "parent": "matamoros:adventure/go_to_underworld",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_diamond.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_diamond.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_diamond": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:diamond"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "get_diamond_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:diamond_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_diamond",
+      "get_diamond_shard"
+    ]
+  ],
+  "rewards": {}
+}

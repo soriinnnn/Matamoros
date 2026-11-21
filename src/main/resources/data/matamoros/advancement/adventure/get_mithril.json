@@ -1,0 +1,47 @@
+{
+  "parent": "matamoros:adventure/go_to_underworld",
+  "display": {
+    "icon": {
+      "id": "matamoros:mithril_ingot"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_mithril.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_mithril.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_mithril_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:mithril_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "get_mithril_nugget": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:mithril_nugget"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_mithril_ingot",
+      "get_mithril_nugget"
+    ]
+  ],
+  "rewards": {}
+}

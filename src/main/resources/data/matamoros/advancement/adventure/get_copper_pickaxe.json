@@ -5,10 +5,10 @@
       "id": "matamoros:copper_pickaxe"
     },
     "title": {
-      "translate": "advancements.matamoros.adventure.get_metal_pickaxe.title"
+      "translate": "advancements.matamoros.adventure.get_copper_pickaxe.title"
     },
     "description": {
-      "translate": "advancements.matamoros.adventure.get_metal_pickaxe.description"
+      "translate": "advancements.matamoros.adventure.get_copper_pickaxe.description"
     },
     "frame": "challenge",
     "show_toast": true,

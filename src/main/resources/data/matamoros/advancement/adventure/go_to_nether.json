@@ -1,0 +1,32 @@
+{
+  "parent": "matamoros:adventure/go_to_underworld",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherrack"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.go_to_nether.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.go_to_nether.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "go_to_nether": {
+      "conditions": {
+        "to": "minecraft:the_nether"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "requirements": [
+    [
+      "go_to_nether"
+    ]
+  ],
+  "rewards": {}
+}
