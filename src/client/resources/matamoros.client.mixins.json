@@ -3,7 +3,9 @@
 	"package": "com.moros.client.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
+		"gui.DebugScreenOverlayMixin",
 		"gui.GuiMixin",
+		"gui.MinecraftDebugMixin",
 		"gui.PlayerTabOverlayMixin",
 		"interaction.MouseHandlerMixin",
 		"interaction.MultiPlayerGameModeMixin",
