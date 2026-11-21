@@ -360,7 +360,7 @@
   "advancements.matamoros.adventure.get_flint_knife.title": "Filo improvisado",
   "advancements.matamoros.adventure.get_flint_knife.description": "Fabrica un cuchillo de pedernal para cazar y defenderte",
   "advancements.matamoros.adventure.get_leather_cord.title": "Atando cabos",
-  "advancements.matamoros.adventure.get_leather_cord.description": "Fabrica una cuerda de cuero para crear herramientas",
+  "advancements.matamoros.adventure.get_leather_cord.description": "Caza animales y fabrica una cuerda de cuero para crear herramientas",
   "advancements.matamoros.adventure.get_flint_craft_table.title": "Manos a la obra",
   "advancements.matamoros.adventure.get_flint_craft_table.description": "Fabrica tu primera mesa de trabajo",
   "advancements.matamoros.adventure.craft_campfire.title": "A fuego lento",
@@ -368,5 +368,15 @@
   "advancements.matamoros.adventure.get_brick.title": "Ladrillo a ladrillo",
   "advancements.matamoros.adventure.get_brick.description": "Cuece una bola de arcilla en la hoguera para conseguir tu primer ladrillo",
   "advancements.matamoros.adventure.craft_brick_furnace.title": "Entrando en calor",
-  "advancements.matamoros.adventure.craft_brick_furnace.description": "Fabrica un horno de ladrillos para cocinar y asar con leña"
+  "advancements.matamoros.adventure.craft_brick_furnace.description": "Fabrica un horno de ladrillos para cocinar y asar con leña",
+  "advancements.matamoros.adventure.get_copper.title": "Fiebre del cobre",
+  "advancements.matamoros.adventure.get_copper.description": "Encuentra pepitas de cobre en la grava y da el salto al metal",
+  "advancements.matamoros.adventure.get_copper_craft_table.title": "Subiendo el listón",
+  "advancements.matamoros.adventure.get_copper_craft_table.description": "Fabrica una mesa de trabajo de cobre para crear herramientas de metal",
+  "advancements.matamoros.adventure.get_metal_pickaxe.title": "¡Hora de minar!",
+  "advancements.matamoros.adventure.get_metal_pickaxe.description": "Fabrica tu primer pico de cobre para empezar a picar piedra y minerales",
+  "advancements.matamoros.adventure.craft_stone_furnace.title": "Al rojo vivo",
+  "advancements.matamoros.adventure.craft_stone_furnace.description": "Fabrica un horno de piedra para empezar a fundir minerales",
+  "advancements.matamoros.adventure.get_full_copper_armor.title": "Cúbreme de cobre",
+  "advancements.matamoros.adventure.get_full_copper_armor.description": "Equípate una armadura completa de cobre para resistir los peligros de la noche"
 }

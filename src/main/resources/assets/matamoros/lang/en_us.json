@@ -360,7 +360,7 @@
   "advancements.matamoros.adventure.get_flint_knife.title": "Makeshift Blade",
   "advancements.matamoros.adventure.get_flint_knife.description": "Craft a flint knife to hunt and defend yourself",
   "advancements.matamoros.adventure.get_leather_cord.title": "Tying Up Loose Ends",
-  "advancements.matamoros.adventure.get_leather_cord.description": "Craft a leather cord to make tools",
+  "advancements.matamoros.adventure.get_leather_cord.description": "Hunt animals and craft a leather cord to make tools",
   "advancements.matamoros.adventure.get_flint_craft_table.title": "Getting to Work",
   "advancements.matamoros.adventure.get_flint_craft_table.description": "Craft your first crafting table",
   "advancements.matamoros.adventure.craft_campfire.title": "Low and Slow",
@@ -368,5 +368,15 @@
   "advancements.matamoros.adventure.get_brick.title": "Brick by Brick",
   "advancements.matamoros.adventure.get_brick.description": "Smelt a clay ball on a campfire to obtain your first brick",
   "advancements.matamoros.adventure.craft_brick_furnace.title": "Warming Up",
-  "advancements.matamoros.adventure.craft_brick_furnace.description": "Craft a brick furnace to cook and roast with firewood"
+  "advancements.matamoros.adventure.craft_brick_furnace.description": "Craft a brick furnace to cook and roast with firewood",
+  "advancements.matamoros.adventure.get_copper.title": "Copper Rush",
+  "advancements.matamoros.adventure.get_copper.description": "Find copper nuggets in gravel and make the leap to metal",
+  "advancements.matamoros.adventure.get_copper_craft_table.title": "Raising the Bar",
+  "advancements.matamoros.adventure.get_copper_craft_table.description": "Craft a copper crafting table to make metal tools",
+  "advancements.matamoros.adventure.get_metal_pickaxe.title": "Time to Mine!",
+  "advancements.matamoros.adventure.get_metal_pickaxe.description": "Craft your first copper pickaxe to start mining stone and ores",
+  "advancements.matamoros.adventure.craft_stone_furnace.title": "Red Hot",
+  "advancements.matamoros.adventure.craft_stone_furnace.description": "Craft a stone furnace to start smelting ores",
+  "advancements.matamoros.adventure.get_full_copper_armor.title": "Cover Me with Copper",
+  "advancements.matamoros.adventure.get_full_copper_armor.description": "Equip a full set of copper armor to withstand the dangers of the night"
 }

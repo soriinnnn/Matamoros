@@ -1,5 +1,5 @@
 {
-  "parent": "matamoros:adventure/get_flint",
+  "parent": "matamoros:adventure/get_leather_cord",
   "display": {
     "icon": {
       "id": "matamoros:flint_hatchet"

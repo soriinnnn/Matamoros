@@ -1,0 +1,75 @@
+{
+  "parent": "matamoros:adventure/get_metal_pickaxe",
+  "display": {
+    "icon": {
+      "id": "matamoros:copper_chestplate"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_full_copper_armor.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_full_copper_armor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "helmet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:copper_helmet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "chestplate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:copper_chestplate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "leggings": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:copper_leggings"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "boots": {
+      "conditions": {
+        "items": [
+          {
+            "items": "matamoros:copper_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "helmet"
+    ],
+    [
+      "chestplate"
+    ],
+    [
+      "leggings"
+    ],
+    [
+      "boots"
+    ]
+  ],
+  "rewards": {}
+}

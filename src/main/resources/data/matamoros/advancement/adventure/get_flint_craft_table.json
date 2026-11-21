@@ -1,5 +1,5 @@
 {
-  "parent": "matamoros:adventure/get_hatchet",
+  "parent": "matamoros:adventure/get_flint_knife",
   "display": {
     "icon": {
       "id": "matamoros:flint_crafting_table"

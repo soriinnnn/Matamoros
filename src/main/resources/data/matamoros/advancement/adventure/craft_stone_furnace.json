@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/get_metal_pickaxe",
+  "display": {
+    "icon": {
+      "id": "minecraft:furnace"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.craft_stone_furnace.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.craft_stone_furnace.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_stone_furnace": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:furnace"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "craft_stone_furnace"
+    ]
+  ],
+  "rewards": {}
+}

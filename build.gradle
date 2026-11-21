@@ -19,6 +19,14 @@ loom {
 			sourceSet sourceSets.client
 		}
 	}
+
+	runs {
+		client {
+			client()
+			runDir "run"
+			programArgs("--username", "Sorin")
+		}
+	}
 }
 
 dependencies {
