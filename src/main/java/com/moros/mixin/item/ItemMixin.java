@@ -2,7 +2,7 @@ package com.moros.mixin.item;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.moros.mining.requirement.ToolRequirementHandler;
+import com.moros.feature.equipment.tool.requirement.ToolRequirementHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.EquipmentSlot;

@@ -1,7 +1,7 @@
 package com.moros.mixin.recipe;
 
-import com.moros.equipment.item.filter.ModItemFilter;
-import com.moros.equipment.quality.ItemQuality;
+import com.moros.feature.equipment.item.filter.ModItemFilter;
+import com.moros.feature.equipment.quality.ItemQuality;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.SmithingRecipeInput;

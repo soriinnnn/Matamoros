@@ -1,6 +1,6 @@
 package com.moros.client.mixin.screen;
 
-import com.moros.world.inventory.GrindstoneMenuExtension;
+import com.moros.feature.workstation.grindstone.GrindstoneMenuExtension;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.GrindstoneScreen;

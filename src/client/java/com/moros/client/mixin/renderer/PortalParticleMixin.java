@@ -1,9 +1,9 @@
 package com.moros.client.mixin.renderer;
 
-import com.moros.core.world.portal.PortalDestination;
-import com.moros.core.world.portal.PortalOrigin;
-import com.moros.core.world.portal.PortalStateProperties;
-import com.moros.core.world.portal.VerticalPortalHandler;
+import com.moros.feature.world.dimension.portal.PortalDestination;
+import com.moros.feature.world.dimension.portal.PortalOrigin;
+import com.moros.feature.world.dimension.portal.PortalStateProperties;
+import com.moros.feature.world.dimension.portal.VerticalPortalHandler;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.PortalParticle;
 import net.minecraft.client.particle.TextureSheetParticle;

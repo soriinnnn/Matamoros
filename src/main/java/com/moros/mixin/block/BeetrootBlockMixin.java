@@ -1,8 +1,8 @@
 package com.moros.mixin.block;
 
-import com.moros.agriculture.crop.CropBlightHandler;
-import com.moros.agriculture.crop.CropGrowthHandler;
-import com.moros.agriculture.crop.CropStateProperties;
+import com.moros.feature.farming.crop.crop.CropBlightHandler;
+import com.moros.feature.farming.crop.crop.CropGrowthHandler;
+import com.moros.feature.farming.crop.crop.CropStateProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;

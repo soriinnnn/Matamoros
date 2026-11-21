@@ -1,10 +1,10 @@
 package com.moros.mixin.inventory;
 
-import com.moros.anvil.cost.AnvilCostCalculator;
-import com.moros.anvil.durability.AnvilDurabilityManager;
-import com.moros.anvil.tier.AnvilTier;
-import com.moros.anvil.tier.AnvilTierAccess;
-import com.moros.equipment.item.filter.ModItemFilter;
+import com.moros.feature.workstation.anvil.cost.AnvilCostCalculator;
+import com.moros.feature.workstation.anvil.durability.AnvilDurabilityManager;
+import com.moros.feature.workstation.anvil.tier.AnvilTier;
+import com.moros.feature.workstation.anvil.tier.AnvilTierAccess;
+import com.moros.feature.equipment.item.filter.ModItemFilter;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;

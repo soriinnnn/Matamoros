@@ -2,7 +2,7 @@ package com.moros.client.renderer.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.moros.Matamoros;
-import com.moros.monster.arthropod.WoodSpider;
+import com.moros.feature.entity.monster.arthropod.WoodSpider;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.SpiderRenderer;

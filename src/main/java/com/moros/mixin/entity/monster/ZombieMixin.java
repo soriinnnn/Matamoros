@@ -1,12 +1,12 @@
 package com.moros.mixin.entity.monster;
 
-import com.moros.monster.goal.BreakBlockGoal;
-import com.moros.monster.goal.LookAtTargetGoal;
-import com.moros.monster.goal.SeeThroughTargetGoal;
-import com.moros.monster.goal.TargetAwareLookAtPlayerGoal;
-import com.moros.monster.goal.TargetAwareRandomLookAroundGoal;
-import com.moros.monster.goal.TargetAwareRandomStrollGoal;
-import com.moros.monster.util.ZombieBehaviorHandler;
+import com.moros.feature.entity.monster.goal.BreakBlockGoal;
+import com.moros.feature.entity.monster.goal.LookAtTargetGoal;
+import com.moros.feature.entity.monster.goal.SeeThroughTargetGoal;
+import com.moros.feature.entity.monster.goal.TargetAwareLookAtPlayerGoal;
+import com.moros.feature.entity.monster.goal.TargetAwareRandomLookAroundGoal;
+import com.moros.feature.entity.monster.goal.TargetAwareRandomStrollGoal;
+import com.moros.feature.entity.monster.util.ZombieBehaviorHandler;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.sounds.SoundEvents;

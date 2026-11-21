@@ -1,7 +1,7 @@
 package com.moros.mixin.world;
 
-import com.moros.world.moon.BlueMoonHandler;
-import com.moros.world.moon.HaloMoonHandler;
+import com.moros.feature.world.moon.BlueMoonHandler;
+import com.moros.feature.world.moon.HaloMoonHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;

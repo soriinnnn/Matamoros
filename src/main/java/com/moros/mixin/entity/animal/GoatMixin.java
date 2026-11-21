@@ -2,8 +2,8 @@ package com.moros.mixin.entity.animal;
 
 import com.google.common.collect.ImmutableList;
 import com.moros.config.ModConfig;
-import com.moros.animal.ai.behaviour.sensor.AnimalThreatSensor;
-import com.moros.milk.milking.MilkingHandler;
+import com.moros.feature.entity.animal.ai.behaviour.sensor.AnimalThreatSensor;
+import com.moros.feature.farming.milk.milking.MilkingHandler;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;

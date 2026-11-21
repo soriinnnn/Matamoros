@@ -1,7 +1,7 @@
 package com.moros.mixin.entity.animal;
 
 import com.moros.config.ModConfig;
-import com.moros.milk.milking.MilkingHandler;
+import com.moros.feature.farming.milk.milking.MilkingHandler;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.animal.MushroomCow;

@@ -1,8 +1,8 @@
 package com.moros.mixin.block;
 
-import com.moros.enchanting.block.TieredEnchantingTableBlock;
-import com.moros.enchanting.menu.TieredEnchantmentMenu;
-import com.moros.enchanting.tier.EnchantingTier;
+import com.moros.feature.workstation.enchanting.block.TieredEnchantingTableBlock;
+import com.moros.feature.workstation.enchanting.menu.TieredEnchantmentMenu;
+import com.moros.feature.workstation.enchanting.tier.EnchantingTier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;

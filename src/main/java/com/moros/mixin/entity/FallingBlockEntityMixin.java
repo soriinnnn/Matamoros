@@ -1,7 +1,7 @@
 package com.moros.mixin.entity;
 
-import com.moros.anvil.durability.AnvilDurabilityManager;
-import com.moros.anvil.durability.AnvilFallingEntityAccess;
+import com.moros.feature.workstation.anvil.durability.AnvilDurabilityManager;
+import com.moros.feature.workstation.anvil.durability.AnvilFallingEntityAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;

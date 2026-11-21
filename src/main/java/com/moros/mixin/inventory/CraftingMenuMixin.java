@@ -1,11 +1,11 @@
 package com.moros.mixin.inventory;
 
-import com.moros.core.tag.ModTags;
-import com.moros.crafting.tier.CraftingTier;
-import com.moros.crafting.time.CraftingProgressAccess;
-import com.moros.crafting.time.CraftingSpeedCalculator;
-import com.moros.crafting.validation.CraftingTierValidator;
-import com.moros.equipment.quality.ItemQuality;
+import com.moros.foundation.tag.ModTags;
+import com.moros.feature.workstation.crafting.tier.CraftingTier;
+import com.moros.feature.workstation.crafting.time.CraftingProgressAccess;
+import com.moros.feature.workstation.crafting.time.CraftingSpeedCalculator;
+import com.moros.feature.workstation.crafting.validation.CraftingTierValidator;
+import com.moros.feature.equipment.quality.ItemQuality;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;

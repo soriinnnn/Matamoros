@@ -1,7 +1,7 @@
 package com.moros.mixin.entity;
 
 import com.moros.config.ModConfig;
-import com.moros.player.death.WorldDeathData;
+import com.moros.feature.player.death.WorldDeathData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;

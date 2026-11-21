@@ -1,7 +1,7 @@
 package com.moros.client.renderer.entity;
 
 import com.moros.Matamoros;
-import com.moros.monster.undead.BoneLord;
+import com.moros.feature.entity.monster.undead.BoneLord;
 import net.minecraft.client.model.SkeletonModel;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

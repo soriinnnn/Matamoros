@@ -2,7 +2,7 @@ package com.moros.mixin.entity.monster;
 
 import com.moros.Matamoros;
 import com.moros.config.ModConfig;
-import com.moros.player.death.WorldDeathData;
+import com.moros.feature.player.death.WorldDeathData;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;

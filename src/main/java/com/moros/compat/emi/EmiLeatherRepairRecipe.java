@@ -1,8 +1,8 @@
 package com.moros.compat.emi;
 
 import com.moros.Matamoros;
-import com.moros.core.item.ModItems;
-import com.moros.equipment.recipe.LeatherRepairRecipe;
+import com.moros.foundation.registry.ModItems;
+import com.moros.feature.equipment.recipe.LeatherRepairRecipe;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiPatternCraftingRecipe;
 import dev.emi.emi.api.stack.EmiIngredient;

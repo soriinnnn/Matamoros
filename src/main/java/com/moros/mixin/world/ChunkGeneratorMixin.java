@@ -1,6 +1,6 @@
 package com.moros.mixin.world;
 
-import com.moros.core.world.structure.StructureRestrictionHandler;
+import com.moros.feature.world.structure.StructureRestrictionHandler;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.ChunkPos;

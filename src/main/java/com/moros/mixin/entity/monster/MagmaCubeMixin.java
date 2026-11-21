@@ -1,6 +1,6 @@
 package com.moros.mixin.entity.monster;
 
-import com.moros.monster.util.MonsterAttributeHandler;
+import com.moros.feature.entity.monster.util.MonsterAttributeHandler;
 import net.minecraft.world.entity.monster.MagmaCube;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

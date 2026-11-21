@@ -1,6 +1,6 @@
 package com.moros.mixin.block;
 
-import com.moros.crafting.tier.CraftingTier;
+import com.moros.feature.workstation.crafting.tier.CraftingTier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.CraftingTableBlock;
 import org.spongepowered.asm.mixin.Mixin;

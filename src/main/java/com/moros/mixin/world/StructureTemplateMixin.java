@@ -2,7 +2,7 @@ package com.moros.mixin.world;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.moros.core.world.structure.VillageSpawnHandler;
+import com.moros.feature.world.structure.VillageSpawnHandler;
 import java.util.Optional;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;

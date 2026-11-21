@@ -1,7 +1,7 @@
 package com.moros.client.renderer.entity;
 
 import com.moros.Matamoros;
-import com.moros.monster.undead.Longdead;
+import com.moros.feature.entity.monster.undead.Longdead;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.SkeletonRenderer;
 import net.minecraft.resources.ResourceLocation;

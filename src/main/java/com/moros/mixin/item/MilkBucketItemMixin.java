@@ -1,6 +1,6 @@
 package com.moros.mixin.item;
 
-import com.moros.core.item.CustomItemFood;
+import com.moros.feature.equipment.property.CustomItemFood;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;

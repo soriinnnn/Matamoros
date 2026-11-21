@@ -1,7 +1,7 @@
 package com.moros.mixin.entity.villager;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.moros.agriculture.crop.CropBlightHandler;
+import com.moros.feature.farming.crop.crop.CropBlightHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.ai.behavior.HarvestFarmland;

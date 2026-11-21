@@ -2,7 +2,7 @@ package com.moros.mixin.entity.projectile;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.moros.fishing.FishingHelper;
+import com.moros.feature.world.fishing.FishingHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;

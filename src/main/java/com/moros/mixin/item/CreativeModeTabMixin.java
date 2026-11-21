@@ -1,6 +1,6 @@
 package com.moros.mixin.item;
 
-import com.moros.equipment.item.filter.ModItemFilter;
+import com.moros.feature.equipment.item.filter.ModItemFilter;
 import java.util.Collection;
 import java.util.Set;
 import net.minecraft.world.item.CreativeModeTab;

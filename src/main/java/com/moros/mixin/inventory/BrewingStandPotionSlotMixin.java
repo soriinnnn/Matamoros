@@ -1,6 +1,6 @@
 package com.moros.mixin.inventory;
 
-import com.moros.core.item.ModItems;
+import com.moros.foundation.registry.ModItems;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

@@ -1,7 +1,7 @@
 package com.moros.client.mixin.renderer;
 
 import com.moros.Matamoros;
-import com.moros.animal.health.AnimalHealthAccess;
+import com.moros.feature.entity.animal.health.AnimalHealthAccess;
 import net.minecraft.client.renderer.entity.MushroomCowRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.animal.MushroomCow;

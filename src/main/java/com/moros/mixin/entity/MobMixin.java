@@ -1,11 +1,11 @@
 package com.moros.mixin.entity;
 
-import com.moros.equipment.durability.ArmorDecayHandler;
-import com.moros.equipment.durability.DurabilityGenerator;
-import com.moros.equipment.item.filter.ModItemFilter;
-import com.moros.equipment.quality.QualityGenerator;
-import com.moros.core.world.underworld.UnderworldSpawnHandler;
-import com.moros.world.moon.MoonEventHandler;
+import com.moros.feature.equipment.durability.ArmorDecayHandler;
+import com.moros.feature.equipment.durability.DurabilityGenerator;
+import com.moros.feature.equipment.item.filter.ModItemFilter;
+import com.moros.feature.equipment.quality.QualityGenerator;
+import com.moros.feature.world.dimension.underworld.UnderworldSpawnHandler;
+import com.moros.feature.world.moon.MoonEventHandler;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;

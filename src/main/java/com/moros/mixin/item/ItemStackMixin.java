@@ -1,7 +1,7 @@
 package com.moros.mixin.item;
 
-import com.moros.equipment.durability.ArmorDecayHandler;
-import com.moros.equipment.trait.LeatherTraits;
+import com.moros.feature.equipment.durability.ArmorDecayHandler;
+import com.moros.feature.equipment.trait.LeatherTraits;
 import java.util.List;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;

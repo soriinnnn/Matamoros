@@ -1,9 +1,9 @@
 package com.moros.mixin.block;
 
-import com.moros.furnace.FurnaceHandler;
-import com.moros.furnace.heat.FurnaceHeatAccess;
-import com.moros.furnace.heat.FurnaceHeatManager;
-import com.moros.furnace.tier.FurnaceTier;
+import com.moros.feature.workstation.furnace.FurnaceHandler;
+import com.moros.feature.workstation.furnace.heat.FurnaceHeatAccess;
+import com.moros.feature.workstation.furnace.heat.FurnaceHeatManager;
+import com.moros.feature.workstation.furnace.tier.FurnaceTier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;

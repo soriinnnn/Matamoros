@@ -2,7 +2,7 @@ package com.moros.client.world.moon;
 
 import com.moros.Matamoros;
 import com.moros.config.ModConfig;
-import com.moros.world.moon.MoonPhaseType;
+import com.moros.feature.world.moon.MoonPhaseType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 import java.util.Collections;

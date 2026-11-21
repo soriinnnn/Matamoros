@@ -1,11 +1,11 @@
 package com.moros.mixin.inventory;
 
-import com.moros.furnace.FurnaceHandler;
-import com.moros.furnace.heat.FurnaceHeatAccess;
-import com.moros.furnace.heat.FurnaceHeatDataSlot;
-import com.moros.furnace.heat.FurnaceRejectionReason;
-import com.moros.furnace.tier.FurnaceTier;
-import com.moros.furnace.tier.FurnaceTierAccess;
+import com.moros.feature.workstation.furnace.FurnaceHandler;
+import com.moros.feature.workstation.furnace.heat.FurnaceHeatAccess;
+import com.moros.feature.workstation.furnace.heat.FurnaceHeatDataSlot;
+import com.moros.feature.workstation.furnace.heat.FurnaceRejectionReason;
+import com.moros.feature.workstation.furnace.tier.FurnaceTier;
+import com.moros.feature.workstation.furnace.tier.FurnaceTierAccess;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;

@@ -3,7 +3,7 @@ package com.moros.client.renderer.block;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.moros.enchanting.block.entity.TieredEnchantingTableBlockEntity;
+import com.moros.feature.workstation.enchanting.block.entity.TieredEnchantingTableBlockEntity;
 import net.minecraft.client.model.BookModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;

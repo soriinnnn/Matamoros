@@ -1,8 +1,8 @@
 package com.moros.mixin.world;
 
-import com.moros.monster.goal.BreakBlockGoal;
-import com.moros.monster.util.BlockTarget;
-import com.moros.monster.util.MiningEntry;
+import com.moros.feature.entity.monster.goal.BreakBlockGoal;
+import com.moros.feature.entity.monster.util.BlockTarget;
+import com.moros.feature.entity.monster.util.MiningEntry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;

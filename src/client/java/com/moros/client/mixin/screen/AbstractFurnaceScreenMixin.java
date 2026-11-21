@@ -1,7 +1,7 @@
 package com.moros.client.mixin.screen;
 
-import com.moros.furnace.heat.FurnaceRejectionReason;
-import com.moros.furnace.tier.FurnaceTierAccess;
+import com.moros.feature.workstation.furnace.heat.FurnaceRejectionReason;
+import com.moros.feature.workstation.furnace.tier.FurnaceTierAccess;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;

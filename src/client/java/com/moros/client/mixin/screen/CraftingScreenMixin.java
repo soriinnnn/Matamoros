@@ -1,7 +1,7 @@
 package com.moros.client.mixin.screen;
 
 import com.moros.Matamoros;
-import com.moros.crafting.time.CraftingProgressAccess;
+import com.moros.feature.workstation.crafting.time.CraftingProgressAccess;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;

@@ -1,7 +1,7 @@
 package com.moros.mixin.world;
 
-import com.moros.core.entity.ModEntities;
-import com.moros.monster.elemental.ObsidianElemental;
+import com.moros.foundation.registry.ModEntities;
+import com.moros.feature.entity.monster.elemental.ObsidianElemental;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;

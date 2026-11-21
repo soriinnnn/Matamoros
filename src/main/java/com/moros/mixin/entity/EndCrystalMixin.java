@@ -1,6 +1,6 @@
 package com.moros.mixin.entity;
 
-import com.moros.core.tag.ModTags;
+import com.moros.foundation.tag.ModTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;

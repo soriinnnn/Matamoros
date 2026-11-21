@@ -1,7 +1,7 @@
 package com.moros.mixin.entity.monster;
 
-import com.moros.monster.util.MonsterAttributeHandler;
-import com.moros.world.moon.HaloMoonHandler;
+import com.moros.feature.entity.monster.util.MonsterAttributeHandler;
+import com.moros.feature.world.moon.HaloMoonHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;

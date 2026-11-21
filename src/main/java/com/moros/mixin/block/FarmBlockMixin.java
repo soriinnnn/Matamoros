@@ -1,6 +1,6 @@
 package com.moros.mixin.block;
 
-import com.moros.agriculture.soil.SoilStateProperties;
+import com.moros.feature.farming.crop.soil.SoilStateProperties;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;

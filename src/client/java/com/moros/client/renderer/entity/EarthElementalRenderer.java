@@ -1,7 +1,7 @@
 package com.moros.client.renderer.entity;
 
 import com.moros.Matamoros;
-import com.moros.monster.elemental.AbstractEarthElemental;
+import com.moros.feature.entity.monster.elemental.AbstractEarthElemental;
 import net.minecraft.client.model.AnimationUtils;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayers;

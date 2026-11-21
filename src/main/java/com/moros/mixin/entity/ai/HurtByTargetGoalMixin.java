@@ -1,6 +1,6 @@
 package com.moros.mixin.entity.ai;
 
-import com.moros.animal.tame.TamingHandler;
+import com.moros.feature.entity.animal.tame.TamingHandler;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;

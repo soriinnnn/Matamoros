@@ -1,9 +1,9 @@
 package com.moros.client.mixin.screen;
 
-import com.moros.core.network.CycleQualityPayload;
-import com.moros.core.network.ToggleCraftingPayload;
-import com.moros.crafting.time.CraftingProgressAccess;
-import com.moros.equipment.quality.ItemQuality;
+import com.moros.foundation.network.CycleQualityPayload;
+import com.moros.foundation.network.ToggleCraftingPayload;
+import com.moros.feature.workstation.crafting.time.CraftingProgressAccess;
+import com.moros.feature.equipment.quality.ItemQuality;
 import com.moros.mixin.inventory.ResultSlotAccessor;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;

@@ -2,10 +2,10 @@ package com.moros.mixin.world;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.moros.agriculture.crop.CropBlightHandler;
-import com.moros.equipment.item.filter.ModItemFilter;
-import com.moros.equipment.quality.QualityGenerator;
-import com.moros.mining.requirement.ToolRequirementHandler;
+import com.moros.feature.farming.crop.crop.CropBlightHandler;
+import com.moros.feature.equipment.item.filter.ModItemFilter;
+import com.moros.feature.equipment.quality.QualityGenerator;
+import com.moros.feature.equipment.tool.requirement.ToolRequirementHandler;
 import java.util.function.Consumer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;

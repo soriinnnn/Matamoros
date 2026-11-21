@@ -2,8 +2,8 @@ package com.moros.client.mixin.screen;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.moros.client.world.portal.ClientPortalOverlayState;
-import com.moros.core.network.PlayerReadyPayload;
+import com.moros.client.world.portal.PortalOverlayState;
+import com.moros.foundation.network.PlayerReadyPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.screens.ReceivingLevelScreen;
 import net.minecraft.client.renderer.block.BlockModelShaper;
@@ -25,6 +25,6 @@ public abstract class ReceivingLevelScreenMixin {
 
     @WrapOperation(method = "getNetherPortalSprite", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/BlockModelShaper;getParticleIcon(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;"))
     private TextureAtlasSprite matamoros$getNetherPortalSprite$useActualPortalTexture(BlockModelShaper instance, BlockState defaultPortalState, Operation<TextureAtlasSprite> original) {
-        return original.call(instance, ClientPortalOverlayState.resolve(defaultPortalState));
+        return original.call(instance, PortalOverlayState.resolve(defaultPortalState));
     }
 }

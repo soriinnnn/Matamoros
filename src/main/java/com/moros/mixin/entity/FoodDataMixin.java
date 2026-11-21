@@ -2,7 +2,7 @@ package com.moros.mixin.entity;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.moros.player.attribute.FoodDataOwnerAccess;
+import com.moros.feature.player.attribute.FoodDataOwnerAccess;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.player.Player;

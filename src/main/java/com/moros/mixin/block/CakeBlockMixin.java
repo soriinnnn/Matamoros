@@ -1,7 +1,7 @@
 package com.moros.mixin.block;
 
-import com.moros.core.item.CustomItemFood;
-import com.moros.player.nutrition.PlayerNutritionHandler;
+import com.moros.feature.equipment.property.CustomItemFood;
+import com.moros.feature.player.nutrition.PlayerNutritionHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;

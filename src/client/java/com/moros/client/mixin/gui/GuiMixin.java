@@ -3,8 +3,8 @@ package com.moros.client.mixin.gui;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.moros.client.world.portal.ClientPortalOverlayState;
-import com.moros.player.attribute.PlayerAttributeHandler;
+import com.moros.client.world.portal.PortalOverlayState;
+import com.moros.feature.player.attribute.PlayerAttributeHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
@@ -37,7 +37,7 @@ public class GuiMixin {
 
     @WrapOperation(method = "renderPortalOverlay", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/block/BlockModelShaper;getParticleIcon(Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;"))
     private TextureAtlasSprite matamoros$renderPortalOverlay$useActualPortalTexture(BlockModelShaper instance, BlockState defaultPortalState, Operation<TextureAtlasSprite> original) {
-        return original.call(instance, ClientPortalOverlayState.resolve(defaultPortalState));
+        return original.call(instance, PortalOverlayState.resolve(defaultPortalState));
     }
 
     @ModifyConstant(method = "renderFood", constant = @Constant(intValue = 10))

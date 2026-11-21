@@ -1,9 +1,9 @@
 package com.moros.mixin.world;
 
-import com.moros.core.world.portal.PortalDestination;
-import com.moros.core.world.portal.PortalOrigin;
-import com.moros.core.world.portal.PortalStateProperties;
-import com.moros.core.world.portal.VerticalPortalHandler;
+import com.moros.feature.world.dimension.portal.PortalDestination;
+import com.moros.feature.world.dimension.portal.PortalOrigin;
+import com.moros.feature.world.dimension.portal.PortalStateProperties;
+import com.moros.feature.world.dimension.portal.VerticalPortalHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;

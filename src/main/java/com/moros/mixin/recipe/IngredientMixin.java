@@ -1,6 +1,6 @@
 package com.moros.mixin.recipe;
 
-import com.moros.equipment.item.filter.ModItemFilter;
+import com.moros.feature.equipment.item.filter.ModItemFilter;
 import java.util.Arrays;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;

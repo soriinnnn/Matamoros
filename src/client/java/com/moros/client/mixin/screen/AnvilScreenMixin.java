@@ -1,7 +1,7 @@
 package com.moros.client.mixin.screen;
 
-import com.moros.anvil.tier.AnvilTier;
-import com.moros.anvil.tier.AnvilTierAccess;
+import com.moros.feature.workstation.anvil.tier.AnvilTier;
+import com.moros.feature.workstation.anvil.tier.AnvilTierAccess;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AnvilScreen;

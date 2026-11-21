@@ -1,6 +1,6 @@
 package com.moros.mixin.item;
 
-import com.moros.agriculture.crop.CropBlightHandler;
+import com.moros.feature.farming.crop.crop.CropBlightHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.item.ItemStack;

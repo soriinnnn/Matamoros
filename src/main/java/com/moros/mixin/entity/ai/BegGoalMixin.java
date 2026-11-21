@@ -1,6 +1,6 @@
 package com.moros.mixin.entity.ai;
 
-import com.moros.animal.fear.FearHandler;
+import com.moros.feature.entity.animal.fear.FearHandler;
 import net.minecraft.world.entity.ai.goal.BegGoal;
 import net.minecraft.world.entity.animal.Wolf;
 import org.spongepowered.asm.mixin.Final;

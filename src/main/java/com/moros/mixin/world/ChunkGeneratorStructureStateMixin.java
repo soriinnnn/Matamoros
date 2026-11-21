@@ -3,7 +3,7 @@ package com.moros.mixin.world;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.moros.core.world.structure.StructureRestrictionHandler;
+import com.moros.feature.world.structure.StructureRestrictionHandler;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.Holder;
