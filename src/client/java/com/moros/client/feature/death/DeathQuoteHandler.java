@@ -51,7 +51,8 @@ public final class DeathQuoteHandler {
         "deathScreen.matamoros.quote.43",
         "deathScreen.matamoros.quote.44",
         "deathScreen.matamoros.quote.45",
-        "deathScreen.matamoros.quote.46"
+        "deathScreen.matamoros.quote.46",
+        "deathScreen.matamoros.quote.47"
     );
 
     private DeathQuoteHandler() {}

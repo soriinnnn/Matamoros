@@ -32,6 +32,7 @@
 		"screen.DeathScreenMixin",
 		"screen.GrindstoneScreenMixin",
 		"screen.InventoryScreenMixin",
+		"screen.LoadingOverlayMixin",
 		"screen.ReceivingLevelScreenMixin"
 	],
 	"injectors": {
