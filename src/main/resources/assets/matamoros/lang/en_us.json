@@ -484,5 +484,9 @@
   "advancements.matamoros.adventure.get_golden_apple.title": "An Apple a Day",
   "advancements.matamoros.adventure.get_golden_apple.description": "Craft a golden apple to gain regeneration and absorption",
   "advancements.matamoros.adventure.get_enchanted_golden_apple.title": "Apple of the Gods",
-  "advancements.matamoros.adventure.get_enchanted_golden_apple.description": "Imbue a golden apple with magic at an enchanting table to gain the ultimate blessing"
+  "advancements.matamoros.adventure.get_enchanted_golden_apple.description": "Imbue a golden apple with magic at an enchanting table to gain the ultimate blessing",
+  "advancements.matamoros.adventure.kill_bone_lord.title": "Bad to the Bone",
+  "advancements.matamoros.adventure.kill_bone_lord.description": "Defeat the Bone Lord in the Underworld",
+  "advancements.matamoros.adventure.craft_grindstone.title": "Back to the Grind",
+  "advancements.matamoros.adventure.craft_grindstone.description": "Craft a grindstone to disenchant precious minerals and extract their experience"
 }

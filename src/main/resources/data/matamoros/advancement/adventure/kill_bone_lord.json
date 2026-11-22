@@ -1,0 +1,40 @@
+{
+  "parent": "matamoros:adventure/go_to_underworld",
+  "display": {
+    "icon": {
+      "id": "matamoros:mithril_hammer"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.kill_bone_lord.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.kill_bone_lord.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "killed_bone_lord": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "matamoros:bone_lord"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "requirements": [
+    [
+      "killed_bone_lord"
+    ]
+  ],
+  "rewards": {}
+}

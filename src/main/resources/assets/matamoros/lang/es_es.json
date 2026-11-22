@@ -429,8 +429,8 @@
   "advancements.matamoros.adventure.get_enchantment_table.description": "Fabrica una mesa de encantamientos de diamante para desbloquear los hechizos más poderosos",
   "advancements.matamoros.adventure.get_full_netherite_armor.title": "Cúbreme de netherita",
   "advancements.matamoros.adventure.get_full_netherite_armor.description": "Mejora toda tu armadura de mitril con netherita para alcanzar la máxima protección",
-  "advancements.matamoros.adventure.get_adamantium.title": "Duro de roer",
-  "advancements.matamoros.adventure.get_adamantium.description": "Extrae mineral de adamantio en el inframundo y fúndela en un horno de netherrack",
+  "advancements.matamoros.adventure.get_adamantium.title": "El no va más",
+  "advancements.matamoros.adventure.get_adamantium.description": "Extrae mineral de adamantio en el inframundo y fúndelo en un horno de netherrack",
   "advancements.matamoros.adventure.get_ancient_debris.title": "Escombros del pasado",
   "advancements.matamoros.adventure.get_ancient_debris.description": "Encuentra escombros ancestrales ocultos en las profundidades del Nether",
   "advancements.matamoros.adventure.get_netherite_ingot.title": "Oro negro",
@@ -484,5 +484,9 @@
   "advancements.matamoros.adventure.get_golden_apple.title": "Una manzana al día",
   "advancements.matamoros.adventure.get_golden_apple.description": "Fabrica una manzana dorada para conseguir regeneración y absorción",
   "advancements.matamoros.adventure.get_enchanted_golden_apple.title": "Manzana de los dioses",
-  "advancements.matamoros.adventure.get_enchanted_golden_apple.description": "Imbuye de magia una manzana dorada en la mesa de encantamientos para conseguir la bendición definitiva"
+  "advancements.matamoros.adventure.get_enchanted_golden_apple.description": "Imbuye de magia una manzana dorada en la mesa de encantamientos para conseguir la bendición definitiva",
+  "advancements.matamoros.adventure.kill_bone_lord.title": "Un hueso duro de roer",
+  "advancements.matamoros.adventure.kill_bone_lord.description": "Derrota al señor de los huesos en el inframundo",
+  "advancements.matamoros.adventure.craft_grindstone.title": "Sacando punta",
+  "advancements.matamoros.adventure.craft_grindstone.description": "Fabrica una afiladora para desencantar minerales preciosos y extraer su experiencia"
 }

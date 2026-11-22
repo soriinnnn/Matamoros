@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/craft_stone_furnace",
+  "display": {
+    "icon": {
+      "id": "minecraft:grindstone"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.craft_grindstone.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.craft_grindstone.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "craft_grindstone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:grindstone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "craft_grindstone"
+    ]
+  ],
+  "rewards": {}
+}
