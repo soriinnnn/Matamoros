@@ -4,6 +4,8 @@ import net.minecraft.util.Mth;
 
 public final class TimeHelper {
     public static final long TICKS_PER_DAY = 24000L;
+    public static final int TICKS_PER_MINUTE = 1200;
+    public static final int TICKS_PER_SECOND = 20;
     
     public static final long NOON_TICK = 6000L;
     public static final long MIDNIGHT_TICK = 18000L;
@@ -101,10 +103,10 @@ public final class TimeHelper {
     }
 
     public static int secondsToTicks(int seconds) {
-        return seconds * 20;
+        return seconds * TICKS_PER_SECOND;
     }
 
     public static int minutesToTicks(int minutes) {
-        return minutes * 1200;
+        return minutes * TICKS_PER_MINUTE;
     }
 }

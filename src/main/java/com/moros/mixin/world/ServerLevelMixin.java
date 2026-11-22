@@ -4,27 +4,31 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.moros.config.ModConfig;
 import com.moros.config.WeatherConfig;
+import com.moros.feature.farming.crop.crop.CropCatchUpHandler;
 import com.moros.feature.world.TimeHelper;
+import com.moros.feature.world.chunk.ChunkTimeTracker;
 import com.moros.feature.world.moon.MoonPhaseType;
 import com.moros.feature.world.moon.MoonSavedData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.chunk.LevelChunk;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ServerLevel.class)
 public abstract class ServerLevelMixin {
-    @Shadow
-    @Final
+    @Shadow @Final
     private static IntProvider THUNDER_DELAY;
 
     @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;setDayTime(J)V"))
-    private void matamoros$wrapSleepWakeTime(ServerLevel level, long dayTime, Operation<Void> original) {
+    private void matamoros$tick$wrapSleepWakeTime(ServerLevel level, long dayTime, Operation<Void> original) {
         if (ModConfig.get().player.sleep.wakeUpTime <= 0 || ModConfig.get().player.sleep.wakeUpTime >= 24000) {
             original.call(level, dayTime);
             return;
@@ -34,7 +38,7 @@ public abstract class ServerLevelMixin {
     }
 
     @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;resetWeatherCycle()V"))
-    private void matamoros$wrapResetWeather(ServerLevel level, Operation<Void> original) {
+    private void matamoros$tick$wrapResetWeather(ServerLevel level, Operation<Void> original) {
         if (ModConfig.get().player.sleep.preservesWeather) {
             return;
         }
@@ -42,7 +46,7 @@ public abstract class ServerLevelMixin {
     }
 
     @WrapOperation(method = "advanceWeatherCycle", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/valueproviders/IntProvider;sample(Lnet/minecraft/util/RandomSource;)I"))
-    private int matamoros$wrapWeatherDuration(IntProvider provider, RandomSource random, Operation<Integer> original) {
+    private int matamoros$advanceWeatherCycle$wrapWeatherDuration(IntProvider provider, RandomSource random, Operation<Integer> original) {
         WeatherConfig config = ModConfig.get().weather;
         if (provider == ServerLevel.RAIN_DELAY) {
             return random.nextIntBetweenInclusive(config.minClearTime, config.maxClearTime);
@@ -60,7 +64,7 @@ public abstract class ServerLevelMixin {
     }
 
     @ModifyVariable(method = "tickChunk", at = @At("HEAD"), argsOnly = true, ordinal = 0)
-    private int matamoros$modifyRandomTickSpeed(int randomTickSpeed) {
+    private int matamoros$tickChunk$modifyRandomTickSpeed(int randomTickSpeed) {
         ServerLevel level = (ServerLevel) (Object) this;
         if (level.dimension() != Level.OVERWORLD || randomTickSpeed <= 0) {
             return randomTickSpeed;
@@ -76,5 +80,12 @@ public abstract class ServerLevelMixin {
             return randomTickSpeed + ModConfig.get().moon.blue.randomTickBonus;
         }
         return randomTickSpeed;
+    }
+
+    @Inject(method = "tickChunk", at = @At("HEAD"))
+    private void matamoros$tickChunk(LevelChunk chunk, int randomTickSpeed, CallbackInfo ci) {
+        ServerLevel level = (ServerLevel) (Object) this;
+        CropCatchUpHandler.onChunkTick(level, chunk);
+        ((ChunkTimeTracker) chunk).matamoros$setLastTickTime(level.getGameTime());
     }
 }

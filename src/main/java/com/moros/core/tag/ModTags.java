@@ -53,6 +53,7 @@ public final class ModTags {
         public static final TagKey<Block> TORCHES = tag("torches");
         public static final TagKey<Block> ZOMBIE_SEE_THROUGH = tag("zombie_see_through");
         public static final TagKey<Block> MOB_UNBREAKABLE_BLOCKS = tag("mob_unbreakable_blocks");
+        public static final TagKey<Block> DISTANT_CATCH_UP_CROPS = tag("distant_catch_up_crops");
 
         private static TagKey<Block> tag(String path) {
             return TagKey.create(Registries.BLOCK, Matamoros.id(path));
