@@ -30,7 +30,7 @@ public final class CropCatchUpHandler {
         if (elapsedTicks < minTicks) {
             return;
         }
-        long maxTicks = ModConfig.get().agriculture.maxDistantCatchUpDays * TimeHelper.TICKS_PER_DAY;
+        long maxTicks = TimeHelper.daysToTicks(ModConfig.get().agriculture.maxDistantCatchUpDays);
         applyCatchUp(level, chunk, Math.min(elapsedTicks, maxTicks));
     }
 

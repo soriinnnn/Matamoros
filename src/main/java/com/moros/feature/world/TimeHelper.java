@@ -109,4 +109,8 @@ public final class TimeHelper {
     public static int minutesToTicks(int minutes) {
         return minutes * TICKS_PER_MINUTE;
     }
+
+    public static long daysToTicks(int days) {
+        return days * TICKS_PER_DAY;
+    }
 }

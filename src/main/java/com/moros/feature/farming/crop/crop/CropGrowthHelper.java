@@ -3,10 +3,21 @@ package com.moros.feature.farming.crop.crop;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CactusBlock;
+import net.minecraft.world.level.block.CocoaBlock;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.NetherWartBlock;
+import net.minecraft.world.level.block.PitcherCropBlock;
+import net.minecraft.world.level.block.StemBlock;
+import net.minecraft.world.level.block.SugarCaneBlock;
+import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class CropGrowthHelper {
+    private CropGrowthHelper() {}
+
     public static boolean isGrowthComplete(BlockPos pos, BlockState state, ServerLevel level) {
         Block block = state.getBlock();
         return switch (block) {
@@ -16,7 +27,8 @@ public final class CropGrowthHelper {
             case CactusBlock cactus -> isColumnCapped(pos, state, level);
             case SweetBerryBushBlock bush -> state.getValue(SweetBerryBushBlock.AGE) >= SweetBerryBushBlock.MAX_AGE;
             case CocoaBlock cocoa -> state.getValue(CocoaBlock.AGE) >= CocoaBlock.MAX_AGE;
-            case NetherWartBlock ward -> state.getValue(NetherWartBlock.AGE) >= NetherWartBlock.MAX_AGE;
+            case NetherWartBlock wart -> state.getValue(NetherWartBlock.AGE) >= NetherWartBlock.MAX_AGE;
+            case PitcherCropBlock pitcher -> state.getValue(PitcherCropBlock.AGE) >= PitcherCropBlock.MAX_AGE;
             default -> false;
         };
     }
