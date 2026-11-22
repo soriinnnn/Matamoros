@@ -9,6 +9,7 @@ import com.moros.feature.world.TimeHelper;
 import com.moros.feature.world.chunk.ChunkTimeTracker;
 import com.moros.feature.world.moon.MoonPhaseType;
 import com.moros.feature.world.moon.MoonSavedData;
+import com.moros.feature.workstation.furnace.FurnaceCatchUpHandler;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
@@ -86,6 +87,7 @@ public abstract class ServerLevelMixin {
     private void matamoros$tickChunk(LevelChunk chunk, int randomTickSpeed, CallbackInfo ci) {
         ServerLevel level = (ServerLevel) (Object) this;
         CropCatchUpHandler.onChunkTick(level, chunk);
+        FurnaceCatchUpHandler.onChunkTick(level, chunk);
         ((ChunkTimeTracker) chunk).matamoros$setLastTickTime(level.getGameTime());
     }
 }

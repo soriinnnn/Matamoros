@@ -1,5 +1,6 @@
 package com.moros.mixin.block;
 
+import com.moros.feature.workstation.furnace.FurnaceCatchUpAccess;
 import com.moros.feature.workstation.furnace.FurnaceHandler;
 import com.moros.feature.workstation.furnace.heat.FurnaceHeatAccess;
 import com.moros.feature.workstation.furnace.heat.FurnaceHeatManager;
@@ -26,7 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(AbstractFurnaceBlockEntity.class)
-public abstract class AbstractFurnaceBlockEntityMixin extends BlockEntity implements FurnaceHeatAccess {
+public abstract class AbstractFurnaceBlockEntityMixin extends BlockEntity implements FurnaceHeatAccess, FurnaceCatchUpAccess {
     @Shadow int litTime;
     @Shadow int cookingProgress;
     @Shadow protected NonNullList<ItemStack> items;
@@ -41,6 +42,21 @@ public abstract class AbstractFurnaceBlockEntityMixin extends BlockEntity implem
     @Override
     public int matamoros$getActiveFuelHeatLevel() {
         return this.matamoros$currentFuelHeatLevel;
+    }
+
+    @Override
+    public boolean matamoros$isLit() {
+        return this.litTime > 0;
+    }
+
+    @Override
+    public int matamoros$getLitTime() {
+        return this.litTime;
+    }
+
+    @Override
+    public int matamoros$getCookingProgress() {
+        return this.cookingProgress;
     }
 
     @Inject(method = "canBurn", at = @At("HEAD"), cancellable = true)
