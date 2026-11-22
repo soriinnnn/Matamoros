@@ -488,5 +488,7 @@
   "advancements.matamoros.adventure.kill_bone_lord.title": "Un hueso duro de roer",
   "advancements.matamoros.adventure.kill_bone_lord.description": "Derrota al señor de los huesos en el inframundo",
   "advancements.matamoros.adventure.craft_grindstone.title": "Sacando punta",
-  "advancements.matamoros.adventure.craft_grindstone.description": "Fabrica una afiladora para desencantar minerales preciosos y extraer su experiencia"
+  "advancements.matamoros.adventure.craft_grindstone.description": "Fabrica una afiladora para desencantar minerales preciosos y extraer su experiencia",
+  "deathScreen.matamoros.respawn_timer": "Reapareciendo en %s s",
+  "deathScreen.matamoros.quote.1": "No temas arriesgarte. Siempre podrás volver; este mundo te seguirá esperando."
 }

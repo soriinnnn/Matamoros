@@ -54,6 +54,7 @@ public class PlayerConfig {
         public int xpLevelLossAmount = 5;
         public boolean respawnBuffEnabled = true;
         public int respawnBuffDurationTicks = 1200;
+        public int respawnDelaySeconds = 5;
     }
 
     public static class Nutrition {

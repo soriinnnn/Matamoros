@@ -29,6 +29,7 @@
 		"screen.AnvilScreenMixin",
 		"screen.BeaconScreenMixin",
 		"screen.CraftingScreenMixin",
+		"screen.DeathScreenMixin",
 		"screen.GrindstoneScreenMixin",
 		"screen.InventoryScreenMixin",
 		"screen.ReceivingLevelScreenMixin"

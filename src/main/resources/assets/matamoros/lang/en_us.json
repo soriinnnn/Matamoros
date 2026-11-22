@@ -488,5 +488,7 @@
   "advancements.matamoros.adventure.kill_bone_lord.title": "Bad to the Bone",
   "advancements.matamoros.adventure.kill_bone_lord.description": "Defeat the Bone Lord in the Underworld",
   "advancements.matamoros.adventure.craft_grindstone.title": "Back to the Grind",
-  "advancements.matamoros.adventure.craft_grindstone.description": "Craft a grindstone to disenchant precious minerals and extract their experience"
+  "advancements.matamoros.adventure.craft_grindstone.description": "Craft a grindstone to disenchant precious minerals and extract their experience",
+  "deathScreen.matamoros.respawn_timer": "Respawning in %s s",
+  "deathScreen.matamoros.quote.1": "Don't be afraid to take risks. You can always come back; this world will be waiting."
 }
