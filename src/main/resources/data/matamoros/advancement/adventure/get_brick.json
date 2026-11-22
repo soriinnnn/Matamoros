@@ -1,5 +1,5 @@
 {
-  "parent": "matamoros:adventure/craft_campfire",
+  "parent": "matamoros:adventure/get_flint",
   "display": {
     "icon": {
       "id": "minecraft:brick"

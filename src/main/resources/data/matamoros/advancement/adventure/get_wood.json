@@ -1,0 +1,36 @@
+{
+  "parent": "matamoros:adventure/get_hatchet",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_log"
+    },
+    "title": {
+      "translate": "advancements.matamoros.adventure.get_wood.title"
+    },
+    "description": {
+      "translate": "advancements.matamoros.adventure.get_wood.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "get_wood": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:logs"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "get_wood"
+    ]
+  ],
+  "rewards": {}
+}
