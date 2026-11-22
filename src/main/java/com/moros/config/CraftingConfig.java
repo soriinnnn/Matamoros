@@ -9,5 +9,5 @@ public class CraftingConfig {
     public int maxExperienceLevelForBonus = 200;
     public boolean distantFurnaceSmelting = true;
     public int maxDistantFurnaceCatchUpDays = 1;
-    public int minDistantFurnaceCatchUpSeconds = 60;
+    public int minDistantFurnaceCatchUpSeconds = 30;
 }

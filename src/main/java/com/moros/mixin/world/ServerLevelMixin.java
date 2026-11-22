@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.moros.config.ModConfig;
 import com.moros.config.WeatherConfig;
+import com.moros.feature.entity.animal.aging.AnimalCatchUpHandler;
 import com.moros.feature.farming.crop.crop.CropCatchUpHandler;
 import com.moros.feature.world.TimeHelper;
 import com.moros.feature.world.chunk.ChunkTimeTracker;
@@ -88,6 +89,7 @@ public abstract class ServerLevelMixin {
         ServerLevel level = (ServerLevel) (Object) this;
         CropCatchUpHandler.onChunkTick(level, chunk);
         FurnaceCatchUpHandler.onChunkTick(level, chunk);
+        AnimalCatchUpHandler.onChunkTick(level, chunk);
         ((ChunkTimeTracker) chunk).matamoros$setLastTickTime(level.getGameTime());
     }
 }

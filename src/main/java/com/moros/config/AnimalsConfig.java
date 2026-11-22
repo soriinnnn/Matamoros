@@ -6,6 +6,9 @@ public class AnimalsConfig {
     public Chicken chicken = new Chicken();
     public Welfare welfare = new Welfare();
     public AnimalStats stats = new AnimalStats();
+    public boolean distantAnimalAging = true;
+    public int maxDistantAnimalCatchUpDays = 1;
+    public int minDistantAnimalCatchUpSeconds = 30;
 
     public static class Milk {
         public int cowCooldownTicks = 24000;
