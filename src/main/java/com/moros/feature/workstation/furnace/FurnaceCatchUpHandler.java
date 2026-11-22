@@ -9,10 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 
 public final class FurnaceCatchUpHandler {
@@ -51,9 +49,13 @@ public final class FurnaceCatchUpHandler {
             return;
         }
         BlockPos pos = furnace.getBlockPos();
-        for (long t = 0; t < elapsedTicks; t++) {
+        long remaining = elapsedTicks;
+        while (remaining > 0) {
+            int skipped = access.matamoros$fastForward((int) Math.min(remaining - 1, Integer.MAX_VALUE));
+            remaining -= skipped;
             FurnaceSnapshot before = FurnaceSnapshot.of(furnace, access);
             AbstractFurnaceBlockEntity.serverTick(level, pos, level.getBlockState(pos), furnace);
+            remaining--;
             if (hasStalled(furnace, access, before)) {
                 break;
             }

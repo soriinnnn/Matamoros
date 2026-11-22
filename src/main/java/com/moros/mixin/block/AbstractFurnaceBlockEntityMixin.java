@@ -30,6 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class AbstractFurnaceBlockEntityMixin extends BlockEntity implements FurnaceHeatAccess, FurnaceCatchUpAccess {
     @Shadow int litTime;
     @Shadow int cookingProgress;
+    @Shadow int cookingTotalTime;
     @Shadow protected NonNullList<ItemStack> items;
 
     @Unique
@@ -57,6 +58,26 @@ public abstract class AbstractFurnaceBlockEntityMixin extends BlockEntity implem
     @Override
     public int matamoros$getCookingProgress() {
         return this.cookingProgress;
+    }
+
+    @Override
+    public int matamoros$getCookingTotalTime() {
+        return this.cookingTotalTime;
+    }
+
+    @Override
+    public int matamoros$fastForward(int ticks) {
+        if (this.cookingProgress <= 0) {
+            return 0;
+        }
+        int remaining = Math.min(this.litTime, this.cookingTotalTime - this.cookingProgress);
+        int forward = Math.min(ticks, remaining - 1);
+        if (forward <= 0) {
+            return 0;
+        }
+        this.litTime -= forward;
+        this.cookingProgress += forward;
+        return forward;
     }
 
     @Inject(method = "canBurn", at = @At("HEAD"), cancellable = true)
