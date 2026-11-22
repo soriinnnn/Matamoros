@@ -10,6 +10,7 @@ import com.moros.feature.entity.animal.health.AnimalHealthState;
 import com.moros.feature.entity.animal.panic.Panickable;
 import com.moros.feature.entity.animal.production.AnimalProductionHandler;
 import com.moros.feature.entity.animal.tame.Tameable;
+import com.moros.feature.entity.animal.tame.TamedAnimalBuffHandler;
 import com.moros.feature.entity.animal.tame.TamingHandler;
 import com.moros.config.AnimalsConfig;
 import com.moros.config.ModConfig;
@@ -165,6 +166,7 @@ public abstract class AnimalMixin implements Tameable, Panickable, Fearful, Milk
     private void matamoros$aiStep(CallbackInfo ci) {
         Animal animal = (Animal) (Object) this;
         AnimalHealthHandler.tick(animal, this.matamoros$healthState);
+        TamedAnimalBuffHandler.tick(animal);
         if (!animal.getType().is(ModTags.EntityTypes.PRODUCES_MANURE)) {
             return;
         }
