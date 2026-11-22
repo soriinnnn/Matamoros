@@ -2,6 +2,7 @@ package com.moros.mixin.entity;
 
 import com.moros.feature.equipment.durability.ArmorDecayHandler;
 import com.moros.feature.equipment.durability.DurabilityGenerator;
+import com.moros.feature.equipment.effect.ArmorResistanceHandler;
 import com.moros.feature.equipment.item.filter.ModItemFilter;
 import com.moros.feature.equipment.quality.QualityGenerator;
 import com.moros.feature.world.dimension.underworld.UnderworldSpawnHandler;
@@ -59,6 +60,7 @@ public abstract class MobMixin {
         ServerLevel serverLevel = level.getLevel();
         MoonEventHandler.onSpawn(mob, serverLevel);
         UnderworldSpawnHandler.onSpawn(mob, serverLevel);
+        ArmorResistanceHandler.updateResistance(mob);
     }
 
     @Inject(method = "isWithinMeleeAttackRange", at = @At("HEAD"), cancellable = true)
