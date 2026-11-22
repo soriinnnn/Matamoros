@@ -62,11 +62,11 @@ public abstract class WolfMixin extends TamableAnimal {
         GoalHandler.addGoal(mob, new AnimalSwimGoal(mob), 1);
         GoalHandler.addGoal(mob, new AnimalLeapAtTargetGoal(mob, sensor, 0.4F), 2);
         GoalHandler.addGoal(mob, new AnimalAttackPlayerGoal(mob, sensor), 3);
-        GoalHandler.addGoal(mob, new AnimalPanicGoal(mob, FearHandler.getFleeSpeed(mob)), 4);
-        GoalHandler.changeGoalPriority(mob, SitWhenOrderedToGoal.class, 5);
-        GoalHandler.changeGoalPriority(mob, AvoidEntityGoal.class, 6);
-        GoalHandler.changeGoalPriority(mob, LeapAtTargetGoal.class, 7);
-        GoalHandler.addGoal(mob, new MeleeAttackGoal(mob, ModConfig.get().fear.wolf.speedModifier, true), 8);
+        GoalHandler.changeGoalPriority(mob, LeapAtTargetGoal.class, 4);
+        GoalHandler.addGoal(mob, new MeleeAttackGoal(mob, ModConfig.get().fear.wolf.speedModifier, true), 5);
+        GoalHandler.changeGoalPriority(mob, SitWhenOrderedToGoal.class, 6);
+        GoalHandler.changeGoalPriority(mob, AvoidEntityGoal.class, 7);
+        GoalHandler.addGoal(mob, new AnimalPanicGoal(mob, FearHandler.getFleeSpeed(mob)), 8);
         GoalHandler.changeGoalPriority(mob, FollowOwnerGoal.class, 9);
         GoalHandler.addGoal(mob, new AnimalBreedGoal(mob, 1.0D), 10);
         GoalHandler.addGoal(mob, new AnimalRandomStrollGoal(mob, 1.0D), 11);
