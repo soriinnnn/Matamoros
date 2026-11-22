@@ -12,6 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.phys.Vec3;
 
 public final class VerticalPortalHandler {
     private static final ThreadLocal<PortalDestination> EXPECTED_DESTINATION_PORTAL = new ThreadLocal<>();
@@ -49,7 +50,7 @@ public final class VerticalPortalHandler {
         PortalOrigin origin = state.getValue(PortalStateProperties.ORIGIN);
         PortalDestination destination = state.getValue(PortalStateProperties.DESTINATION);
         if (destination == PortalDestination.SPAWN) {
-            return createSpawnDimensionTransition(level.getServer().overworld(), entity);
+            return createSpawnDimensionTransition(level.getServer().overworld(), entity.getRootVehicle());
         }
         return createDimensionTransition(level, origin, destination, entity, blockPos, portalResolver);
     }
@@ -64,7 +65,7 @@ public final class VerticalPortalHandler {
         EXPECTED_DESTINATION_PORTAL.set(PortalDestination.getReturnDestination(origin));
         try {
             return destinationPortalResolver.resolve(targetLevel, entity, portalPos, targetPos, false, worldBorder);
-        } 
+        }
         finally {
             EXPECTED_DESTINATION_PORTAL.remove();
         }
@@ -78,23 +79,30 @@ public final class VerticalPortalHandler {
     }
 
     private static DimensionTransition createSpawnDimensionTransition(ServerLevel overworld, Entity entity) {
-        if ((entity instanceof ServerPlayer player)) {
-            return createSpawnDimensionTransition(overworld, player);
+        ServerPlayer player = getPlayer(entity);
+        if (player != null) {
+            applySpawnDebuffs(player);
+            SpawnTeleportTarget target = SpawnTeleportTarget.getTarget(overworld, player);
+            return new DimensionTransition(overworld, target.pos(), Vec3.ZERO, target.yaw(), 0.0F, SpawnTeleportTarget.POST_TELEPORT);
         }
         return new DimensionTransition(overworld, entity, DimensionTransition.DO_NOTHING);
     }
-    
-    private static DimensionTransition createSpawnDimensionTransition(ServerLevel overworld, ServerPlayer player) {
+
+    private static void applySpawnDebuffs(ServerPlayer player) {
         player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 200, 0, false, false, true));
         player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0, false, false, true));
         player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 3, false, false, true));
-        
-        if (player.getRespawnDimension() == Level.OVERWORLD) {
-            DimensionTransition transition = player.findRespawnPositionAndUseSpawnBlock(true, DimensionTransition.DO_NOTHING);
-            if (!transition.missingRespawnBlock()) {
-                return transition;
+    }
+
+    private static ServerPlayer getPlayer(Entity entity) {
+        if (entity instanceof ServerPlayer serverPlayer) {
+            return serverPlayer;
+        }
+        for (Entity passenger : entity.getPassengers()) {
+            if (passenger instanceof ServerPlayer serverPlayer) {
+                return serverPlayer;
             }
         }
-        return new DimensionTransition(overworld, player, DimensionTransition.DO_NOTHING);
+        return null;
     }
 }
