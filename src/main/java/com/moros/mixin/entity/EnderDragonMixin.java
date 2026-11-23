@@ -35,13 +35,20 @@ public abstract class EnderDragonMixin {
         return SUBSEQUENT_KILL_XP;
     }
 
+    @Inject(method = "tickDeath", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/boss/enderdragon/EnderDragon;remove(Lnet/minecraft/world/entity/Entity$RemovalReason;)V"))
+    private void matamoros$tickDeath$onDragonKilled(CallbackInfo ci) {
+        EnderDragon dragon = (EnderDragon) (Object) this;
+        if (dragon.level() instanceof ServerLevel serverLevel) {
+            WorldDeathData.get(serverLevel).setDragonKilled(true);
+        }
+    }
+
     @Inject(method = "aiStep", at = @At("HEAD"))
-    private void matamoros$updateAttributes(CallbackInfo ci) {
+    private void matamoros$aiStep$updateAttributes(CallbackInfo ci) {
         EnderDragon dragon = (EnderDragon) (Object) this;
         if (dragon.level().isClientSide() || !(dragon.level() instanceof ServerLevel serverLevel)) {
             return;
         }
-        
         int deaths = WorldDeathData.get(serverLevel).getDeaths();
         updateArmor(dragon, deaths);
         updateMaxHealth(dragon, deaths);
