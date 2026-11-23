@@ -3,6 +3,8 @@ package com.moros.feature.farming.crop.crop;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.BambooSaplingBlock;
+import net.minecraft.world.level.block.BambooStalkBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CactusBlock;
@@ -25,6 +27,7 @@ public final class CropGrowthHelper {
             case StemBlock stem -> hasStemFruit(pos, state, level);
             case SugarCaneBlock cane -> isColumnCapped(pos, state, level);
             case CactusBlock cactus -> isColumnCapped(pos, state, level);
+            case BambooStalkBlock bamboo -> isBambooComplete(pos, state, level);
             case SweetBerryBushBlock bush -> state.getValue(SweetBerryBushBlock.AGE) >= SweetBerryBushBlock.MAX_AGE;
             case CocoaBlock cocoa -> state.getValue(CocoaBlock.AGE) >= CocoaBlock.MAX_AGE;
             case NetherWartBlock wart -> state.getValue(NetherWartBlock.AGE) >= NetherWartBlock.MAX_AGE;
@@ -56,5 +59,16 @@ public final class CropGrowthHelper {
             height++;
         }
         return height >= 3;
+    }
+
+    private static boolean isBambooComplete(BlockPos pos, BlockState state, ServerLevel level) {
+        if (state.getValue(BambooStalkBlock.STAGE) == BambooStalkBlock.STAGE_DONE_GROWING || !level.isEmptyBlock(pos.above())) {
+            return true;
+        }
+        int height = 1;
+        while (level.getBlockState(pos.below(height)).is(Blocks.BAMBOO)) {
+            height++;
+        }
+        return height >= BambooStalkBlock.MAX_HEIGHT;
     }
 }
