@@ -10,6 +10,8 @@
 		"interaction.MouseHandlerMixin",
 		"interaction.MultiPlayerGameModeMixin",
 		"item.PotionContentsMixin",
+		"patchouli.BookRightClickHandlerMixin",
+		"patchouli.TextLayouterMixin",
 		"player.LocalPlayerMixin",
 		"recipebook.RecipeBookComponentMixin",
 		"recipebook.RecipeToastMixin",
