@@ -4,6 +4,7 @@ import com.moros.core.registry.ModItems;
 import com.moros.feature.equipment.quality.ItemQuality;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.component.DyedItemColor;
 
 public final class ModItemsClient {
@@ -19,6 +20,13 @@ public final class ModItemsClient {
             if (ItemQuality.isQualifiable(stack)) {
                 ItemQuality quality = ItemQuality.getQuality(stack);
                 lines.add(Math.min(1, lines.size()), quality.getDisplayName());
+            }
+            if ("patchouli".equals(BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace())) {
+                for (int i = lines.size() - 1; i >= 1; i--) {
+                    if (!lines.get(i).getString().startsWith("Book ID:")) {
+                        lines.remove(i);
+                    }
+                }
             }
         });
     }

@@ -25,5 +25,9 @@
       "auto_grant"
     ]
   ],
-  "rewards": {}
+  "rewards": {
+    "loot": [
+      "matamoros:reward/guide_book"
+    ]
+  }
 }

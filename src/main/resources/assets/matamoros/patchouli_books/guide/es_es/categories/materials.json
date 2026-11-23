@@ -1,0 +1,6 @@
+{
+  "name": "Materiales",
+  "description": "Minerales, lingotes, niveles de forja, mesas de trabajo y hornos.",
+  "icon": "minecraft:iron_ingot",
+  "sortnum": 1
+}

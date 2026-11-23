@@ -1,0 +1,6 @@
+{
+  "name": "Animals",
+  "description": "Passive wildlife, breeding, aging, and taming behaviors.",
+  "icon": "minecraft:lead",
+  "sortnum": 3
+}

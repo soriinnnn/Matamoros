@@ -1,0 +1,10 @@
+{
+  "name": "book.matamoros.guide.name",
+  "landing_text": "book.matamoros.guide.landing",
+  "version": 0,
+  "subtitle": "book.matamoros.guide.subtitle",
+  "show_progress": false,
+  "use_blocky_font": true,
+  "creative_tab": "matamoros:matamoros_tab",
+  "use_resource_pack": true
+}

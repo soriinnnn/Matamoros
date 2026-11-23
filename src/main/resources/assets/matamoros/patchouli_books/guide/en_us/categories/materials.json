@@ -1,0 +1,6 @@
+{
+  "name": "Materials",
+  "description": "Ores, ingots, forging tiers, crafting stations, and furnaces.",
+  "icon": "minecraft:iron_ingot",
+  "sortnum": 1
+}

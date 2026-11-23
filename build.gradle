@@ -8,6 +8,10 @@ repositories {
 		name = "TerraformersMC"
 		url = "https://maven.terraformersmc.com/releases/"
 	}
+	maven {
+		name = "BlameJared Maven"
+		url = "https://maven.blamejared.com"
+	}
 }
 
 loom {
@@ -39,6 +43,8 @@ dependencies {
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
 	modCompileOnly "dev.emi:emi-fabric:1.1.24+1.21.1:api"
+	modCompileOnly "vazkii.patchouli:Patchouli:1.21.1-93-FABRIC"
+	modLocalRuntime "vazkii.patchouli:Patchouli:1.21.1-93-FABRIC"
 }
 
 processResources {
