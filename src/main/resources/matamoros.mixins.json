@@ -103,6 +103,7 @@
 		"recipe.SimpleCookingSerializerMixin",
 		"recipe.SmithingTransformRecipeMixin",
 		"recipe.SmithingTrimRecipeMixin",
+		"resource.PackRepositoryMixin",
 		"world.BaseFireBlockMixin",
 		"world.BaseSpawnerMixin",
 		"world.ChunkAccessMixin",

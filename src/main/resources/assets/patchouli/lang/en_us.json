@@ -1,0 +1,10 @@
+{
+  "patchouli.gui.lexicon.button.history": "History",
+  "patchouli.gui.lexicon.history": "Reading History",
+  "patchouli.gui.lexicon.history.info": "This section stores the recent notes you have consulted.$(br2)Entries are added as you browse the journal. If you wish to keep them referenced, you may bookmark them.",
+  "patchouli.gui.lexicon.index": "Index",
+  "patchouli.gui.lexicon.index.info": "An index of every note documented in this journal.$(br2)You can search through the index or any section simply by typing; a search bar will appear to assist you.",
+  "patchouli.gui.lexicon.button.back.info": "Shift-Click to return to home",
+  "patchouli.gui.lexicon.remove_bookmark": "Shift-Click to remove",
+  "patchouli.gui.lexicon.button.editor.info": "Shift-Click to reload"
+}

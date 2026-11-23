@@ -5,6 +5,8 @@
   "subtitle": "book.matamoros.guide.subtitle",
   "show_progress": false,
   "use_blocky_font": true,
+  "book_texture": "matamoros:textures/gui/book_journal.png",
+  "model": "matamoros:guide_book",
   "creative_tab": "matamoros:matamoros_tab",
   "use_resource_pack": true
 }
