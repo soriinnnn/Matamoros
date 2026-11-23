@@ -34,6 +34,13 @@ public final class CropCatchUpHandler {
         applyCatchUp(level, chunk, Math.min(elapsedTicks, maxTicks));
     }
 
+    public static void onPlayerSleep(ServerLevel level, LevelChunk chunk, long sleepTime) {
+        if (!ModConfig.get().world.catchUp.crops.enabled) {
+            return;
+        }
+        applyCatchUp(level, chunk, sleepTime);
+    }
+
     private static void applyCatchUp(ServerLevel level, LevelChunk chunk, long elapsedTicks) {
         int randomTickSpeed = level.getGameRules().getInt(GameRules.RULE_RANDOMTICKING);
         if (randomTickSpeed <= 0) {
@@ -50,7 +57,7 @@ public final class CropCatchUpHandler {
         }
     }
 
-    public static boolean isCatchUpCrop(BlockState state) {
+    private static boolean isCatchUpCrop(BlockState state) {
         return state.is(ModTags.Blocks.DISTANT_CATCH_UP_CROPS);
     }
 

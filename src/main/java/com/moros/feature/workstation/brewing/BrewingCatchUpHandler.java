@@ -32,6 +32,13 @@ public final class BrewingCatchUpHandler {
         applyCatchUp(level, chunk, Math.min(elapsedTicks, maxTicks));
     }
 
+    public static void onPlayerSleep(ServerLevel level, LevelChunk chunk, long sleepTime) {
+        if (!ModConfig.get().world.catchUp.brewing.enabled) {
+            return;
+        }
+        applyCatchUp(level, chunk, sleepTime);
+    }
+
     private static void applyCatchUp(ServerLevel level, LevelChunk chunk, long elapsedTicks) {
         List<BrewingStandBlockEntity> stands = new ArrayList<>();
         for (BlockEntity blockEntity : chunk.getBlockEntities().values()) {

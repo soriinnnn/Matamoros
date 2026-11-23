@@ -6,6 +6,7 @@ import com.moros.config.ModConfig;
 import com.moros.config.WeatherConfig;
 import com.moros.feature.farming.beehive.BeehiveCatchUpHandler;
 import com.moros.feature.farming.crop.crop.CropCatchUpHandler;
+import com.moros.feature.player.sleep.SleepCatchUpHandler;
 import com.moros.feature.workstation.brewing.BrewingCatchUpHandler;
 import com.moros.feature.workstation.furnace.FurnaceCatchUpHandler;
 import com.moros.feature.world.TimeHelper;
@@ -33,11 +34,8 @@ public abstract class ServerLevelMixin {
 
     @WrapOperation(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;setDayTime(J)V"))
     private void matamoros$tick$wrapSleepWakeTime(ServerLevel level, long dayTime, Operation<Void> original) {
-        if (ModConfig.get().player.sleep.wakeUpTime <= 0 || ModConfig.get().player.sleep.wakeUpTime >= 24000) {
-            original.call(level, dayTime);
-            return;
-        }
-        long targetTime = dayTime - 24000L + ModConfig.get().player.sleep.wakeUpTime;
+        long targetTime = SleepCatchUpHandler.getAfterSleepTime(level);
+        SleepCatchUpHandler.onPlayerSleep(level, targetTime - level.getDayTime());
         original.call(level, targetTime);
     }
 

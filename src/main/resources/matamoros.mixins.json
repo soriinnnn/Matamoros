@@ -108,6 +108,7 @@
 		"world.ChunkAccessMixin",
 		"world.ChunkGeneratorMixin",
 		"world.ChunkGeneratorStructureStateMixin",
+		"world.ChunkMapAccessor",
 		"world.ChunkSerializerMixin",
 		"world.LevelChunkMixin",
 		"world.LevelMixin",

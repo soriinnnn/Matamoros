@@ -28,6 +28,13 @@ public final class BeehiveCatchUpHandler {
         applyCatchUp(level, chunk, Math.min(elapsedTicks, maxTicks));
     }
 
+    public static void onPlayerSleep(ServerLevel level, LevelChunk chunk, long sleepTime) {
+        if (!ModConfig.get().world.catchUp.beehive.enabled) {
+            return;
+        }
+        applyCatchUp(level, chunk, sleepTime);
+    }
+
     private static void applyCatchUp(ServerLevel level, LevelChunk chunk, long elapsedTicks) {
         List<BeehiveBlockEntity> hives = new ArrayList<>();
         for (BlockEntity blockEntity : chunk.getBlockEntities().values()) {

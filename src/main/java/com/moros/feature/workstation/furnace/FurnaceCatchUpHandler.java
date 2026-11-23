@@ -29,6 +29,13 @@ public final class FurnaceCatchUpHandler {
         long maxTicks = TimeHelper.daysToTicks(ModConfig.get().world.catchUp.furnace.maxDays);
         applyCatchUp(level, chunk, Math.min(elapsedTicks, maxTicks));
     }
+    
+    public static void onPlayerSleep(ServerLevel level, LevelChunk chunk, long sleepTime) {
+        if (!ModConfig.get().world.catchUp.furnace.enabled) {
+            return;
+        }
+        applyCatchUp(level, chunk, sleepTime);
+    }
 
     private static void applyCatchUp(ServerLevel level, LevelChunk chunk, long elapsedTicks) {
         List<AbstractFurnaceBlockEntity> furnaces = new ArrayList<>();

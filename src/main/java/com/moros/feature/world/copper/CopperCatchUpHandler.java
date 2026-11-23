@@ -36,6 +36,13 @@ public final class CopperCatchUpHandler {
         applyCatchUp(level, chunk, Math.min(elapsedTicks, maxTicks));
     }
 
+    public static void onPlayerSleep(ServerLevel level, LevelChunk chunk, long sleepTime) {
+        if (!ModConfig.get().world.catchUp.copper.enabled) {
+            return;
+        }
+        applyCatchUp(level, chunk, sleepTime);
+    }
+
     private static void applyCatchUp(ServerLevel level, LevelChunk chunk, long elapsedTicks) {
         int randomTickSpeed = level.getGameRules().getInt(GameRules.RULE_RANDOMTICKING);
         if (randomTickSpeed <= 0) {
