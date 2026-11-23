@@ -18,15 +18,15 @@ public final class FurnaceCatchUpHandler {
 
     public static void onChunkTick(ServerLevel level, LevelChunk chunk) {
         long lastTick = ((ChunkTimeTracker) chunk).matamoros$getLastTickTime();
-        if (lastTick <= 0 || !ModConfig.get().crafting.distantFurnaceSmelting) {
+        if (lastTick <= 0 || !ModConfig.get().world.catchUp.furnace.enabled) {
             return;
         }
         long elapsedTicks = level.getGameTime() - lastTick;
-        long minTicks = TimeHelper.secondsToTicks(ModConfig.get().crafting.minDistantFurnaceCatchUpSeconds);
+        long minTicks = TimeHelper.secondsToTicks(ModConfig.get().world.catchUp.furnace.minSeconds);
         if (elapsedTicks < minTicks) {
             return;
         }
-        long maxTicks = TimeHelper.daysToTicks(ModConfig.get().crafting.maxDistantFurnaceCatchUpDays);
+        long maxTicks = TimeHelper.daysToTicks(ModConfig.get().world.catchUp.furnace.maxDays);
         applyCatchUp(level, chunk, Math.min(elapsedTicks, maxTicks));
     }
 

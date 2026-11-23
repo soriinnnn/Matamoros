@@ -8,15 +8,15 @@ public final class AnimalCatchUpHandler {
     private AnimalCatchUpHandler() {}
     
     public static void onTick(AgeableMob mob, long lastTick) {
-        if (lastTick <= 0 || !ModConfig.get().animals.distantAnimalAging) {
+        if (lastTick <= 0 || !ModConfig.get().world.catchUp.animals.enabled) {
             return;
         }
         long elapsedTicks = mob.level().getGameTime() - lastTick;
-        long minTicks = TimeHelper.secondsToTicks(ModConfig.get().animals.minDistantAnimalCatchUpSeconds);
+        long minTicks = TimeHelper.secondsToTicks(ModConfig.get().world.catchUp.animals.minSeconds);
         if (elapsedTicks < minTicks) {
             return;
         }
-        long maxTicks = TimeHelper.daysToTicks(ModConfig.get().animals.maxDistantAnimalCatchUpDays);
+        long maxTicks = TimeHelper.daysToTicks(ModConfig.get().world.catchUp.animals.maxDays);
         AnimalCatchUpHandler.applyCatchUp(mob, Math.min(elapsedTicks, maxTicks));
     }
 

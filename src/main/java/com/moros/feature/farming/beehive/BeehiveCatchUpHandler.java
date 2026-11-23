@@ -16,15 +16,15 @@ public final class BeehiveCatchUpHandler {
 
     public static void onChunkTick(ServerLevel level, LevelChunk chunk) {
         long lastTick = ((ChunkTimeTracker) chunk).matamoros$getLastTickTime();
-        if (lastTick <= 0 || !ModConfig.get().animals.distantBeehiveCatchUp) {
+        if (lastTick <= 0 || !ModConfig.get().world.catchUp.beehive.enabled) {
             return;
         }
         long elapsedTicks = level.getGameTime() - lastTick;
-        long minTicks = TimeHelper.secondsToTicks(ModConfig.get().animals.minDistantBeehiveCatchUpSeconds);
+        long minTicks = TimeHelper.secondsToTicks(ModConfig.get().world.catchUp.beehive.minSeconds);
         if (elapsedTicks < minTicks) {
             return;
         }
-        long maxTicks = TimeHelper.daysToTicks(ModConfig.get().animals.maxDistantBeehiveCatchUpDays);
+        long maxTicks = TimeHelper.daysToTicks(ModConfig.get().world.catchUp.beehive.maxDays);
         applyCatchUp(level, chunk, Math.min(elapsedTicks, maxTicks));
     }
 

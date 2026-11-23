@@ -20,15 +20,15 @@ public final class BrewingCatchUpHandler {
 
     public static void onChunkTick(ServerLevel level, LevelChunk chunk) {
         long lastTick = ((ChunkTimeTracker) chunk).matamoros$getLastTickTime();
-        if (lastTick <= 0 || !ModConfig.get().crafting.distantBrewing) {
+        if (lastTick <= 0 || !ModConfig.get().world.catchUp.brewing.enabled) {
             return;
         }
         long elapsedTicks = level.getGameTime() - lastTick;
-        long minTicks = TimeHelper.secondsToTicks(ModConfig.get().crafting.minDistantBrewingCatchUpSeconds);
+        long minTicks = TimeHelper.secondsToTicks(ModConfig.get().world.catchUp.brewing.minSeconds);
         if (elapsedTicks < minTicks) {
             return;
         }
-        long maxTicks = TimeHelper.daysToTicks(ModConfig.get().crafting.maxDistantBrewingCatchUpDays);
+        long maxTicks = TimeHelper.daysToTicks(ModConfig.get().world.catchUp.brewing.maxDays);
         applyCatchUp(level, chunk, Math.min(elapsedTicks, maxTicks));
     }
 

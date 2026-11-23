@@ -12,7 +12,4 @@ public class AgricultureConfig {
     public int stemGrowthSlowdownFactor = 2;
     public int sugarCaneGrowthSlowdownFactor = 2;
     public int berryBushGrowthSlowdownFactor = 2;
-    public boolean distantCropGrowth = true;
-    public int maxDistantCatchUpDays = 7;
-    public int minDistantCatchUpSeconds = 60;
 }

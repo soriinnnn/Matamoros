@@ -22,15 +22,15 @@ public final class CropCatchUpHandler {
     
     public static void onChunkTick(ServerLevel level, LevelChunk chunk) {
         long lastTick = ((ChunkTimeTracker) chunk).matamoros$getLastTickTime();
-        if (lastTick <= 0 || !ModConfig.get().agriculture.distantCropGrowth) {
+        if (lastTick <= 0 || !ModConfig.get().world.catchUp.crops.enabled) {
             return;
         }
         long elapsedTicks = level.getGameTime() - lastTick;
-        long minTicks = TimeHelper.secondsToTicks(ModConfig.get().agriculture.minDistantCatchUpSeconds);
+        long minTicks = TimeHelper.secondsToTicks(ModConfig.get().world.catchUp.crops.minSeconds);
         if (elapsedTicks < minTicks) {
             return;
         }
-        long maxTicks = TimeHelper.daysToTicks(ModConfig.get().agriculture.maxDistantCatchUpDays);
+        long maxTicks = TimeHelper.daysToTicks(ModConfig.get().world.catchUp.crops.maxDays);
         applyCatchUp(level, chunk, Math.min(elapsedTicks, maxTicks));
     }
 

@@ -6,9 +6,7 @@ public class WorldConfig {
     public Spawners spawners = new Spawners();
     public Underworld underworld = new Underworld();
     public Villages villages = new Villages();
-    public boolean distantCopperOxidation = true;
-    public int maxDistantCopperCatchUpDays = 1;
-    public int minDistantCopperCatchUpSeconds = 30;
+    public CatchUp catchUp = new CatchUp();
 
     public static class Portals {
         public int overworldMaxY = -60;
@@ -40,5 +38,50 @@ public class WorldConfig {
     public static class Villages {
         public boolean disableStructureVillagers = true;
         public boolean disableVillageGolems = true;
+    }
+
+    public static class CatchUp {
+        public CropCatchUp crops = new CropCatchUp();
+        public FurnaceCatchUp furnace = new FurnaceCatchUp();
+        public BrewingCatchUp brewing = new BrewingCatchUp();
+        public AnimalCatchUp animals = new AnimalCatchUp();
+        public BeehiveCatchUp beehive = new BeehiveCatchUp();
+        public CopperCatchUp copper = new CopperCatchUp();
+
+        public static class CropCatchUp {
+            public boolean enabled = true;
+            public int minSeconds = 60;
+            public int maxDays = 7;
+        }
+
+        public static class FurnaceCatchUp {
+            public boolean enabled = true;
+            public int minSeconds = 30;
+            public int maxDays = 1;
+        }
+
+        public static class BrewingCatchUp {
+            public boolean enabled = true;
+            public int minSeconds = 30;
+            public int maxDays = 1;
+        }
+
+        public static class AnimalCatchUp {
+            public boolean enabled = true;
+            public int minSeconds = 30;
+            public int maxDays = 1;
+        }
+
+        public static class BeehiveCatchUp {
+            public boolean enabled = true;
+            public int minSeconds = 30;
+            public int maxDays = 1;
+        }
+
+        public static class CopperCatchUp {
+            public boolean enabled = true;
+            public int minSeconds = 30;
+            public int maxDays = 7;
+        }
     }
 }

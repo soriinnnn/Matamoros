@@ -24,15 +24,15 @@ public final class CopperCatchUpHandler {
 
     public static void onChunkTick(ServerLevel level, LevelChunk chunk) {
         long lastTick = ((ChunkTimeTracker) chunk).matamoros$getLastTickTime();
-        if (lastTick <= 0 || !ModConfig.get().world.distantCopperOxidation) {
+        if (lastTick <= 0 || !ModConfig.get().world.catchUp.copper.enabled) {
             return;
         }
         long elapsedTicks = level.getGameTime() - lastTick;
-        long minTicks = TimeHelper.secondsToTicks(ModConfig.get().world.minDistantCopperCatchUpSeconds);
+        long minTicks = TimeHelper.secondsToTicks(ModConfig.get().world.catchUp.copper.minSeconds);
         if (elapsedTicks < minTicks) {
             return;
         }
-        long maxTicks = TimeHelper.daysToTicks(ModConfig.get().world.maxDistantCopperCatchUpDays);
+        long maxTicks = TimeHelper.daysToTicks(ModConfig.get().world.catchUp.copper.maxDays);
         applyCatchUp(level, chunk, Math.min(elapsedTicks, maxTicks));
     }
 
