@@ -11,6 +11,8 @@
 		"interaction.MultiPlayerGameModeMixin",
 		"item.PotionContentsMixin",
 		"patchouli.BookRightClickHandlerMixin",
+		"patchouli.GuiBookEntryListMixin",
+		"patchouli.GuiBookLandingMixin",
 		"patchouli.TextLayouterMixin",
 		"player.LocalPlayerMixin",
 		"recipebook.RecipeBookComponentMixin",
