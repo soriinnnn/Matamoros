@@ -62,7 +62,7 @@ public class WorldConfig {
 
         public static class BrewingCatchUp {
             public boolean enabled = true;
-            public int minSeconds = 30;
+            public int minSeconds = 20;
             public int maxDays = 1;
         }
 

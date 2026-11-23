@@ -54,7 +54,28 @@ public final class DeathQuoteHandler {
         "deathScreen.matamoros.quote.46",
         "deathScreen.matamoros.quote.47",
         "deathScreen.matamoros.quote.48",
-        "deathScreen.matamoros.quote.49"
+        "deathScreen.matamoros.quote.49",
+        "deathScreen.matamoros.quote.50",
+        "deathScreen.matamoros.quote.51",
+        "deathScreen.matamoros.quote.52",
+        "deathScreen.matamoros.quote.53",
+        "deathScreen.matamoros.quote.54",
+        "deathScreen.matamoros.quote.55",
+        "deathScreen.matamoros.quote.56",
+        "deathScreen.matamoros.quote.57",
+        "deathScreen.matamoros.quote.58",
+        "deathScreen.matamoros.quote.59",
+        "deathScreen.matamoros.quote.60",
+        "deathScreen.matamoros.quote.61",
+        "deathScreen.matamoros.quote.62",
+        "deathScreen.matamoros.quote.63",
+        "deathScreen.matamoros.quote.64",
+        "deathScreen.matamoros.quote.65",
+        "deathScreen.matamoros.quote.66",
+        "deathScreen.matamoros.quote.67",
+        "deathScreen.matamoros.quote.68",
+        "deathScreen.matamoros.quote.69", 
+        "deathScreen.matamoros.quote.70"
     );
 
     private DeathQuoteHandler() {}
