@@ -10,4 +10,7 @@ public class CraftingConfig {
     public boolean distantFurnaceSmelting = true;
     public int maxDistantFurnaceCatchUpDays = 1;
     public int minDistantFurnaceCatchUpSeconds = 30;
+    public boolean distantBrewing = true;
+    public int maxDistantBrewingCatchUpDays = 1;
+    public int minDistantBrewingCatchUpSeconds = 30;
 }

@@ -5,11 +5,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.moros.config.ModConfig;
 import com.moros.config.WeatherConfig;
 import com.moros.feature.farming.crop.crop.CropCatchUpHandler;
+import com.moros.feature.workstation.brewing.BrewingCatchUpHandler;
+import com.moros.feature.workstation.furnace.FurnaceCatchUpHandler;
 import com.moros.feature.world.TimeHelper;
 import com.moros.feature.world.chunk.ChunkTimeTracker;
 import com.moros.feature.world.moon.MoonPhaseType;
 import com.moros.feature.world.moon.MoonSavedData;
-import com.moros.feature.workstation.furnace.FurnaceCatchUpHandler;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
@@ -88,6 +89,7 @@ public abstract class ServerLevelMixin {
         ServerLevel level = (ServerLevel) (Object) this;
         CropCatchUpHandler.onChunkTick(level, chunk);
         FurnaceCatchUpHandler.onChunkTick(level, chunk);
+        BrewingCatchUpHandler.onChunkTick(level, chunk);
         ((ChunkTimeTracker) chunk).matamoros$setLastTickTime(level.getGameTime());
     }
 }
