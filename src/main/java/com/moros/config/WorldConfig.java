@@ -6,6 +6,9 @@ public class WorldConfig {
     public Spawners spawners = new Spawners();
     public Underworld underworld = new Underworld();
     public Villages villages = new Villages();
+    public boolean distantCopperOxidation = true;
+    public int maxDistantCopperCatchUpDays = 1;
+    public int minDistantCopperCatchUpSeconds = 30;
 
     public static class Portals {
         public int overworldMaxY = -60;

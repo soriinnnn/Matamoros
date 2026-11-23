@@ -10,6 +10,7 @@ import com.moros.feature.workstation.brewing.BrewingCatchUpHandler;
 import com.moros.feature.workstation.furnace.FurnaceCatchUpHandler;
 import com.moros.feature.world.TimeHelper;
 import com.moros.feature.world.chunk.ChunkTimeTracker;
+import com.moros.feature.world.copper.CopperCatchUpHandler;
 import com.moros.feature.world.moon.MoonPhaseType;
 import com.moros.feature.world.moon.MoonSavedData;
 import net.minecraft.server.level.ServerLevel;
@@ -92,6 +93,7 @@ public abstract class ServerLevelMixin {
         FurnaceCatchUpHandler.onChunkTick(level, chunk);
         BrewingCatchUpHandler.onChunkTick(level, chunk);
         BeehiveCatchUpHandler.onChunkTick(level, chunk);
+        CopperCatchUpHandler.onChunkTick(level, chunk);
         ((ChunkTimeTracker) chunk).matamoros$setLastTickTime(level.getGameTime());
     }
 }
