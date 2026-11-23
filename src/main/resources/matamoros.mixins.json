@@ -9,6 +9,8 @@
 		"block.AbstractFurnaceBlockEntityMixin",
 		"block.AnvilBlockLandingMixin",
 		"block.AnvilBlockLifecycleMixin",
+		"block.BeeDataMixin",
+		"block.BeehiveBlockEntityMixin",
 		"block.BeetrootBlockMixin",
 		"block.BrewingStandBlockEntityMixin",
 		"block.CakeBlockMixin",

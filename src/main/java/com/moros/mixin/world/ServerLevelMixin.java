@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.moros.config.ModConfig;
 import com.moros.config.WeatherConfig;
+import com.moros.feature.farming.beehive.BeehiveCatchUpHandler;
 import com.moros.feature.farming.crop.crop.CropCatchUpHandler;
 import com.moros.feature.workstation.brewing.BrewingCatchUpHandler;
 import com.moros.feature.workstation.furnace.FurnaceCatchUpHandler;
@@ -90,6 +91,7 @@ public abstract class ServerLevelMixin {
         CropCatchUpHandler.onChunkTick(level, chunk);
         FurnaceCatchUpHandler.onChunkTick(level, chunk);
         BrewingCatchUpHandler.onChunkTick(level, chunk);
+        BeehiveCatchUpHandler.onChunkTick(level, chunk);
         ((ChunkTimeTracker) chunk).matamoros$setLastTickTime(level.getGameTime());
     }
 }
