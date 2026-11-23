@@ -1,6 +1,6 @@
 {
   "name": "Materiales",
-  "description": "Minerales, lingotes, niveles de forja, mesas de trabajo y hornos.",
+  "description": "El equipo que te mantiene con vida no sale de la nada: qué extraer, cómo fundirlo y dónde trabajar cada material.",
   "icon": "minecraft:iron_ingot",
   "sortnum": 1
 }

@@ -1,6 +1,6 @@
 {
   "name": "Materials",
-  "description": "Ores, ingots, forging tiers, crafting stations, and furnaces.",
+  "description": "The gear that keeps you alive doesn't make itself: what to mine, how to smelt it, and where to work each material.",
   "icon": "minecraft:iron_ingot",
   "sortnum": 1
 }
