@@ -7,7 +7,17 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Aquí la $(thing)experiencia$() no sirve solo para encantar: lo condiciona casi todo.$(br2)Además de darte más salud, aguante y protección al morir, marca tu fuerza y tu destreza al trabajar."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "El peso de cada nivel",
+      "text": "Al principio picas con una lentitud desesperante y tus golpes apenas hacen daño.$(br2)Acumular niveles fortalece tus ataques, acelera mucho tu ritmo al minar y reduce el tiempo necesario para fabricar objetos."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Más allá del límite",
+      "text": "Incluso cuando tu cuerpo alcance su máximo potencial, seguir ganando niveles te hará más letal y rápido.$(br2)Cuídala y piénsalo bien antes de arriesgarte: cada nivel cuesta más que el anterior."
     }
   ]
 }

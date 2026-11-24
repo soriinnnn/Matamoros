@@ -7,7 +7,17 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Here, $(thing)experience$() isn't just for enchanting: it shapes almost everything.$(br2)Beyond giving you more health, endurance, and protection upon death, it dictates your strength and skill at work."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Every Level Counts",
+      "text": "At first, you mine painfully slowly and your blows barely deal damage.$(br2)Gaining levels strengthens your attacks, greatly speeds up your mining, and cuts down the time it takes to craft items."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Beyond the Limit",
+      "text": "Even after your body reaches its full potential, gaining more levels will keep making you faster and more lethal.$(br2)Guard it well and think twice before taking risks: every level costs more than the last."
     }
   ]
 }
