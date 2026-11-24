@@ -11,6 +11,7 @@
 		"interaction.MultiPlayerGameModeMixin",
 		"item.PotionContentsMixin",
 		"patchouli.BookRightClickHandlerMixin",
+		"patchouli.EditBoxAccessor",
 		"patchouli.GuiBookEntryListMixin",
 		"patchouli.GuiBookLandingMixin",
 		"patchouli.GuiButtonEntryMixin",
