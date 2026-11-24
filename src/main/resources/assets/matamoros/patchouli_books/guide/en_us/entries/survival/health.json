@@ -7,7 +7,17 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "At first, you're far more fragile than you look. You start out with very little resilience and a stomach that barely holds out.$(br2)A bad fall or a single heavy hit can finish you off on the spot."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Growing Tougher",
+      "text": "You won't stay this vulnerable forever, though. As you gather $(thing)experience$(), your body will harden.$(br2)Every few levels, you'll gain more health and last longer without food, but reaching your full potential will take time."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Resting",
+      "text": "You already know that healing on the move is painfully slow. When you're hurt, find a $(item)bed$().$(br2)Sleeping through a full night speeds up your $(effect)recovery$() when you wake, though patching yourself up that way still burns through your food reserves."
     }
   ]
 }

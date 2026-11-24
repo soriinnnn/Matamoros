@@ -7,7 +7,17 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Al principio eres mucho más frágil de lo que parece. Empiezas con muy poca resistencia y un estómago que apenas aguanta.$(br2)Una mala caída o un solo golpe fuerte pueden acabar contigo al instante."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ganar aguante",
+      "text": "Aunque no serás tan vulnerable para siempre. A medida que acumules $(thing)experiencia$(), tu cuerpo se irá curtiendo.$(br2)Cada pocos niveles ganarás más salud y aguantarás más sin comer, pero alcanzar todo tu potencial llevará tiempo."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "El descanso",
+      "text": "Ya sabes que curarte sobre la marcha es desesperantemente lento. Cuando estés herido, busca una $(item)cama$().$(br2)Dormir una noche completa acelera tu $(effect)recuperación$() al despertar, aunque recomponerte así también consumirá tus reservas de comida."
     }
   ]
 }
