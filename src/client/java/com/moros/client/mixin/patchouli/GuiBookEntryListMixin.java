@@ -6,8 +6,12 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vazkii.patchouli.client.book.gui.GuiBook;
@@ -16,6 +20,13 @@ import vazkii.patchouli.common.book.Book;
 @Pseudo
 @Mixin(targets = "vazkii.patchouli.client.book.gui.GuiBookEntryList")
 public class GuiBookEntryListMixin {
+    @Unique
+    private static final int MATAMOROS$SPACING = 15;
+    @Unique
+    private static final int MATAMOROS$ENTRIES_IN_FIRST_PAGE = 8;
+    @Unique
+    private static final int MATAMOROS$ENTRIES_PER_PAGE = 9;
+
     @Inject(method = "createSearchBar", at = @At("RETURN"))
     private void matamoros$createSearchBar$modifyPosition(CallbackInfoReturnable<EditBox> cir) {
         EditBox field = cir.getReturnValue();
@@ -40,5 +51,46 @@ public class GuiBookEntryListMixin {
         boolean showCursor = (System.currentTimeMillis() / 300L) % 2 == 0;
         Component toDraw = Component.literal(showCursor ? visibleText + "_" : visibleText).withStyle(text.getStyle());
         return graphics.drawString(font, toDraw, x - 9, y, color, dropShadow);
+    }
+
+    @ModifyConstant(method = "drawForegroundElements", constant = @Constant(intValue = 13))
+    private int matamoros$drawForegroundElements$modifyFillerThreshold(int original) {
+        return MATAMOROS$ENTRIES_PER_PAGE;
+    }
+
+    @ModifyConstant(method = "addEntryButtons", constant = @Constant(intValue = 11))
+    private int matamoros$addEntryButtons$modifySpacing(int original) {
+        return MATAMOROS$SPACING;
+    }
+
+    @ModifyVariable(method = "buildEntryButtons", at = @At("STORE"), ordinal = 0)
+    private int matamoros$buildEntryButtons$modifyFirstPageCount(int count) {
+        return count + (11 - MATAMOROS$ENTRIES_IN_FIRST_PAGE);
+    }
+
+    @ModifyConstant(method = "buildEntryButtons", constant = @Constant(intValue = 11))
+    private int matamoros$buildEntryButtons$modifyFirstPageLimit(int original) {
+        return MATAMOROS$ENTRIES_IN_FIRST_PAGE;
+    }
+
+    @ModifyConstant(method = "buildEntryButtons", constant = @Constant(intValue = 13))
+    private int matamoros$buildEntryButtons$modifyEntriesPerPage(int original) {
+        return MATAMOROS$ENTRIES_PER_PAGE;
+    }
+
+    @ModifyConstant(method = "buildEntryButtons", constant = @Constant(floatValue = 26.0F))
+    private float matamoros$buildEntryButtons$modifyDivisor(float original) {
+        return (float) (MATAMOROS$ENTRIES_PER_PAGE * 2);
+    }
+
+    @Inject(method = "getEntryCountStart", at = @At("HEAD"), cancellable = true)
+    private void matamoros$getEntryCountStart(CallbackInfoReturnable<Integer> cir) {
+        GuiBook book = (GuiBook) (Object) this;
+        if (book.getSpread() == 0) {
+            cir.setReturnValue(0);
+        }
+        else {
+            cir.setReturnValue(MATAMOROS$ENTRIES_IN_FIRST_PAGE + (MATAMOROS$ENTRIES_PER_PAGE * 2) * (book.getSpread() - 1));
+        }
     }
 }

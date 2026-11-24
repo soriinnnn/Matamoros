@@ -13,6 +13,7 @@
 		"patchouli.BookRightClickHandlerMixin",
 		"patchouli.GuiBookEntryListMixin",
 		"patchouli.GuiBookLandingMixin",
+		"patchouli.GuiButtonEntryMixin",
 		"patchouli.TextLayouterMixin",
 		"player.LocalPlayerMixin",
 		"recipebook.RecipeBookComponentMixin",
