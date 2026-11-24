@@ -1,8 +1,9 @@
-{
+﻿{
   "name": "El límite del cuerpo",
   "icon": "minecraft:glistering_melon_slice",
   "category": "matamoros:survival",
   "sortnum": 2,
+  "read_by_default": true,
   "pages": [
     {
       "type": "patchouli:text",

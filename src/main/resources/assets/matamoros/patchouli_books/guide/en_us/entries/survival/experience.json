@@ -1,8 +1,9 @@
-{
+﻿{
   "name": "The Value of Skill",
   "icon": "minecraft:experience_bottle",
   "category": "matamoros:survival",
   "sortnum": 6,
+  "read_by_default": true,
   "pages": [
     {
       "type": "patchouli:text",

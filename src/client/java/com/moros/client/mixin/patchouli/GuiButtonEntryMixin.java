@@ -28,7 +28,10 @@ public class GuiButtonEntryMixin {
 
     @Redirect(method = "renderWidget", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;fill(IIIII)V"))
     private void matamoros$renderWidget$expandHoverBackground(GuiGraphics graphics, int minX, int minY, int maxX, int maxY, int color) {
-        graphics.fill(minX, minY - 1, maxX, maxY - 1, color);
+        AbstractWidget self = (AbstractWidget) (Object) this;
+        if (self.isHovered()) {
+            graphics.fill(minX, minY - 1, (self.getX() + self.getWidth()) * 2, maxY - 1, color);
+        }
     }
 
     @Redirect(method = "renderWidget", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;drawString(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIIZ)I"))

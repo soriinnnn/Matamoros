@@ -1,8 +1,9 @@
-{
+﻿{
   "name": "Lo que te rodea",
   "icon": "minecraft:clock",
   "category": "matamoros:survival",
   "sortnum": 3,
+  "read_by_default": true,
   "pages": [
     {
       "type": "patchouli:text",

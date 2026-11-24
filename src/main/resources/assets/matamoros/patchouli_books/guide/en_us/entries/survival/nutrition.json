@@ -1,8 +1,9 @@
-{
+﻿{
   "name": "Staying Fed",
   "icon": "matamoros:vegetable_soup",
   "category": "matamoros:survival",
   "sortnum": 1,
+  "read_by_default": true,
   "pages": [
     {
       "type": "patchouli:text",

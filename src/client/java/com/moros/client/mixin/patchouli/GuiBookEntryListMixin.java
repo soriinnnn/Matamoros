@@ -83,6 +83,11 @@ public class GuiBookEntryListMixin {
         return (float) (MATAMOROS$ENTRIES_PER_PAGE * 2);
     }
 
+    @ModifyConstant(method = "buildEntryButtons", constant = @Constant(intValue = 18))
+    private int matamoros$buildEntryButtons$modifySubsequentPageTop(int original) {
+        return 23;
+    }
+
     @Inject(method = "getEntryCountStart", at = @At("HEAD"), cancellable = true)
     private void matamoros$getEntryCountStart(CallbackInfoReturnable<Integer> cir) {
         GuiBook book = (GuiBook) (Object) this;
