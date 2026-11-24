@@ -11,7 +11,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:flint"
+      "item": "matamoros:flint_shard"
     },
     {
       "item": "minecraft:dirt"

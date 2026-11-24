@@ -1,5 +1,5 @@
 ﻿{
-  "name": "The First Days",
+  "name": "First Days",
   "icon": "minecraft:flint",
   "category": "matamoros:survival",
   "sortnum": 0,
@@ -7,7 +7,81 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "I'll keep this brief: this world wasn't made for you. It's a harsh place where trouble comes easy and progress comes slow.$(br2)There are no shortcuts here. Healing, building, mining—everything takes much longer than you expect."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "If you want to survive, think every move through and keep your eyes on your surroundings.$(br2)Your first day is the most critical. As a newcomer, hunger won't catch up to you for the first few hours."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "If you're lucky enough to get a blue moon that first night, no monsters will spawn either. Make the most of it.$(br2)With that out of the way, let's get practical: what you need to know and do from the very start."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "First Resources",
+      "text": "Don't waste your time punching trees—you won't get any wood bare-handed.$(br2)To scrape together your first tools, start by breaking tree leaves until you've gathered a few $(item)sticks$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Next, you'll need something to tie them together.$(br2)You have two options:$(br2)- $(item)Leather Cords$(): hunt animals for $(item)leather$(); each hide yields 4.$(br)- $(item)String$(): break cobwebs or kill spiders."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Early on, stick to leather and don't press your luck with spiders.$(br2)Once that's sorted, head to rivers, lakes, or coasts for $(item)gravel$(). Right now, it's your most valuable resource.$(br2)When dug, it often breaks apart into raw materials instead of dropping whole."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Digging through $(item)gravel$() can turn up:$(br2)- $(item)Flint Shards$()$(br)- $(item)Flint$()$(br)- $(item)Copper Nuggets$()$(br)- $(item)Silver Nuggets$()$(br2)Flint and its shards will form the backbone of your first tools."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Loose $(item)flint shards$() won't make tools on their own—you'll need to combine 4 into a full piece of $(item)flint$().$(br2)If you ever need shards later, you can always split flint back into 4."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:flint_from_shards",
+      "recipe2": "matamoros:flint_shards_from_flint"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Basic Tools",
+      "text": "With sticks, flint, and something to bind them, you can put together the basics:$(br2)- $(item)Flint Hatchet$(): for felling trees and gathering wood.$(br)- $(item)Flint Knife$(): for hunting and defending yourself if it comes to it."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:flint_hatchet",
+      "recipe2": "matamoros:flint_knife"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Crafting Table",
+      "text": "Now that you have wood, you need a proper place to work.$(br2)Combine a $(item)flint knife$() with any $(item)log$() to build a $(item)flint crafting table$().$(br2)With it, you can craft more complex gear, like a $(item)flint shovel$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:flint_crafting_table",
+      "recipe2": "matamoros:flint_shovel"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The Next Step",
+      "text": "Once your first tools are sorted, it's time to move past flint. Gather enough $(item)copper nuggets$() to make the jump to metal.$(br2)Build a $(item)copper crafting table$() and craft your first $(item)copper pickaxe$()—you'll need it to start mining stone and ores."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:copper_crafting_table",
+      "recipe2": "matamoros:copper_pickaxe"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "About This Diary",
+      "text": "One last thing: this book will be your most powerful and reliable tool out here.$(br2)You won't find the information inside it anywhere else."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:guide_book",
+      "text": "If you ever lose it, you can always get another by combining a $(item)flint shard$() and $(item)dirt$(). Don't ask why."
     }
   ]
 }

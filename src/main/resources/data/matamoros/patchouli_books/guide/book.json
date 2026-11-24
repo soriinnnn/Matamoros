@@ -8,5 +8,10 @@
   "book_texture": "matamoros:textures/gui/book_journal.png",
   "model": "matamoros:guide_book",
   "creative_tab": "matamoros:matamoros_tab",
-  "use_resource_pack": true
+  "use_resource_pack": true,
+  "macros": {
+    "$(thing)": "$(#8B4513)",
+    "$(item)": "$(#B8860B)",
+    "$(effect)": "$(#8E44AD)"
+  }
 }

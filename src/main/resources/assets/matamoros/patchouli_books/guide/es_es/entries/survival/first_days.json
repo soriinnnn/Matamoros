@@ -7,7 +7,81 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Voy a ser breve: este no es un mundo hecho para ti. Es un lugar duro donde los problemas abundan y el progreso es lento.$(br2)Aquí no existen los atajos: curarse, construir o minar llevan mucho más tiempo del que esperas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Para sobrevivir tendrás que pensar cada decisión con calma y no perder nunca de vista lo que te rodea.$(br2)El primer día de tu viaje es el más importante. Como recién llegado, no sentirás hambre durante las primeras horas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Además, si tienes suerte y esa noche hay $(thing)luna azul$(), tampoco aparecerán enemigos. Aprovecha esta ventaja al máximo.$(br2)Con eso en mente, vayamos a lo práctico: qué necesitas saber y hacer desde el primer momento."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Primeros recursos",
+      "text": "No pierdas el tiempo golpeando troncos: no sacarás madera con las manos desnudas.$(br2)Para improvisar tus primeras herramientas, empieza rompiendo hojas de los árboles hasta reunir varios $(item)palos$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Lo siguiente será buscar algo que sirva de cuerda para montarlas.$(br2)Para eso tienes dos opciones:$(br2)- $(item)Cordones de cuero$(): caza animales por su $(item)cuero$(); cada piel te dará 4.$(br)- $(item)Hilo$(): rompe telarañas o mata arañas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Al principio, ve a por el cuero y no te la juegues con las arañas.$(br2)Con eso listo, acércate a ríos, lagos o costas en busca de $(thing)grava$(). De momento, es tu recurso más valioso.$(br2)Al excavarla, a veces se deshace y deja al descubierto materias primas en lugar de salir entera."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Entre la $(thing)grava$() puedes encontrar:$(br2)- $(item)Trozos de pedernal$()$(br)- $(item)Pedernal$()$(br)- $(item)Pepitas de cobre$()$(br)- $(item)Pepitas de plata$()$(br2)El pedernal y sus trozos serán la base de tus primeras herramientas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Con $(item)trozos de pedernal$() sueltos no podrás fabricar herramientas: tendrás que unir 4 para formar un $(item)pedernal$() entero.$(br2)Si más adelante te hacen falta trozos, siempre puedes partir el pedernal en 4."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:flint_from_shards",
+      "recipe2": "matamoros:flint_shards_from_flint"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Herramientas básicas",
+      "text": "Con palos, pedernal y algo con qué atarlo ya puedes montar lo básico:$(br2)- $(item)Hacha de pedernal$(): para talar árboles y sacar madera.$(br)- $(item)Cuchillo de pedernal$(): para cazar y defenderte si hace falta."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:flint_hatchet",
+      "recipe2": "matamoros:flint_knife"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Mesa de trabajo",
+      "text": "Ahora que ya tienes madera, necesitas un lugar donde trabajar en condiciones.$(br2)Combina un $(item)cuchillo de pedernal$() con cualquier $(item)tronco$() para montar una $(item)mesa de trabajo de pedernal$().$(br2)Con ella podrás fabricar piezas más complejas como la $(item)pala de pedernal$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:flint_crafting_table",
+      "recipe2": "matamoros:flint_shovel"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "El siguiente paso",
+      "text": "Con las primeras herramientas listas, toca dejar atrás el pedernal. Reúne suficientes $(item)pepitas de cobre$() para dar el salto al metal.$(br2)Construye una $(item)mesa de trabajo de cobre$() y fabrica tu primer $(item)pico de cobre$(); lo necesitarás para empezar a extraer piedra y minerales."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:copper_crafting_table",
+      "recipe2": "matamoros:copper_pickaxe"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Sobre este diario",
+      "text": "Una última cosa: este libro será tu herramienta más poderosa y confiable en este mundo.$(br2)La información que contiene no la encontrarás en ningún otro sitio."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:guide_book",
+      "text": "Si alguna vez lo pierdes, siempre puedes conseguir otro combinando un $(item)trozo de pedernal$() y $(item)tierra$(). No preguntes por qué."
     }
   ]
 }
