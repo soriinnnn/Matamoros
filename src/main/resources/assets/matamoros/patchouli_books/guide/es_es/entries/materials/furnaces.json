@@ -1,0 +1,13 @@
+{
+  "name": "Hornos",
+  "icon": "minecraft:furnace",
+  "category": "matamoros:materials",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": ""
+    }
+  ]
+}
