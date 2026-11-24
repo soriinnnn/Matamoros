@@ -7,7 +7,16 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "El mal tiempo aquí es frecuente y dura más de lo normal.$(br2)Quedarte bajo la lluvia te entorpece al trabajar y te vacía el estómago mucho más rápido. Ponte bajo techo: el desgaste desaparece al instante."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Tormentas",
+      "text": "Las tormentas eléctricas son mortales. Los rayos caen a menudo a tu alrededor y, a veces, van directos a por ti.$(br2)Salir a la intemperie es tentar a la suerte, pero un techo o una cueva poco profunda tampoco te ponen a salvo."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Para librarte de los rayos solo tienes dos opciones seguras:$(br2)- Refugiarte a gran profundidad bajo tierra.$(br)- Colocar un $(item)pararrayos$() cerca de tu base para atraer las descargas y proteger tanto tu vida como tus construcciones."
     }
   ]
 }

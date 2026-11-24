@@ -7,7 +7,26 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "When the sun goes down, the darkness is deep and oppressive.$(br2)At nightfall, your visibility and the danger waiting for you depend on what's in the sky."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Moon Phases",
+      "text": "During a $(thing)new moon$(), the night is pitch-black, but monsters are weakened and can only spot you up close.$(br2)Under a $(thing)full moon$(), the sky lights up the terrain, but enemies are more dangerous and detect you from afar."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Special Moons",
+      "text": "Sometimes the cycle breaks and the sky rewrites the rules of the night.$(br2)The $(thing)blue moon$() brings complete peace: the sky clears, no monsters spawn, and farm animals appear around you. Make the most of it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The $(thing)harvest moon$() is a night of plenty where your crops grow far faster than usual.$(br2)The $(thing)halo moon$(), massive in the sky, alters the surface: ordinary monsters vanish, leaving only slimes behind."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Blood Moon",
+      "text": "If a storm doesn't stop during the day, get ready: a $(thing)blood moon$() is coming that night.$(br2)At dusk, relentless waves of aggressive enemies will track you from massive distances. Barricade yourself in and hold out until dawn."
     }
   ]
 }

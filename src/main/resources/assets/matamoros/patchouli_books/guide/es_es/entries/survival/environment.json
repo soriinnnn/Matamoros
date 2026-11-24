@@ -7,7 +7,26 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Cuando cae el sol, la oscuridad es profunda y opresiva.$(br2)Al anochecer, tu visibilidad y el peligro que te acecha dependen de lo que haya en el cielo."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Fases lunares",
+      "text": "En $(thing)luna nueva$() la noche es cerrada, pero los monstruos están debilitados y solo te ven de cerca.$(br2)Con $(thing)luna llena$() el cielo ilumina el terreno, pero los enemigos son más peligrosos y te detectan desde muy lejos."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Lunas especiales",
+      "text": "A veces el ciclo se rompe y el cielo cambia por completo las reglas de la noche.$(br2)La $(thing)luna azul$() trae paz total: el cielo se aclara, no aparecen monstruos y surgen animales de granja a tu alrededor. Aprovéchala."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "La $(thing)luna de cosecha$() es una noche de abundancia en la que tus cultivos crecen mucho más rápido de lo habitual.$(br2)La $(thing)luna con halo$(), inmensa en el cielo, altera la superficie: los monstruos habituales desaparecen y solo encontrarás slimes."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Luna de sangre",
+      "text": "Si una tormenta no para durante el día, prepárate: esa noche habrá $(thing)luna de sangre$().$(br2)Al anochecer llegarán oleadas continuas de enemigos agresivos que te rastrean desde enormes distancias. Atrinchérate y aguanta hasta el alba."
     }
   ]
 }

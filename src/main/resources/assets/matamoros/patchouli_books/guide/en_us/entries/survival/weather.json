@@ -7,7 +7,16 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Bad weather is frequent here and lasts longer than usual.$(br2)Staying in the rain slows your work and empties your stomach far faster. Get under a roof: the toll disappears instantly."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Storms",
+      "text": "Thunderstorms are deadly. Lightning strikes often around you, and sometimes comes straight for you.$(br2)Going outside is pushing your luck, though a roof or a shallow cave won't keep you safe either."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "You only have two safe ways to avoid lightning:$(br2)- Take shelter deep underground.$(br)- Place a $(item)lightning rod$() near your base to draw the strikes and protect both your life and your buildings."
     }
   ]
 }
