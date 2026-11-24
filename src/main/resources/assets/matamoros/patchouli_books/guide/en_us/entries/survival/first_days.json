@@ -15,7 +15,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "If you're lucky enough to get a blue moon that first night, no monsters will spawn either. Make the most of it.$(br2)With that out of the way, let's get practical: what you need to know and do from the very start."
+      "text": "If you're lucky enough to get a $(thing)blue moon$() that first night, no monsters will spawn either. Make the most of it.$(br2)With that out of the way, let's get practical: what you need to know and do from the very start."
     },
     {
       "type": "patchouli:text",
@@ -28,11 +28,11 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Early on, stick to leather and don't press your luck with spiders.$(br2)Once that's sorted, head to rivers, lakes, or coasts for $(item)gravel$(). Right now, it's your most valuable resource.$(br2)When dug, it often breaks apart into raw materials instead of dropping whole."
+      "text": "Early on, stick to leather and don't press your luck with spiders.$(br2)Once that's sorted, head to rivers, lakes, or coasts for $(thing)gravel$(). Right now, it's your most valuable resource.$(br2)When dug, it often breaks apart into raw materials instead of dropping whole."
     },
     {
       "type": "patchouli:text",
-      "text": "Digging through $(item)gravel$() can turn up:$(br2)- $(item)Flint Shards$()$(br)- $(item)Flint$()$(br)- $(item)Copper Nuggets$()$(br)- $(item)Silver Nuggets$()$(br2)Flint and its shards will form the backbone of your first tools."
+      "text": "Digging through $(thing)gravel$() can turn up:$(br2)- $(item)Flint Shards$()$(br)- $(item)Flint$()$(br)- $(item)Copper Nuggets$()$(br)- $(item)Silver Nuggets$()$(br2)Flint and its shards will form the backbone of your first tools."
     },
     {
       "type": "patchouli:text",

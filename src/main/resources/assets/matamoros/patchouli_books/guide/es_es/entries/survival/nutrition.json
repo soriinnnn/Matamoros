@@ -7,7 +7,34 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Aquí comer no es un detalle menor: es lo único que te mantiene en pie.$(br2)Correr, saltar o minar te desgastan mucho más rápido de lo habitual. Si dejas que el hambre apriete demasiado, ni siquiera podrás correr."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Curarte también pasa factura. Recuperar fuerzas de forma natural ya es lento de por sí, y además consume una gran parte de tus reservas.$(br2)Si pretendes aguantar herido y con el estómago vacío, no durarás mucho."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Nutrición",
+      "text": "Llenar el estómago no basta. La carne te quita el hambre, pero no aporta los $(thing)nutrientes vegetales$() que tu cuerpo gasta sin parar.$(br2)Comer carroña —$(item)carne podrida$(), $(item)ojos de araña$() o $(item)patatas venenosas$()— empeorará aún más tus reservas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Para mantenerte sano necesitas alimentos de origen vegetal, aunque no todos rinden igual:$(br2)- Las $(item)bayas$() y la $(item)fruta$() apenas te sacan de un apuro.$(br)- Las $(item)verduras$() y platos cocinados aguantan bastante más.$(br)- Las $(item)sopas$(), $(item)guisos$() y $(item)ensaladas$() son lo que de verdad te nutre."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Desnutrición",
+      "text": "Si descuidas tu dieta demasiado tiempo, caerás en la $(thing)desnutrición$().$(br2)Tu curación se volverá desesperantemente lenta y cualquier esfuerzo te agotará mucho antes. Si sigues ignorándola, el problema irá a peor."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Cuidado con el dulce",
+      "text": "Tampoco te confíes con lo dulce. El $(thing)azúcar$() se acumula en silencio en tu cuerpo cada vez que abusas de él.$(br2)$(item)Tartas$(), $(item)pasteles$() y $(item)galletas$() son los peores culpables, aunque atiborrarte de $(item)fruta$() o $(item)bayas$() también acaba sumando."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Si cruzas el límite, tu cuerpo responderá con ataques repentinos: $(effect)náuseas$(), $(effect)envenenamiento$() y $(effect)debilidad$().$(br2)En los peores casos puedes llegar a quedarte $(effect)ciego$() durante un buen rato. Equilibra lo que comes y deja los dulces para momentos puntuales."
     }
   ]
 }

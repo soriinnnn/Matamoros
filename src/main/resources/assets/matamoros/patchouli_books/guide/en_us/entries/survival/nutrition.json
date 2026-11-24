@@ -7,7 +7,34 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Eating isn't a minor detail out here—it's the only thing keeping you on your feet.$(br2)Running, jumping, and mining drain you far faster than usual. Let hunger get the better of you, and you won't even be able to sprint."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Healing takes its toll, too. Recovering naturally is slow enough as it is, and it burns through a heavy share of your reserves.$(br2)If you plan on pushing through wounded and on an empty stomach, you won't last long."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Nutrition",
+      "text": "Filling your stomach isn't enough. Meat takes the edge off your hunger, but it doesn't provide the $(thing)plant nutrients$() your body constantly burns through.$(br2)Eating carrion—$(item)rotten flesh$(), $(item)spider eyes$(), or $(item)poisonous potatoes$()—will drag your reserves down even further."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "To stay healthy, you need plant-based food, though not all of it goes as far:$(br2)- $(item)Berries$() and $(item)fruit$() will barely tide you over.$(br)- $(item)Vegetables$() and cooked dishes hold up much better.$(br)- $(item)Soups$(), $(item)stews$(), and $(item)salads$() are what actually keep you nourished."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Malnutrition",
+      "text": "Neglect your diet for too long, and $(thing)malnutrition$() will set in.$(br2)Your healing will slow to a crawl, and any exertion will wear you out much faster. Keep ignoring it, and things will only get worse."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Easy on the Sweets",
+      "text": "Don't get careless with sweets, either. $(thing)Sugar$() builds up quietly in your system every time you overdo it.$(br2)$(item)Pies$(), $(item)cakes$(), and $(item)cookies$() are the worst offenders, though stuffing yourself with $(item)fruit$() and $(item)berries$() adds up too."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Push past your limit, and your body will hit back with sudden bouts of $(effect)nausea$(), $(effect)poisoning$(), and $(effect)weakness$().$(br2)In the worst cases, you can even go $(effect)blind$() for a good stretch. Balance what you eat and save the sweets for rare occasions."
     }
   ]
 }
