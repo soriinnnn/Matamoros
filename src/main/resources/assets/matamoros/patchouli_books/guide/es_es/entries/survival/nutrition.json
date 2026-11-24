@@ -1,0 +1,12 @@
+{
+  "name": "Llenar el estómago",
+  "icon": "matamoros:vegetable_soup",
+  "category": "matamoros:survival",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Los primeros días",
+  "icon": "minecraft:flint",
+  "category": "matamoros:survival",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": ""
+    }
+  ]
+}

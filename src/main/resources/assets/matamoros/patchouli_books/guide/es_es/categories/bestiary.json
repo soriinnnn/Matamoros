@@ -1,6 +1,6 @@
 {
   "name": "Bestiario",
   "description": "Conocer lo que te acecha es media batalla ganada: qué criaturas rondan de noche, cómo atacan los depredadores y cuándo conviene huir.",
-  "icon": "minecraft:skeleton_skull",
+  "icon": "minecraft:zombie_head",
   "sortnum": 4
 }

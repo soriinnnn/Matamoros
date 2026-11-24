@@ -1,0 +1,12 @@
+{
+  "name": "El precio de morir",
+  "icon": "minecraft:skeleton_skull",
+  "category": "matamoros:survival",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": ""
+    }
+  ]
+}

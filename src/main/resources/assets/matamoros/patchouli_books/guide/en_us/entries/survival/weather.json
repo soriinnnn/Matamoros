@@ -1,0 +1,12 @@
+{
+  "name": "Facing the Elements",
+  "icon": "minecraft:campfire",
+  "category": "matamoros:survival",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": ""
+    }
+  ]
+}
