@@ -1,0 +1,13 @@
+{
+  "name": "End",
+  "icon": "minecraft:end_stone",
+  "category": "matamoros:dimensions",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": ""
+    }
+  ]
+}

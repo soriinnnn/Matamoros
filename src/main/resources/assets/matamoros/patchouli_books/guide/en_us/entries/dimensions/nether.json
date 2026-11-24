@@ -1,0 +1,13 @@
+{
+  "name": "Nether",
+  "icon": "minecraft:netherrack",
+  "category": "matamoros:dimensions",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": ""
+    }
+  ]
+}

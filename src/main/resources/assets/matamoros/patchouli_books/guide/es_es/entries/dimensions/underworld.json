@@ -1,0 +1,13 @@
+{
+  "name": "Inframundo",
+  "icon": "minecraft:deepslate",
+  "category": "matamoros:dimensions",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": ""
+    }
+  ]
+}

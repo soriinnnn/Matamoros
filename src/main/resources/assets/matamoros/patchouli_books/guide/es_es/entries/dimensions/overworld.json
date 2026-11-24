@@ -1,0 +1,13 @@
+{
+  "name": "Superficie",
+  "icon": "minecraft:grass_block",
+  "category": "matamoros:dimensions",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": ""
+    }
+  ]
+}
