@@ -7,7 +7,19 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Morir aquí tiene consecuencias, aunque el mundo te perdona una sola vez.$(br2)Tu primera muerte no te costará nada. A partir de la segunda, el castigo dependerá de tu $(thing)experiencia$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Si mueres con muy poca experiencia, la perderás y soltarás todo tu equipo donde caigas.$(br2)Cuando ya has empezado a crecer, conservas el inventario, pero pierdes toda tu experiencia y tu cuerpo vuelve a ser tan débil como al principio."
+    },  
+    {
+      "type": "patchouli:text",
+      "text": "Solo al superar tu máximo potencial evitas volver a cero: conservas el equipo y solo pagas un pequeño tributo de experiencia.$(br2)Si renaces sin experiencia, despertarás $(effect)débil$(), pero con unos instantes de $(effect)rapidez$() y $(effect)protección contra el fuego$() para ponerte a salvo."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Cada caída tras la primera deja huella en el mundo.$(br2)El $(thing)dragón$() absorbe tu espíritu cada vez que mueres y se hace más fuerte. Si acumulas demasiadas muertes, ni siquiera los $(thing)endermen$() esperarán a que los mires para atacarte."
     }
   ]
 }

@@ -33,8 +33,9 @@ public final class PlayerDeathHandler {
         }
         WorldDeathData data = WorldDeathData.get(player.serverLevel());
         data.incrementDeaths();
-        if (!data.isDragonKilled()) {
-            playGlobalDeathSound(player, DeathSoundType.fromDeaths(data.getDeaths()));
+        DeathSoundType type = DeathSoundType.fromDeaths(data.getDeaths());
+        if (!data.isDragonKilled() || type == DeathSoundType.ENDER_MAN) {
+            playGlobalDeathSound(player, type);
         }
     }
 

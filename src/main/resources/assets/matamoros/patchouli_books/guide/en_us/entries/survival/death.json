@@ -7,7 +7,19 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Dying here has consequences, though the world forgives you once.$(br2)Your first death won't cost you a thing. From the second onward, the price depends on your $(thing)experience$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "If you die with very little experience, you'll lose it and drop all your gear where you fall.$(br2)Once you've started to grow, you keep your inventory, but lose all your experience and your body becomes just as weak as at the start."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Only past your full potential do you avoid starting over: you keep your gear and pay a small toll in experience.$(br2)If you wake with none, you'll feel $(effect)weak$(), but get a brief burst of $(effect)speed$() and $(effect)fire protection$() to reach safety."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Every fall after the first leaves its mark on the world.$(br2)The $(thing)dragon$() absorbs your spirit each time you die and grows stronger. Rack up too many deaths, and even $(thing)endermen$() won't wait for you to look at them before attacking."
     }
   ]
 }
