@@ -17,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vazkii.patchouli.client.book.BookContentsBuilder;
 import vazkii.patchouli.client.book.BookEntry;
+import vazkii.patchouli.client.book.page.PageCrafting;
 import vazkii.patchouli.client.book.page.abstr.PageSimpleProcessingRecipe;
 import vazkii.patchouli.client.book.page.abstr.PageWithText;
 
@@ -51,6 +52,10 @@ public abstract class PageDoubleRecipeMixin<T> extends PageWithText {
 
 	@Inject(method = "build", at = @At("TAIL"))
 	private void matamoros$build$loadExtraRecipes(Level level, BookEntry entry, BookContentsBuilder builder, int pageNum, CallbackInfo ci) {
+		if ((Object) this instanceof PageCrafting) {
+			this.title2 = Component.literal("-");
+			return;
+		}
 		if (!((Object) this instanceof PageSimpleProcessingRecipe<?>)) {
 			return;
 		}

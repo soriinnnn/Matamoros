@@ -7,7 +7,151 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "A good meal is essential to survive in this world; simply filling your stomach with whatever is at hand is not enough.$(br2)Combining ingredients lets you prepare heartier dishes, some even with very useful effects."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Getting Started",
+      "text": "Many recipes start with ingredients that are already sliced, cooked, or prepared. Keeping them on hand makes it easier to put together more complete dishes, though several work well on their own too."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:sugar_from_sugar_cane",
+      "recipe2": "matamoros:rice_bowl"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:bread",
+      "recipe2": "matamoros:cabbage_leaf_from_cabbage"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:melon_slices_from_melon",
+      "recipe2": "matamoros:pumpkin_slices_from_pumpkin"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:cheese_from_milk",
+      "recipe2": "matamoros:cheese_from_milk_bucket"
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "minecraft:baked_potato",
+      "recipe2": "matamoros:fried_egg_from_smelting",
+      "recipe3": "matamoros:cooked_rice_from_smelting",
+      "recipe4": "minecraft:dried_kelp_from_smelting"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "For the Road",
+      "text": "Practical and easy to carry when setting out on a journey. They combine different ingredients into convenient portions that fill you up without any fuss."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:barbecue_stick",
+      "recipe2": "matamoros:egg_sandwich"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:chicken_sandwich",
+      "recipe2": "matamoros:bacon_sandwich"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:mutton_wrap",
+      "recipe2": "matamoros:hamburger"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:tropical_fish_roll",
+      "recipe2": "matamoros:kelp_roll"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:kelp_roll_slices_from_kelp_roll"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Fresh Dishes",
+      "text": "Quick, light combinations when you need something simple. While fruit salad helps you heal little by little, Nether salad does not always sit well with the stomach."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:fruit_salad",
+      "recipe2": "matamoros:mixed_salad"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:nether_salad"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Soups and Stews",
+      "text": "The heartiest dishes to come out of the kitchen. A good hot bowl truly fills you up and keeps hunger at bay for much longer."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:fried_rice",
+      "recipe2": "matamoros:chicken_soup"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:vegetable_soup",
+      "recipe2": "matamoros:fish_stew"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:pumpkin_soup",
+      "recipe2": "minecraft:rabbit_stew_from_brown_mushroom"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:beetroot_soup",
+      "recipe2": "minecraft:mushroom_stew"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Cookies",
+      "text": "Easy to make and easy to carry. They won't nourish you like a proper meal, though it never hurts to keep a few on hand."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:cookie",
+      "recipe2": "matamoros:honey_cookie"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:sweet_berry_cookie",
+      "recipe2": "matamoros:blue_berry_cookie"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:glow_berry_cookie"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Pies and Desserts",
+      "text": "Beyond brightening the table, many of these treats are surprisingly practical. Most pies quicken your pace for a short while, and a melon popsicle helps you endure fire and heat."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:cake",
+      "recipe2": "minecraft:pumpkin_pie"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:apple_pie",
+      "recipe2": "matamoros:chocolate_pie"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:sweet_berry_cheesecake",
+      "recipe2": "matamoros:blue_berry_cheesecake"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:glow_berry_cheesecake",
+      "recipe2": "matamoros:melon_popsicle"
     }
   ]
 }

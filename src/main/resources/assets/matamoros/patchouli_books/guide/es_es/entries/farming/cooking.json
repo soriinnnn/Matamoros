@@ -43,8 +43,8 @@
     },
     {
       "type": "patchouli:text",
-      "title": "Bocadillos y rollitos",
-      "text": "Prácticos y fáciles de llevar encima. Los bocadillos, brochetas y rollitos sacian bien el hambre sin obligarte a detenerte durante una larga travesía."
+      "title": "Para el camino",
+      "text": "Prácticos y fáciles de llevar encima cuando sales de viaje. Combinan distintos ingredientes en raciones cómodas que sacian bien sin complicaciones."
     },
     {
       "type": "patchouli:crafting",
@@ -58,8 +58,8 @@
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "matamoros:hamburger",
-      "recipe2": "matamoros:mutton_wrap"
+      "recipe": "matamoros:mutton_wrap",
+      "recipe2": "matamoros:hamburger"
     },
     {
       "type": "patchouli:crafting",
@@ -72,8 +72,8 @@
     },
     {
       "type": "patchouli:text",
-      "title": "Ensaladas",
-      "text": "Platos frescos y rápidos servidos en cuenco. La macedonia ayuda a recuperar fuerzas poco a poco, aunque conviene tener cuidado con la ensalada del Nether: puede revolver el estómago."
+      "title": "Platos frescos",
+      "text": "Combinaciones rápidas y ligeras para salir del paso. Mientras la macedonia ayuda a sanar poco a poco, la ensalada del Nether no siempre sienta bien al estómago."
     },
     {
       "type": "patchouli:crafting",
@@ -87,7 +87,7 @@
     {
       "type": "patchouli:text",
       "title": "Sopas y guisos",
-      "text": "Los platos más contundentes del fogón. Una buena sopa caliente o un guiso mantienen el hambre a raya durante mucho más tiempo, ideales para largas jornadas lejos del refugio."
+      "text": "Los platos más contundentes de la cocina. Un buen cuenco caliente llena de verdad y mantiene el hambre a raya durante mucho más tiempo."
     },
     {
       "type": "patchouli:crafting",
@@ -102,21 +102,17 @@
     {
       "type": "patchouli:crafting",
       "recipe": "matamoros:pumpkin_soup",
-      "recipe2": "minecraft:rabbit_stew"
+      "recipe2": "minecraft:rabbit_stew_from_brown_mushroom"
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "minecraft:mushroom_stew",
-      "recipe2": "minecraft:beetroot_soup"
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "minecraft:suspicious_stew"
+      "recipe": "minecraft:beetroot_soup",
+      "recipe2": "minecraft:mushroom_stew"
     },
     {
       "type": "patchouli:text",
       "title": "Galletas",
-      "text": "Bocados pequeños y dulces, sencillos de preparar en buena cantidad. No sustituyen una comida completa, pero siempre vienen bien para matar el gusanillo."
+      "text": "Fáciles de preparar y de llevar encima. No alimentan como un plato de verdad, aunque nunca está de más tener unas cuantas a mano."
     },
     {
       "type": "patchouli:crafting",
@@ -135,7 +131,7 @@
     {
       "type": "patchouli:text",
       "title": "Tartas y postres",
-      "text": "Además de alegrar la mesa, estos dulces guardan propiedades útiles. Muchas de estas tartas dan un breve impulso de ligereza al caminar, mientras que el helado de sandía ayuda a resistir el fuego y el calor extremo."
+      "text": "Más allá de alegrar la mesa, muchos de estos postres resultan muy prácticos. Casi todas las tartas aligeran el paso durante unos instantes, y el helado de sandía ayuda a soportar el fuego y el calor."
     },
     {
       "type": "patchouli:crafting",
