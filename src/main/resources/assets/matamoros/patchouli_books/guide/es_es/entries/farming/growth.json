@@ -1,0 +1,13 @@
+{
+  "name": "Crecimiento",
+  "icon": "minecraft:dirt",
+  "category": "matamoros:farming",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": ""
+    }
+  ]
+}

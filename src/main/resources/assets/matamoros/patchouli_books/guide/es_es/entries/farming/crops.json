@@ -1,0 +1,97 @@
+{
+  "name": "Semillas y cultivos",
+  "icon": "minecraft:wheat",
+  "category": "matamoros:farming",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Cultivar la tierra empieza antes de la cosecha: primero hay que hallar semillas y saber qué pide cada planta.$(br2)Cada una tiene su propio ritmo, pero con paciencia todas acaban dando fruto."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:wheat",
+      "title": "Trigo",
+      "text": "Las semillas de $(item)trigo$() aparecen con facilidad al despejar la hierba. Con él aseguras el pan de cada día y el sustento del ganado."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:beetroot",
+      "title": "Remolacha",
+      "text": "Las semillas de $(item)remolacha$() también pueden obtenerse al cortar la hierba. Es un cultivo sencillo y fiable, útil tanto en la cocina como para elaborar tintes."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "matamoros:tomato",
+      "title": "Tomate",
+      "text": "Sus semillas se esconden entre la hierba, aunque también pueden sacarse del propio fruto. Además de aportar frescura a la cocina, el $(item)tomate$() vuelve a brotar tras la cosecha."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "matamoros:cabbage",
+      "title": "Col",
+      "text": "Las semillas de $(item)col$() también aparecen al cortar la hierba. Es una hortaliza muy agradecida en la cocina, cuyas hojas sirven de base para ensaladas, sopas y bocadillos."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:carrot",
+      "title": "Zanahoria",
+      "text": "La $(item)zanahoria$() se planta directamente en tierra arada, sin semillas aparte. Suele encontrarse en aldeas o cofres perdidos, y resulta muy valiosa tanto en la cocina como para criar animales."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:potato",
+      "title": "Patata",
+      "text": "Al igual que la zanahoria, la $(item)patata$() se planta directamente en tierra arada. Se consigue explorando aldeas o cofres y ofrece cosechas generosas ideales para llenar la despensa."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "matamoros:onion",
+      "title": "Cebolla",
+      "text": "La $(item)cebolla$() se planta directamente sobre tierra arada y da sabor a multitud de recetas. Suele hallarse explorando aldeas, minas abandonadas y antiguas mazmorras."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "matamoros:rice",
+      "title": "Arroz",
+      "text": "A diferencia de otros cultivos, el $(item)arroz$() crece sumergido en agua poco profunda, sobre fondos de tierra, arena, grava o arcilla. Puedes encontrarlo en aldeas, naufragios y mazmorras."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:pumpkin",
+      "title": "Calabaza",
+      "text": "La $(item)calabaza$() tarda más en madurar que otros cultivos, pero recompensa la espera. Al cortarla en rodajas sirve tanto para preparar sopas como para obtener nuevas semillas."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:melon",
+      "title": "Sandía",
+      "text": "Aunque crece con calma, la $(item)sandía$() se cosecha siempre entera, lo que facilita guardarla y llevarla contigo. Basta cortarla en rodajas para disfrutar de un bocado refrescante."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:sweet_berries",
+      "title": "Bayas rojas",
+      "text": "Las $(item)bayas rojas$() crecen en arbustos que siguen dando fruto tras cada cosecha. Tardan en madurar, pero apenas requieren cuidados una vez plantadas."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "matamoros:blue_berry",
+      "title": "Bayas azules",
+      "text": "Fáciles de encontrar en bosques y prados, las $(item)bayas azules$() crecen en arbustos de maduración lenta. Una vez trasplantadas cerca de tu refugio, apenas piden cuidados."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:sugar_cane",
+      "title": "Caña de azúcar",
+      "text": "La $(item)caña de azúcar$() necesita crecer junto al agua para prosperar. Es un recurso esencial, clave para elaborar tanto azúcar como papel."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:cocoa_beans,minecraft:kelp,minecraft:brown_mushroom,minecraft:red_mushroom",
+      "title": "Otras plantas",
+      "text": "Más allá de los típicos cultivos, el $(item)cacao$(), las $(item)algas$() y las $(item)setas$() ofrecen sabores distintos que amplían tus posibilidades en la cocina."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Cocina",
+  "icon": "minecraft:bowl",
+  "category": "matamoros:farming",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": ""
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "name": "Seeds and Crops",
+  "icon": "minecraft:wheat",
+  "category": "matamoros:farming",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Working the land begins before the harvest: first you must find seeds and learn what each plant needs.$(br2)Each has its own pace, but with patience they all bear fruit."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:wheat",
+      "title": "Wheat",
+      "text": "$(item)Wheat$() seeds are easily found by clearing grass. With it, you secure your daily bread and feed for your livestock."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:beetroot",
+      "title": "Beetroot",
+      "text": "$(item)Beetroot$() seeds can also be gathered by cutting grass. It is a simple and reliable crop, useful both in the kitchen and for making dyes."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "matamoros:tomato",
+      "title": "Tomato",
+      "text": "Its seeds hide among the grass, though they can also be taken from the fruit itself. Besides bringing freshness to the kitchen, the $(item)tomato$() grows back after being harvested."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "matamoros:cabbage",
+      "title": "Cabbage",
+      "text": "$(item)Cabbage$() seeds also turn up when cutting grass. It is a rewarding vegetable in the kitchen, with leaves that form the base for salads, soups, and sandwiches."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:carrot",
+      "title": "Carrot",
+      "text": "The $(item)carrot$() is planted directly into tilled soil, with no separate seeds. Usually found in villages or forgotten chests, it is just as valuable in the kitchen as it is for breeding animals."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:potato",
+      "title": "Potato",
+      "text": "Much like the carrot, the $(item)potato$() is planted directly into tilled soil. Found while exploring villages or chests, it yields generous harvests ideal for stocking your pantry."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "matamoros:onion",
+      "title": "Onion",
+      "text": "The $(item)onion$() is planted directly in tilled soil and lends flavor to countless recipes. It is usually found by exploring villages, abandoned mineshafts, and ancient dungeons."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "matamoros:rice",
+      "title": "Rice",
+      "text": "Unlike other crops, $(item)rice$() grows submerged in shallow water, rooted in dirt, sand, gravel, or clay. You can find it in villages, shipwrecks, and dungeons."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:pumpkin",
+      "title": "Pumpkin",
+      "text": "The $(item)pumpkin$() takes longer to mature than other crops, but it rewards the wait. Cut into slices, it can be used both to make soups and to gather new seeds."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:melon",
+      "title": "Melon",
+      "text": "Though it grows slowly, the $(item)melon$() is always harvested whole, making it easy to store and carry with you. Simply slice it up to enjoy a refreshing bite."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:sweet_berries",
+      "title": "Red Berries",
+      "text": "$(item)Red berries$() grow on bushes that keep bearing fruit after each harvest. They take time to ripen, yet need little care once planted."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "matamoros:blue_berry",
+      "title": "Blue Berries",
+      "text": "Easy to find in forests and meadows, $(item)blue berries$() grow on slow-ripening bushes. Once transplanted near your shelter, they require very little care."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:sugar_cane",
+      "title": "Sugar Cane",
+      "text": "$(item)Sugar cane$() needs to grow beside water to thrive. It is an essential resource, key to making both sugar and paper."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:cocoa_beans,minecraft:kelp,minecraft:brown_mushroom,minecraft:red_mushroom",
+      "title": "Other Plants",
+      "text": "Beyond the usual crops, $(item)cocoa$(), $(item)kelp$(), and $(item)mushrooms$() offer distinct flavors that expand your possibilities in the kitchen."
+    }
+  ]
+}

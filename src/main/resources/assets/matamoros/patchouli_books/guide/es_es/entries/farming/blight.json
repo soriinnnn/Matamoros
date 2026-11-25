@@ -1,0 +1,13 @@
+{
+  "name": "Plagas",
+  "icon": "minecraft:bone_meal",
+  "category": "matamoros:farming",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": ""
+    }
+  ]
+}
