@@ -1,5 +1,5 @@
 {
-  "name": "Blight",
+  "name": "Crop Blight",
   "icon": "minecraft:bone_meal",
   "category": "matamoros:farming",
   "sortnum": 2,
@@ -7,7 +7,16 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Nights under a $(thing)blood moon$() bring a silent threat to the fields: a blight capable of sickening your crops.$(br2)It is easy to spot, as affected plants lose their color and take on a withered, sickly appearance."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "As long as the blight lasts, the crop stops growing, and if left untreated, it will eventually die altogether.$(br2)Pulling it up before curing it does no good either: you will lose the entire plant without salvaging even its seeds."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The Remedy",
+      "text": "Fortunately, the blight can be cured. Applying $(item)bone meal$() to a sick crop restores its health instantly, allowing it to resume growing.$(br2)At dawn after a $(thing)blood moon$(), it is wise to inspect your fields before it is too late."
     }
   ]
 }

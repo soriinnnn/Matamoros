@@ -1,5 +1,5 @@
 {
-  "name": "Plagas",
+  "name": "Plagas del campo",
   "icon": "minecraft:bone_meal",
   "category": "matamoros:farming",
   "sortnum": 2,
@@ -7,7 +7,16 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Las noches de $(thing)luna de sangre$() traen consigo una amenaza silenciosa para el campo: una plaga capaz de enfermar tus sembrados.$(br2)Es fácil de detectar, pues las plantas afectadas pierden el color y adoptan un aspecto marchito y enfermizo."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Mientras dure el mal, el cultivo deja de crecer y, si no se atiende a tiempo, acaba muriendo por completo.$(br2)Tampoco sirve de nada arrancarlo antes de curarlo: perderás la planta entera sin rescatar siquiera sus semillas."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "El remedio",
+      "text": "Por suerte, la plaga tiene cura. Aplicar $(item)polvo de hueso$() sobre un cultivo enfermo le devuelve la salud al instante para que pueda retomar su crecimiento.$(br2)Al amanecer tras una $(thing)luna de sangre$(), conviene revisar el huerto antes de que sea tarde."
     }
   ]
 }
