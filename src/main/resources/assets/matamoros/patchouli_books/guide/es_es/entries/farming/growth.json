@@ -1,5 +1,5 @@
 {
-  "name": "Crecimiento",
+  "name": "Cuidado de la tierra",
   "icon": "minecraft:dirt",
   "category": "matamoros:farming",
   "sortnum": 1,
@@ -7,7 +7,21 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Cualquier cultivo necesita dos cosas para salir adelante: agua que mantenga la tierra húmeda y luz directa del sol.$(br2)Bajo techo o en la penumbra de una cueva, ninguna planta prospera y acaba marchitándose."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "El arroz no es una excepción: el agua donde crece también debe recibir luz solar.$(br2)Aun en buenas condiciones, nada madura de un día para otro. Tanto los cultivos como los árboles tardan tiempo en crecer y exigen paciencia."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Abonar la tierra",
+      "text": "El $(item)estiércol$() del ganado acorta esa espera: aplicado sobre la tierra arada o el cultivo, enriquece el suelo de forma permanente mientras no se pise ni se rompa.$(br2)El $(item)polvo de hueso$(), por su parte, permite forzar directamente el crecimiento."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Recoger la cosecha",
+      "text": "Cuando los cultivos estén maduros y sanos, una $(item)azada$() ahorra tiempo y esfuerzo: de una sola pasada recoge la cosecha y deja el terreno sembrado de nuevo."
     }
   ]
 }

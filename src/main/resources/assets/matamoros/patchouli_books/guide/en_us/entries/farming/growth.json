@@ -1,5 +1,5 @@
 {
-  "name": "Growth",
+  "name": "Growing Conditions",
   "icon": "minecraft:dirt",
   "category": "matamoros:farming",
   "sortnum": 1,
@@ -7,7 +7,21 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Any crop needs two things to thrive: water to keep the soil moist and direct sunlight.$(br2)Under a roof or in the gloom of a cave, plants cannot thrive and will eventually wither."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Rice is no exception: the water it grows in must also receive sunlight.$(br2)Even under good conditions, nothing matures overnight. Both crops and trees take time to grow and demand patience."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Fertilizing the Soil",
+      "text": "$(item)Manure$() from livestock shortens that wait: applied to tilled soil or directly onto a crop, it enriches the ground permanently as long as it is not trampled or broken.$(br2)$(item)Bone meal$(), on the other hand, can be used to force growth directly."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Gathering the Harvest",
+      "text": "Once your crops are mature and healthy, a $(item)hoe$() saves both time and effort: in a single sweep, it gathers the harvest and leaves the ground freshly sown."
     }
   ]
 }
