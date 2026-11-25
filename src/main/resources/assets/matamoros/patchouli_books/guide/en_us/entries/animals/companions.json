@@ -1,8 +1,37 @@
 {
-  "name": "Companions and Mounts",
+  "name": "Loyal Company",
   "icon": "minecraft:saddle",
   "category": "matamoros:animals",
   "sortnum": 3,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Beyond livestock, there are animals capable of accompanying you on your travels.$(br2)Wolves, cats, and parrots can be tamed to go with you wherever you roam."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Mounts",
+      "text": "If you want to travel faster or haul cargo, you can also tame horses, donkeys, mules, camels, and llamas.$(br2)The only ones that cannot be tamed are trader llamas."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Gear and Armor",
+      "text": "To ride, you can craft your own $(item)saddle$().$(br2)Horses can also equip leather, copper, iron, gold, or mithril armor, and even upgrade mithril armor to netherite at a smithing table."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:saddle",
+      "recipe2": "matamoros:iron_horse_armor"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Wolves can also wear their own $(item)wolf armor$().$(br2)It provides steady protection that does not break from taking hits, and you can take it apart if you need to recover armadillo scutes."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:wolf_armor",
+      "recipe2": "matamoros:armadillo_scute_from_wolf_armor"
+    }
+  ]
 }

@@ -1,8 +1,37 @@
 {
-  "name": "Compañeros y monturas",
+  "name": "Fiel compañía",
   "icon": "minecraft:saddle",
   "category": "matamoros:animals",
   "sortnum": 3,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Más allá del ganado, hay animales capaces de acompañarte en tus viajes.$(br2)Los lobos, gatos y loros pueden domesticarse para ir contigo allá donde vayas."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Monturas",
+      "text": "Si buscas desplazarte más rápido o llevar carga, también puedes domesticar caballos, burros, mulas, camellos y llamas.$(br2)Las únicas que no se dejan domesticar son las llamas de los comerciantes."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Equipo y armaduras",
+      "text": "Para cabalgar puedes fabricar tu propia $(item)montura$().$(br2)Los caballos además pueden equipar armaduras de cuero, cobre, hierro, oro o mitril, e incluso mejorar la de mitril a netherita en la mesa de herrería."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:saddle",
+      "recipe2": "matamoros:iron_horse_armor"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Los lobos también pueden llevar su propia $(item)armadura de lobo$().$(br2)Ofrece una protección estable que no se rompe al recibir golpes, y puedes deshacerla si necesitas recuperar escamas de armadillo."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:wolf_armor",
+      "recipe2": "matamoros:armadillo_scute_from_wolf_armor"
+    }
+  ]
 }
