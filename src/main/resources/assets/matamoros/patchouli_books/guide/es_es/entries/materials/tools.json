@@ -7,7 +7,59 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Dominar un metal es solo la mitad del camino; lo que importa es en qué decides forjarlo.$(br2)Cada herramienta y arma cumple un propósito concreto en el trabajo y en el combate."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Daga",
+      "item": "matamoros:iron_dagger",
+      "text": "Ligera y de corto alcance, la $(item)daga$() permite asestar golpes muy rápidos. Su filo está pensado para la caza, infligiendo un daño mucho mayor a los animales."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Espada",
+      "item": "minecraft:iron_sword",
+      "text": "Equilibrada y versátil, la $(item)espada$() marca el punto intermedio en combate. Sacrifica algo de rapidez para ofrecer un buen alcance y golpes más contundentes."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Hacha",
+      "item": "minecraft:iron_axe",
+      "text": "Pensada tanto para talar madera como para el combate, el $(item)hacha$() asesta tajos lentos pero brutales. Tiene algo menos de alcance, pero compensa con la fuerza de cada golpe."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Martillo",
+      "item": "matamoros:iron_hammer",
+      "text": "Pesado y contundente, el $(item)martillo$() destroza a los esqueletos con facilidad. Además, sirve para picar piedra y minerales, aunque a un ritmo algo más lento que un pico."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Pico",
+      "item": "minecraft:iron_pickaxe",
+      "text": "Imprescindible bajo tierra, el $(item)pico$() es la herramienta más rápida para quebrar piedra y extraer minerales. Forjarlo con los metales más duros te permitirá acceder a los yacimientos más resistentes."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Pala",
+      "item": "minecraft:iron_shovel",
+      "text": "Pensada para remover terrenos blandos, la $(item)pala$() despeja tierra, arena, grava y nieve con rapidez. Resulta esencial para allanar el terreno y abrir caminos sin perder tiempo."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Azada",
+      "item": "minecraft:iron_hoe",
+      "text": "Esencial para la agricultura, la $(item)azada$() permite labrar la tierra y preparar tus campos de cultivo. Además, despeja hojas, heno y otra vegetación con gran rapidez."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Propiedades especiales",
+      "text": "Algunos metales otorgan cualidades únicas al equipo. Las armas de $(item)plata$() infligen más daño a los no muertos y te bendicen con $(effect)regeneración$() al derrotarlos.$(br2)La $(item)azada de adamantio$(), más allá del campo, te otorga un breve estallido de $(effect)velocidad$() al usarla."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Uso y desgaste",
+      "text": "Cuanto más duro sea el material que picas, mayor será el desgaste de tu equipo.$(br2)Respetar la función de cada herramienta es igual de importante: usar la herramienta equivocada o combatir con una que no esté pensada para ello consumirá su durabilidad rápidamente."
     }
   ]
 }

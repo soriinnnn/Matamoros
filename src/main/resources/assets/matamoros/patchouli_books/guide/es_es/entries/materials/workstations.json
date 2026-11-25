@@ -12,13 +12,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "matamoros:flint_crafting_table",
-      "link_recipe": false,
       "text": "Tu primer paso será tallar una $(item)mesa de pedernal$() a mano con un $(item)cuchillo de pedernal$() y un $(item)tronco$(), lo que ampliará tu espacio de trabajo."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "matamoros:copper_crafting_table",
-      "link_recipe": false,
       "text": "Al dar el salto al metal, la $(item)mesa de cobre$() agiliza el trabajo y te permite moldear $(item)cobre$(), $(item)plata$() y $(item)oro$()."
     },
     {

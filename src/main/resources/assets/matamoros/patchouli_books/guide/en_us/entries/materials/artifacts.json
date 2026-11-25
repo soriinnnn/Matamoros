@@ -1,0 +1,13 @@
+{
+  "name": "Artifacts",
+  "icon": "minecraft:compass",
+  "category": "matamoros:materials",
+  "sortnum": 6,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": ""
+    }
+  ]
+}

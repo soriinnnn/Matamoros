@@ -37,6 +37,11 @@
       "type": "patchouli:crafting",
       "recipe": "matamoros:netherrack_furnace",
       "text": "En lo más alto está el $(item)horno de netherrack$(). Con $(item)varas de blaze$() trabaja al doble de velocidad y funde $(item)adamantio$() y $(item)escombros ancestrales$()."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Hornos especializados",
+      "text": "El $(item)alto horno$() y el $(item)ahumador$() equivalen a un horno de piedra, pero aprovechan mejor el calor para trabajar el doble de rápido.$(br2)A cambio, cada uno se limita a una única tarea: el alto horno solo funde minerales y el ahumador únicamente cocina comida."
     }
   ]
 }

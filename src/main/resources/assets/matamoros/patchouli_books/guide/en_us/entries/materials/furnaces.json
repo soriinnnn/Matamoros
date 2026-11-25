@@ -37,6 +37,11 @@
       "type": "patchouli:crafting",
       "recipe": "matamoros:netherrack_furnace",
       "text": "At the very top sits the $(item)netherrack furnace$(). With $(item)blaze rods$(), it works twice as fast and smelts $(item)adamantium$() and $(item)ancient debris$()."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Specialized Furnaces",
+      "text": "The $(item)blast furnace$() and the $(item)smoker$() match the capabilities of a stone furnace, but harness heat more efficiently to work twice as fast.$(br2)In return, each is restricted to a single task: the blast furnace only smelts ores, while the smoker exclusively cooks food."
     }
   ]
 }

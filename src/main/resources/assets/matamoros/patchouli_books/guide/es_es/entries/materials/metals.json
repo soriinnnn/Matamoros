@@ -7,7 +7,69 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Cada mineral exige una herramienta lo bastante dura para quebrarlo.$(br2)Para abrirte paso bajo tierra tendrás que mejorar tu equipo de forma progresiva, trabajando nuevos metales para poder extraer los yacimientos más resistentes."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "En la superficie encontrarás las menas habituales junto con la $(item)plata$(), pero los metales más codiciados se ocultan más allá.$(br2)Tendrás que adentrarte en las profundidades del $(thing)inframundo$() y en el $(thing)Nether$() para hallar los recursos más valiosos."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Cobre",
+      "item": "minecraft:copper_ingot",
+      "text": "El $(item)cobre$() será el primer metal que trabajes. Pese a ser un material temprano, ofrece una durabilidad notable para forjar tus primeras herramientas."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Plata",
+      "item": "matamoros:silver_ingot",
+      "text": "Tan maleable como el cobre, la $(item)plata$() posee una propiedad única que la vuelve letal contra los no muertos."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Oro",
+      "item": "minecraft:gold_ingot",
+      "text": "El $(item)oro$() destaca por su enorme afinidad con los encantamientos y por resultar indispensable en ciertas aplicaciones y recetas especiales."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Metal antiguo",
+      "item": "matamoros:ancient_metal_ingot",
+      "text": "Forjado por una civilización antigua, el $(item)metal antiguo$() no se extrae de la tierra: solo se consigue saqueando cofres del $(thing)inframundo$() o fundiendo la armadura de los $(thing)muertos vivientes$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Hierro",
+      "item": "minecraft:iron_ingot",
+      "text": "El $(item)hierro$() es un metal bastante duradero que marca un salto importante, ya que permite extraer y trabajar con la $(item)obsidiana$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Mitril",
+      "item": "matamoros:mithril_ingot",
+      "text": "Exclusivo del $(thing)inframundo$(), el $(item)mitril$() aparece a distintas alturas. Necesitarás hierro para extraerlo, pero sus herramientas permiten picar $(item)diamante$(), $(item)adamantio$() y $(item)escombros ancestrales$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Netherita",
+      "item": "minecraft:netherite_ingot",
+      "text": "Aleación de oro y escombros ancestrales del $(thing)Nether$(), la $(item)netherita$() refuerza el equipo de mitril y abre el camino para forjar el adamantio."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Adamantio",
+      "item": "matamoros:adamantium_ingot",
+      "text": "Oculto solo en las capas más profundas del $(thing)inframundo$(), el $(item)adamantio$() es el metal más duro y permite forjar las mejores armas y herramientas."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Piedras preciosas",
+      "text": "Más allá de los metales, las menas de $(item)diamante$() y $(item)esmeralda$() son demasiado frágiles para extraerlas de una pieza.$(br2)Al picarlas se quiebran en fragmentos que deberás reunir en una mesa de trabajo para recomponer la gema entera."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:emerald_from_shards",
+      "recipe2": "matamoros:diamond_from_shards"
     }
   ]
 }

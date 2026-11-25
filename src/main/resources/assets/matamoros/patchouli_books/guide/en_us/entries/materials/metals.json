@@ -7,7 +7,69 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Each ore requires a tool hard enough to break it.$(br2)To carve your way underground, you will need to upgrade your gear progressively, working new metals to mine the toughest deposits."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "On the surface, you will find the usual ores alongside $(item)silver$(), but the most coveted metals lie hidden beyond.$(br2)You will have to venture into the depths of the $(thing)Underworld$() and the $(thing)Nether$() to uncover the most valuable resources."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Copper",
+      "item": "minecraft:copper_ingot",
+      "text": "$(item)Copper$() will be the first metal you work with. Despite being an early material, it offers notable durability for forging your first tools."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Silver",
+      "item": "matamoros:silver_ingot",
+      "text": "As malleable as copper, $(item)silver$() possesses a unique property that makes it lethal against the undead."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Gold",
+      "item": "minecraft:gold_ingot",
+      "text": "$(item)Gold$() stands out for its high affinity for enchantments and for proving indispensable in certain special applications and recipes."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Ancient Metal",
+      "item": "matamoros:ancient_metal_ingot",
+      "text": "Forged by an ancient civilization, $(item)ancient metal$() cannot be mined from the earth: it is only obtained by looting chests in the $(thing)Underworld$() or smelting the armor of the $(thing)Longdead$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Iron",
+      "item": "minecraft:iron_ingot",
+      "text": "$(item)Iron$() is a fairly durable metal that marks a major milestone, as it allows you to mine and work with $(item)obsidian$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Mithril",
+      "item": "matamoros:mithril_ingot",
+      "text": "Exclusive to the $(thing)Underworld$(), $(item)mithril$() appears at various elevations. You will need iron to extract it, but its tools allow you to mine $(item)diamond$(), $(item)adamantium$(), and $(item)ancient debris$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Netherite",
+      "item": "minecraft:netherite_ingot",
+      "text": "An alloy of gold and ancient debris from the $(thing)Nether$(), $(item)netherite$() reinforces mithril gear and paves the way to forging adamantium."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Adamantium",
+      "item": "matamoros:adamantium_ingot",
+      "text": "Hidden only in the deepest layers of the $(thing)Underworld$(), $(item)adamantium$() is the hardest metal and allows you to forge the finest weapons and tools."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Precious Stones",
+      "text": "Beyond metals, $(item)diamond$() and $(item)emerald$() ores are too fragile to be extracted in one piece.$(br2)When mined, they shatter into fragments that you must combine on a crafting table to restore the whole gem."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:emerald_from_shards",
+      "recipe2": "matamoros:diamond_from_shards"
     }
   ]
 }

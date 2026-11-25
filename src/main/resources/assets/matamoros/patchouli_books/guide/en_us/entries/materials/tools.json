@@ -7,7 +7,59 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Mastering a metal is only half the journey; what matters is what you choose to forge it into.$(br2)Every tool and weapon serves a specific purpose in both work and combat."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Dagger",
+      "item": "matamoros:iron_dagger",
+      "text": "Light and short-ranged, the $(item)dagger$() allows for very swift strikes. Its blade is crafted for hunting, dealing far greater damage to animals."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Sword",
+      "item": "minecraft:iron_sword",
+      "text": "Balanced and versatile, the $(item)sword$() strikes the middle ground in combat. It trades a bit of speed for good reach and heavier blows."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Axe",
+      "item": "minecraft:iron_axe",
+      "text": "Built for both felling timber and combat, the $(item)axe$() delivers slow yet brutal chops. It has slightly less reach, but makes up for it with the sheer force of every swing."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Hammer",
+      "item": "matamoros:iron_hammer",
+      "text": "Heavy and crushing, the $(item)hammer$() shatters skeletons with ease. It can also mine stone and ores, though at a somewhat slower pace than a pickaxe."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Pickaxe",
+      "item": "minecraft:iron_pickaxe",
+      "text": "Indispensable underground, the $(item)pickaxe$() is the fastest tool for breaking stone and extracting ores. Forging it from the hardest metals will grant you access to the toughest deposits."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Shovel",
+      "item": "minecraft:iron_shovel",
+      "text": "Designed for digging soft ground, the $(item)shovel$() clears dirt, sand, gravel, and snow quickly. It is essential for leveling terrain and carving paths without wasting time."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Hoe",
+      "item": "minecraft:iron_hoe",
+      "text": "Essential for farming, the $(item)hoe$() tills the soil and prepares your fields for crops. It also clears leaves, hay, and other vegetation with great speed."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Special Properties",
+      "text": "Some metals grant unique qualities to your gear. $(item)Silver$() weapons deal extra damage to the undead and bless you with $(effect)regeneration$() upon defeating them.$(br2)Beyond the fields, the $(item)adamantium hoe$() grants a brief burst of $(effect)speed$() when used."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Wear and Tear",
+      "text": "The harder the material you mine, the greater the wear on your gear.$(br2)Respecting each tool's purpose is just as important: using the wrong one or fighting with a tool not meant for combat will drain its durability quickly."
     }
   ]
 }

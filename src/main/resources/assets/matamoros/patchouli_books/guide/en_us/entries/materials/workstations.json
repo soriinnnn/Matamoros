@@ -12,13 +12,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "matamoros:flint_crafting_table",
-      "link_recipe": false,
       "text": "Your first step is to carve a $(item)flint crafting table$() by hand using a $(item)flint knife$() and a $(item)log$(), expanding your workspace."
     },
     {
       "type": "patchouli:crafting",
       "recipe": "matamoros:copper_crafting_table",
-      "link_recipe": false,
       "text": "Making the leap to metal, the $(item)copper crafting table$() speeds up work and lets you shape $(item)copper$(), $(item)silver$(), and $(item)gold$()."
     },
     {
