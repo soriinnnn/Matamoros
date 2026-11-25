@@ -1,5 +1,5 @@
 {
-  "name": "Weapons and Tools",
+  "name": "Tools",
   "icon": "minecraft:iron_sword",
   "category": "matamoros:materials",
   "sortnum": 3,
@@ -50,6 +50,30 @@
       "title": "Hoe",
       "item": "minecraft:iron_hoe",
       "text": "Essential for farming, the $(item)hoe$() tills the soil and prepares your fields for crops. It also clears leaves, hay, and other vegetation with great speed."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:bow",
+      "title": "Bow",
+      "text": "The $(item)bow$() lets you keep enemies at bay before they can close in. Light and nimble with every shot, it excels in open-field encounters."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:crossbow",
+      "title": "Crossbow",
+      "text": "Sturdier and harder-hitting than the bow, the $(item)crossbow$() lets you advance with a shot already loaded, ready to answer any ambush in an instant."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:shield",
+      "title": "Shield",
+      "text": "The $(item)shield$() is your best defense against arrows and direct attacks. Its resilience is limited, so it pays to watch its condition and save it for the most dangerous blows."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:fishing_rod",
+      "title": "Fishing Rod",
+      "text": "With a little patience, the $(item)fishing rod$() secures you food and the occasional unexpected find. That said, it will always yield far better results in open waters."
     },
     {
       "type": "patchouli:text",

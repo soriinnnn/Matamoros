@@ -1,5 +1,5 @@
 {
-  "name": "Armas y útiles",
+  "name": "Herramientas",
   "icon": "minecraft:iron_sword",
   "category": "matamoros:materials",
   "sortnum": 3,
@@ -50,6 +50,30 @@
       "title": "Azada",
       "item": "minecraft:iron_hoe",
       "text": "Esencial para la agricultura, la $(item)azada$() permite labrar la tierra y preparar tus campos de cultivo. Además, despeja hojas, heno y otra vegetación con gran rapidez."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:bow",
+      "title": "Arco",
+      "text": "El $(item)arco$() permite mantener a raya a tus enemigos antes de que logren acercarse. Ligero y ágil en cada disparo, se desenvuelve especialmente bien en enfrentamientos a campo abierto."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:crossbow",
+      "title": "Ballesta",
+      "text": "Más resistente y contundente que el arco, la $(item)ballesta$() te permite avanzar con el disparo ya cargado, lista para responder al instante ante cualquier emboscada."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:shield",
+      "title": "Escudo",
+      "text": "El $(item)escudo$() es tu mejor defensa frente a flechas y ataques directos. Su resistencia es limitada, por lo que conviene vigilar su estado y reservarlo para los golpes más peligrosos."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:fishing_rod",
+      "title": "Caña de pescar",
+      "text": "Con un poco de paciencia, la $(item)caña de pescar$() te asegura alimento y algún que otro hallazgo inesperado. Eso sí, siempre rendirá mucho mejor si la usas en aguas abiertas."
     },
     {
       "type": "patchouli:text",
