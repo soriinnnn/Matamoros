@@ -7,7 +7,39 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Aquí fabricar lleva tiempo. Ninguna receta es instantánea: lo que tardes dependerá de la complejidad del material, de tu $(thing)experiencia$() y de la mesa que uses.$(br2)Empezarás a mano con lo más básico y tendrás que construir mesas mejores, una sobre otra."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:flint_crafting_table",
+      "link_recipe": false,
+      "text": "Tu primer paso será tallar una $(item)mesa de pedernal$() a mano con un $(item)cuchillo de pedernal$() y un $(item)tronco$(), lo que ampliará tu espacio de trabajo."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:copper_crafting_table",
+      "link_recipe": false,
+      "text": "Al dar el salto al metal, la $(item)mesa de cobre$() agiliza el trabajo y te permite moldear $(item)cobre$(), $(item)plata$() y $(item)oro$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:silver_crafting_table",
+      "text": "La $(item)mesa de plata$() es equivalente a la de cobre: ofrece la misma velocidad y te permite trabajar con los mismos materiales."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:crafting_table",
+      "text": "Reforzada con hierro, la $(item)mesa de trabajo$() reduce el tiempo de fabricación a la mitad y te permite trabajar $(item)hierro$(), $(item)metal antiguo$() y $(item)obsidiana$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:mithril_crafting_table",
+      "text": "Cuando domines los metales básicos, la $(item)mesa de mitril$() agilizará aún más tus recetas y te permitirá dar forma al $(item)mitril$() y al $(item)diamante$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:adamantium_crafting_table",
+      "text": "En lo más alto está la $(item)mesa de adamantio$(). Trabaja diez veces más rápido que la de pedernal y es la única capaz de moldear $(item)adamantio$() y $(item)netherita$()."
     }
   ]
 }

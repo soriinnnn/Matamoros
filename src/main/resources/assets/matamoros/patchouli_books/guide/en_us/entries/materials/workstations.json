@@ -7,7 +7,39 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Crafting takes time here. No recipe is instant: how long it takes depends on the material's complexity, your $(thing)experience$(), and the table you use.$(br2)You'll start with the basics by hand and have to build better tables, one tier after another."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:flint_crafting_table",
+      "link_recipe": false,
+      "text": "Your first step is to carve a $(item)flint crafting table$() by hand using a $(item)flint knife$() and a $(item)log$(), expanding your workspace."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:copper_crafting_table",
+      "link_recipe": false,
+      "text": "Making the leap to metal, the $(item)copper crafting table$() speeds up work and lets you shape $(item)copper$(), $(item)silver$(), and $(item)gold$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:silver_crafting_table",
+      "text": "The $(item)silver crafting table$() is equivalent to the copper one: it offers the same speed and lets you work with the exact same materials."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:crafting_table",
+      "text": "Reinforced with iron, the $(item)crafting table$() cuts crafting time in half and lets you work with $(item)iron$(), $(item)ancient metal$(), and $(item)obsidian$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:mithril_crafting_table",
+      "text": "Once you master basic metals, the $(item)mithril crafting table$() speeds up your recipes even further and lets you shape $(item)mithril$() and $(item)diamond$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:adamantium_crafting_table",
+      "text": "At the very top sits the $(item)adamantium crafting table$(). It works ten times faster than the flint one and is the only table capable of shaping $(item)adamantium$() and $(item)netherite$()."
     }
   ]
 }
