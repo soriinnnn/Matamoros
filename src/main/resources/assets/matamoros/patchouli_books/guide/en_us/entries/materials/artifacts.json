@@ -7,7 +7,43 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Beyond everyday gear, there are special instruments and relics of great value.$(br2)Obtaining them is rarely easy, yet mastering their use can completely change the way you traverse the world."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:compass",
+      "title": "Compass",
+      "text": "Indispensable to any explorer, the $(item)compass$() reveals your exact position and the direction you are facing when consulted, allowing you to navigate any terrain with precision."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:clock",
+      "title": "Clock",
+      "text": "When consulted, the $(item)clock$() shows the exact time, the current day, and the phase of the moon. Upon crossing into other dimensions, however, it loses all sense and its markings become illegible."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:trident",
+      "title": "Trident",
+      "text": "As effective when thrown as it is in close combat, the $(item)trident$() offers the longest reach of any weapon, letting you strike before your enemy can close the distance."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:mace",
+      "title": "Mace",
+      "text": "Heavy and crushing, the $(item)mace$() delivers slow strikes of tremendous force. If you manage to bring it down mid-fall, its impact is truly devastating."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:elytra",
+      "title": "Elytra",
+      "text": "The $(item)elytra$() let you take to the skies and glide across long distances, completely transforming how you cross mountains, seas, and hostile lands."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:beacon",
+      "title": "Beacon",
+      "text": "Once activated, the $(item)beacon$() sends a beam of light into the sky and grants lasting benefits throughout its surroundings, turning any shelter into a far safer and more prosperous place."
     }
   ]
 }

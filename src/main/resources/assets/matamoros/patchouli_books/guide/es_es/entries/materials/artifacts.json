@@ -7,7 +7,43 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Más allá del equipo habitual, existen instrumentos especiales y reliquias de gran valor.$(br2)Conseguirlos rara vez es sencillo, pero dominar su uso puede cambiar por completo la forma en que recorres el mundo."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:compass",
+      "title": "Brújula",
+      "text": "Indispensable para cualquier explorador, la $(item)brújula$() revela al consultarla tu posición exacta y la dirección hacia la que miras, permitiéndote orientarte con precisión en cualquier terreno."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:clock",
+      "title": "Reloj",
+      "text": "Al consultarlo, el $(item)reloj$() muestra la hora exacta, el día actual y la fase de la luna. Sin embargo, al cruzar a otras dimensiones pierde el sentido y sus marcas se vuelven ilegibles."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:trident",
+      "title": "Tridente",
+      "text": "Tan eficaz al arrojarlo como en el combate cuerpo a cuerpo, el $(item)tridente$() ofrece el mayor alcance de todas las armas, permitiéndote golpear antes de que el enemigo logre acercarse."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:mace",
+      "title": "Maza",
+      "text": "Pesada y contundente, la $(item)maza$() asesta golpes lentos pero de una fuerza descomunal. Si logras descargarla en plena caída, su impacto resulta verdaderamente devastador."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:elytra",
+      "title": "Élitros",
+      "text": "Los $(item)élitros$() te permiten surcar los cielos y planear largas distancias, transformando por completo la forma de cruzar montañas, mares y territorios hostiles."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:beacon",
+      "title": "Faro",
+      "text": "Una vez activado, el $(item)faro$() lanza un haz de luz al cielo y concede mejoras duraderas en todo su entorno, convirtiendo cualquier refugio en un lugar mucho más seguro y próspero."
     }
   ]
 }
