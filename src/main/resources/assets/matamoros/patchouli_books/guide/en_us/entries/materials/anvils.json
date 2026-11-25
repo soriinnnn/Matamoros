@@ -27,12 +27,12 @@
     {
       "type": "patchouli:text",
       "title": "Wear and Care",
-      "text": "Anvils wear down with continuous work, cracking steadily with each use until they eventually break.$(br2)When they show signs of wear, you can reinforce them by applying a block of the same metal directly onto the anvil itself."
+      "text": "$(item)Anvils$() wear down with continuous work, cracking steadily with each use until they eventually break.$(br2)When they show signs of wear, you can reinforce them by applying a block of the same metal directly onto the anvil itself."
     },
     {
       "type": "patchouli:text",
       "title": "The Art of Repair",
-      "text": "With the right metal, any tool or piece of armor can be made as good as new, no matter how much work it has already endured.$(br2)All metal pieces are repaired using nuggets of their own material, except for netherite, which requires ingots."
+      "text": "With the right metal, any tool or piece of armor can be made as good as new, no matter how much work it has already endured.$(br2)All metal pieces are repaired using nuggets of their own material, except for $(item)netherite$(), which requires ingots."
     }
   ]
 }

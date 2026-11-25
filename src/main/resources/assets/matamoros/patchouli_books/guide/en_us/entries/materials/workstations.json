@@ -43,6 +43,11 @@
       "type": "patchouli:crafting",
       "recipe": "minecraft:crafter",
       "text": "A relic of an ancient civilization designed for automated crafting. Upon receiving a redstone signal, it assembles items on its own."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Craftsmanship",
+      "text": "Not all gear is created equal. With enough $(thing)experience$(), you can raise the quality of your pieces at the workbench to make them far more durable.$(br2)Before you begin, choose the finish your skill allows from the result."
     }
   ]
 }

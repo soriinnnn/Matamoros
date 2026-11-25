@@ -27,12 +27,12 @@
     {
       "type": "patchouli:text",
       "title": "Desgaste y cuidado",
-      "text": "Los yunques se desgastan con el trabajo continuo, agrietándose de forma constante con cada uso hasta terminar por quebrarse.$(br2)Cuando muestren signos de desgaste, puedes reforzarlos aplicando un bloque de su mismo metal directamente sobre el propio yunque."
+      "text": "Los $(item)yunques$() se desgastan con el trabajo continuo, agrietándose de forma constante con cada uso hasta terminar por quebrarse.$(br2)Cuando muestren signos de desgaste, puedes reforzarlos aplicando un bloque de su mismo metal directamente sobre el propio yunque."
     },
     {
       "type": "patchouli:text",
       "title": "El arte de reparar",
-      "text": "Con el metal adecuado, cualquier herramienta o armadura puede volver a quedar como nueva, sin importar cuánto trabajo haya soportado ya.$(br2)Todas las piezas metálicas se reparan empleando pepitas de su mismo material, a excepción de la netherita, que requiere lingotes."
+      "text": "Con el metal adecuado, cualquier herramienta o armadura puede volver a quedar como nueva, sin importar cuánto trabajo haya soportado ya.$(br2)Todas las piezas metálicas se reparan empleando pepitas de su mismo material, a excepción de la $(item)netherita$(), que requiere lingotes."
     }
   ]
 }

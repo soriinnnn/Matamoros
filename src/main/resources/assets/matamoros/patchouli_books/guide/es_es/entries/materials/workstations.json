@@ -43,6 +43,11 @@
       "type": "patchouli:crafting",
       "recipe": "minecraft:crafter",
       "text": "Reliquia de una civilización antigua diseñada para la fabricación automática. Al recibir una señal de redstone, ensambla objetos por sí sola."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Calidad artesanal",
+      "text": "No todo el equipo nace igual. Con suficiente $(thing)experiencia$(), puedes elevar la calidad de tus piezas en la mesa para hacerlas mucho más duraderas.$(br2)Antes de empezar, elige en el resultado el acabado que tu destreza permita."
     }
   ]
 }
