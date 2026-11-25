@@ -1,5 +1,5 @@
 {
-  "name": "Cocina",
+  "name": "Cocina y recetas",
   "icon": "minecraft:bowl",
   "category": "matamoros:farming",
   "sortnum": 3,
@@ -7,7 +7,155 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Una buena comida es esencial para sobrevivir en este mundo; no basta con llenar el estómago de cualquier manera.$(br2)Combinar ingredientes te permite preparar platos más completos, algunos incluso con efectos muy útiles."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Para empezar",
+      "text": "Muchas recetas parten de alimentos ya cortados, cocidos o preparados. Tenerlos a mano facilita elaborar platos más completos, aunque varios también sirven tal cual."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:sugar_from_sugar_cane",
+      "recipe2": "matamoros:rice_bowl"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:bread",
+      "recipe2": "matamoros:cabbage_leaf_from_cabbage"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:melon_slices_from_melon",
+      "recipe2": "matamoros:pumpkin_slices_from_pumpkin"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:cheese_from_milk",
+      "recipe2": "matamoros:cheese_from_milk_bucket"
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "minecraft:baked_potato",
+      "recipe2": "matamoros:fried_egg_from_smelting",
+      "recipe3": "matamoros:cooked_rice_from_smelting",
+      "recipe4": "minecraft:dried_kelp_from_smelting"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Bocadillos y rollitos",
+      "text": "Prácticos y fáciles de llevar encima. Los bocadillos, brochetas y rollitos sacian bien el hambre sin obligarte a detenerte durante una larga travesía."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:barbecue_stick",
+      "recipe2": "matamoros:egg_sandwich"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:chicken_sandwich",
+      "recipe2": "matamoros:bacon_sandwich"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:hamburger",
+      "recipe2": "matamoros:mutton_wrap"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:tropical_fish_roll",
+      "recipe2": "matamoros:kelp_roll"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:kelp_roll_slices_from_kelp_roll"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ensaladas",
+      "text": "Platos frescos y rápidos servidos en cuenco. La macedonia ayuda a recuperar fuerzas poco a poco, aunque conviene tener cuidado con la ensalada del Nether: puede revolver el estómago."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:fruit_salad",
+      "recipe2": "matamoros:mixed_salad"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:nether_salad"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Sopas y guisos",
+      "text": "Los platos más contundentes del fogón. Una buena sopa caliente o un guiso mantienen el hambre a raya durante mucho más tiempo, ideales para largas jornadas lejos del refugio."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:fried_rice",
+      "recipe2": "matamoros:chicken_soup"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:vegetable_soup",
+      "recipe2": "matamoros:fish_stew"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:pumpkin_soup",
+      "recipe2": "minecraft:rabbit_stew"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:mushroom_stew",
+      "recipe2": "minecraft:beetroot_soup"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:suspicious_stew"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Galletas",
+      "text": "Bocados pequeños y dulces, sencillos de preparar en buena cantidad. No sustituyen una comida completa, pero siempre vienen bien para matar el gusanillo."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:cookie",
+      "recipe2": "matamoros:honey_cookie"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:sweet_berry_cookie",
+      "recipe2": "matamoros:blue_berry_cookie"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:glow_berry_cookie"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Tartas y postres",
+      "text": "Además de alegrar la mesa, estos dulces guardan propiedades útiles. Muchas de estas tartas dan un breve impulso de ligereza al caminar, mientras que el helado de sandía ayuda a resistir el fuego y el calor extremo."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:cake",
+      "recipe2": "minecraft:pumpkin_pie"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:apple_pie",
+      "recipe2": "matamoros:chocolate_pie"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:sweet_berry_cheesecake",
+      "recipe2": "matamoros:blue_berry_cheesecake"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:glow_berry_cheesecake",
+      "recipe2": "matamoros:melon_popsicle"
     }
   ]
 }

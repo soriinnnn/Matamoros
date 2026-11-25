@@ -17,6 +17,8 @@
 		"patchouli.GuiBookMixin",
 		"patchouli.GuiButtonEntryMixin",
 		"patchouli.PageCraftingMixin",
+		"patchouli.PageDoubleRecipeMixin",
+		"patchouli.PageSimpleProcessingRecipeMixin",
 		"patchouli.TextLayouterMixin",
 		"player.LocalPlayerMixin",
 		"recipebook.RecipeBookComponentMixin",
