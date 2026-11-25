@@ -7,7 +7,32 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "The $(item)anvil$() is indispensable for keeping your gear in top shape, allowing you to repair, rename, and combine your pieces.$(br2)However, harder metals do not yield on just any surface: as you upgrade your gear, you will need an anvil just as resilient."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:anvil",
+      "text": "The $(item)iron anvil$() lets you work basic gear, up to iron and ancient metal, but falls short for harder metals."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:mithril_anvil",
+      "text": "Far more resistant to wear, the $(item)mithril anvil$() endures long stretches of work and has the strength needed to handle pieces made of this metal."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:adamantium_anvil",
+      "text": "Impervious to wear, the $(item)adamantium anvil$() withstands any task without ever taking damage. It is the only one capable of working its own metal and netherite."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Wear and Care",
+      "text": "Anvils wear down with continuous work, cracking steadily with each use until they eventually break.$(br2)When they show signs of wear, you can reinforce them by applying a block of the same metal directly onto the anvil itself."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The Art of Repair",
+      "text": "With the right metal, any tool or piece of armor can be made as good as new, no matter how much work it has already endured.$(br2)All metal pieces are repaired using nuggets of their own material, except for netherite, which requires ingots."
     }
   ]
 }

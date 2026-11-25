@@ -38,6 +38,11 @@
       "type": "patchouli:crafting",
       "recipe": "matamoros:adamantium_crafting_table",
       "text": "At the very top sits the $(item)adamantium crafting table$(). It works ten times faster than the flint one and is the only table capable of shaping $(item)adamantium$() and $(item)netherite$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:crafter",
+      "text": "A relic of an ancient civilization designed for automated crafting. Upon receiving a redstone signal, it assembles items on its own."
     }
   ]
 }

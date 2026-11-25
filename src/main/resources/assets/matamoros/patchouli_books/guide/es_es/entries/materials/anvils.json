@@ -7,7 +7,32 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "El $(item)yunque$() es indispensable para mantener tu equipo a punto, permitiéndote reparar, renombrar y combinar tus piezas.$(br2)Pero los metales más duros no ceden ante cualquier superficie: conforme mejores tu equipo, necesitarás un yunque igual de resistente."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:anvil",
+      "text": "El $(item)yunque de hierro$() permite trabajar el equipo básico, hasta el hierro y el metal antiguo, pero resulta insuficiente para los metales más duros."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:mithril_anvil",
+      "text": "Mucho más resistente al desgaste, el $(item)yunque de mitril$() aguanta largas jornadas de trabajo y tiene la solidez necesaria para tratar piezas de este metal."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:adamantium_anvil",
+      "text": "Ajeno al desgaste, el $(item)yunque de adamantio$() soporta cualquier tarea sin dañarse jamás. Es el único capaz de trabajar su propio metal y la netherita."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Desgaste y cuidado",
+      "text": "Los yunques se desgastan con el trabajo continuo, agrietándose de forma constante con cada uso hasta terminar por quebrarse.$(br2)Cuando muestren signos de desgaste, puedes reforzarlos aplicando un bloque de su mismo metal directamente sobre el propio yunque."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "El arte de reparar",
+      "text": "Con el metal adecuado, cualquier herramienta o armadura puede volver a quedar como nueva, sin importar cuánto trabajo haya soportado ya.$(br2)Todas las piezas metálicas se reparan empleando pepitas de su mismo material, a excepción de la netherita, que requiere lingotes."
     }
   ]
 }

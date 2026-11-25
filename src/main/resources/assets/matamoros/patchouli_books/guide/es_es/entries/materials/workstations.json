@@ -38,6 +38,11 @@
       "type": "patchouli:crafting",
       "recipe": "matamoros:adamantium_crafting_table",
       "text": "En lo más alto está la $(item)mesa de adamantio$(). Trabaja diez veces más rápido que la de pedernal y es la única capaz de moldear $(item)adamantio$() y $(item)netherita$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:crafter",
+      "text": "Reliquia de una civilización antigua diseñada para la fabricación automática. Al recibir una señal de redstone, ensambla objetos por sí sola."
     }
   ]
 }
