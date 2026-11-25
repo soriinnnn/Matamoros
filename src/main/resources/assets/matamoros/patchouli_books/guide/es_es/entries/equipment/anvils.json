@@ -1,7 +1,7 @@
 {
   "name": "Yunques",
   "icon": "minecraft:anvil",
-  "category": "matamoros:materials",
+  "category": "matamoros:equipment",
   "sortnum": 5,
   "read_by_default": true,
   "pages": [

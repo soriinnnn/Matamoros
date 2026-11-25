@@ -1,7 +1,7 @@
 {
   "name": "Fuego y hornos",
   "icon": "minecraft:furnace",
-  "category": "matamoros:materials",
+  "category": "matamoros:equipment",
   "sortnum": 1,
   "read_by_default": true,
   "pages": [

@@ -1,7 +1,7 @@
 {
   "name": "Artefactos",
   "icon": "minecraft:compass",
-  "category": "matamoros:materials",
+  "category": "matamoros:equipment",
   "sortnum": 6,
   "read_by_default": true,
   "pages": [

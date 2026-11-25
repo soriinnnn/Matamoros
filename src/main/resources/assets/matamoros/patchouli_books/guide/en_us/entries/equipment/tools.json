@@ -1,7 +1,7 @@
 {
   "name": "Tools",
   "icon": "minecraft:iron_sword",
-  "category": "matamoros:materials",
+  "category": "matamoros:equipment",
   "sortnum": 3,
   "read_by_default": true,
   "pages": [
