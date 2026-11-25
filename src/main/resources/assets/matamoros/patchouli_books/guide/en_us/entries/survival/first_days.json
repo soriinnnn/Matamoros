@@ -41,7 +41,8 @@
     {
       "type": "patchouli:crafting",
       "recipe": "matamoros:flint_from_shards",
-      "recipe2": "matamoros:flint_shards_from_flint"
+      "recipe2": "matamoros:flint_shards_from_flint",
+      "link_recipe": false
     },
     {
       "type": "patchouli:text",

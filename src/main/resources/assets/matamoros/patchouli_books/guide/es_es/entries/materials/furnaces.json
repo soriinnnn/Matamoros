@@ -1,5 +1,5 @@
 {
-  "name": "Hornos",
+  "name": "Fuego y hornos",
   "icon": "minecraft:furnace",
   "category": "matamoros:materials",
   "sortnum": 1,
@@ -7,7 +7,36 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Fundir materiales exige cumplir una doble regla de $(thing)calor$(): tanto el horno como el combustible deben alcanzar el nivel que pide cada objeto.$(br2)Además, cada horno tiene un límite máximo. Si introduces un combustible más potente de lo que soporta, lo rechazará."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "El calor del combustible sigue una escala clara: los $(item)palos$() y $(item)restos de madera$() apenas sirven para cocinar alimentos, mientras que los $(item)troncos$() y $(item)tablones$() aportan el calor básico de la leña.$(br2)Para alcanzar temperaturas mayores necesitarás $(item)carbón$(), $(item)cubos de lava$() y, en el extremo más intenso, $(item)varas de blaze$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:campfire_from_flint",
+      "text": "Antes de tener un horno necesitarás una $(item)hoguera$(). Además de cocinar alimentos básicos, permite cocer $(item)bolas de arcilla$() para obtener tus primeros $(item)ladrillos$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:brick_furnace",
+      "text": "El $(item)horno de ladrillos$() trabaja con leña. Cuece alimentos y bloques básicos como $(item)cristal$(), $(item)terracota$() o $(item)piedra$(), pero no funde metales."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:furnace",
+      "text": "Alimentado con $(item)carbón$(), el $(item)horno$() alcanza mayor temperatura y permite fundir $(item)cobre$(), $(item)plata$(), $(item)oro$(), $(item)hierro$() y otras menas comunes."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:deepslate_furnace",
+      "text": "Con $(item)cubos de lava$(), el $(item)horno de pizarra profunda$() trabaja más rápido y alcanza el calor necesario para fundir $(item)mitril$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:netherrack_furnace",
+      "text": "En lo más alto está el $(item)horno de netherrack$(). Con $(item)varas de blaze$() trabaja al doble de velocidad y funde $(item)adamantio$() y $(item)escombros ancestrales$()."
     }
   ]
 }

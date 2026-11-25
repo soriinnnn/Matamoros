@@ -1,5 +1,5 @@
 {
-  "name": "Furnaces",
+  "name": "Fire and Furnaces",
   "icon": "minecraft:furnace",
   "category": "matamoros:materials",
   "sortnum": 1,
@@ -7,7 +7,36 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Smelting materials requires following a double rule of $(thing)heat$(): both the furnace and the fuel must reach the level required by each item.$(br2)In addition, every furnace has an upper limit. If you insert a fuel more powerful than it can handle, it will reject it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Fuel heat follows a clear scale: $(item)sticks$() and $(item)wooden scraps$() are barely enough to cook food, while $(item)logs$() and $(item)planks$() provide basic firewood heat.$(br2)To reach higher temperatures, you'll need $(item)coal$(), $(item)lava buckets$(), and, at the most intense extreme, $(item)blaze rods$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:campfire_from_flint",
+      "text": "Before you can build a furnace, you'll need a $(item)campfire$(). Besides cooking basic food, it lets you bake $(item)clay balls$() to get your first $(item)bricks$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:brick_furnace",
+      "text": "The $(item)brick furnace$() runs on firewood. It cooks food and basic blocks like $(item)glass$(), $(item)terracotta$(), or $(item)stone$(), but cannot smelt metals."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:furnace",
+      "text": "Fueled with $(item)coal$(), the $(item)furnace$() reaches higher temperatures and lets you smelt $(item)copper$(), $(item)silver$(), $(item)gold$(), $(item)iron$(), and other common ores."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:deepslate_furnace",
+      "text": "Using $(item)lava buckets$(), the $(item)deepslate furnace$() works faster and reaches the heat needed to smelt $(item)mithril$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:netherrack_furnace",
+      "text": "At the very top sits the $(item)netherrack furnace$(). With $(item)blaze rods$(), it works twice as fast and smelts $(item)adamantium$() and $(item)ancient debris$()."
     }
   ]
 }
