@@ -1,8 +1,32 @@
 {
-  "name": "Cuidado y salud",
-  "icon": "minecraft:grass_block",
+  "name": "Bienestar animal",
+  "icon": "minecraft:cauldron",
   "category": "matamoros:animals",
   "sortnum": 1,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "El ganado necesita algo más que un cercado para prosperar. Si le faltan cuidados durante demasiado tiempo, los animales acabarán enfermando.$(br2)Lo notarás enseguida porque adoptan un aspecto decaído y enfermizo."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Sus necesidades",
+      "text": "Para mantenerse sanos necesitan agua accesible cerca, ya sea en el terreno o en un $(item)caldero$() lleno, sin bloques que impidan el paso.$(br2)También deben pisar césped o micelio: encerrarlos sobre piedra, madera o tierra pelada acaba perjudicándolos."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Además, deben tener alimento al alcance, como hierba o helechos. Las champivacas aprovechan también las setas y el micelio, y las cabras incluso arbustos secos.$(br2)Al pastar, animales como vacas, cabras u ovejas recuperan algo de salud."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Si enferman",
+      "text": "Mientras esté enfermo, un animal no se puede criar, ordeñar ni esquilar; deja de dar plumas o estiércol y las crías dejan de crecer.$(br2)Por suerte, en cuanto recupere unas buenas condiciones, volverá a sanar solo."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Revisar su salud",
+      "text": "Si quieres comprobar cómo se encuentra un animal, agáchate e interactúa con él.$(br2)Así sabrás enseguida si está sano o qué necesidad básica le falta."
+    }
+  ]
 }

@@ -1,8 +1,32 @@
 {
-  "name": "Care and Health",
-  "icon": "minecraft:grass_block",
+  "name": "Animal Welfare",
+  "icon": "minecraft:cauldron",
   "category": "matamoros:animals",
   "sortnum": 1,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Livestock need more than just a pen to thrive. If they go too long without proper care, the animals will eventually fall ill.$(br2)You will notice right away, as they take on a worn-out, sickly look."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Their Needs",
+      "text": "To stay healthy, they need accessible water nearby, either in the terrain or in a filled $(item)cauldron$(), with no blocks in the way.$(br2)They must also stand on grass or mycelium: keeping them penned on stone, wood, or bare dirt will wear them down."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "They also need food within reach, such as grass or ferns. Mooshrooms will also eat mushrooms and mycelium, and goats will even nibble on dead bushes.$(br2)When grazing, animals like cows, goats, and sheep recover a bit of health."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "If They Fall Ill",
+      "text": "While sick, an animal cannot be bred, milked, or sheared; it stops producing feathers or manure, and babies stop growing.$(br2)Fortunately, once proper conditions are restored, it will recover on its own."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Checking Their Health",
+      "text": "If you want to check how an animal is doing, sneak and interact with it.$(br2)You will immediately see whether it is healthy or which basic need it is missing."
+    }
+  ]
 }
