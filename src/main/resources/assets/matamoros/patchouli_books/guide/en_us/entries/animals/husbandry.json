@@ -1,8 +1,31 @@
 {
-  "name": "Breeding and Resources",
+  "name": "Farm Goods",
   "icon": "minecraft:milk_bucket",
   "category": "matamoros:animals",
   "sortnum": 2,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Taking good care of your livestock does not just secure food—it also opens the door to very useful resources.$(br2)Only trusting, healthy animals can breed, and keep in mind that neither breeding nor killing animals grants experience."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Gathering Milk",
+      "text": "You can milk cows, mooshrooms, goats, and sheep as long as they are adult, trusting, calm, and healthy.$(br2)Afterward they need a day to recover, except for sheep, which take two."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A $(item)bucket$() uses up all the milk, restores a bit of hunger, and clears all effects. A $(item)bowl$() only takes a quarter—the same when gathering stew from mooshrooms—and can be stacked.$(br2)Bowls and bottles also restore a bit of hunger, but only remove the most recent effect."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "You can store milk in a $(item)cauldron$() or divide it between buckets, bowls, and bottles.$(br2)It is also possible to transfer milk between these containers directly on a crafting table."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Other Resources",
+      "text": "Healthy adult livestock drop $(item)manure$() from time to time, which is very useful for fertilizing farmland.$(br2)In addition, healthy chickens naturally shed $(item)feathers$() every now and then."
+    }
+  ]
 }

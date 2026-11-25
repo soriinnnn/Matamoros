@@ -4,5 +4,28 @@
   "category": "matamoros:animals",
   "sortnum": 2,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Cuidar bien del ganado no solo asegura comida, también abre la puerta a recursos muy útiles.$(br2)Solo los animales confiados y sanos pueden reproducirse, y ten en cuenta que ni criar ni matar animales otorga experiencia."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Obtener leche",
+      "text": "Puedes ordeñar vacas, champivacas, cabras y ovejas siempre que sean adultas, confiadas, tranquilas y sanas.$(br2)Después necesitan un día para recuperarse, salvo las ovejas, que tardan dos."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Un $(item)cubo$() agota toda la leche, alimenta un poco y elimina todos los efectos. Un $(item)cuenco$() solo toma una cuarta parte —igual al sacar estofado de champivacas— y se puede apilar.$(br2)Cuencos y botellas también sacian algo, pero retiran solo el último efecto recibido."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Puedes almacenar leche en un $(item)caldero$() o repartirla entre cubos, cuencos y botellas.$(br2)También es posible trasvasar la leche entre estos recipientes directamente en la mesa de trabajo."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Otros recursos",
+      "text": "El ganado adulto y sano deja caer $(item)estiércol$() periódicamente, muy útil para abonar la tierra de cultivo.$(br2)Además, las gallinas sanas mudan $(item)plumas$() por sí solas cada cierto tiempo."
+    }
+  ]
 }
