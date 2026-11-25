@@ -7,7 +7,59 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Una buena armadura puede salvarte la vida, pero confiar ciegamente en ella es un error.$(br2)Elegir bien cada conjunto y mantenerlo en buen estado marcará la diferencia cuando arrecie el combate."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Cobre",
+      "item": "matamoros:copper_chestplate",
+      "text": "El $(item)cobre$() forma tu primer conjunto metálico completo. Ofrece una protección inicial muy sólida para dar tus primeros pasos bajo tierra con mayor seguridad."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Oro",
+      "item": "minecraft:golden_chestplate",
+      "text": "El $(item)oro$() brinda una defensa modesta y se deteriora con facilidad, pero compensa su fragilidad con una afinidad excepcional para recibir encantamientos."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Cota de malla",
+      "item": "minecraft:chainmail_chestplate",
+      "text": "Forjada con pepitas de hierro, la $(item)cota de malla$() es una alternativa mucho más económica que el hierro macizo. Se desgasta antes, pero resulta ideal para equiparte rápido."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Hierro",
+      "item": "minecraft:iron_chestplate",
+      "text": "Robusta y fiable, la armadura de $(item)hierro$() es el pilar de cualquier aventurero. Combina una defensa firme con la durabilidad necesaria para largas expediciones."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Metal antiguo",
+      "item": "matamoros:ancient_metal_chainmail_chestplate",
+      "text": "Trabajada con pepitas de $(item)metal antiguo$(), esta cota supera al hierro en defensa, resiste el empuje y acepta encantamientos con facilidad, aunque resulta bastante frágil."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Mitril",
+      "item": "matamoros:mithril_chestplate",
+      "text": "Ligero pero formidable, el $(item)mitril$() ofrece una protección sobresaliente y gran capacidad de encantamiento. Su peto es aún más valioso, pues duplica tu recuperación natural de salud."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Netherita",
+      "item": "minecraft:netherite_chestplate",
+      "text": "Obtenida al mejorar piezas de mitril en la $(item)mesa de herrería$(), la $(item)netherita$() ofrece la mayor protección disponible, combinando una dureza extrema con una firme resistencia al empuje."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Desgaste y defensa",
+      "text": "Una armadura dañada protege cada vez menos. Mientras esté en buen estado rendirá al máximo, pero al deteriorarse su defensa caerá progresivamente hasta volverse casi nula.$(br2)Ten en cuenta que los golpes más potentes destrozan su durabilidad mucho más rápido."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Resistencia y cuidado",
+      "text": "Una protección sólida en buen estado te vuelve mucho más resistente ante cualquier ataque, aunque ese beneficio desaparece si dejas que las piezas se deterioren.$(br2)Por ello, reparar tu armadura con frecuencia en el $(item)yunque$() es clave para sobrevivir."
     }
   ]
 }

@@ -7,7 +7,59 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Good armor can save your life, but trusting it blindly is a mistake.$(br2)Choosing the right set and keeping it in good condition will make all the difference when combat turns fierce."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Copper",
+      "item": "matamoros:copper_chestplate",
+      "text": "$(item)Copper$() forms your first full metal set. It offers solid early protection to take your first steps underground more safely."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Gold",
+      "item": "minecraft:golden_chestplate",
+      "text": "$(item)Gold$() provides modest defense and wears down easily, but makes up for its fragility with an exceptional affinity for enchantments."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Chainmail",
+      "item": "minecraft:chainmail_chestplate",
+      "text": "Forged from iron nuggets, $(item)chainmail$() is a much cheaper alternative to solid iron. It wears out sooner, but is ideal for gearing up quickly."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Iron",
+      "item": "minecraft:iron_chestplate",
+      "text": "Sturdy and reliable, $(item)iron$() armor is the backbone of any adventurer. It combines firm defense with the durability needed for long expeditions."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Ancient Metal",
+      "item": "matamoros:ancient_metal_chainmail_chestplate",
+      "text": "Crafted from $(item)ancient metal$() nuggets, this chainmail surpasses iron in defense, resists knockback, and takes enchantments easily, though it is quite fragile."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Mithril",
+      "item": "matamoros:mithril_chestplate",
+      "text": "Light yet formidable, $(item)mithril$() offers outstanding protection and high enchantability. Its chestplate is even more valuable, doubling your natural health recovery."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "title": "Netherite",
+      "item": "minecraft:netherite_chestplate",
+      "text": "Obtained by upgrading mithril pieces at a $(item)smithing table$(), $(item)netherite$() offers the highest protection available, combining extreme toughness with firm knockback resistance."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Wear and Defense",
+      "text": "Damaged armor protects less and less. While in good shape it performs at its best, but as it deteriorates its defense drops steadily until it offers almost none.$(br2)Keep in mind that heavier blows shred its durability much faster."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Resilience and Care",
+      "text": "Solid protection in good condition makes you far more resilient against any attack, though that benefit fades if you let your pieces deteriorate.$(br2)Because of this, repairing your armor frequently at an $(item)anvil$() is key to surviving."
     }
   ]
 }
