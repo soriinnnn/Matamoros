@@ -1,0 +1,31 @@
+{
+  "name": "Miedo y confianza",
+  "icon": "minecraft:lead",
+  "category": "matamoros:animals",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Los animales salvajes desconfían de cualquier peligro y huirán en cuanto te detecten, igual que ante depredadores y monstruos.$(br2)Si uno se asusta, el pánico se contagia enseguida al resto de su manada."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "No todos optan por escapar. Las cabras pueden decidir embestirte en lugar de huir, y los lobos salvajes atacarán en cuanto perciban tu presencia."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Cómo acercarse",
+      "text": "Agacharte dificulta que te descubran, y llevar su comida favorita en la mano evita que te tomen por una amenaza.$(br2)Así podrás aproximarte poco a poco sin ahuyentarlos."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Vestir al menos una pieza de $(item)armadura de cuero$() también impide que los animales salvajes se alteren al acercarte.$(br2)Eso sí, nada de esto funcionará si el rebaño ya está en alerta."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ganar su confianza",
+      "text": "Cuando logres acercarte a un animal tranquilo, ofrecerle su alimento bastará para ganarte su confianza.$(br2)Dejará de huir, podrás criarlo, ordeñarlo o montarlo, y sus crías ya nacerán acostumbradas a ti."
+    }
+  ]
+}

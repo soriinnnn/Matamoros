@@ -1,0 +1,8 @@
+{
+  "name": "Companions and Mounts",
+  "icon": "minecraft:saddle",
+  "category": "matamoros:animals",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": []
+}

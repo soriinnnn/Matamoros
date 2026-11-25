@@ -1,0 +1,31 @@
+{
+  "name": "Fear and Trust",
+  "icon": "minecraft:lead",
+  "category": "matamoros:animals",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Wild animals are wary of any danger and will flee the moment they spot you, just as they do from predators and monsters.$(br2)If one gets spooked, panic quickly spreads to the rest of its herd."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Not all of them choose to run. Goats may decide to ram you instead of fleeing, and wild wolves will attack as soon as they sense your presence."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "How to Approach",
+      "text": "Sneaking makes it harder for them to spot you, and holding their favorite food keeps them from seeing you as a threat.$(br2)This lets you move closer little by little without scaring them off."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Wearing at least one piece of $(item)leather armor$() also keeps wild animals from getting agitated as you approach.$(br2)Keep in mind, none of this will work if the herd is already startled."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Earning Their Trust",
+      "text": "Once you manage to approach a calm animal, offering it its food is enough to earn its trust.$(br2)It will stop fleeing, you will be able to breed, milk, or ride it, and its offspring will already be born used to you."
+    }
+  ]
+}

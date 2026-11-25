@@ -1,0 +1,8 @@
+{
+  "name": "Cuidado y salud",
+  "icon": "minecraft:grass_block",
+  "category": "matamoros:animals",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": []
+}

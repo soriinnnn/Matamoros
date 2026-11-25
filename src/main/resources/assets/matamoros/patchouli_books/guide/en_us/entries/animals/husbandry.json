@@ -1,0 +1,8 @@
+{
+  "name": "Breeding and Resources",
+  "icon": "minecraft:milk_bucket",
+  "category": "matamoros:animals",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": []
+}
