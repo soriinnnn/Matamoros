@@ -4,5 +4,58 @@
   "category": "matamoros:bestiary",
   "sortnum": 5,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "name": "Saqueador",
+      "entity": "minecraft:pillager{HandItems:[{id:'minecraft:crossbow',count:1},{}]}",
+      "text": "Un asaltante armado con ballesta que recorre el mundo en patrullas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Custodia puestos de avanzada, patrulla en grupo y participa en incursiones atacando a distancia con su ballesta.$(br2)Los capitanes se distinguen por portar un estandarte y, al caer, dejan un $(item)frasco ominoso$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Vindicador",
+      "entity": "minecraft:vindicator",
+      "text": "Un agresivo guerrero armado con hacha presente en mansiones e incursiones."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Muy rápido y letal en el cuerpo a cuerpo, carga sin dudar blandiendo un hacha de hierro que inflige un daño considerable.$(br2)No te confíes tras tu defensa: sus golpes pueden inhabilitar brevemente tu $(item)escudo$() y dejarte expuesto."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Invocador",
+      "entity": "minecraft:evoker",
+      "text": "Un hechicero oscuro que habita en mansiones del bosque e incursiones."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Evita el enfrentamiento directo invocando hileras de mandíbulas desde el suelo y llamando a $(thing)vex$() para acosarte sin descanso.$(br2)Al morir, siempre deja caer un $(item)tótem de la inmortalidad$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Vex",
+      "entity": "minecraft:vex{HandItems:[{id:'minecraft:iron_sword',count:1},{}]}",
+      "scale": 0.5,
+      "text": "Un pequeño espíritu armado invocado por los invocadores."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Aparece en pleno combate y es capaz de atravesar paredes y bloques sólidos sin dificultad, atacándote desde cualquier ángulo.$(br2)Su reducido tamaño y vuelo errático lo convierten en un blanco molesto al que conviene no perder de vista."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Devastador",
+      "entity": "minecraft:ravager",
+      "scale": 0.7,
+      "text": "Una colosal bestia de asalto empleada durante las incursiones."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Su enorme resistencia lo convierte en una amenaza difícil de frenar: arrasa cultivos y vegetación a su paso y suele servir de montura a otros saqueadores.$(br2)Puedes aturdirlo brevemente bloqueando su golpe con un $(item)escudo$(), pero al recuperarse desatará un rugido que repele todo a su alrededor."
+    }
+  ]
 }

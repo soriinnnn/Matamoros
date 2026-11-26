@@ -4,5 +4,58 @@
   "category": "matamoros:bestiary",
   "sortnum": 5,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "name": "Pillager",
+      "entity": "minecraft:pillager{HandItems:[{id:'minecraft:crossbow',count:1},{}]}",
+      "text": "A crossbow-wielding raider that roams the world in patrols."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It guards outposts, patrols in groups, and takes part in raids, attacking from afar with its crossbow.$(br2)Captains can be recognized by the banner they carry and drop an $(item)ominous bottle$() when defeated."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Vindicator",
+      "entity": "minecraft:vindicator",
+      "text": "An aggressive axe-wielding warrior found in mansions and raids."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Very fast and deadly in melee combat, it charges without hesitation wielding an iron axe that deals heavy damage.$(br2)Do not rely blindly on your defense: its strikes can briefly disable your $(item)shield$() and leave you exposed."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Evoker",
+      "entity": "minecraft:evoker",
+      "text": "A dark spellcaster inhabiting woodland mansions and raids."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It avoids direct confrontation by summoning rows of fangs from the ground and calling forth $(thing)vexes$() to hound you relentlessly.$(br2)Upon death, it always drops a $(item)totem of undying$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Vex",
+      "entity": "minecraft:vex{HandItems:[{id:'minecraft:iron_sword',count:1},{}]}",
+      "scale": 0.5,
+      "text": "A small armed spirit summoned by evokers."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It appears mid-combat and can pass through walls and solid blocks effortlessly, striking from any angle.$(br2)Its small size and erratic flight make it a troublesome target best kept in sight."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Ravager",
+      "entity": "minecraft:ravager",
+      "scale": 0.7,
+      "text": "A colossal assault beast deployed during raids."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Its immense resilience makes it a hard threat to stop: it tramples crops and vegetation in its path and often serves as a mount for other illagers.$(br2)You can briefly stun it by blocking its strike with a $(item)shield$(), but upon recovering it unleashes a roar that knocks back everything around it."
+    }
+  ]
 }
