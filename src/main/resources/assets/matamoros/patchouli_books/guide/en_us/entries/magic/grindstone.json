@@ -4,5 +4,20 @@
   "category": "matamoros:magic",
   "sortnum": 1,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The $(item)grindstone$() lets you obtain $(thing)experience$() from enchanted gear and valuable materials.$(br2)It is ideal for recycling unwanted enchantments or putting surplus minerals to use."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:grindstone",
+      "text": "Removes enchantments from an item, except curses, and returns $(thing)experience$() based on their level."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Extracting Experience",
+      "text": "You can place $(item)redstone$(), $(item)quartz$(), $(item)lapis lazuli$(), $(item)amethyst shards$(), $(item)emeralds$(), or $(item)diamonds$() to transform them into experience orbs.$(br2)The rarer the material, the greater the amount obtained."
+    }
+  ]
 }

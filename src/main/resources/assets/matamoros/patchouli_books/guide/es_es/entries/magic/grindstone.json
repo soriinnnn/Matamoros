@@ -4,5 +4,20 @@
   "category": "matamoros:magic",
   "sortnum": 1,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "La $(item)afiladora$() permite obtener $(thing)experiencia$() a partir de equipo encantado y materiales valiosos.$(br2)Resulta ideal para reciclar encantamientos que no necesites o aprovechar tus excedentes de minerales."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:grindstone",
+      "text": "Elimina los encantamientos de un objeto, salvo las maldiciones, y devuelve $(thing)experiencia$() según su nivel."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Extraer experiencia",
+      "text": "Puedes colocar $(item)redstone$(), $(item)cuarzo$(), $(item)lapislázuli$(), $(item)fragmentos de amatista$(), $(item)esmeraldas$() o $(item)diamantes$() para transformarlos en orbes de experiencia.$(br2)Cuanto más raro sea el material, mayor será la cantidad obtenida."
+    }
+  ]
 }
