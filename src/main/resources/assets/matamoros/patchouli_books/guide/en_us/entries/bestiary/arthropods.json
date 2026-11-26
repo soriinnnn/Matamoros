@@ -4,5 +4,50 @@
   "category": "matamoros:bestiary",
   "sortnum": 1,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "name": "Spider",
+      "entity": "minecraft:spider",
+      "scale": 0.6,
+      "text": "An agile arachnid prowling in the darkness of night and caves."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It can climb walls and leap onto its prey, so a simple wall will not be enough to hold it back.$(br2)Despite its aggression in the dark, it remains neutral in broad daylight as long as you do not provoke it."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Cave Spider",
+      "entity": "minecraft:cave_spider",
+      "scale": 0.5,
+      "text": "A small, venomous spider inhabiting abandoned mineshafts."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Its small size lets it slip through narrow gaps in abandoned mineshafts, and it can also appear during $(thing)blood moon$() nights.$(br2)Each of its bites inflicts $(effect)poison$(), making it a far greater threat than the common spider."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Wood Spider",
+      "entity": "matamoros:wood_spider",
+      "scale": 0.5,
+      "text": "A small, venomous spider lurking among the foliage."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It inhabits forests, taigas, and jungles. Unlike the common spider, sunlight does not calm it, and it will attack even in broad daylight.$(br2)It is fragile and its strikes are weak, but every bite injects $(effect)poison$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Silverfish",
+      "entity": "minecraft:silverfish",
+      "scale": 0.4,
+      "text": "A small insect hidden inside stone."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It hides inside stone blocks in mountains and strongholds, going unnoticed until you break its hiding spot.$(br2)When damaged, it can awaken all other silverfish hidden nearby and trigger a swarm attack."
+    }
+  ]
 }

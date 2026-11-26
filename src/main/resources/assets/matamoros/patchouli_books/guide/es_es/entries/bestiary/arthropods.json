@@ -4,5 +4,50 @@
   "category": "matamoros:bestiary",
   "sortnum": 1,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "name": "Araña",
+      "entity": "minecraft:spider",
+      "scale": 0.6,
+      "text": "Un arácnido ágil que ronda en la oscuridad de la noche y las cuevas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Es capaz de escalar paredes y abalanzarse sobre su presa de un salto, por lo que un muro sencillo no bastará para frenarla.$(br2)A pesar de su agresividad en la oscuridad, a plena luz del día se mantiene neutral mientras no la provoques."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Araña de cueva",
+      "entity": "minecraft:cave_spider",
+      "scale": 0.5,
+      "text": "Una araña pequeña y venenosa que habita en minas abandonadas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Su tamaño reducido le permite colarse por huecos estrechos en las minas abandonadas, y también puede aparecer durante las noches de $(thing)luna de sangre$().$(br2)Cada una de sus mordeduras inflige $(effect)veneno$(), convirtiéndola en una amenaza mucho mayor que la araña común."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Araña de madera",
+      "entity": "matamoros:wood_spider",
+      "scale": 0.5,
+      "text": "Una pequeña araña venenosa que acecha entre la vegetación."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Habita en bosques, taigas y junglas. A diferencia de la araña común, no se calma con el sol y atacará incluso a plena luz del día.$(br2)Es frágil y sus golpes son débiles, pero cada mordedura inyecta $(effect)veneno$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Lepisma",
+      "entity": "minecraft:silverfish",
+      "scale": 0.4,
+      "text": "Un pequeño insecto oculto en el interior de la piedra."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Se esconde dentro de bloques de piedra en montañas y fortalezas, pasando desapercibido hasta que rompes su escondite.$(br2)Al recibir daño, puede despertar a todos los lepismas ocultos a su alrededor y desencadenar un ataque en grupo."
+    }
+  ]
 }
