@@ -4,5 +4,25 @@
   "category": "matamoros:magic",
   "sortnum": 2,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Alchemy lets you brew potions capable of granting temporary advantages or weakening your enemies.$(br2)By combining different ingredients, you can adapt your brews to any situation."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:brewing_stand",
+      "text": "Runs on $(item)blaze powder$() as fuel and lets you brew up to three potions at once."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "How to Brew",
+      "text": "Place $(item)water bottles$() in the stand and add $(item)Nether wart$() to obtain an $(item)awkward potion$().$(br2)From this base, add the corresponding ingredient to create the effect you want."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Modifiers",
+      "text": "Once ready, you can alter a potion with different catalysts:$(br2)$(item)Redstone$() extends its duration and $(item)glowstone dust$() increases its potency.$(br2)$(item)Gunpowder$() turns it into a splash potion, and $(item)dragon's breath$() lets you create lingering potions."
+    }
+  ]
 }

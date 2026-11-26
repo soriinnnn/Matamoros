@@ -4,5 +4,25 @@
   "category": "matamoros:magic",
   "sortnum": 2,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "La alquimia permite destilar pociones capaces de otorgar ventajas temporales o debilitar a tus enemigos.$(br2)Combinando distintos ingredientes podrás adaptar tus preparaciones a cualquier situación."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:brewing_stand",
+      "text": "Funciona con $(item)polvo de blaze$() como combustible y permite destilar hasta tres pociones a la vez."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Cómo destilar",
+      "text": "Coloca $(item)frascos con agua$() en el soporte y añade $(item)verruga del Nether$() para obtener una $(item)poción rara$().$(br2)A partir de esta base, incorpora el ingrediente correspondiente para crear el efecto que busques."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Modificadores",
+      "text": "Una vez lista, puedes alterar una poción con distintos catalizadores:$(br2)La $(item)redstone$() alarga su duración y el $(item)polvo de piedra luminosa$() aumenta su potencia.$(br2)La $(item)pólvora$() la vuelve arrojadiza y el $(item)aliento de dragón$() permite crear pociones persistentes."
+    }
+  ]
 }
