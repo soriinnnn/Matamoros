@@ -7,26 +7,17 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "El $(thing)End$() es un archipiélago desolado suspendido sobre un vacío infinito, donde un paso en falso supone una caída sin retorno.$(br2)Solo puede alcanzarse mediante los antiguos portales ocultos en las $(thing)fortalezas$() de la superficie, activados con $(item)ojos de ender$()."
+      "text": "El $(thing)End$() es un páramo frío y desolado, formado por tierras flotantes sobre un vacío insondable.$(br2)Es el último confín del mundo, un lugar tan silencioso como letal donde aguarda el mayor de los retos."
     },
     {
       "type": "patchouli:text",
-      "title": "La isla central",
-      "text": "Al llegar pisarás la isla central, dominio del $(thing)dragón del End$().$(br2)Los portales de $(item)obsidiana$() no funcionan aquí: una vez dentro, la única forma de regresar con vida es acabar con él."
-    },
-    {
-      "type": "patchouli:text",
-      "text": "Alrededor se alzan pilares de obsidiana coronados por $(item)cristales del End$() que fortalecen a la bestia; solo un $(item)pico de adamantio$() es capaz de romperlos.$(br2)Cuando el dragón caiga, se abrirá el camino de vuelta y un paso hacia las islas exteriores."
+      "title": "Isla central",
+      "text": "Nada más cruzar el portal aparecerás en los dominios del $(thing)dragón del End$().$(br2)Aquí los portales de $(item)obsidiana$() no responden: si quieres regresar con vida, tendrás que enfrentarte a él."
     },
     {
       "type": "patchouli:text",
       "title": "Islas exteriores",
-      "text": "Más allá del vacío flotan islas de $(item)piedra del End$(), donde crece la $(item)fruta chorus$(), capaz de teletransportarte al comerla.$(br2)Estas tierras están habitadas por $(thing)endermen$() y temibles $(thing)elementales del End$()."
-    },
-    {
-      "type": "patchouli:text",
-      "title": "Ciudades del End",
-      "text": "En lo más remoto se alzan las $(thing)ciudades del End$() y sus barcos flotantes, custodiados por $(thing)shulkers$().$(br2)Entre sus muros aguardan $(item)caparazones de shulker$(), valiosos tesoros y los codiciados $(item)élitros$()."
+      "text": "Tras vencer al dragón se abre el paso hacia tierras remotas suspendidas en el vacío.$(br2)Allí se alzan las $(thing)ciudades del End$() y sus barcos flotantes, que ocultan tesoros únicos."
     }
   ]
 }
