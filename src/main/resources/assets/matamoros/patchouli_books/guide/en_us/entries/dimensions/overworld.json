@@ -7,7 +7,25 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "The Overworld is the main dimension and your starting point.$(br2)Here you will gather your first resources before exploring farther lands and opening the way to other dimensions."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Structures",
+      "text": "In distant lands you can find completely uninhabited $(thing)villages$().$(br2)Their buildings, chests, and crops still stand, holding valuable supplies and offering a safe place to take shelter."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Even farther away, buried underground, await the $(thing)strongholds$(). To track their location, guide yourself by throwing $(item)eyes of ender$().$(br2)Hidden in their deepest chambers is the portal leading to the $(thing)End$(), along with ancient libraries and passageways full of danger."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Obsidian Portals",
+      "text": "The destination of an $(item)obsidian$() portal depends on the depth at which it is built.$(br2)If you light it on the surface or in caves, it will act as a return portal to your bed. It is useful for returning from distant journeys, though the trip will leave you briefly disoriented."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "To cross into another dimension, you will have to descend much deeper.$(br2)Only portals built at the very bottom of the world, next to the $(item)bedrock$(), open the way to the $(thing)Underworld$()."
     }
   ]
 }

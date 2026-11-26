@@ -7,7 +7,25 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "La superficie es la dimensión principal y el punto de partida.$(br2)Aquí obtendrás tus primeros recursos antes de explorar tierras más lejanas y abrir paso hacia otras dimensiones."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Estructuras",
+      "text": "En tierras lejanas podrás encontrar $(thing)aldeas$() completamente deshabitadas.$(br2)Sus edificios, cofres y cosechas siguen en pie, por lo que conservan suministros valiosos y un lugar seguro donde resguardarte."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Aún más lejos, enterradas bajo tierra, aguardan las $(thing)fortalezas$(). Para rastrear su ubicación tendrás que guiarte lanzando $(item)ojos de ender$().$(br2)En sus cámaras más profundas se oculta el portal que abre paso al $(thing)End$(), además de antiguas bibliotecas y pasadizos llenos de peligros."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Portales de obsidiana",
+      "text": "El destino de un portal de $(item)obsidiana$() depende de la profundidad a la que se construya.$(br2)Si lo enciendes en la superficie o en las cuevas, actuará como un portal de regreso hacia tu cama. Resulta útil para volver de viajes lejanos, aunque el trayecto te dejará brevemente desorientado."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Para cruzar hacia otra dimensión tendrás que descender mucho más.$(br2)Solo los portales levantados en lo más profundo del mundo, junto a la $(item)piedra base$(), logran abrir paso hacia el $(thing)inframundo$()."
     }
   ]
 }
