@@ -31,7 +31,7 @@ public abstract class LevelRendererMixin {
     }
 
     @WrapOperation(method = "renderSky", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/BufferUploader;drawWithShader(Lcom/mojang/blaze3d/vertex/MeshData;)V", ordinal = 2))
-    private void matamoros$renderSky$renderMoon(MeshData meshData, Operation<Void> original, @Local(name = "poseStack") PoseStack poseStack) {
+    private void matamoros$renderSky$renderMoon(MeshData meshData, Operation<Void> original, @Local PoseStack poseStack) {
         if (level.dimension() != Level.OVERWORLD) {
             original.call(meshData);
             return;
