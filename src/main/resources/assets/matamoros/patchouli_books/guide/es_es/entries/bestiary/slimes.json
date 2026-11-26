@@ -4,5 +4,39 @@
   "category": "matamoros:bestiary",
   "sortnum": 2,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "name": "Slime",
+      "entity": "minecraft:slime{Size:1}",
+      "scale": 0.7,
+      "text": "Una masa gelatinosa que habita en pantanos y cuevas profundas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Es inmune a las flechas y, al derrotar a los ejemplares grandes o medianos, se divide en otros más pequeños; por suerte, los diminutos son inofensivos.$(br2)Además de en su hábitat natural, aparece en la superficie durante las noches de $(thing)luna con halo$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Slime negro",
+      "entity": "matamoros:black_slime{Size:1}",
+      "scale": 0.7,
+      "text": "Una criatura gelatinosa y corrosiva que habita en el inframundo."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Inmune a flechas y $(thing)armas sin encantar$(), se divide al morir e incluso los más pequeños atacan.$(br2)Corroe tu arma al golpearlo, daña tu armadura y destruye el equipo del suelo; solo la $(item)netherita$() lo resiste."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Cubo de magma",
+      "entity": "minecraft:magma_cube{Size:1}",
+      "scale": 0.7,
+      "text": "Un slime abrasador y endurecido que ronda por el Nether."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Se divide al morir y es inmune al fuego, a las flechas y a las $(thing)armas sin encantar$().$(br2)Su corteza es tan resistente que ignora espadas y otras armas comunes: solo podrás dañarlo con un $(thing)pico o martillo encantado$()."
+    }
+  ]
 }

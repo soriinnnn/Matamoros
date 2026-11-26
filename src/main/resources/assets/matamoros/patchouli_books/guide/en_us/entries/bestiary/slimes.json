@@ -4,5 +4,39 @@
   "category": "matamoros:bestiary",
   "sortnum": 2,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "name": "Slime",
+      "entity": "minecraft:slime{Size:1}",
+      "scale": 0.7,
+      "text": "A gelatinous mass inhabiting swamps and deep caves."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It is immune to arrows and splits into smaller ones when large or medium specimens are defeated; fortunately, the tiny ones are harmless.$(br2)Beyond its natural habitat, it appears on the surface during $(thing)halo moon$() nights."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Black Slime",
+      "entity": "matamoros:black_slime{Size:1}",
+      "scale": 0.7,
+      "text": "A corrosive, gelatinous creature inhabiting the Underworld."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Immune to arrows and $(thing)unenchanted weapons$(), it splits upon death and even the smallest ones attack.$(br2)It corrodes your weapon on hit, damages your armor, and destroys gear on the ground; only $(item)netherite$() resists it."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Magma Cube",
+      "entity": "minecraft:magma_cube{Size:1}",
+      "scale": 0.7,
+      "text": "A scorching, hardened slime prowling the Nether."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It splits upon death and is immune to fire, arrows, and $(thing)unenchanted weapons$().$(br2)Its crust is so tough that it ignores swords and other common weapons: you can only harm it with an $(thing)enchanted pickaxe or hammer$()."
+    }
+  ]
 }
