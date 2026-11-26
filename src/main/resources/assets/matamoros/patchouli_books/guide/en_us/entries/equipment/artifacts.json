@@ -35,6 +35,12 @@
     },
     {
       "type": "patchouli:spotlight",
+      "item": "minecraft:totem_of_undying",
+      "title": "Totem of Undying",
+      "text": "If held in your hand when taking a lethal hit, it will be consumed to save you from death.$(br2)Upon activating, it grants several positive effects."
+    },
+    {
+      "type": "patchouli:spotlight",
       "item": "minecraft:elytra",
       "title": "Elytra",
       "text": "The $(item)elytra$() let you take to the skies and glide across long distances, completely transforming how you cross mountains, seas, and hostile lands."

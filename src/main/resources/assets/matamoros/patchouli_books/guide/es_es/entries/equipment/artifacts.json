@@ -35,6 +35,12 @@
     },
     {
       "type": "patchouli:spotlight",
+      "item": "minecraft:totem_of_undying",
+      "title": "Tótem de immortalidad",
+      "text": "Si lo llevas en la mano al recibir un golpe letal, se consumirá para salvarte de la muerte.$(br2)Al activarse, otorga diversos efectos positivos."
+    },
+    {
+      "type": "patchouli:spotlight",
       "item": "minecraft:elytra",
       "title": "Élitros",
       "text": "Los $(item)élitros$() te permiten surcar los cielos y planear largas distancias, transformando por completo la forma de cruzar montañas, mares y territorios hostiles."
