@@ -4,5 +4,49 @@
   "category": "matamoros:bestiary",
   "sortnum": 7,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "name": "Enderman",
+      "entity": "minecraft:enderman",
+      "text": "A dark, silent figure you should avoid looking in the eye."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It dodges arrows and sprints at high speed when chasing you. It will attack if you look at it, carry $(item)ender pearls$(), or accumulate too many deaths.$(br2)Water and $(item)splash water bottles$() harm it and calm it down temporarily."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Endermite",
+      "entity": "minecraft:endermite",
+      "scale": 0.4,
+      "text": "A small void parasite emerging from spatial rifts."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It can appear unexpectedly when you teleport using an $(item)ender pearl$().$(br2)Although fragile, $(thing)endermen$() despise it and will attack it on sight."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Phantom",
+      "entity": "minecraft:phantom",
+      "scale": 0.4,
+      "text": "A nocturnal stalker descending from the skies."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It emerges in the night sky after several days without sleep and swoops down to attack.$(br2)It burns in sunlight and drops $(item)phantom membranes$() when defeated."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Shulker",
+      "entity": "minecraft:shulker",
+      "scale": 0.4,
+      "text": "An armored creature guarding the End cities."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It fires homing projectiles that inflict $(effect)levitation$(), leaving you vulnerable to dangerous falls.$(br2)It has high natural resistance, and closing its shell boosts its defense even further while deflecting arrows: strike when it opens up."
+    }
+  ]
 }

@@ -4,5 +4,49 @@
   "category": "matamoros:bestiary",
   "sortnum": 7,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "name": "Enderman",
+      "entity": "minecraft:enderman",
+      "text": "Una figura oscura y silenciosa a la que conviene no mirar a los ojos."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Esquiva flechas y corre a gran velocidad al perseguirte. Te atacará si lo miras, si llevas $(item)perlas de ender$() o si acumulas demasiadas muertes.$(br2)El agua y las $(item)pociones de agua arrojadizas$() lo dañan y lo calman temporalmente."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Endermite",
+      "entity": "minecraft:endermite",
+      "scale": 0.4,
+      "text": "Un pequeño parásito del vació surgido de las brechas espaciales."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Puede aparecer inesperadamente cuando te teletransportas utilizando una $(item)perla de ender$().$(br2)Aunque es frágil, los $(thing)enderman$() lo detestan y lo atacarán en cuanto lo vean."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Fantasma",
+      "entity": "minecraft:phantom",
+      "scale": 0.4,
+      "text": "Un acechador nocturno que desciende desde los cielos."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Surge en el cielo nocturno cuando llevas varios días sin dormir y desciende en picado para atacar.$(br2)Arde bajo la luz del sol y, al derrotarlo, deja caer $(item)membranas de fantasma$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Shulker",
+      "entity": "minecraft:shulker",
+      "scale": 0.4,
+      "text": "Una criatura acorazada que custodia las ciudades del End."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Dispara proyectiles teledirigidos que aplican $(effect)levitación$(), exponiéndote a caídas peligrosas.$(br2)Posee una gran resistencia natural y, al cerrar su caparazón, refuerza aún más su defensa y rebota flechas: aprovecha para atacarlo cuando se abra."
+    }
+  ]
 }
