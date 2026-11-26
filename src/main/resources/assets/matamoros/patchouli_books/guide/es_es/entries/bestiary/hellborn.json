@@ -4,5 +4,79 @@
   "category": "matamoros:bestiary",
   "sortnum": 6,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "name": "Blaze",
+      "entity": "minecraft:blaze",
+      "text": "Un ser ardiente que custodia las fortalezas del Nether."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Flota sobre el terreno disparando ráfagas de bolas de fuego y es completamente inmune a las $(thing)armas sin encantar$().$(br2)Es vulnerable al agua y a las $(item)bolas de nieve$().$(br2)Al derrotarlo, deja caer $(item)varas de blaze$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Ghast",
+      "entity": "minecraft:ghast",
+      "scale": 0.45,
+      "text": "Una colosal criatura espectral que flota sobre los abismos del Nether."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Emite inquietantes lamentos desde las alturas y dispara bolas de fuego explosivas capaces de destrozar el terreno.$(br2)Si reaccionas a tiempo, puedes devolver sus proyectiles de un golpe para acabar con él."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Piglin",
+      "entity": "minecraft:piglin{HandItems:[{id:'minecraft:golden_sword',count:1},{}]}",
+      "text": "Un codicioso habitante que recorre las tierras del Nether."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Habita páramos, bosques carmesí y bastiones. Ataca si no llevas al menos una pieza de $(item)armadura de oro$(), o si abres cofres y picas oro cerca.$(br2)Si le lanzas $(item)lingotes de oro$(), los intercambiará por diversos objetos.$(br2)Teme al $(thing)fuego de almas$(), por lo que puedes usarlo para mantenerlo alejado."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Piglin bruto",
+      "entity": "minecraft:piglin_brute{HandItems:[{id:'minecraft:golden_axe',count:1},{}]}",
+      "text": "Un guardia de élite que protege los bastiones del Nether."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Fuerte y resistente, custodia los bastiones empuñando su hacha de oro con golpes devastadores.$(br2)Llevar oro no sirve para calmarlo: te atacará en cuanto te descubra, sin margen para el trato."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Piglin zombificado",
+      "entity": "minecraft:zombified_piglin{HandItems:[{id:'minecraft:golden_sword',count:1},{}]}",
+      "text": "Un piglin corrompido que vaga en grupo por el Nether."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Es inmune al fuego y se mantiene neutral mientras no lo provoques, permitiéndote cruzar su camino sin peligro.$(br2)Basta con golpear a uno para que todos los cercanos se abalancen sobre ti al unísono."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Hoglin",
+      "entity": "minecraft:hoglin",
+      "scale": 0.5,
+      "text": "Una feroz bestia de los bosques carmesí del Nether."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Es territorial y embiste con violencia, lanzando por los aires a cualquiera que se acerque demasiado.$(br2)Puedes ahuyentarlo con $(item)hongos distorsionados$() o criarlo con $(item)hongos carmesí$().$(br2)Al morir, deja caer $(item)carne$() y $(item)cuero$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Zoglin",
+      "entity": "minecraft:zoglin",
+      "scale": 0.5,
+      "text": "Un hoglin corrompido tras abandonar el Nether."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Completamente fuera de control, embiste con violencia para lanzar por los aires a cualquiera que se acerque.$(br2)No teme a nada y atacará a casi cualquier criatura que se cruce en su camino."
+    }
+  ]
 }

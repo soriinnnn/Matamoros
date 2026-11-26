@@ -4,5 +4,79 @@
   "category": "matamoros:bestiary",
   "sortnum": 6,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "name": "Blaze",
+      "entity": "minecraft:blaze",
+      "text": "A fiery being that guards the fortresses of the Nether."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It hovers over the ground firing bursts of fireballs and is completely immune to $(thing)unenchanted weapons$().$(br2)It is vulnerable to water and $(item)snowballs$().$(br2)When defeated, it drops $(item)blaze rods$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Ghast",
+      "entity": "minecraft:ghast",
+      "scale": 0.45,
+      "text": "A colossal spectral creature floating over the chasms of the Nether."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It lets out eerie wails from above and fires explosive fireballs capable of tearing up the terrain.$(br2)If you react in time, you can strike its projectiles back to finish it off."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Piglin",
+      "entity": "minecraft:piglin{HandItems:[{id:'minecraft:golden_sword',count:1},{}]}",
+      "text": "A greedy dweller that roams the lands of the Nether."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It inhabits wastes, crimson forests, and bastions. It attacks if you are not wearing at least one piece of $(item)gold armor$(), or if you open chests or mine gold nearby.$(br2)If you throw $(item)gold ingots$() at it, it will barter them for various items.$(br2)It fears $(thing)soul fire$(), so you can use it to keep it at bay."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Piglin Brute",
+      "entity": "minecraft:piglin_brute{HandItems:[{id:'minecraft:golden_axe',count:1},{}]}",
+      "text": "An elite guard protecting the bastions of the Nether."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Strong and resilient, it guards bastions wielding its golden axe with devastating strikes.$(br2)Wearing gold will not calm it: it will attack as soon as it spots you, leaving no room for bargaining."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Zombified Piglin",
+      "entity": "minecraft:zombified_piglin{HandItems:[{id:'minecraft:golden_sword',count:1},{}]}",
+      "text": "A corrupted piglin wandering the Nether in groups."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It is immune to fire and remains neutral as long as you do not provoke it, allowing you to cross its path safely.$(br2)Striking just one is enough to make all nearby ones swarm you at once."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Hoglin",
+      "entity": "minecraft:hoglin",
+      "scale": 0.5,
+      "text": "A fierce beast from the crimson forests of the Nether."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It is territorial and charges violently, launching anyone who gets too close into the air.$(br2)You can repel it with $(item)warped fungi$() or breed it with $(item)crimson fungi$().$(br2)Upon death, it drops $(item)meat$() and $(item)leather$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Zoglin",
+      "entity": "minecraft:zoglin",
+      "scale": 0.5,
+      "text": "A hoglin corrupted after leaving the Nether."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Completely out of control, it charges violently to launch anyone who gets close into the air.$(br2)It fears nothing and will attack almost any creature that crosses its path."
+    }
+  ]
 }
