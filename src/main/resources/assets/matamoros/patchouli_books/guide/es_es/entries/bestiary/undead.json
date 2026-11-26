@@ -4,5 +4,126 @@
   "category": "matamoros:bestiary",
   "sortnum": 0,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "name": "Zombi",
+      "entity": "minecraft:zombie",
+      "text": "Cadáver errante habitual en la oscuridad de la noche y las cuevas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Mucho más tenaz de lo que parece: percibe tu presencia incluso tras las paredes y no dudará en romper bloques para abrirse paso.$(br2)También supone un peligro para el ganado, pues caza animales y devora cualquier carne que encuentre en el suelo para recuperarse."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Ahogado",
+      "entity": "minecraft:drowned",
+      "text": "Un no muerto acuático que acecha en ríos, océanos y ruinas sumergidas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Comparte la tenacidad de los zombis, pero resulta especialmente peligroso bajo el agua.$(br2)Sus golpes drenan rápidamente tu aire, así que conviene no dejar que se acerque al bucear."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Aldeano zombi",
+      "entity": "minecraft:zombie_villager",
+      "text": "Un antiguo aldeano infectado que vaga entre el resto de no muertos."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Se comporta igual que un zombi común, aunque todavía es posible salvarlo.$(br2)Para curarlo, aplícale una $(item)poción de debilidad$() y dale una $(item)manzana dorada$(). Si usas una $(item)manzana dorada encantada$(), se curará casi al instante."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Esqueleto",
+      "entity": "minecraft:skeleton",
+      "text": "Arquero de hueso habitual en la oscuridad de la noche y las cuevas."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Ataca a distancia con su arco y aprovecha su gran velocidad para moverse y mantener las distancias mientras dispara.$(br2)Pese a lo molesto que resulta en campo abierto, es mucho más frágil que otros no muertos: en cuanto logres acercarte, caerá enseguida."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Esqueleto del Wither",
+      "entity": "minecraft:wither_skeleton",
+      "text": "Un esqueleto oscuro que acecha en los pasillos de las fortalezas del Nether."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Cuenta con una defensa muy elevada y resulta completamente inmune a los ataques con $(thing)armas sin encantar$().$(br2)Ataca cuerpo a cuerpo con su espada y puede infligir el efecto $(effect)wither$(), drenando tu salud incluso tras recibir el golpe."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Necrófago",
+      "entity": "matamoros:ghoul",
+      "text": "Un no muerto silencioso que acecha en las cuevas bajo tierra."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Se comporta de manera parecida a los zombis, con la particularidad de que acecha sin emitir sonido alguno.$(br2)Ten cuidado en el cuerpo a cuerpo: sus golpes te aplican $(effect)lentitud$() severa y apenas te dejarán moverte."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Aparición",
+      "entity": "matamoros:wight",
+      "text": "Un espectro silencioso que habita en lo más profundo."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "No avisa antes de atacar: se aproxima sin emitir el más mínimo sonido desde la oscuridad.$(br2)Procura mantenerla a raya, ya que cada impacto te arrebata parte de tu $(thing)experiencia$() y puede arruinar tu progreso en cuestión de segundos."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Sombra",
+      "entity": "matamoros:shadow",
+      "text": "Una presencia silenciosa que surge en la oscuridad total."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Se mueve en completo silencio y tiene como prioridad buscar y destruir las $(item)antorchas$() cercanas para dejarte a oscuras.$(br2)Si te sorprende sin el equipo adecuado, poco podrás hacer: es completamente inmune a las $(thing)armas sin encantar$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Acechador invisible",
+      "entity": "matamoros:invisible_stalker",
+      "text": "Una amenaza invisible que acecha en la oscuridad."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Al igual que las sombras, se mueve en silencio, destruye tus $(item)antorchas$() y es inmune a las $(thing)armas sin encantar$().$(br2)El verdadero problema es que no lo verás venir: cada golpe te inflige $(effect)ceguera$(), dejándote completamente desorientado en plena oscuridad."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Renacido",
+      "entity": "matamoros:revenant{ArmorItems:[{id:'minecraft:iron_boots',count:1},{id:'minecraft:iron_leggings',count:1},{id:'minecraft:iron_chestplate',count:1},{id:'minecraft:iron_helmet',count:1}],HandItems:[{id:'minecraft:iron_sword',count:1},{}]}",
+      "text": "Un zombi acorazado que acecha en las profundidades."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Un rival muy duro en el cuerpo a cuerpo. Posee una gran vitalidad y combate protegido por una armadura completa de hierro, armado con una espada o un martillo.$(br2)No sirve de nada intentar encerrarlo: es capaz de romper bloques hasta llegar a ti, por lo que conviene enfrentarlo bien preparado."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Muerto olvidado",
+      "entity": "matamoros:longdead{ArmorItems:[{id:'matamoros:ancient_metal_chainmail_boots',count:1},{id:'matamoros:ancient_metal_chainmail_leggings',count:1},{id:'matamoros:ancient_metal_chainmail_chestplate',count:1},{id:'matamoros:ancient_metal_chainmail_helmet',count:1}],HandItems:[{id:'minecraft:bow',count:1},{}]}",
+      "text": "Un antiguo guerrero de hueso que acecha en el inframundo."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Viste cota de malla de metal antiguo y resulta peligroso a cualquier distancia, atacando con una daga de hierro o un arco de puntería letal.$(br2)Si logras acabar con él, puede dejar caer parte de su armadura como recompensa."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Señor de los huesos",
+      "entity": "matamoros:bone_lord{ArmorItems:[{id:'matamoros:mithril_boots',count:1},{id:'matamoros:mithril_leggings',count:1},{id:'matamoros:mithril_chestplate',count:1},{id:'matamoros:mithril_helmet',count:1}],HandItems:[{id:'matamoros:mithril_hammer',count:1},{}]}",
+      "text": "Un imponente caudillo esqueleto oculto en el inframundo."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Acorazado con armadura de mitril, combate a distancia con un arco o cuerpo a cuerpo con espada o martillo, infligiendo una intensa $(effect)lentitud$() con cada golpe.$(br2)Nunca lucha solo: en cuanto te vea, invocará una guardia potenciada de muertos olvidados. Si logras vencerlo, obtendrás una enorme cantidad de $(thing)experiencia$()."
+    }
+  ]
 }

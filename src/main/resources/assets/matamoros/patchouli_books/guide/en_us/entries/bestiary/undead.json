@@ -4,5 +4,126 @@
   "category": "matamoros:bestiary",
   "sortnum": 0,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "name": "Zombie",
+      "entity": "minecraft:zombie",
+      "text": "A wandering corpse commonly found in the darkness of night and caves."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Far more relentless than it looks: it senses your presence even through walls and will not hesitate to break blocks to clear a path.$(br2)It also poses a threat to livestock, hunting animals and devouring any meat found on the ground to recover."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Drowned",
+      "entity": "minecraft:drowned",
+      "text": "An aquatic undead lurking in rivers, oceans, and underwater ruins."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It shares the relentlessness of zombies, but is especially dangerous underwater.$(br2)Its strikes rapidly drain your air, so avoid letting it get close while diving."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Zombie Villager",
+      "entity": "minecraft:zombie_villager",
+      "text": "An infected former villager wandering among the rest of the undead."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It behaves just like a common zombie, though it can still be saved.$(br2)To cure it, apply a $(item)potion of weakness$() and feed it a $(item)golden apple$(). Using an $(item)enchanted golden apple$() will cure it almost instantly."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Skeleton",
+      "entity": "minecraft:skeleton",
+      "text": "A skeletal archer commonly found in the darkness of night and caves."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It attacks from afar with its bow, using its high speed to move and keep its distance while shooting.$(br2)Despite being a nuisance in open ground, it is far more fragile than other undead: once you manage to close the gap, it falls quickly."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Wither Skeleton",
+      "entity": "minecraft:wither_skeleton",
+      "text": "A dark skeleton lurking in the corridors of Nether fortresses."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It boasts very high defense and is completely immune to attacks from $(thing)unenchanted weapons$().$(br2)It fights in melee with its sword and can inflict the $(effect)wither$() effect, draining your health even after the blow lands."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Ghoul",
+      "entity": "matamoros:ghoul",
+      "text": "A silent undead lurking in underground caves."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It behaves similarly to zombies, with the added danger of stalking without making a sound.$(br2)Be careful in melee combat: its strikes inflict severe $(effect)slowness$(), leaving you barely able to move."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Wight",
+      "entity": "matamoros:wight",
+      "text": "A silent specter dwelling in the deepest caverns."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It gives no warning before striking, approaching from the darkness without making the slightest sound.$(br2)Keep it at bay, as every hit drains part of your $(thing)experience$() and can undo your progress in a matter of seconds."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Shadow",
+      "entity": "matamoros:shadow",
+      "text": "A silent presence emerging from total darkness."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It moves in complete silence, making it a priority to seek out and destroy nearby $(item)torches$() to leave you in the dark.$(br2)If it catches you without proper gear, there is little you can do: it is completely immune to $(thing)unenchanted weapons$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Invisible Stalker",
+      "entity": "matamoros:invisible_stalker",
+      "text": "An invisible threat lurking in the darkness."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Just like shadows, it moves silently, destroys your $(item)torches$(), and is immune to $(thing)unenchanted weapons$().$(br2)The real problem is that you will not see it coming: each hit inflicts $(effect)blindness$(), leaving you completely disoriented in pitch darkness."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Revenant",
+      "entity": "matamoros:revenant{ArmorItems:[{id:'minecraft:iron_boots',count:1},{id:'minecraft:iron_leggings',count:1},{id:'minecraft:iron_chestplate',count:1},{id:'minecraft:iron_helmet',count:1}],HandItems:[{id:'minecraft:iron_sword',count:1},{}]}",
+      "text": "An armored zombie lurking in the depths."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A tough opponent in melee combat. It has high vitality and fights protected by full iron armor, wielding a sword or a hammer.$(br2)Trying to wall it off is pointless: it can break through blocks to reach you, so make sure to face it well prepared."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Longdead",
+      "entity": "matamoros:longdead{ArmorItems:[{id:'matamoros:ancient_metal_chainmail_boots',count:1},{id:'matamoros:ancient_metal_chainmail_leggings',count:1},{id:'matamoros:ancient_metal_chainmail_chestplate',count:1},{id:'matamoros:ancient_metal_chainmail_helmet',count:1}],HandItems:[{id:'minecraft:bow',count:1},{}]}",
+      "text": "An ancient skeletal warrior lurking in the Underworld."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Clad in ancient metal chainmail, it is dangerous at any range, attacking with an iron dagger or a bow of deadly accuracy.$(br2)If you manage to defeat it, it may drop pieces of its armor as a reward."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Bone Lord",
+      "entity": "matamoros:bone_lord{ArmorItems:[{id:'matamoros:mithril_boots',count:1},{id:'matamoros:mithril_leggings',count:1},{id:'matamoros:mithril_chestplate',count:1},{id:'matamoros:mithril_helmet',count:1}],HandItems:[{id:'matamoros:mithril_hammer',count:1},{}]}",
+      "text": "An imposing skeletal warlord hidden in the Underworld."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Clad in mithril armor, it fights from afar with a bow or in melee with a sword or hammer, inflicting heavy $(effect)slowness$() with every blow.$(br2)It never fights alone: as soon as it spots you, it will summon an empowered guard of longdead. Defeating it rewards an enormous amount of $(thing)experience$()."
+    }
+  ]
 }
