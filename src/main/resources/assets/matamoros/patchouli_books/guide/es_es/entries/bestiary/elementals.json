@@ -4,5 +4,46 @@
   "category": "matamoros:bestiary",
   "sortnum": 3,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "name": "Elemental de piedra",
+      "entity": "matamoros:stone_elemental",
+      "text": "Un pesado coloso de roca que acecha bajo tierra."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Pesado, difícil de empujar y de golpes devastadores. Ignora espadas, hachas y flechas: solo podrás dañarlo con un $(thing)pico o martillo de cobre o superior$().$(br2)Habita bajo tierra y en el inframundo; al derrotarlo, deja caer $(item)roca$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Elemental de obsidiana",
+      "entity": "matamoros:obsidian_elemental",
+      "text": "El más duro de los elementales, forjado en obsidiana."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Poco común, pero puede surgir en cuevas, el Nether y el End. Es inmune al fuego, extremadamente duro y casi imposible de empujar.$(br2)Ignora las armas comunes y el cobre no basta contra él: necesitarás al menos un $(thing)pico o martillo de hierro$() para dañarlo. Al caer, suelta $(item)obsidiana$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Elemental del Nether",
+      "entity": "matamoros:netherrack_elemental",
+      "text": "Un pesado elemental que patrulla los terrenos del Nether."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Inmune al fuego, puede aparecer en cualquier rincón del Nether, incluso en zonas iluminadas.$(br2)Aunque es algo más ligero que el de piedra, sigue ignorando armas convencionales: usa un $(thing)pico o martillo de cobre o superior$() para romperlo y obtener $(item)netherrack$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Elemental del End",
+      "entity": "matamoros:end_rock_elemental",
+      "text": "Un coloso de piedra que merodea por las tierras del End."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Recorre las islas del End con paso pesado y golpes devastadores, resistiendo bien el retroceso en el cuerpo a cuerpo.$(br2)Ignora espadas, hachas y flechas: necesitarás un $(thing)pico o martillo de cobre o superior$() para romperlo y obtener $(item)piedra del End$()."
+    }
+  ]
 }

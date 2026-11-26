@@ -4,5 +4,46 @@
   "category": "matamoros:bestiary",
   "sortnum": 3,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "name": "Stone Elemental",
+      "entity": "matamoros:stone_elemental",
+      "text": "A heavy colossus of rock lurking underground."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Heavy, hard to knock back, and capable of devastating blows. It ignores swords, axes, and arrows: you can only harm it with a $(thing)pickaxe or hammer of copper or better$().$(br2)It dwells underground and in the Underworld; when defeated, it drops $(item)cobblestone$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Obsidian Elemental",
+      "entity": "matamoros:obsidian_elemental",
+      "text": "The toughest of the elementals, forged from obsidian."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Uncommon, though it can emerge in caves, the Nether, and the End. It is immune to fire, extremely tough, and nearly impossible to knock back.$(br2)It ignores common weapons and copper is not enough against it: you will need at least an $(thing)iron pickaxe or hammer$() to harm it. Upon defeat, it drops $(item)obsidian$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Netherrack Elemental",
+      "entity": "matamoros:netherrack_elemental",
+      "text": "A heavy elemental patrolling the grounds of the Nether."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Immune to fire, it can appear in any corner of the Nether, even in lit areas.$(br2)Though somewhat lighter than the stone elemental, it still ignores conventional weapons: use a $(thing)pickaxe or hammer of copper or better$() to break it and obtain $(item)netherrack$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "End Stone Elemental",
+      "entity": "matamoros:end_rock_elemental",
+      "text": "A stone colossus prowling the lands of the End."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It roams the islands of the End with a heavy stride and devastating blows, strongly resisting knockback in melee combat.$(br2)It ignores swords, axes, and arrows: you will need a $(thing)pickaxe or hammer of copper or better$() to break it and obtain $(item)End stone$()."
+    }
+  ]
 }
