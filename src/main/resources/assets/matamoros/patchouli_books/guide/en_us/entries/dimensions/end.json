@@ -7,7 +7,26 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "The $(thing)End$() is a desolate archipelago suspended above an infinite void, where a single misstep means a fall of no return.$(br2)It can only be reached through the ancient portals hidden in the Overworld's $(thing)strongholds$(), activated with $(item)eyes of ender$()."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "The Central Island",
+      "text": "Upon arrival, you will step onto the central island, domain of the $(thing)Ender Dragon$().$(br2)$(item)Obsidian$() portals do not work here: once inside, the only way to return alive is to slay it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Surrounding it stand obsidian pillars crowned with $(item)end crystals$() that empower the beast; only an $(item)adamantium pickaxe$() can shatter them.$(br2)Once the dragon falls, the way back will open along with a passage to the outer islands."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Outer Islands",
+      "text": "Beyond the void float islands of $(item)end stone$(), where $(item)chorus fruit$() grows, capable of teleporting you when eaten.$(br2)These lands are inhabited by $(thing)endermen$() and fearsome $(thing)End elementals$()."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "End Cities",
+      "text": "In the farthest reaches rise the $(thing)End cities$() and their floating ships, guarded by $(thing)shulkers$().$(br2)Within their walls await $(item)shulker shells$(), valuable treasures, and the coveted $(item)elytra$()."
     }
   ]
 }
