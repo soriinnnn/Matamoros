@@ -1,0 +1,33 @@
+{
+  "name": "Encantamientos",
+  "icon": "minecraft:enchanting_table",
+  "category": "matamoros:magic",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Encantar tu equipo es esencial para afrontar los mayores peligros del mundo.$(br2)Para imbuir tus objetos deberás invertir $(thing)puntos de experiencia$() y $(item)lapislázuli$(), accediendo a mejoras cada vez más poderosas según tu progreso."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Tipos de mesas",
+      "text": "Existen dos mesas disponibles según tu progreso:$(br2)La $(item)mesa de encantamientos de esmeralda$(), pensada para los encantamientos más básicos, y la $(item)mesa de encantamientos de diamante$(), para los más avanzados."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:emerald_enchanting_table",
+      "text": "Alcanza su límite con 15 $(thing)librerías$() a su alrededor, dando acceso a los primeros niveles de encantamiento."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:enchanting_table",
+      "text": "Necesita 30 $(thing)librerías$() para llegar al nivel máximo y desbloquear los mejores encantamientos."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Renovar opciones",
+      "text": "Puedes cambiar los encantamientos disponibles interactuando con el libro.$(br2)Al hacerlo, sacrificarás $(thing)puntos de experiencia$() y $(item)lapislázuli$() en el proceso."
+    }
+  ]
+}

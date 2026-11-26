@@ -37,10 +37,13 @@ public final class PlayerReachHandler {
         } 
         else if (held.is(Items.TRIDENT)) {
             reach += config.tridentEntityReachBonus;
-        } 
-        else if (held.is(ItemTags.PICKAXES) || held.is(ItemTags.AXES) || held.is(ItemTags.SHOVELS) || held.is(ItemTags.HOES) || held.is(CommonTags.Items.HAMMERS) || held.is(Items.MACE) || held.is(ModItems.FLINT_HATCHET)) {
+        }
+        else if (held.is(Items.MACE)) {
+            reach += config.maceEntityReachBonus;
+        }
+        else if (held.is(ItemTags.PICKAXES) || held.is(ItemTags.AXES) || held.is(ItemTags.SHOVELS) || held.is(ItemTags.HOES) || held.is(CommonTags.Items.HAMMERS)) {
             reach += config.toolsEntityReachBonus;
-        } 
+        }
         else if (held.is(ModTags.Items.STICKS)) {
             reach += config.stickEntityReachBonus;
         }

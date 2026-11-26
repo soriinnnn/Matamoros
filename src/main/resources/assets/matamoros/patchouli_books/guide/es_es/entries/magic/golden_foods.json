@@ -1,0 +1,8 @@
+{
+  "name": "Alimentos dorados",
+  "icon": "minecraft:golden_apple",
+  "category": "matamoros:magic",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": []
+}

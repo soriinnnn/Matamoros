@@ -1,0 +1,8 @@
+{
+  "name": "Alchemy",
+  "icon": "minecraft:brewing_stand",
+  "category": "matamoros:magic",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": []
+}

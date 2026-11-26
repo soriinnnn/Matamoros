@@ -1,0 +1,33 @@
+{
+  "name": "Enchanting",
+  "icon": "minecraft:enchanting_table",
+  "category": "matamoros:magic",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Enchanting your gear is essential to face the world's greatest dangers.$(br2)To imbue your items, you will need to invest $(thing)experience points$() and $(item)lapis lazuli$(), accessing increasingly powerful upgrades as you progress."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Table Types",
+      "text": "There are two tables available depending on your progress:$(br2)The $(item)emerald enchanting table$(), intended for the most basic enchantments, and the $(item)diamond enchanting table$(), for the most advanced ones."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "matamoros:emerald_enchanting_table",
+      "text": "Reaches its limit with 15 $(thing)bookshelves$() around it, granting access to the first levels of enchantment."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:enchanting_table",
+      "text": "Requires 30 $(thing)bookshelves$() to reach the maximum level and unlock the best enchantments."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Refreshing Options",
+      "text": "You can change the available enchantments by interacting with the book.$(br2)Doing so will sacrifice $(thing)experience points$() and $(item)lapis lazuli$() in the process."
+    } 
+  ]
+}

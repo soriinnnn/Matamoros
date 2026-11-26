@@ -1,0 +1,8 @@
+{
+  "name": "Grindstone",
+  "icon": "minecraft:grindstone",
+  "category": "matamoros:magic",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": []
+}
