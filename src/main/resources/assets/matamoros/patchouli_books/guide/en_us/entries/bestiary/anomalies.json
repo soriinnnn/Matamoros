@@ -1,0 +1,8 @@
+{
+  "name": "Unusual Foes",
+  "icon": "minecraft:creeper_head",
+  "category": "matamoros:bestiary",
+  "sortnum": 4,
+  "read_by_default": true,
+  "pages": []
+}

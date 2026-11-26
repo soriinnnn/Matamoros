@@ -1,0 +1,8 @@
+{
+  "name": "The Undead",
+  "icon": "minecraft:zombie_head",
+  "category": "matamoros:bestiary",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": []
+}

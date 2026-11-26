@@ -1,0 +1,8 @@
+{
+  "name": "Colossi",
+  "icon": "minecraft:nether_star",
+  "category": "matamoros:bestiary",
+  "sortnum": 8,
+  "read_by_default": true,
+  "pages": []
+}

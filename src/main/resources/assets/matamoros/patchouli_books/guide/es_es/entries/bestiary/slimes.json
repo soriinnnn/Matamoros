@@ -1,0 +1,8 @@
+{
+  "name": "Slimes",
+  "icon": "minecraft:slime_ball",
+  "category": "matamoros:bestiary",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": []
+}

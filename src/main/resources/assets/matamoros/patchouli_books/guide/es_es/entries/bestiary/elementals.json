@@ -1,0 +1,8 @@
+{
+  "name": "Elementales",
+  "icon": "minecraft:obsidian",
+  "category": "matamoros:bestiary",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": []
+}

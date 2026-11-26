@@ -1,0 +1,8 @@
+{
+  "name": "Nacidos del vacío",
+  "icon": "minecraft:ender_pearl",
+  "category": "matamoros:bestiary",
+  "sortnum": 7,
+  "read_by_default": true,
+  "pages": []
+}

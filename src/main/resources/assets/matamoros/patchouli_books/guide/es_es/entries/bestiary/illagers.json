@@ -1,0 +1,8 @@
+{
+  "name": "Saqueadores",
+  "icon": "minecraft:crossbow",
+  "category": "matamoros:bestiary",
+  "sortnum": 5,
+  "read_by_default": true,
+  "pages": []
+}

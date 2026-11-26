@@ -1,0 +1,8 @@
+{
+  "name": "Arthropods",
+  "icon": "minecraft:spider_eye",
+  "category": "matamoros:bestiary",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": []
+}
