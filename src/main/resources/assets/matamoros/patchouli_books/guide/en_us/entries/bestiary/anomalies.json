@@ -4,5 +4,50 @@
   "category": "matamoros:bestiary",
   "sortnum": 4,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "name": "Creeper",
+      "entity": "minecraft:creeper",
+      "scale": 0.8,
+      "text": "A silent creature lurking to detonate beside its prey."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It approaches silently and explodes as soon as it gets close enough, though it flees from cats and ocelots.$(br2)If struck by lightning, it becomes charged with a devastating explosion."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Witch",
+      "entity": "minecraft:witch",
+      "scale": 0.8,
+      "text": "A cunning sorceress skilled in the use of potions."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "She attacks from afar by throwing potions of $(effect)poison$(), $(effect)slowness$(), $(effect)weakness$(), and $(effect)instant damage$().$(br2)She drinks her own brews to heal or resist fire and water, so it is best to finish her off before she recovers."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Guardian",
+      "entity": "minecraft:guardian",
+      "scale": 0.3,
+      "text": "An aquatic sentinel guarding ocean monuments."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It locks its gaze to charge a beam that can only be interrupted by breaking line of sight.$(br2)Avoid hitting it in melee when its spikes are extended, as they reflect part of the damage."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Breeze",
+      "entity": "minecraft:breeze",
+      "scale": 0.8,
+      "text": "An agile wind entity guarding the trial chambers."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It leaps relentlessly and deflects arrows and other projectiles, forcing you to get close to strike it.$(br2)It fires $(item)wind charges$() that knock you back and trigger doors, trapdoors, or buttons in their path."
+    }
+  ]
 }

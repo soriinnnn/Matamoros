@@ -4,5 +4,50 @@
   "category": "matamoros:bestiary",
   "sortnum": 4,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "name": "Creeper",
+      "entity": "minecraft:creeper",
+      "scale": 0.8,
+      "text": "Una criatura silenciosa que acecha para detonar junto a su presa."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Se aproxima en silencio y estalla en cuanto se acerca lo suficiente, aunque huye de gatos y ocelotes.$(br2)Si recibe un rayo, se carga con una explosión devastadora."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Bruja",
+      "entity": "minecraft:witch",
+      "scale": 0.8,
+      "text": "Una astuta hechicera experta en el uso de pociones."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Ataca a distancia lanzando pociones de $(effect)veneno$(), $(effect)lentitud$(), $(effect)debilidad$() y $(effect)daño instantáneo$().$(br2)Bebe sus propios brebajes para curarse o resistir el fuego y el agua, por lo que conviene acabar con ella antes de que se recupere."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Guardián",
+      "entity": "minecraft:guardian",
+      "scale": 0.3  ,
+      "text": "Un centinela acuático que protege los monumentos oceánicos."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Fija su mirada para cargar un rayo que solo podrás interrumpir rompiendo la línea de visión.$(br2)Evita golpearlo cuerpo a cuerpo cuando extienda sus púas, ya que devolverán parte del daño."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Breeze",
+      "entity": "minecraft:breeze",
+      "scale": 0.8,
+      "text": "Una ágil entidad de viento que custodia las cámaras de prueba."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Salta sin parar y desvía flechas y otros proyectiles, obligándote a acercarte para golpearlo.$(br2)Dispara $(item)cargas de viento$() que te empujan y accionan puertas, trampillas o botones a su paso."
+    }
+  ]
 }
