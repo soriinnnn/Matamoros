@@ -4,5 +4,26 @@
   "category": "matamoros:magic",
   "sortnum": 3,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Los alimentos bañados en oro combinan una nutrición excepcional con propiedades mágicas.$(br2)Son alimentos neutros que no perjudican tu dieta y ofrecen la mayor saturación."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:golden_carrot",
+      "text": "Ofrece una gran saturación, sirve para criar caballos y se emplea para destilar pociones de $(effect)visión nocturna$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:golden_apple",
+      "text": "Puede comerse incluso sin hambre para obtener $(effect)regeneración$() y $(effect)absorción$(). También cura a los $(thing)aldeanos zombi$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:enchanted_golden_apple",
+      "title": "Manzana de dios",
+      "text": "Se obtiene al encantar una $(item)manzana dorada$() en una $(item)mesa de encantamientos$().$(br2)Ofrece potentes efectos curativos y defensivos, además de curar a los $(thing)aldeanos zombi$() casi al instante."
+    }
+  ]
 }

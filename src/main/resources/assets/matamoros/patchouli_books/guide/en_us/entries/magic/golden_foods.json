@@ -4,5 +4,26 @@
   "category": "matamoros:magic",
   "sortnum": 3,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Gold-coated foods combine exceptional nutrition with magical properties.$(br2)They are neutral foods that do not harm your diet and offer the highest saturation."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:golden_carrot",
+      "text": "Offers high saturation, can be used to breed horses, and is used to brew $(effect)night vision$() potions."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "minecraft:golden_apple",
+      "text": "Can be eaten even when full to gain $(effect)regeneration$() and $(effect)absorption$(). It also cures $(thing)zombie villagers$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:enchanted_golden_apple",
+      "title": "God Apple",
+      "text": "Obtained by enchanting a $(item)golden apple$() at an $(item)enchanting table$().$(br2)Provides powerful healing and defensive effects, and cures $(thing)zombie villagers$() almost instantly."
+    }
+  ]
 }
