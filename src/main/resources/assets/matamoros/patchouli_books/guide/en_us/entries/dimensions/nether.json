@@ -7,7 +7,26 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Beyond the bottom of the $(thing)Underworld$() burns the $(thing)Nether$(), an infernal dimension ruled by fire, volcanic rock, and seas of lava.$(br2)It is the deepest and most hostile layer of the world, a place where a single mistake is often fatal."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Environment",
+      "text": "The heat here is extreme: water evaporates instantly and lava flows with great speed.$(br2)Moreover, several of its threats do not yield to ordinary weapons; make sure to bring enchanted gear."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Structures",
+      "text": "Rising above the seas of lava stand the $(thing)fortresses$(), dark structures full of danger.$(br2)Exploring them is key to mastering alchemy and gathering what you need to reach the $(thing)End$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Scattered across the dimension also lie the $(thing)bastions$(), massive ruins holding gold and highly coveted treasures.$(br2)Anyone who dares explore them should proceed with caution: their occupants do not tolerate intruders."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Obsidian Portals",
+      "text": "$(item)Obsidian$() portals lit here always point upward.$(br2)Just as the entrance only opens from the bottom of the $(thing)Underworld$(), any portal you build will carry you back to its depths."
     }
   ]
 }

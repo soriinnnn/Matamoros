@@ -7,7 +7,26 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Más allá del fondo del $(thing)inframundo$() arde el $(thing)Nether$(), una dimensión infernal dominada por el fuego, la roca volcánica y mares de lava.$(br2)Es el estrato más profundo y hostil del mundo, un lugar donde un solo descuido suele ser fatal."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Entorno",
+      "text": "El calor aquí es extremo: el agua se evapora al instante y la lava fluye con gran rapidez.$(br2)Además, varias de sus amenazas no ceden ante armas comunes; asegúrate de traer el equipo encantado."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Estructuras",
+      "text": "Sobre los mares de lava se levantan las $(thing)fortalezas$(), construcciones oscuras llenas de peligros.$(br2)Recorrerlas resulta clave para dominar la alquimia y reunir lo necesario para alcanzar el $(thing)End$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Repartidos por la dimensión también yacen los $(thing)bastiones$(), enormes ruinas que conservan oro y tesoros muy codiciados.$(br2)Quien se atreva a explorarlos deberá ir con cautela: sus ocupantes no toleran intrusos."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Portales de obsidiana",
+      "text": "Los portales de $(item)obsidiana$() encendidos aquí siempre miran hacia arriba.$(br2)Al igual que la entrada solo se abre desde el fondo del $(thing)inframundo$(), cualquier portal que levantes te llevará de regreso a sus profundidades."
     }
   ]
 }
