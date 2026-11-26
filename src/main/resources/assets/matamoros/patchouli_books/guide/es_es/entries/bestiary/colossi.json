@@ -4,5 +4,60 @@
   "category": "matamoros:bestiary",
   "sortnum": 8,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "name": "Gólem de hierro",
+      "entity": "minecraft:iron_golem",
+      "text": "Un gigante de hierro que custodia las aldeas sin descanso."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Es extremadamente resistente y protege las aldeas frente a cualquier amenaza.$(br2)Ataca con golpes de mucho alcance capaces de lanzar a sus enemigos por los aires."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Guardián anciano",
+      "entity": "minecraft:elder_guardian",
+      "scale": 0.5,
+      "text": "Una enorme criatura marina que custodia los monumentos oceánicos."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Inflige $(effect)fatiga minera$() para impedirte excavar dentro del monumento.$(br2)Ataca con un rayo letal que conviene cortar cubriéndote, y sus púas devuelven daño en el cuerpo a cuerpo.$(br2)Al derrotarlo, deja caer $(item)esponjas$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Warden",
+      "entity": "minecraft:warden",
+      "scale": 0.9,
+      "text": "Un guardián ciego que emerge desde la oscuridad profunda."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Despertado por los $(thing)chilladores de sculk$(), rastrea a sus presas mediante vibraciones y olores mientras impone $(effect)oscuridad$().$(br2)Sus golpes son devastadores y desata un rayo sónico capaz de atravesar paredes y escudos."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Wither",
+      "entity": "minecraft:wither",
+      "text": "Una monstruosidad de tres cabezas que destruye todo a su paso."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Nace de $(item)arena de almas$() y tres $(item)calaveras de esqueleto del Wither$(), explotando al aparecer.$(br2)Ataca con calaveras de $(effect)wither$() y se vuelve inmune a flechas a media vida.$(br2)Al derrotarlo, deja caer una $(item)estrella del Nether$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Dragón del End",
+      "entity": "minecraft:ender_dragon",
+      "scale": 2,
+      "offset": -5.5,
+      "text": "El dragón que gobierna las islas del End."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Cada muerte en el mundo aumenta su resistencia; si se acumulan demasiadas, también crecerá su salud máxima.$(br2)Se regenera mediante los $(thing)cristales del End$(), que resisten flechas y armas comunes.$(br2)Solo podrás destruirlos usando un $(item)pico de adamantio$()."
+    }
+  ]
 }

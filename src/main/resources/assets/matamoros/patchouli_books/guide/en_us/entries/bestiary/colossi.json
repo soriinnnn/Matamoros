@@ -4,5 +4,60 @@
   "category": "matamoros:bestiary",
   "sortnum": 8,
   "read_by_default": true,
-  "pages": []
+  "pages": [
+    {
+      "type": "patchouli:entity",
+      "name": "Iron Golem",
+      "entity": "minecraft:iron_golem",
+      "text": "An iron giant that tirelessly guards the villages."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It is extremely resilient and protects villages against any threat.$(br2)It attacks with long-reaching strikes capable of launching its enemies into the air."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Elder Guardian",
+      "entity": "minecraft:elder_guardian",
+      "scale": 0.5,
+      "text": "A massive sea creature that guards the ocean monuments."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "It inflicts $(effect)mining fatigue$() to stop you from digging inside the monument.$(br2)It attacks with a lethal beam you should break by taking cover, and its spikes return damage in melee combat.$(br2)When defeated, it drops $(item)sponges$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Warden",
+      "entity": "minecraft:warden",
+      "scale": 0.9,
+      "text": "A blind guardian emerging from the deep dark."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Awakened by $(thing)sculk shriekers$(), it tracks its prey through vibrations and scents while inflicting $(effect)darkness$().$(br2)Its strikes are devastating, and it unleashes a sonic boom capable of piercing walls and shields."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Wither",
+      "entity": "minecraft:wither",
+      "text": "A three-headed monstrosity that destroys everything in its path."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Born from $(item)soul sand$() and three $(item)Wither skeleton skulls$(), it explodes upon spawning.$(br2)It attacks with $(effect)wither$() skulls and becomes immune to arrows at half health.$(br2)When defeated, it drops a $(item)Nether star$()."
+    },
+    {
+      "type": "patchouli:entity",
+      "name": "Ender Dragon",
+      "entity": "minecraft:ender_dragon",
+      "scale": 2,
+      "offset": -5.5,
+      "text": "The dragon that rules the islands of the End."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Every death in the world increases its resistance; if too many accumulate, its maximum health will grow as well.$(br2)It regenerates through the $(thing)End crystals$(), which resist arrows and common weapons.$(br2)You can only destroy them using an $(item)adamantium pickaxe$()."
+    }
+  ]
 }
