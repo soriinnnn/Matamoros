@@ -7,7 +7,30 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Beneath the surface stretches the $(thing)Underworld$(), a subterranean abyss shrouded in perpetual darkness.$(br2)Those who descend this far enter an endless labyrinth of caverns, shadows, and ancient dangers."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Environment",
+      "text": "This dimension sinks into abysmal depths, divided by irregular barriers of $(item)bedrock$().$(br2)The descent is never direct: you will have to explore its caverns in search of crevices to reach lower layers."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Arid and hostile landscapes dominate its vast grottos, filled with rivers of lava, stalactites, and giant mushrooms.$(br2)However, lush pockets also emerge among the rock, where glow vines and spore blossoms grow, faintly piercing the darkness."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Dungeons",
+      "text": "Hidden among its galleries are ancient $(thing)subterranean dungeons$() guarded by $(thing)longdead$().$(br2)Those who manage to clear them will find chests containing $(item)ancient metal$(), $(item)mithril$(), $(item)diamonds$(), and other valuable treasures."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Obsidian Portals",
+      "text": "Crossing over from the surface will bring you to the upper levels of the $(thing)Underworld$().$(br2)If you light an $(item)obsidian$() portal before reaching the bottom, it will send you back up, returning to the surface at an equivalent position."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "To descend even further, you will have to traverse every layer down to the lowest boundary.$(br2)You will know you have reached the exact spot when $(item)netherrack$() peeks through the stone: build the portal there, next to the $(item)bedrock$(), to open the way to the $(thing)Nether$()."
     }
   ]
 }

@@ -7,7 +7,30 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": ""
+      "text": "Bajo la superficie se extiende el $(thing)inframundo$(), un abismo subterráneo sumido en una oscuridad perpetua.$(br2)Quienes descienden hasta aquí se adentran en un laberinto interminable de cavernas, sombras y antiguos peligros."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Entorno",
+      "text": "Esta dimensión se hunde en profundidades abismales, divididas por barreras irregulares de $(item)piedra base$().$(br2)El descenso nunca es directo: deberás explorar sus cavernas buscando grietas para alcanzar capas inferiores."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "En sus vastas grutas predominan los paisajes áridos y hostiles, dominados por ríos de lava, estalactitas y setas gigantes.$(br2)Sin embargo, entre la roca también surgen rincones frondosos donde crecen lianas brillantes y flores de esporas que rompen levemente la oscuridad."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Mazmorras",
+      "text": "Entre sus galerías se esconden antiguas $(thing)mazmorras subterráneas$() custodiadas por $(thing)muertos olvidados$().$(br2)Quienes logren despejarlas encontrarán cofres con $(item)metal antiguo$(), $(item)mitril$(), $(item)diamantes$() y otros tesoros valiosos."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Portales de obsidiana",
+      "text": "Al cruzar desde la superficie llegarás a los niveles superiores del $(thing)inframundo$().$(br2)Si enciendes un portal de $(item)obsidiana$() antes de tocar el fondo, te devolverá hacia arriba, regresando a la superficie en una posición equivalente."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Para descender aún más tendrás que atravesar todos los estratos hasta el límite inferior.$(br2)Sabrás que has llegado al punto exacto cuando la $(item)netherrack$() asome entre la roca: levanta el portal allí, junto a la $(item)piedra base$(), para abrir paso al $(thing)Nether$()."
     }
   ]
 }
