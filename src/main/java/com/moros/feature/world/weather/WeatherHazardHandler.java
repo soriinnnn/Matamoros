@@ -82,8 +82,8 @@ public final class WeatherHazardHandler {
             LIGHTNING_ROD_SEARCH_RADIUS,
             PoiManager.Occupancy.ANY
         );
-        Vec3 target;
         
+        Vec3 target;
         if (rod.isPresent()) {
             target = Vec3.atBottomCenterOf(rod.get());
         }
