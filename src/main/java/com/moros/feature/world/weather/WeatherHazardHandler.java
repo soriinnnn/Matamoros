@@ -38,7 +38,7 @@ public final class WeatherHazardHandler {
             return;
         }
         for (ServerPlayer player : level.players()) {
-            if (player.isSpectator() || player.isCreative()) {
+            if (player.isSpectator() || player.isCreative() || !isRainingAtSurface(level, player.blockPosition())) {
                 continue;
             }
             int strikeChance = getStrikeChance(level, player);
@@ -47,6 +47,10 @@ public final class WeatherHazardHandler {
             }
             strikeLightningNearPlayer(level, player);
         }
+    }
+
+    private static boolean isRainingAtSurface(ServerLevel level, BlockPos pos) {
+        return level.isRainingAt(level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, pos));
     }
     
     private static boolean isOutdoors(ServerLevel level, ServerPlayer player) {
@@ -73,15 +77,16 @@ public final class WeatherHazardHandler {
         BlockPos playerPos = player.blockPosition();
         Optional<BlockPos> rod = level.getPoiManager().findClosest(
             holder -> holder.is(PoiTypes.LIGHTNING_ROD),
-            playerPos, 
+            pos -> level.isRainingAt(pos.above()),
+            playerPos,
             LIGHTNING_ROD_SEARCH_RADIUS,
             PoiManager.Occupancy.ANY
         );
-
-        Vec3 target;    
+        Vec3 target;
+        
         if (rod.isPresent()) {
             target = Vec3.atBottomCenterOf(rod.get());
-        } 
+        }
         else if (level.random.nextFloat() < ModConfig.get().weather.playerDirectStrikeChance) {
             target = Vec3.atBottomCenterOf(level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, playerPos));
         }
@@ -89,6 +94,9 @@ public final class WeatherHazardHandler {
             int dx = level.random.nextIntBetweenInclusive(-STRIKE_RADIUS, STRIKE_RADIUS);
             int dz = level.random.nextIntBetweenInclusive(-STRIKE_RADIUS, STRIKE_RADIUS);
             BlockPos groundPos = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, playerPos.offset(dx, 0, dz));
+            if (!level.isRainingAt(groundPos)) {
+                return;
+            }
             target = Vec3.atBottomCenterOf(groundPos);
         }
 
