@@ -37,7 +37,7 @@ public class FearConfig {
     public static class Chicken {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 10.0F;
-        public float fleeSpeedModifier = 1.6F;
+        public float fleeSpeedModifier = 1.8F;
     }
 
     public static class Cow {
@@ -58,7 +58,7 @@ public class FearConfig {
     public static class Horse {
         public float detectionDistance = 16.0F;
         public float sneakDetectionDistance = 10.0F;
-        public float fleeSpeedModifier = 1.6F;
+        public float fleeSpeedModifier = 2.15F;
     }
 
     public static class Ocelot {
