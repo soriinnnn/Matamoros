@@ -26,9 +26,6 @@ public class PlayerTabOverlayMixin {
 
     @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;fill(IIIII)V"))
     private void matamoros$render$fixRightBorder(GuiGraphics instance, int x1, int y1, int x2, int y2, int color, Operation<Void> original) {
-        if (color == 0x80000000) {
-            x2 += 1;
-        }
         original.call(instance, x1, y1, x2, y2, color);
     }
 }
