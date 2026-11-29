@@ -3,6 +3,7 @@ package com.moros.feature.player.death;
 import com.moros.config.ModConfig;
 import com.moros.config.PlayerConfig;
 import com.moros.core.network.GlobalDeathSoundPayload;
+import com.moros.feature.player.survival.PlayerSaturationHandler;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.level.ServerPlayer;
@@ -91,7 +92,9 @@ public final class PlayerDeathHandler {
         }
         newPlayer.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, config.respawnBuffDurationTicks, 2));
         newPlayer.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, config.respawnBuffDurationTicks, 2));
-        newPlayer.addEffect(new MobEffectInstance(MobEffects.SATURATION, config.respawnBuffDurationTicks, 0));
         newPlayer.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, config.respawnBuffDurationTicks, 0));
+        if (!PlayerSaturationHandler.isInitialSaturationActive(newPlayer)) {
+            newPlayer.addEffect(new MobEffectInstance(MobEffects.SATURATION, config.respawnBuffDurationTicks, 0));
+        }
     }
 }
