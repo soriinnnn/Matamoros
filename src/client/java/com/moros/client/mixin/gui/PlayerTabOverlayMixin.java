@@ -2,6 +2,7 @@ package com.moros.client.mixin.gui;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.PlayerTabOverlay;
 import net.minecraft.client.multiplayer.PlayerInfo;
@@ -31,7 +32,10 @@ public class PlayerTabOverlayMixin {
     }
 
     @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;fill(IIIII)V"))
-    private void matamoros$render$fixRightBorder(GuiGraphics instance, int x1, int y1, int x2, int y2, int color, Operation<Void> original) {
+    private void matamoros$render$fixRightBorder(GuiGraphics instance, int x1, int y1, int x2, int y2, int color, Operation<Void> original, @Local(ordinal = 11) int totalWidth) {
+        if (color == Integer.MIN_VALUE && (totalWidth & 1) != 0) {
+            x2++;
+        }
         original.call(instance, x1, y1, x2, y2, color);
     }
 }
