@@ -96,13 +96,17 @@ public final class FearHandler {
         return mob instanceof Animal animal && (animal.isFood(target.getMainHandItem()) || animal.isFood(target.getOffhandItem()));
     }
 
+    public static boolean isSneaking(LivingEntity target) {
+        return target.isCrouching() || target.isVisuallyCrawling();
+    }
+
     public static boolean isDetected(Mob mob, LivingEntity target, double detectionDistance, double sneakDistance) {
         double distanceSqr = mob.distanceToSqr(target);
         if (distanceSqr > detectionDistance * detectionDistance) {
             return false;
         }
         double sneakDistanceSqr = sneakDistance * sneakDistance;
-        if (ModConfig.get().fear.general.sneakStealth && target.isCrouching()) {
+        if (ModConfig.get().fear.general.sneakStealth && isSneaking(target)) {
             return distanceSqr <= sneakDistanceSqr && mob.getSensing().hasLineOfSight(target);
         }
         return distanceSqr <= sneakDistanceSqr || mob.getSensing().hasLineOfSight(target);

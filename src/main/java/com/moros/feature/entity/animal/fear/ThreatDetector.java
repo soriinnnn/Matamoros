@@ -72,6 +72,6 @@ public final class ThreatDetector {
         }
         float detectionDistance = FearHandler.getDetectionDistance(mob);
         float sneakDistance = FearHandler.getSneakDetectionDistance(mob);
-        return !(player.isCrouching() && FearHandler.isHoldingFood(mob, player)) && FearHandler.isDetected(mob, player, detectionDistance, sneakDistance);
+        return !(FearHandler.isSneaking(player) && FearHandler.isHoldingFood(mob, player)) && FearHandler.isDetected(mob, player, detectionDistance, sneakDistance);
     }
 }
