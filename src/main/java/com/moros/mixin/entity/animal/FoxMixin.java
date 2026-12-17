@@ -10,10 +10,10 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 @Mixin(Fox.class)
 public abstract class FoxMixin {
     @Unique
-    private static final double FLEE_WALK_SPEED = 1.8D;
+    private static final double FLEE_WALK_SPEED = 1.6D;
 
     @Unique
-    private static final double FLEE_SPRINT_SPEED = 2.0D;
+    private static final double FLEE_SPRINT_SPEED = 1.8D;
 
     @ModifyArgs(method = "registerGoals", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/ai/goal/AvoidEntityGoal;<init>(Lnet/minecraft/world/entity/PathfinderMob;Ljava/lang/Class;FDDLjava/util/function/Predicate;)V"))
     private void matamoros$registerGoals$fleeSpeed(Args args) {
