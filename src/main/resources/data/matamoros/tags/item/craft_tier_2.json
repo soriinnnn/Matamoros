@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "matamoros:copper_nugget",
     "minecraft:copper_ingot",
     "minecraft:copper_block",
 
