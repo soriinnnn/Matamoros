@@ -1,13 +1,8 @@
 {
   "replace": false,
   "values": [
-    "matamoros:mithril_ore",
-    "matamoros:deepslate_mithril_ore",
-    "matamoros:raw_mithril_block",
-    "matamoros:mithril_block",
-    "matamoros:ancient_metal_block",
-    "matamoros:mithril_anvil",
-    "matamoros:chipped_mithril_anvil",
-    "matamoros:damaged_mithril_anvil"
+    "minecraft:obsidian",
+    "minecraft:crying_obsidian",
+    "minecraft:respawn_anchor"
   ]
 }

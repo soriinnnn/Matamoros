@@ -24,7 +24,7 @@ public final class ModMaterialTiers {
     
     // Some attributes are overriden at the initialization of the mod
     public static final Tier FLINT = new MaterialTier(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 59, 2.0F, 0.0F, 5, () -> Ingredient.of(ModItems.FLINT_SHARD));
-    public static final Tier COPPER = new MaterialTier(BlockTags.INCORRECT_FOR_STONE_TOOL, 190, 5.0F, 1.0F, 10, () -> Ingredient.of(ModItems.COPPER_NUGGET));
+    public static final Tier COPPER = new MaterialTier(BlockTags.INCORRECT_FOR_IRON_TOOL, 190, 5.0F, 1.0F, 10, () -> Ingredient.of(ModItems.COPPER_NUGGET));
     public static final Tier SILVER = new MaterialTier(BlockTags.INCORRECT_FOR_IRON_TOOL, 250, 6.0F, 2.0F, 15, () -> Ingredient.of(ModItems.SILVER_NUGGET));
     public static final Tier MITHRIL = new MaterialTier(BlockTags.INCORRECT_FOR_DIAMOND_TOOL, 1561, 8.0F, 3.0F, 20, () -> Ingredient.of(ModItems.MITHRIL_NUGGET));
     public static final Tier ADAMANTIUM = new MaterialTier(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2031, 9.0F, 4.0F, 15, () -> Ingredient.of(ModItems.ADAMANTIUM_NUGGET));

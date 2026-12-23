@@ -1,11 +1,7 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
-    "matamoros:adamantium_ore",
-    "matamoros:deepslate_adamantium_ore",
-    "matamoros:raw_adamantium_block",
-    "matamoros:adamantium_block",
-    "matamoros:adamantium_anvil",
-    "matamoros:emerald_enchanting_table"
+    "minecraft:netherite_block",
+    "minecraft:ancient_debris"
   ]
 }
