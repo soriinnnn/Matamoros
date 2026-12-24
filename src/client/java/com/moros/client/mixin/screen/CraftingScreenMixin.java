@@ -77,7 +77,7 @@ public abstract class CraftingScreenMixin extends AbstractContainerScreen<Crafti
         if (totalTicks <= 0 || progress <= 0) {
             return;
         }
-        int progressWidth = Math.min(24, Math.round((float) progress * 24.0F / (float) totalTicks));
+        int progressWidth = Math.min(24, Math.round((float) progress * 24.0F / (float) Math.max(1, totalTicks - 1)));
         if (progressWidth > 0) {
             guiGraphics.blit(matamoros$CRAFT_PROGRESS_TEXTURE, this.leftPos + 89, this.topPos + 35, 0, 0, progressWidth, 17, 24, 17);
         }

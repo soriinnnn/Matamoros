@@ -91,7 +91,7 @@ public final class PlayerDeathHandler {
             return;
         }
         newPlayer.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, config.respawnBuffDurationTicks, 2));
-        newPlayer.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, config.respawnBuffDurationTicks, 2));
+        newPlayer.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, config.respawnBuffDurationTicks, 0));
         newPlayer.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, config.respawnBuffDurationTicks, 0));
         if (!PlayerSaturationHandler.isInitialSaturationActive(newPlayer)) {
             newPlayer.addEffect(new MobEffectInstance(MobEffects.SATURATION, config.respawnBuffDurationTicks, 0));

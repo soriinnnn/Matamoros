@@ -46,7 +46,7 @@ public abstract class InventoryScreenMixin extends EffectRenderingInventoryScree
         if (totalTicks <= 0 || progress <= 0) {
             return;
         }
-        int progressWidth = Math.min(18, Math.round((float) progress * 18.0F / (float) totalTicks));
+        int progressWidth = Math.min(18, Math.round((float) progress * 18.0F / (float) Math.max(1, totalTicks - 1)));
         if (progressWidth > 0) {
             guiGraphics.blit(matamoros$CRAFT_PROGRESS_TEXTURE, this.leftPos + 134, this.topPos + 29, 0, 0, progressWidth, 15, 18, 15);
         }

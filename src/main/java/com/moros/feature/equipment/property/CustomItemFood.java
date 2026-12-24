@@ -40,9 +40,9 @@ public final class CustomItemFood {
         setFood(context, Items.APPLE, 3, 0.4F);
         setFood(context, Items.CHORUS_FRUIT, 3, 0.4F);
 
-        setFood(context, Items.GOLDEN_CARROT, 4, 1.2F);
-        setFood(context, Items.GOLDEN_APPLE, 4, 1.2F);
-        setFood(context, Items.ENCHANTED_GOLDEN_APPLE, 6, 1.2F);
+        setFood(context, Items.GOLDEN_CARROT, 4, 0.75F);
+        setFood(context, Items.GOLDEN_APPLE, 4, 1.0F);
+        setFood(context, Items.ENCHANTED_GOLDEN_APPLE, 6, 1.0F);
 
         setFood(context, Items.POTATO, 2, 0.4F);
         setFood(context, Items.CARROT, 2, 0.4F);
