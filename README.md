@@ -1,6 +1,6 @@
 # Matamoros
 
-**Matamoros** es un mod de Minecraft inspirado en **MITE** (*Minecraft Is Too Easy*) que revisa y amplía varias mecánicas centrales del juego para ofrecer una experiencia de supervivencia más exigente y profunda.
+Un mod de Minecraft inspirado en **MITE** (*Minecraft Is Too Easy*) que revisa y amplía varias mecánicas centrales del juego para ofrecer una experiencia de supervivencia más exigente y profunda.
 
 El objetivo de este proyecto es modernizar y reinterpretar las ideas del mod original para que encajen con las versiones más modernas de Minecraft, actualizando las texturas de los objetos y bloques que añade, modificando y ampliando sus mecánicas, e implementando mis propias ideas sobre cómo debería ser el juego.
 
