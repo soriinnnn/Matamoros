@@ -4,13 +4,13 @@ public class EnchantingConfig {
     public Reroll reroll = new Reroll();
     public GoldenApple goldenApple = new GoldenApple();
     public int[] levelToCost = {
-        100, 200, 300, 400, 500, 600, 800, 1000, 1200, 1600, 2000, 
-        2400, 3200, 4000, 4800, 5200, 5800, 6000, 6200, 6400, 6600, 
-        6800, 7000, 7200, 7600, 8000, 8400, 8800, 9200, 9600, 10000
+        50, 100, 150, 200, 250, 350, 450, 550, 650, 750, 900,
+        1050, 1200, 1350, 1500, 1700, 1900, 2100, 2300, 2500, 2700,
+        2900, 3100, 3300, 3500, 3750, 4000, 4250, 4500, 4750, 5000
     };
 
     public static class Reroll {
-        public int experienceCost = 150;
+        public int experienceCost = 50;
         public int lapisCost = 1;
     }
 
@@ -38,7 +38,7 @@ public class EnchantingConfig {
         return getFallbackLevel(cost);
     }
     
-    private static final int FALLBACK_STEP = 400;
+    private static final int FALLBACK_STEP = 250;
     
     private int getFallbackCost(int level) {
         int last = levelToCost[levelToCost.length - 1];

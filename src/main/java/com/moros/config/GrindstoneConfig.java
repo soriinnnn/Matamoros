@@ -19,8 +19,8 @@ public class GrindstoneConfig {
     public static class Materials {
         public int redstone = 5;
         public int quartz = 10;
-        public int lapis = 25;
-        public int amethyst = 35;
+        public int lapis = 20;
+        public int amethyst = 30;
         public int emerald = 50;
         public int diamond = 100;
         

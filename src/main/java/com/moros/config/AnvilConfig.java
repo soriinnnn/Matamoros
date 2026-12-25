@@ -20,15 +20,15 @@ public class AnvilConfig {
     }
 
     public static class Costs {
-        public int rename = 50;
-        public int itemMaterialRepair = 100;
-        public int itemMergeRepair = 250;
-        public int bookMergeUpgrade = 250;
-        public int enchantmentLevel1 = 175;
-        public int enchantmentLevel2 = 350;
-        public int enchantmentLevel3 = 700;
-        public int enchantmentLevel4 = 1100;
-        public int enchantmentLevel5 = 1500;
-        public int uniqueEnchantment = 1000;
+        public int rename = 10;
+        public int itemMaterialRepair = 25;
+        public int itemMergeRepair = 50;
+        public int bookMergeUpgrade = 100;
+        public int enchantmentLevel1 = 100;
+        public int enchantmentLevel2 = 250;
+        public int enchantmentLevel3 = 500;
+        public int enchantmentLevel4 = 750;
+        public int enchantmentLevel5 = 1000;
+        public int uniqueEnchantment = 625;
     }
 }
